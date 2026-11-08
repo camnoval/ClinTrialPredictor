@@ -143,3 +143,15 @@ def test_the_area_reference_uses_large_cells_and_falls_back_to_the_phase_rate():
     tab = M.area_table(["P"] * 2 * big, [{"A", "B"}] * big + [{"A"}] * big,
                        [1] * big + [0] * big)
     assert both[0] == (tab.cells[("P", "A")][0] + tab.cells[("P", "B")][0]) / 2
+
+
+def test_a_feature_empty_on_every_fitted_row_is_a_constant_for_boosting():
+    rows, y = _synthetic(300, 5)
+    blank = FeatureSpec("never", GROUP_DESIGN, KIND_NUMERIC, (("studies", "phase"),), "")
+    rows = [dict(r, never="") for r in rows]
+    f = M.fit(M.FAMILY_BOOSTING, SPECS + (blank,), rows, y)     # must not crash
+    assert "never" in f.encoder.empty and "x" not in f.encoder.empty
+    later = [dict(r, never="5") for r in rows[:10]]              # values seen only at predict
+    T, mask = f.encoder.tree(later)
+    assert (T[:, -1] == 0).all() and not mask[-1]
+    assert len(M.predict(f, later)) == len(later)

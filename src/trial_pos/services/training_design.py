@@ -40,6 +40,8 @@ from trial_pos.services.trial_features import (  # noqa: E402
 
 # D-36: market's headline window. D-51: advancement's (eligibility's default).
 MARKET_HEADLINE_WINDOW_YEARS = 5
+# D-36: market's sensitivity window, rerun only to show whether conclusions depend on it.
+MARKET_SENSITIVITY_WINDOW_YEARS = 3
 ADVANCEMENT_HEADLINE_WINDOW_YEARS = DEFAULT_ADVANCEMENT_WINDOW_YEARS
 # How long after the readout each label is known: the split's label lag (D-59).
 LABEL_LAG_YEARS = {TARGET_ENDPOINT_MET: 0,

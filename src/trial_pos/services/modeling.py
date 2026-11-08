@@ -84,6 +84,10 @@ class Encoder:
         if not rows:
             raise ValueError("cannot fit an encoder on no rows")
         self.median, self.mean, self.scale, self.levels = {}, {}, {}, {}
+        # A feature with no value on any fitted row carries no information; the boosting
+        # matrix holds it as a constant (scikit-learn's binning fails on an all-missing
+        # column). Columns that have values are untouched.
+        self.empty = {s.name for s in self.specs if all(r[s.name] == "" for r in rows)}
         for s in self.specs:
             if s.kind == KIND_NUMERIC:
                 vals = np.array([signed_log(_num(r[s.name])) for r in rows])
@@ -153,7 +157,10 @@ class Encoder:
         cols, mask = [], []
         for s in self.specs:
             raw = [r[s.name] for r in rows]
-            if s.kind == KIND_NUMERIC:
+            if s.name in self.empty:
+                cols.append(np.zeros(len(rows)))
+                mask.append(False)
+            elif s.kind == KIND_NUMERIC:
                 cols.append(np.array([_num(x) for x in raw]))
                 mask.append(False)
             elif s.kind == KIND_TRISTATE:

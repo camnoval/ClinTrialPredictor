@@ -252,6 +252,12 @@ def main() -> int:
                    R_(test))
     results[other_attempt[0]] = score(f"{other_attempt[0]} (not adopted)", po, ref, oracle,
                                       y(test))
+    d_att = M.brier(p, y(test)) - M.brier(po, y(test))
+    iv_att = M.paired_bootstrap(lambda a_, b_, yy: M.brier(a_, yy) - M.brier(b_, yy),
+                                (p, po, y(test)))
+    results["headline_minus_other_attempt"] = {"brier": d_att, "ci": iv_att}
+    print(f"    headline Brier minus the other attempt's {d_att:+.4f} {_ci(iv_att)} "
+          "(negative: the adopted attempt is better on test; reported, never used to choose)")
 
     # D-69: the stronger reference, phase x disease area (printed beside; the bar is D-55's)
     code_of = lambda n: {c for c in codes if rows[n][F.disease_feature_name(c)] == "1"}  # noqa: E731
