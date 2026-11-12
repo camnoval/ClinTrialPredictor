@@ -22,6 +22,7 @@ from trial_pos.services.trial_features import TARGETS  # noqa: E402
 
 PREDICTIONS = "predictions.csv"
 NEED = ("nct_id", "label", "reference", "headline")
+SERVED = "served"          # D-77: the probabilities served (recalibrated when adopted)
 
 
 def _iv(t, fmt: str = "+.4f") -> str:
@@ -50,10 +51,11 @@ def main() -> int:
         if not rows or any(c not in rows[0] for c in NEED):
             raise SystemExit(f"!! {path}: columns {NEED} not all present. Nothing concluded.")
         y = [int(r["label"]) for r in rows]
-        b = B.band_report([float(r["headline"]) for r in rows],
+        col = SERVED if SERVED in rows[0] else "headline"
+        b = B.band_report([float(r[col]) for r in rows],
                           [float(r["reference"]) for r in rows], y)
         seen += 1
-        print(f"\n  {t}: test n {len(rows)}, positive {sum(y)}")
+        print(f"\n  {t}: test n {len(rows)}, positive {sum(y)}; read column {col!r}")
         if b is None:
             print("    the band holds one class only: nothing to rank")
             continue

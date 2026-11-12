@@ -531,6 +531,56 @@ def identity_match(p: Product, moieties: frozenset, rule: str) -> bool:
     raise ValueError(f"set rule {rule!r} not in {SET_RULES}")
 
 
+# ---- D-77: a drug's first FDA approval, any form, product or brand (D-69's definition) ------
+FIRST_SOURCE_PRODUCT = "nda_bla_product"
+FIRST_SOURCE_DRUGCENTRAL = "drugcentral_fda"
+FIRST_APPROVAL_COLUMNS = ("drug_id", "first_approved", "source", "n_dated_products",
+                          "n_undated_products")
+
+
+class FirstApproval(NamedTuple):
+    first: date
+    source: str                   # where the earliest date came from
+    n_dated: int                  # innovator products carrying the drug, dated
+    n_undated: int                # and undated (they add no date: an unknown day is no fact)
+
+
+def drug_first_approvals(index: "ProductIndex") -> dict:
+    """{drug id: FirstApproval} for every drug with a dated FDA approval: the earliest date of
+    any NDA/BLA product carrying it (identity read as the matcher reads it, the CONTAINED
+    rule, so a drug approved only inside a combination counts), or DrugCentral's first FDA
+    date when earlier. Form, salt, brand and indication are ignored on purpose: D-69 asks
+    whether the drug had any FDA approval, not whether this stated form did. Ties on the
+    date name the product source first."""
+    out = {}
+    ids = set(index.by_moiety) | set(index.fda_first)
+    for x in sorted(ids):
+        carrying = [p for p in index.by_moiety.get(x, ()) if identity_match(p, frozenset({x}),
+                                                                             SET_CONTAINED)]
+        dated = [p.approved for p in carrying if p.approved is not None]
+        cands = [(d, FIRST_SOURCE_PRODUCT) for d in dated]
+        dc = index.fda_first.get(x)
+        if dc is not None:
+            cands.append((dc, FIRST_SOURCE_DRUGCENTRAL))
+        if cands:
+            first, source = min(cands, key=lambda c: (c[0], c[1] != FIRST_SOURCE_PRODUCT))
+            out[x] = FirstApproval(first, source, len(dated), len(carrying) - len(dated))
+    return out
+
+
+def first_approval_row(drug_id: int, a: FirstApproval) -> dict:
+    return {"drug_id": drug_id, "first_approved": a.first.isoformat(), "source": a.source,
+            "n_dated_products": a.n_dated, "n_undated_products": a.n_undated}
+
+
+def parse_first_approval_row(r: dict) -> tuple:
+    """-> (drug id, first date). Raises on a missing column or an unreadable value."""
+    missing = [c for c in FIRST_APPROVAL_COLUMNS if c not in r]
+    if missing:
+        raise ValueError(f"first-approval row lacks {missing}")
+    return int(r["drug_id"]), date.fromisoformat(r["first_approved"])
+
+
 def product_salts(p: Product, moieties: frozenset) -> Optional[set]:
     """Salts of the parts naming the agent's moieties; None when a moiety's part is unknown."""
     out = set()

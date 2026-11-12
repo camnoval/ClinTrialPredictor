@@ -1,0 +1,35 @@
+﻿
+==============================================================================
+SETTINGS
+==============================================================================
+  targets endpoint_met, advancement (market held, D-85) | sources titles_and_summary, eligibility, all_registration_text
+  rule (D-88 = D-81's, fixed before the run): PASS when the 98.33% paired interval (Bonferroni over 3 sources) of validation Brier WITH minus WITHOUT the text score lies below 0, AND the early slice agrees
+  text model: TF-IDF (1, 2)-grams, min document frequency 5, at most 50000 terms, L2 logistic C=1.0; cross-fitted in 5 folds by lead sponsor; 26 result words removed
+  TEST SIDE: not read
+
+==============================================================================
+ENDPOINT_MET: train 7303 (validation 1636, inner 5667, early 1567, before early 4100)
+==============================================================================
+  base: 98 served features, shallow_boosting
+  base validation Brier 0.2157; early 0.2027
+  source | text-only AUROC on validation | validation difference [adjusted interval] | early difference | verdict
+    titles_and_summary       0.662  -0.0039 [-0.0083, +0.0003]  -0.0003  no
+    eligibility              0.638  -0.0018 [-0.0053, +0.0018]  +0.0006  no
+    all_registration_text    0.663  -0.0045 [-0.0093, +0.0003]  -0.0008  no
+
+==============================================================================
+ADVANCEMENT: train 10587 (validation 3341, inner 7246, early 3366, before early 3880)
+==============================================================================
+  base: 98 served features, shallow_boosting
+  base validation Brier 0.1188; early 0.1163
+  source | text-only AUROC on validation | validation difference [adjusted interval] | early difference | verdict
+    titles_and_summary       0.605  -0.0014 [-0.0029, +0.0000]  -0.0009  no
+    eligibility              0.582  -0.0006 [-0.0015, +0.0002]  -0.0002  no
+    all_registration_text    0.603  -0.0018 [-0.0033, -0.0004]  -0.0003  PASS
+
+==============================================================================
+SUMMARY (D-88): text sources that pass, per target
+==============================================================================
+  endpoint_met   none
+  advancement    all_registration_text
+  Nothing has changed. A passing source enters a served model only through ONE new pre-registered attempt, logged before it runs.

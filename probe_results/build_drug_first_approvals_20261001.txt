@@ -1,0 +1,6 @@
+﻿  Products.txt         rows    51866  malformed 0  utf-8
+  Applications.txt     rows    29380  malformed 0  utf-8
+  products 14395; drugs carried by a product 2591; DrugCentral FDA-dated drugs 2172
+  drugs with a first approval 2581; earliest date from drugcentral_fda 125, nda_bla_product 2456
+  drugs carried only by undated products (no date, so never 'approved before'): 52
+  wrote data\labels\drug_first_approvals.csv (2581 rows) and data\labels\drug_first_approvals.manifest.json

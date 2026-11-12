@@ -38,7 +38,7 @@ for p in (ROOT / "src", ROOT / "scripts"):
 
 from audit_posting_bias import read_csv  # noqa: E402
 from build_targets import OUT_TARGETS, advancement_columns, market_columns  # noqa: E402
-from match_form_approvals import OUT_APPROVALS  # noqa: E402
+from build_drug_first_approvals import OUT_FIRST  # noqa: E402
 from pull_aact_fields import OUT_FIELDS, OUT_PROVENANCE, OUT_TEXT  # noqa: E402
 from resolve_trial_drugs import OUT_AGENTS  # noqa: E402
 from trial_pos.services import trial_features as F  # noqa: E402
@@ -48,7 +48,8 @@ from trial_pos.services.aact_provenance import provenance_for  # noqa: E402
 from trial_pos.services.aact_rows import file_name  # noqa: E402
 from trial_pos.services.advancement_label import DISEASE_EXACT, name_keys  # noqa: E402
 from trial_pos.services.eligibility import normalize_phase  # noqa: E402
-from trial_pos.services.form_approval import parse_approval_row  # noqa: E402
+from trial_pos.services.drug_resolution import AGENT_RESOLVED, DRUG_SEP  # noqa: E402
+from trial_pos.services.form_approval import parse_first_approval_row  # noqa: E402
 from trial_pos.services.population import parse_date, tribool  # noqa: E402
 from trial_pos.services.temporal_split import SIDE_TEST, SIDE_TRAIN  # noqa: E402
 
@@ -65,6 +66,12 @@ LABEL_COLUMN = {
                                               DISEASE_EXACT)[2],
     F.TARGET_MARKET: market_columns(D.MARKET_HEADLINE_WINDOW_YEARS)[2],
 }
+
+
+def sensitivity_column(target: str) -> str:
+    """D-73: the label column of the target's sensitivity (training_design.sensitivity_label)."""
+    w, rule = D.sensitivity_label(target)
+    return market_columns(w)[2] if rule is None else advancement_columns(w, rule)[2]
 SUBMITTED = output_name("studies", "study_first_submitted_date")
 # D-69: when another trial's outcome became public. Read only to date OTHER trials' outcomes
 # for the track records; never a feature of its own trial (it is a label input, R7).
@@ -100,7 +107,7 @@ def main() -> int:
     args = ap.parse_args()
     a = args.aact_dir
     paths = {"targets": args.labels_dir / OUT_TARGETS, "agents": args.labels_dir / OUT_AGENTS,
-             "approvals": args.labels_dir / OUT_APPROVALS,
+             "first_approvals": args.labels_dir / OUT_FIRST,
              "labels": a / LABELS_FILE, "fields": a / OUT_FIELDS,
              "provenance": a / OUT_PROVENANCE, "text": a / OUT_TEXT,
              "conditions": a / file_name("browse_conditions"),
@@ -151,9 +158,15 @@ def main() -> int:
             terms[r["nct_id"]].add(r["downcase_mesh_term"])
             n_terms[r["nct_id"]] += 1
     codes = {n: set().union(*(term_codes.get(t, set()) for t in ts)) for n, ts in terms.items()}
+    first = dict(parse_first_approval_row(r) for r in read_csv(paths["first_approvals"]))
     keys = defaultdict(set)
+    approval_dates = defaultdict(list)            # D-77: each tested drug's first approval
     for r in read_csv(paths["agents"]):
         keys[r["nct_id"]] |= name_keys(r["name_used"])
+        if r["agent_status"] == AGENT_RESOLVED:
+            for x in (r["drugs"] or "").split(DRUG_SEP):
+                if x.strip() and int(x) in first:
+                    approval_dates[r["nct_id"]].append(first[int(x)])
     lead = {}
     for r in read_csv(paths["sponsors"]):
         if (r.get("lead_or_collaborator") or "").lower() == LEAD:
@@ -161,11 +174,6 @@ def main() -> int:
     sites = defaultdict(set)
     for r in read_csv(paths["facilities"]):
         sites[r["nct_id"]].add(F.site_key(r.get("name"), r.get("city"), r.get("country")))
-    approval_dates = defaultdict(list)            # D-69: every dated approval of an agent
-    for r in read_csv(paths["approvals"]):
-        a_ = parse_approval_row(r)
-        approval_dates[r["nct_id"]] += list(a_.loose_dates) + (
-            [a_.dc_fda_first] if a_.dc_fda_first else [])
     crit_col = output_name("eligibilities", "criteria")
     text = {r["nct_id"]: F.text_features(r.get(crit_col)) for r in read_csv(paths["text"])
             if r["nct_id"] in drug}
@@ -205,7 +213,8 @@ def main() -> int:
     drug_record = F.OutcomeHistory((k, n, d, y_) for n, d, y_ in outcomes
                                    for k in keys.get(n, ()))
     sponsor_record = F.OutcomeHistory((lead.get(n), n, d, y_) for n, d, y_ in outcomes)
-    print(f"  D-69: trials with approval rows {len(approval_dates)}; dated public outcomes "
+    print(f"  D-77: drugs with a first FDA approval {len(first)}; trials with a dated tested "
+          f"drug {len(approval_dates)}; D-69: dated public outcomes "
           f"{sum(d is not None for _n, d, _y in outcomes)} of {len(outcomes)}")
 
     # ---- pass 2: compute, write, count coverage by side -------------------------------------

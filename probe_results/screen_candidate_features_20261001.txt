@@ -1,0 +1,173 @@
+﻿
+==============================================================================
+SETTINGS
+==============================================================================
+  groups 7: cand_stop_history, cand_site_track_record, cand_title_design, cand_development_pace, cand_disease_track_record, cand_site_environment, cand_eligibility_detail
+  rule (D-81, fixed before the run): PASS when the 99.29% paired interval (Bonferroni over 7 groups) of validation Brier WITH minus WITHOUT the group lies below 0, AND the early slice's difference is below 0
+  validation: the training side's last 2y of outcomes; early slice: the 2y before it | stops count from actual completion + 30 days | lookback 3y | competition window 1y | bootstrap 2000
+  TEST SIDE: never fitted, never scored; only label-free coverage is read there
+  trials 461824; ended with a public day 304027 (completed 258848, stopped 45179: accrual 14176, business 5315, efficacy_or_safety 3518, other_or_none 22170)
+
+==============================================================================
+ENDPOINT_MET: train 7303, test 3950 (test: coverage only)
+==============================================================================
+  coverage, non-missing share: train | test | difference
+    cand_stop_history          sponsor_prior_stop_share                  91.6% |  90.5% |   -1.1
+    cand_stop_history          site_prior_stop_share                     61.6% |  81.1% |  +19.6
+    cand_stop_history          country_prior_stop_share                  91.0% |  99.9% |   +8.9
+    cand_stop_history          drug_prior_stop_share                     48.7% |  52.4% |   +3.7
+    cand_stop_history          sponsor_prior_accrual_stop_share          91.6% |  90.5% |   -1.1
+    cand_stop_history          site_prior_accrual_stop_share             61.6% |  81.1% |  +19.6
+    cand_stop_history          drug_prior_efficacy_or_safety_stop_share  48.7% |  52.4% |   +3.7
+    cand_stop_history          sponsor_prior_business_stop_share         91.6% |  90.5% |   -1.1
+    cand_site_track_record     site_track_record                         24.7% |  71.4% |  +46.7
+    cand_title_design          title_non_inferiority                    100.0% | 100.0% |   +0.0
+    cand_title_design          title_equivalence                        100.0% | 100.0% |   +0.0
+    cand_title_design          title_bioequivalence                     100.0% | 100.0% |   +0.0
+    cand_title_design          title_pharmacokinetic                    100.0% | 100.0% |   +0.0
+    cand_title_design          title_extension                          100.0% | 100.0% |   +0.0
+    cand_title_design          title_first_in_human                     100.0% | 100.0% |   +0.0
+    cand_title_design          title_dose_escalation                    100.0% | 100.0% |   +0.0
+    cand_title_design          title_pilot                              100.0% | 100.0% |   +0.0
+    cand_title_design          title_refractory                         100.0% | 100.0% |   +0.0
+    cand_title_design          title_adjuvant_or_maintenance            100.0% | 100.0% |   +0.0
+    cand_development_pace      drug_days_since_previous_trial            54.8% |  58.6% |   +3.7
+    cand_development_pace      drug_prior_sponsors                       77.8% |  82.7% |   +4.9
+    cand_development_pace      drug_prior_disease_categories             77.8% |  82.7% |   +4.9
+    cand_disease_track_record  disease_track_record                      44.9% |  76.7% |  +31.8
+    cand_site_environment      site_competition                          67.3% |  77.0% |   +9.7
+    cand_site_environment      sponsor_site_familiarity                  80.2% |  99.9% |  +19.6
+    cand_site_environment      sponsor_disease_focus                     86.3% |  79.2% |   -7.1
+    cand_eligibility_detail    n_inclusion_items                        100.0% | 100.0% |   +0.0
+    cand_eligibility_detail    n_exclusion_items                         96.7% |  98.9% |   +2.2
+    cand_eligibility_detail    performance_status_required              100.0% | 100.0% |   +0.0
+    cand_eligibility_detail    prior_therapy_condition                  100.0% | 100.0% |   +0.0
+    cand_eligibility_detail    n_lab_thresholds                         100.0% | 100.0% |   +0.0
+
+  base: 98 features, shallow_boosting (served model (data\models\endpoint_met\final_model.pkl))
+    validation           n   1636, positive 992
+    inner                n   5667, positive 3625
+    early                n   1567, positive 983
+    inner before early   n   4100, positive 2642
+
+  base validation Brier 0.2157; early 0.2027
+  group | features | validation difference [adjusted interval] | early difference | verdict
+    cand_stop_history            8  +0.0012 [-0.0020, +0.0047]  +0.0008  no
+    cand_site_track_record       1  -0.0000 [-0.0010, +0.0008]  +0.0001  no
+    cand_title_design           10  -0.0004 [-0.0019, +0.0012]  -0.0005  no
+    cand_development_pace        3  -0.0000 [-0.0015, +0.0016]  +0.0023  no
+    cand_disease_track_record    1  +0.0004 [-0.0014, +0.0022]  +0.0014  no
+    cand_site_environment        3  -0.0008 [-0.0029, +0.0011]  +0.0003  no
+    cand_eligibility_detail      5  +0.0006 [-0.0012, +0.0025]  +0.0004  no
+
+==============================================================================
+ADVANCEMENT: train 10587, test 8149 (test: coverage only)
+==============================================================================
+  coverage, non-missing share: train | test | difference
+    cand_stop_history          sponsor_prior_stop_share                  83.2% |  80.1% |   -3.1
+    cand_stop_history          site_prior_stop_share                     62.9% |  78.6% |  +15.8
+    cand_stop_history          country_prior_stop_share                  94.3% |  99.1% |   +4.8
+    cand_stop_history          drug_prior_stop_share                     33.4% |  38.2% |   +4.7
+    cand_stop_history          sponsor_prior_accrual_stop_share          83.2% |  80.1% |   -3.1
+    cand_stop_history          site_prior_accrual_stop_share             62.9% |  78.6% |  +15.8
+    cand_stop_history          drug_prior_efficacy_or_safety_stop_share  33.4% |  38.2% |   +4.7
+    cand_stop_history          sponsor_prior_business_stop_share         83.2% |  80.1% |   -3.1
+    cand_site_track_record     site_track_record                         12.0% |  60.5% |  +48.5
+    cand_title_design          title_non_inferiority                    100.0% | 100.0% |   +0.0
+    cand_title_design          title_equivalence                        100.0% | 100.0% |   +0.0
+    cand_title_design          title_bioequivalence                     100.0% | 100.0% |   +0.0
+    cand_title_design          title_pharmacokinetic                    100.0% | 100.0% |   +0.0
+    cand_title_design          title_extension                          100.0% | 100.0% |   +0.0
+    cand_title_design          title_first_in_human                     100.0% | 100.0% |   +0.0
+    cand_title_design          title_dose_escalation                    100.0% | 100.0% |   +0.0
+    cand_title_design          title_pilot                              100.0% | 100.0% |   +0.0
+    cand_title_design          title_refractory                         100.0% | 100.0% |   +0.0
+    cand_title_design          title_adjuvant_or_maintenance            100.0% | 100.0% |   +0.0
+    cand_development_pace      drug_days_since_previous_trial            46.3% |  46.7% |   +0.4
+    cand_development_pace      drug_prior_sponsors                      100.0% | 100.0% |   +0.0
+    cand_development_pace      drug_prior_disease_categories            100.0% | 100.0% |   +0.0
+    cand_disease_track_record  disease_track_record                      31.4% |  88.7% |  +57.3
+    cand_site_environment      site_competition                          82.4% |  89.0% |   +6.7
+    cand_site_environment      sponsor_site_familiarity                  86.2% |  99.0% |  +12.8
+    cand_site_environment      sponsor_disease_focus                     89.4% |  85.0% |   -4.4
+    cand_eligibility_detail    n_inclusion_items                        100.0% | 100.0% |   +0.0
+    cand_eligibility_detail    n_exclusion_items                         92.7% |  99.3% |   +6.7
+    cand_eligibility_detail    performance_status_required              100.0% | 100.0% |   +0.0
+    cand_eligibility_detail    prior_therapy_condition                  100.0% | 100.0% |   +0.0
+    cand_eligibility_detail    n_lab_thresholds                         100.0% | 100.0% |   +0.0
+
+  base: 98 features, shallow_boosting (served model (data\models\advancement\final_model.pkl))
+    validation           n   3341, positive 516
+    inner                n   7246, positive 1134
+    early                n   3366, positive 484
+    inner before early   n   3880, positive 650
+
+  base validation Brier 0.1188; early 0.1163
+  group | features | validation difference [adjusted interval] | early difference | verdict
+    cand_stop_history            8  +0.0002 [-0.0018, +0.0020]  -0.0023  no
+    cand_site_track_record       1  +0.0002 [-0.0008, +0.0013]  +0.0000  no
+    cand_title_design           10  -0.0003 [-0.0010, +0.0004]  +0.0000  no
+    cand_development_pace        3  -0.0007 [-0.0017, +0.0003]  -0.0001  no
+    cand_disease_track_record    1  -0.0003 [-0.0018, +0.0012]  +0.0000  no
+    cand_site_environment        3  -0.0003 [-0.0012, +0.0007]  -0.0002  no
+    cand_eligibility_detail      5  +0.0001 [-0.0007, +0.0008]  +0.0004  no
+
+==============================================================================
+MARKET: train 1259, test 366 (test: coverage only)
+==============================================================================
+  coverage, non-missing share: train | test | difference
+    cand_stop_history          sponsor_prior_stop_share                  89.8% |  94.5% |   +4.7
+    cand_stop_history          site_prior_stop_share                     49.9% |  70.8% |  +20.9
+    cand_stop_history          country_prior_stop_share                  86.7% |  99.7% |  +13.0
+    cand_stop_history          drug_prior_stop_share                     52.9% |  68.6% |  +15.7
+    cand_stop_history          sponsor_prior_accrual_stop_share          89.8% |  94.5% |   +4.7
+    cand_stop_history          site_prior_accrual_stop_share             49.9% |  70.8% |  +20.9
+    cand_stop_history          drug_prior_efficacy_or_safety_stop_share  52.9% |  68.6% |  +15.7
+    cand_stop_history          sponsor_prior_business_stop_share         89.8% |  94.5% |   +4.7
+    cand_site_track_record     site_track_record                          4.6% |  56.8% |  +52.2
+    cand_title_design          title_non_inferiority                    100.0% | 100.0% |   +0.0
+    cand_title_design          title_equivalence                        100.0% | 100.0% |   +0.0
+    cand_title_design          title_bioequivalence                     100.0% | 100.0% |   +0.0
+    cand_title_design          title_pharmacokinetic                    100.0% | 100.0% |   +0.0
+    cand_title_design          title_extension                          100.0% | 100.0% |   +0.0
+    cand_title_design          title_first_in_human                     100.0% | 100.0% |   +0.0
+    cand_title_design          title_dose_escalation                    100.0% | 100.0% |   +0.0
+    cand_title_design          title_pilot                              100.0% | 100.0% |   +0.0
+    cand_title_design          title_refractory                         100.0% | 100.0% |   +0.0
+    cand_title_design          title_adjuvant_or_maintenance            100.0% | 100.0% |   +0.0
+    cand_development_pace      drug_days_since_previous_trial            68.2% |  79.0% |  +10.7
+    cand_development_pace      drug_prior_sponsors                      100.0% | 100.0% |   +0.0
+    cand_development_pace      drug_prior_disease_categories            100.0% | 100.0% |   +0.0
+    cand_disease_track_record  disease_track_record                      17.0% |  77.0% |  +60.1
+    cand_site_environment      site_competition                          63.2% |  76.5% |  +13.3
+    cand_site_environment      sponsor_site_familiarity                  69.3% |  98.9% |  +29.6
+    cand_site_environment      sponsor_disease_focus                     88.4% |  84.4% |   -4.0
+    cand_eligibility_detail    n_inclusion_items                        100.0% | 100.0% |   +0.0
+    cand_eligibility_detail    n_exclusion_items                         95.2% |  98.9% |   +3.8
+    cand_eligibility_detail    performance_status_required              100.0% | 100.0% |   +0.0
+    cand_eligibility_detail    prior_therapy_condition                  100.0% | 100.0% |   +0.0
+    cand_eligibility_detail    n_lab_thresholds                         100.0% | 100.0% |   +0.0
+
+  base: 98 features, shallow_boosting (not trained yet: served groups without the bundle, family on validation)
+    validation           n    397, positive 251
+    inner                n    862, positive 536
+    early                n    419, positive 255
+    inner before early   n    443, positive 281
+
+  base validation Brier 0.1843; early 0.2547
+  group | features | validation difference [adjusted interval] | early difference | verdict
+    cand_stop_history            8  +0.0045 [-0.0077, +0.0162]  -0.0009  no
+    cand_site_track_record       1  +0.0000 [+0.0000, +0.0000]  +0.0000  no
+    cand_title_design           10  +0.0004 [-0.0022, +0.0027]  +0.0000  no
+    cand_development_pace        3  +0.0032 [-0.0039, +0.0113]  -0.0010  no
+    cand_disease_track_record    1  +0.0000 [+0.0000, +0.0000]  +0.0000  no
+    cand_site_environment        3  -0.0047 [-0.0132, +0.0046]  -0.0094  no
+    cand_eligibility_detail      5  +0.0076 [-0.0019, +0.0188]  +0.0020  no
+
+==============================================================================
+SUMMARY (D-81): groups that pass, per target
+==============================================================================
+  endpoint_met   none
+  advancement    none
+  market         none
+  Nothing has changed. A passing group enters a served model only through ONE new pre-registered attempt, logged before it runs.

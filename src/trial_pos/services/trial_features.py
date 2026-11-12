@@ -153,7 +153,8 @@ _NUMERIC_FIELDS = (
     ("n_conditions", output_name("conditions", "n_conditions"), GROUP_DESIGN),
     ("n_keywords", output_name("keywords", "n_keywords"), GROUP_DESIGN),
     ("n_condition_mesh", output_name("browse_conditions", "n_mesh_list"), GROUP_DESIGN),
-    ("n_intervention_mesh", output_name("browse_interventions", "n_mesh_list"), GROUP_DESIGN),
+    # D-77: no n_intervention_mesh. NLM fills browse_interventions from today's MeSH, so an old
+    # trial is mapped with a vocabulary that grew around the drugs that went on to succeed.
     ("n_interventions", output_name("interventions", "n_distinct"), GROUP_DESIGN),
     ("n_drug_interventions", output_name("interventions", "n_drug"), GROUP_DESIGN),
     ("n_other_names", output_name("intervention_other_names", "n_distinct"), GROUP_DESIGN),
@@ -619,9 +620,10 @@ def site_features(site_index: HistoryIndex, sites: Iterable[str], registered: Op
 # ---- D-69: prior approval and track records, as of registration ----------------------------
 def prior_approval(approval_dates: Iterable[date], registered: Optional[date]) -> Optional[bool]:
     """True when any dated FDA approval of a tested drug falls strictly before registration.
-    `approval_dates`: every dated approval of every tested agent that resolved; an agent that
-    did not resolve contributes none, so it reads like a drug approved later (never as
-    'unknown', which would reveal resolution)."""
+    `approval_dates`: since D-77, the FIRST dated approval of each drug of every tested agent
+    that resolved, in any form, product or brand (form_approval.drug_first_approvals), as
+    D-69 defined the feature. An agent that did not resolve contributes none, so it reads
+    like a drug approved later (never as 'unknown', which would reveal resolution)."""
     if registered is None:
         return None
     return any(d < registered for d in approval_dates)

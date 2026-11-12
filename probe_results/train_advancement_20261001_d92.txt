@@ -1,0 +1,145 @@
+﻿
+==============================================================================
+SETTINGS
+==============================================================================
+  target advancement | label advancement_w3_exact_label | split 2017-01-01 label_known any_recorded_start lag 3y left cut 2007-01-01 | attempt 4 on this test side (D-77) | candidate features [98, 101] of 111 | recalibration not tried | families ('logistic_l2', 'shallow_boosting') | validation last 2y of training | bootstrap 2000 seed 20261001
+  leakage registry: no violation
+  sides {'before_left_cut': 1789, 'straddler': 9334, 'test': 8149, 'train': 10587, 'undeterminable': 12}
+  train n 10587, positive 1650 (15.6%), events 1650
+  test  n 8149, positive 1152 (14.1%), events 1152
+  validation (inside train, outcome from 2015-01-01) n 3341, positive 516 (15.4%), events 516; inner train n 7246, positive 1134 (15.7%), events 1134
+
+==============================================================================
+3. FAMILY AND CANDIDATE, CHOSEN ON THE VALIDATION SLICE (test side untouched)
+==============================================================================
+  without_bundle     logistic_l2         98 features  validation Brier 0.1217  BSS vs inner phase rate +0.0655
+  without_bundle     shallow_boosting    98 features  validation Brier 0.1190  BSS vs inner phase rate +0.0864
+  with_bundle        logistic_l2        101 features  validation Brier 0.1216  BSS vs inner phase rate +0.0664
+  with_bundle        shallow_boosting   101 features  validation Brier 0.1189  BSS vs inner phase rate +0.0871
+  D-69 rule: the bundle ADOPTED (best validation Brier 0.1189 against 0.1190); headline = with_bundle, family shallow_boosting. This run: attempt 4 on this test side (D-77)
+
+==============================================================================
+4. HEADLINE: chosen family, served features, scored once on the test side
+==============================================================================
+  reference (training-side rate by phase; overall 0.156 for an unseen phase):
+    EARLY_PHASE1     n    112  rate 0.161
+    PHASE1           n   3261  rate 0.174
+    PHASE1/PHASE2    n    944  rate 0.179
+    PHASE2           n   6270  rate 0.143
+  headline                     Brier 0.1162  BSS +0.0453 [+0.0319, +0.0594]  bar PASS  | vs test phase rate +0.0417 [+0.0275, +0.0564]  | log loss 0.3869  AUROC 0.671  ECE 0.0180
+  reference itself             Brier 0.1217  BSS +0.0000 [+0.0000, +0.0000]  bar FAIL  | vs test phase rate -0.0038 [-0.0066, -0.0011]  | log loss 0.4085  AUROC 0.516  ECE 0.0174
+  without_bundle (not adopted) Brier 0.1166  BSS +0.0418 [+0.0278, +0.0564]  bar PASS  | vs test phase rate +0.0381 [+0.0237, +0.0534]  | log loss 0.3875  AUROC 0.668  ECE 0.0209
+    headline Brier minus the other candidate's -0.0004 [-0.0010, +0.0001] (negative: the adopted candidate is better on test; reported, never used to choose)
+  phase x disease-area reference (cells of at least 30 training trials; 7089 of 8149 test trials have one): its own BSS vs the phase rate -0.0038 [-0.0076, -0.0004]; headline BSS vs it +0.0489 [+0.0361, +0.0631]
+  reliability (test): bin | n | mean predicted | observed
+    0.0-0.1    3296  0.057  0.074
+    0.1-0.2    2974  0.145  0.146
+    0.2-0.3    1195  0.242  0.220
+    0.3-0.4     442  0.343  0.265
+    0.4-0.5     168  0.442  0.345
+    0.5-0.6      52  0.539  0.423
+    0.6-0.7      19  0.645  0.526
+    0.7-0.8       2  0.764  1.000
+    0.8-0.9       1  0.815  1.000
+  by phase (test): n | events | BSS vs reference
+    EARLY_PHASE1        333     36  +0.0601
+    PHASE1             2925    461  +0.0263
+    PHASE1/PHASE2       899    122  +0.0237
+    PHASE2             3992    533  +0.0652
+
+==============================================================================
+5. VARIANTS ON THE SAME TEST TRIALS (difference = variant Brier minus headline; negative is better)
+==============================================================================
+  registration_only            Brier 0.1159  BSS +0.0474 [+0.0339, +0.0622]  bar PASS  | vs test phase rate +0.0438 [+0.0295, +0.0593]  | log loss 0.3857  AUROC 0.672  ECE 0.0171
+    86 features; Brier minus headline -0.0003 [-0.0011, +0.0005]
+  with_calendar                Brier 0.1193  BSS +0.0196 [+0.0026, +0.0367]  bar PASS  | vs test phase rate +0.0159 [-0.0026, +0.0342]  | log loss 0.3926  AUROC 0.677  ECE 0.0430
+    102 features; Brier minus headline +0.0031 [+0.0022, +0.0041]
+  with_entity_experience       Brier 0.1164  BSS +0.0436 [+0.0282, +0.0591]  bar PASS  | vs test phase rate +0.0400 [+0.0238, +0.0562]  | log loss 0.3857  AUROC 0.678  ECE 0.0251
+    105 features; Brier minus headline +0.0002 [-0.0004, +0.0008]
+  with_post_2017_fields        Brier 0.1163  BSS +0.0438 [+0.0303, +0.0582]  bar PASS  | vs test phase rate +0.0402 [+0.0255, +0.0551]  | log loss 0.3875  AUROC 0.669  ECE 0.0193
+    106 features; Brier minus headline +0.0002 [+0.0000, +0.0004]
+  without_registered_outcome_counts Brier 0.1158  BSS +0.0479 [+0.0355, +0.0616]  bar PASS  | vs test phase rate +0.0443 [+0.0312, +0.0585]  | log loss 0.3863  AUROC 0.672  ECE 0.0187
+    98 features; Brier minus headline -0.0003 [-0.0008, +0.0001]
+    D-68 rule: interval includes 0 or lies below it -> DROP the counts from the served model
+  other_family_logistic_l2     Brier 0.1172  BSS +0.0367 [+0.0218, +0.0524]  bar PASS  | vs test phase rate +0.0330 [+0.0175, +0.0494]  | log loss 0.3891  AUROC 0.671  ECE 0.0274
+    101 features; Brier minus headline +0.0010 [-0.0001, +0.0022]
+
+==============================================================================
+6a. D-67 ROLLING CUT-OFF DATES: the headline's rules at other boundaries
+==============================================================================
+  2015-01-01: train n 7246, positive 1134 (15.7%), events 1134
+              test  n 11561, positive 1659 (14.3%), events 1659
+              BSS +0.0404 [+0.0290, +0.0519]  bar PASS
+  2017-01-01: train n 10587, positive 1650 (15.6%), events 1650
+              test  n 8149, positive 1152 (14.1%), events 1152
+              BSS +0.0453 [+0.0319, +0.0594]  bar PASS
+  2019-01-01: train n 14002, positive 2101 (15.0%), events 2101
+              test  n 4862, positive 683 (14.0%), events 683
+              BSS +0.0366 [+0.0203, +0.0529]  bar PASS
+
+==============================================================================
+6b. D-67 MIXED-ERA CHECK: 5 grouped folds over every labelled trial (sister trials kept together)
+==============================================================================
+  pool n 28082, positive 4155 (14.8%), events 4155; grouping tried (largest group): [('drug_and_sponsor', 20879), ('sponsor', 801)]; limit 5616 trials
+    fold 0: n 5617, positive 884 (15.7%), events 884
+    fold 1: n 5617, positive 783 (13.9%), events 783
+    fold 2: n 5616, positive 815 (14.5%), events 815
+    fold 3: n 5616, positive 859 (15.3%), events 859
+    fold 4: n 5616, positive 814 (14.5%), events 814
+  grouping used: sponsor (5573 groups, largest 801)
+  mixed-era BSS +0.0899 [+0.0820, +0.0974]; headline (temporal) +0.0453; mixed minus temporal +0.0446
+  reading: a mixed score far above the temporal one means the model leans on era; the temporal score is the one that predicts a new trial
+
+==============================================================================
+7. FINAL MODEL: chosen family, headline features, every labelled trial
+==============================================================================
+  D-68 applied: n_primary_outcomes, n_secondary_outcomes, n_other_outcomes left out of the final model
+  98 features; fitted on n 28082, positive 4155 (14.8%), events 4155; no held-out score of its own: its expected performance is the headline's (section 4), or the D-68 variant's when D-68 applied
+
+==============================================================================
+PUBLISHED RATES, beside the reference, never instead of it (D-55)
+==============================================================================
+  Hay M, Thomas DW, Craighead JL, Economides C, Rosenthal J. Clinical development success rates for investigational drugs. Nature Biotechnology 2014;32(1):40-51. [Nature Biotechnology 32(1):40-51, January 2014]
+    data: phase transitions 1 January 2003 to 31 December 2011 (BioMedTracker)
+    counts: phase transitions of independent development paths (drug x indication), 835 companies, 5,820 transitions
+    likelihood of approval from phase I: 10.4% (n=5820) -- secondary, Thomas et al. 2016, Methods ('near 10.4%')
+  Thomas DW, Burns J, Audette J, Carroll A, Dow-Hygelund C, Hay M. Clinical Development Success Rates 2006-2015. BIO Industry Analysis, June 2016 (Biotechnology Innovation Organization, Biomedtracker, Amplion). [https://cdn.vanderbilt.edu/t2-main/medschool-prd/wp-content/uploads/sites/106/2025/05/BiomedtrackerPDF.pdf (copy of the BIO report)]
+    data: phase transitions 1 January 2006 to 31 December 2015
+    counts: company-sponsored, FDA registration-enabling programmes per indication; success = advanced / (advanced + suspended); 9,985 transitions, 7,455 programmes, 1,103 companies; any indication, no time window
+    phase I to phase II: 63.2% (n=3582) -- primary, the report
+    phase II to phase III: 30.7% (n=3862) -- primary, the report
+    phase III to NDA/BLA submission: 58.1% (n=1491) -- primary, the report
+    NDA/BLA to approval: 85.3% (n=1050) -- primary, the report
+    likelihood of approval from phase III: 49.6% (n=2541) -- primary, the report
+    likelihood of approval from phase I: 9.6% (n=9985) -- primary, the report
+  Biotechnology Innovation Organization, Informa Pharma Intelligence, QLS Advisors. Clinical Development Success Rates and Contributing Factors 2011-2020. BIO, February 2021. [https://www.bio.org/clinical-development-success-rates-and-contributing-factors-2011-2020]
+    data: phase transitions 1 January 2011 to 30 November 2020 (Biomedtracker)
+    counts: same method as Thomas et al. 2016; 12,728 transitions, 9,704 programmes
+    likelihood of approval from phase I: 7.9% -- primary, BIO's own announcement (bio.org, GoodDayBIO archive)
+    phase II to phase III: 28.9% -- secondary, the report's key findings as reproduced by cn-healthcare.com, 2021-05-08
+    phase I to phase II: 52.0% (n=4414) -- secondary, lenz.io summary table; also a University of St. Gallen review
+    phase III to NDA/BLA submission: 57.8% -- secondary, University of St. Gallen review (alexandria.unisg.ch)
+  Wong CH, Siah KW, Lo AW. Estimation of clinical trial success rates and related parameters. Biostatistics 2019;20(2):273-286. Corrigendum: Biostatistics 2019;20(2):366, doi:10.1093/biostatistics/kxy072 (Tables 1 and 2 corrected). [doi:10.1093/biostatistics/kxx069]
+    data: trial data 1 January 2000 to 31 October 2015, estimated BY YEAR
+    counts: 406,038 trial entries, 21,143 compounds (Trialtrove, Pharmaprojects); phase transitions inferred per drug development path
+    figures: none quoted here; read them from the source (see citation)
+
+==============================================================================
+LITERATURE BEHIND THE D-69 BUNDLE AND THE PHASE x AREA REFERENCE
+==============================================================================
+  Lo AW, Siah KW, Wong CH. Machine learning with statistical imputation for predicting drug approvals. Harvard Data Science Review 2019;1(1). [doi:10.1162/99608f92.5c5f0525]
+    supports: prior approval for another indication and sponsor track record are among the most important features for predicting approval (with trial outcome, status, accrual and duration, which exist only after a trial runs and are excluded here); data 2003 to 2015, AUC 0.78 phase 2 to approval and 0.81 phase 3 to approval
+    read in: the article's abstract (cancerx.mit.edu)
+  Siah KW, Kelley NW, Ballerstedt S, Holzhauer B, Lyu T, Mettler D, Sun S, Wandel S, Zhong Y, Zhou B, Pan S, Zhou Y, Lo AW. Predicting drug approvals: the Novartis data science and artificial intelligence challenge. Patterns 2021;2(8):100312. [doi:10.1016/j.patter.2021.100312]
+    supports: drugs whose past trials more often had positive outcomes were more likely to succeed, prior approval interacts with trial outcomes, and sponsor track record matters (the D-69 track records and prior approval); developers typically benchmark with historical approval rates by therapeutic class and phase (the phase x disease-area reference); the challenge's own limits: features reflecting decisions already taken, and test-set feedback through a public leaderboard
+    read in: the article (MIT Open Access copy)
+  Thomas DW, Burns J, Audette J, Carroll A, Dow-Hygelund C, Hay M. Clinical Development Success Rates 2006-2015. BIO Industry Analysis, June 2016. [https://cdn.vanderbilt.edu/t2-main/medschool-prd/wp-content/uploads/sites/106/2025/05/BiomedtrackerPDF.pdf (copy of the BIO report)]
+    supports: phase transition success differs by disease area, the basis of a phase x disease-area benchmark
+    read in: SECONDARY: a pharmacytimes.com summary of BIO's disease-area results (the report's disease-area tables were not read here; check them before quoting)
+
+==============================================================================
+WRITTEN
+==============================================================================
+  data\models\advancement\predictions.csv
+  data\models\advancement\metrics.json
+  data\models\advancement\final_model.pkl

@@ -41,7 +41,110 @@ rev 10 figure that §3 does not list as verified.
 
 ## 1. State
 
-- **2026-11-05 (results read; `session_20261105b_all.zip`, cumulative):** gate **1135
+- **SESSION SUMMARY, 2026-11-12 (read this first in a new conversation).** Every decision of
+  this session is D-71 to D-94 in §2; figures in §4; limitations in §6. Dates: this session's
+  entries were first written as 2026-11-05 (the assistant read the date from file
+  timestamps, not the session clock) and corrected to 2026-11-12; the delivered zips keep
+  the wrong date in their names (`session_20261105*_all.zip`). The final delivery is
+  `session_20261112_all.zip`, gate **1194 passed**.
+  - **Served, and how good (test side, never used to choose):**
+    - Endpoint met: attempt 3 (D-77: prior approval as D-69 defined it, no MeSH count),
+      without the bundle, boosting, recalibrated; served shift -0.1338 (D-80, against
+      out-of-fold predictions). Brier skill +0.0963 recalibrated (+0.0913 before); AUROC
+      0.713; middle band AUROC 0.610.
+    - Advancement: attempt 3's configuration (D-92 switched D-89's text score off after it
+      failed to help across split dates). +0.0453 [+0.0319, +0.0594]; AUROC 0.671; middle
+      band 0.563. Four attempts spent on its test side.
+    - Market: attempt 1 FAILS the bar (+0.0895 [-0.0168, +0.1923]); HELD (D-85): out of the
+      scoring tool and of design advice until D-86's data.
+  - **Tried and not adopted:** the learned-code probe (D-74, a limitation); seven candidate
+    feature groups (D-81, none pass; revisit about 2028, D-82); the registration-text score
+    (D-88 passed advancement only, D-89 attempt 4 gave no test gain, D-92 off); the
+    after-result mode (D-91, not viable on registry results: 14 test events).
+  - **Built for use:** the scoring tool (`scripts\score_trial.py`, D-93, plain language
+    D-94): NCT IDs or `--pick N`; logs every score to `data\models\scoring_log.csv` with the
+    model's SHA-256 for the prospective check. Re-running it appends the same scores again;
+    the check must take each trial's FIRST score per model fingerprint.
+  - **Deferred by the owner (D-87):** design advice (D-70; its choices D-72, D-78, D-85 are
+    kept) and any investment use.
+  - **NEXT (new conversation): market data, D-86.** The owner downloads FDA's UNII data
+    (precision.fda.gov/uniisearch/archive, "Download UNII Data") into `data\gsrs\` and the
+    orphan designations (accessdata.fda.gov/scripts/opdlisting/oopd, exported, saved as CSV
+    UTF-8) into `data\orphan\`, and sends the first lines of each; the readers are built
+    from those. UNII names let trials of never-approved drugs resolve, so market labels are
+    rebuilt (D-53's freeze is lifted for market only, as a logged decision) and market gets
+    a new attempt on the rebuilt test side. Endpoint met and advancement labels do not move.
+  - **Open small items:** the owner's latest scoring run (2026-11-12 17:51 UTC) still printed
+    the pre-tidy wording, so the D-94 tidy-up was not yet installed (it is in the final zip); D-73's
+    sensitivities ran (market fails at both windows; advancement passes under the family
+    rule).
+- **2026-11-12 (`session_20261112_all.zip`, cumulative, the final delivery of the session):**
+  gate **1194 passed**. Same code as `session_20261105u_all.zip`; the Handoff gains this
+  summary and the corrected dates.
+- **2026-11-12 (`session_20261105u_all.zip`, cumulative):** gate **1194 passed** (1193 + 1).
+  Scoring-tool wording tidied after the first real run (D-94). Next conversation: market data.
+- **2026-11-12 (`session_20261105t_all.zip`, cumulative):** gate **1193 passed** (1191 + 2).
+  D-94: the scoring tool in plain language. NEXT CONVERSATION: market data (D-86): the
+  owner downloads FDA's UNII data (precision.fda.gov/uniisearch/archive, "Download UNII
+  Data") into data\gsrs\ and the orphan designations (accessdata.fda.gov/scripts/
+  opdlisting/oopd, exported, saved as CSV UTF-8) into data\orphan\, then sends the first
+  lines of each; the readers are built from those. Rebuilt market labels mean a new market
+  attempt on a rebuilt test side.
+- **2026-11-12 (`session_20261105s_all.zip`, cumulative):** gate **1191 passed** (1190 + 1).
+  The scoring tool gains `--pick N`.
+- **2026-11-12 (`session_20261105r_all.zip`, cumulative):** gate **1190 passed** (1185 + 5
+  `test_scoring.py`). D-93: the scoring tool, built. Next: market data (D-86 downloads).
+- **2026-11-12 (`session_20261105q_all.zip`, cumulative, Handoff only):** gate **1185**.
+  Advancement back on attempt 3's configuration (rerun matches). D-91 RESULT: after-result
+  mode not viable on registry results. Served: endpoint met (attempt 3, D-80 shift) and
+  advancement (attempt 3 configuration); market held.
+- **2026-11-12 (`session_20261105p_all.zip`, cumulative):** gate **1185 passed**. D-92: text
+  score off; rerun advancement (must match attempt 3), then the after-result scripts.
+- **2026-11-12 (`session_20261105o_all.zip`, cumulative):** gate **1185 passed** (1180 + 5
+  `test_after_result.py`). D-89: no test gain from the text score; kept as pre-registered.
+  D-91: the after-result advancement model, pre-registered; run its two scripts.
+- **2026-11-12 (`session_20261105n_all.zip`, cumulative):** gate **1180 passed** (1177 + 3
+  `test_text_score_config.py`). D-88: the text score passes for advancement. D-89:
+  advancement attempt 4 with it, pre-registered; run it. D-90: the after-result mode's
+  exclusion, decided, not built. Endpoint met stays as it is; market is held.
+- **2026-11-12 (`session_20261105m_all.zip`, cumulative):** gate **1177 passed** (1171 + 6
+  `test_text_score.py`). D-88: the registration-text screen, pre-registered; run it.
+- **2026-11-12 (`session_20261105l_all.zip`, cumulative, Handoff only):** gate **1171**.
+  D-87: prediction first; design advice deferred as a secondary use.
+- **2026-11-12 (`session_20261105k_all.zip`, cumulative, Handoff only):** gate **1171**.
+  D-85: market out of design advice, no market number in the tool. D-86: data sources that
+  could help market, proposed. Next: build design advice (D-70 without market).
+- **2026-11-12 (`session_20261105j_all.zip`, cumulative, Handoff only):** gate **1171**.
+  D-84: endpoint met served shift set; market FAILS the bar (both windows); advancement's
+  sensitivity passes. Open: market in the scoring tool and in design advice; then design
+  advice is built.
+- **2026-11-12 (`session_20261105i_all.zip`, cumulative):** gate **1171 passed** (1165 + 6
+  `test_served_shift.py`). D-80 decided and built; D-83: market not recalibrated. Run, in
+  order: endpoint met (only its served shift may change), market, market sensitivity,
+  advancement sensitivity. Then design advice (D-70) is built.
+- **2026-11-12 (`session_20261105h_all.zip`, cumulative, Handoff only):** gate **1165**. D-82
+  notes the candidates for a revisit in about two years. Decisions needed before market
+  runs: D-80 (endpoint met's served shift) and whether market tries recalibration.
+- **2026-11-12 (screen read; `session_20261105f_all.zip`, cumulative, Handoff only):** gate
+  **1165 passed**, no code changed. D-81: no group passes (D-81 RESULT). Market WAITS, by the
+  owner's choice, until D-80 (endpoint met's served shift) and the market recalibration
+  question are answered.
+- **2026-11-12 (candidate screen; `session_20261105e_all.zip`, cumulative):** gate **1165
+  passed** (1151 + 14 `test_candidate_features.py`). D-81 pre-registers the screen of seven
+  candidate groups on the training side only. Run it; nothing it prints changes a model.
+  Still OPEN: D-80 (endpoint met's served shift); market waits for the screen's result
+  (assistant's recommendation, so market gets one attempt with its final features).
+- **2026-11-12 (attempt 3 read; market delivery `session_20261105d_all.zip`, cumulative):**
+  gate **1151 passed** (1147 + 4 `test_sensitivity_label.py`). D-77's results are in §2 and
+  §4. D-73 built. OPEN: D-80 (the served shift). Run next: market (attempt 1), then the
+  market and advancement sensitivities.
+- **2026-11-12 (attempt-3 delivery; `session_20261105c_all.zip`, cumulative):** gate **1147
+  passed** (1135 + 12 `test_first_approvals_and_recalibration.py`). Decided: D-77 (attempt 3
+  with the D-76 fixes and endpoint met's recalibration), D-72, D-78, D-79. Run, in order: back
+  up `data\models`; `build_drug_first_approvals.py`; `build_features.py` (the old features
+  file now stops training: the feature list changed); endpoint met; advancement; the
+  middle-band report. Market after those are read.
+- **2026-11-12 (results read; `session_20261105b_all.zip`, cumulative):** gate **1135
   passed** (1129 + 6 `test_band_metrics.py`). ADVANCEMENT RUN (`train_advancement_20261001.txt`,
   §4): passes D-55's bar; attempt 2 not adopted; D-68 dropped the counts. CO-OCCURRENCE PROBE
   RUN (`probe_code_cooccurrence_20261001.txt`, §4): LIMITATION by D-71's rule (D-74). New: the
@@ -49,7 +152,7 @@ rev 10 figure that §3 does not list as verified.
   (two feature errors, and whether endpoint met and advancement get an attempt 3) and D-72
   (design-advice implementation, with D-72(b) re-asked through the middle-band lens). Market
   training waits on D-76: it has not run, so whichever definition is chosen goes in free.
-- **2026-11-05 (probe delivery, `session_20261105_all.zip`, cumulative: every file changed
+- **2026-11-12 (probe delivery, `session_20261105_all.zip`, cumulative: every file changed
   this session):** gate **1129 passed** (1117 + 12 `test_code_cooccurrence.py`). Nothing to
   rebuild. Run, in order: `scripts\train_target.py --target advancement` (§7 step 2, no new
   code), then `audit\probe_code_cooccurrence.py` (step 3's probe, D-71; it reads nothing
@@ -1238,9 +1341,9 @@ the odds of success move by x points", honestly.
   remains; market estimates are the weakest (2,787 labels, selection bias).
 - **Order:** after advancement and market have run (the guards need all three outcomes).
 
-Entries D-71 onwards were made 2026-11-05 (session clock), before the advancement run.
+Entries D-71 onwards were made 2026-11-12 (session clock), before the advancement run.
 
-**D-71 (2026-11-05, assistant, under §6 and §7 step 3; rule fixed BEFORE the probe runs) The
+**D-71 (2026-11-12, assistant, under §6 and §7 step 3; rule fixed BEFORE the probe runs) The
 learned-code co-occurrence probe** (`services/code_cooccurrence.py`,
 `audit/probe_code_cooccurrence.py`).
 - **What contradicts a code:** ONE trial that lists it as an intervention whose own name
@@ -1275,7 +1378,7 @@ learned-code co-occurrence probe** (`services/code_cooccurrence.py`,
   exercised; output identical under three hash seeds; it stops when a learned code already
   resolves (the dictionary would not be the resolver's) or an input is missing.
 
-**D-72 (2026-11-05, assistant; ASKED of the owner, OPEN) D-70 implementation gaps, found
+**D-72 (2026-11-12, assistant; ASKED of the owner, OPEN) D-70 implementation gaps, found
 before the build.** Nothing of design advice is built until they are answered.
 - **(a) Intervals.** Refitting both models in each of 2,000 sponsor-resampled replicates means
   about 2,000 x 2 fits x ~37 contrasts x 4 outcomes x 3 era sets *(arithmetic)*: weeks on a
@@ -1296,7 +1399,7 @@ before the build.** Nothing of design advice is built until they are answered.
   the what-if needs D-70's main outcome; categorical levers compare only the two levels
   involved; the AIPW outcome model is fitted separately with and without the lever.
 
-**D-74 (2026-11-05, by D-71's rule) The learned-code co-occurrence probe: LIMITATION.**
+**D-74 (2026-11-12, by D-71's rule) The learned-code co-occurrence probe: LIMITATION.**
 12 of 2,787 headline market labels touched (0.43%), under the 1% line, so nothing changes and
 §6 records it. 68 of 664 codes contradicted; SHR-1210 caught (22 trials), MK-8507 not (a
 different mechanism, as D-71 said). Most contradictions (50) are "different arms only" and
@@ -1304,7 +1407,7 @@ read as biosimilar or new-formulation codes against their reference product, whi
 be correct moiety aliases; some same-arm ones are a lead-in of the same moiety (RBP-6000 with
 buprenorphine). So 12 overstates the real errors.
 
-**D-75 (2026-11-05, assistant; REPORT ONLY, fixed before it runs) The middle-band report**
+**D-75 (2026-11-12, assistant; REPORT ONLY, fixed before it runs) The middle-band report**
 (`services/band_metrics.py`, `audit/probe_middle_band.py`). The owner: a team will not score
 a trial that obviously fails, so the tool's value is in "the 25-75th percentile of cases".
 For each trained model, on its test side, the trials whose prediction lies between the 25th
@@ -1315,7 +1418,7 @@ changes nothing; it chooses nothing. What would make it not good: the band AUROC
 reaching 0.5 (inside the band the tool cannot rank trials). Read with care: any band narrows
 the range and lowers AUROC for every model.
 
-**D-76 (2026-11-05, assistant; FOUND, ASKED of the owner, OPEN) Two feature errors.**
+**D-76 (2026-11-12, assistant; FOUND, ASKED of the owner, OPEN) Two feature errors.**
 - **`prior_fda_approval` does not compute D-69's definition.** D-69 (and the feature's note)
   say "a tested drug had an FDA approval, any form or indication". `build_features` reads
   `loose_dates`: the products compatible with the agent's stated form, brand pin (D-33) and
@@ -1334,7 +1437,391 @@ the range and lowers AUROC for every model.
   feature in their served models is a third attempt; market can take the fix before its
   first run at no cost.
 
-**D-73 (2026-11-05, assistant, PROPOSED) Two pre-registered sensitivities are not built.**
+**D-77 (2026-11-12, owner on the assistant's proposal; PRE-REGISTERED before it runs) Attempt 3
+for endpoint met and advancement, attempt 1 for market.** Decided after the middle-band report
+(D-75) had been read; the report shows only that each model still ranks inside the band, and
+the fixes were found before it ran (D-76).
+- **The fixes, ADOPTED WHATEVER THEY SCORE** (they are corrections, so nothing is chosen on the
+  test side and the third attempt adds no selection):
+  - `prior_fda_approval` as D-69 defined it: a resolved tested agent's drug had a dated FDA
+    approval, in ANY form, product or brand, strictly before registration. Each drug's first
+    date: the earliest NDA/BLA product carrying it (the matcher's CONTAINED identity, so a drug
+    approved only inside a combination counts), or DrugCentral's first FDA date when earlier
+    (`form_approval.drug_first_approvals`, written by `scripts/build_drug_first_approvals.py`
+    to `data/labels/drug_first_approvals.csv`). Undated products add no date. Partial agents
+    still contribute nothing. No label file is touched (D-53 holds).
+  - `n_intervention_mesh` leaves the feature list entirely, for every target and variant.
+- **D-69's bundle choice is re-run on the validation slice with the corrected feature**: two
+  candidates (without, with the bundle) inside ONE attempt; the bundle is adopted only on a
+  strictly lower validation Brier; the test side scores both and never chooses.
+- **Endpoint met only: a prior-shift recalibration** (`services/recalibration.py`): every
+  prediction moves by logit(recent rate) - logit(fitted rate); order never changes.
+  - Rule: an inner-train shift (inner trials with outcomes known in the 2 years before the
+    validation slice, against all inner trials) is ADOPTED only if it strictly lowers the
+    validation Brier. The test side never decides it.
+  - If adopted: the headline's shift is the validation slice's rate against the training
+    side's; the served model's is the latest 2 years of known outcomes against everything it
+    was fitted on, stored in `final_model.pkl` as `logit_shift`; `predictions.csv` gains a
+    `served` column, which the middle-band report reads.
+  - Known before the rule: the test side drifts the way the shift corrects, so its test gain
+    is flattered. The served shift rests on the latest outcomes, which for endpoint met are
+    the trials that posted fastest; if it is far larger than the headline's, that window is
+    unrepresentative.
+  - Advancement is not recalibrated: its middle band is calibrated (D-75) and its fault is
+    over-confidence at the top, which one shift cannot mend.
+- `training_design.TEST_SIDE_ATTEMPT` holds the attempt numbers (endpoint met 3, advancement
+  3, market 1), printed and written with every run.
+- What would make it not good: skill well below attempt 2's (expected if the MeSH count was
+  leaking; not a reason to revert); the recalibration not adopted (the 4-point bias stays a
+  limitation); the band AUROCs falling below D-75's.
+
+**D-72 settled (2026-11-12, owner accepted the recommendations).** (a) 5-fold sponsor-grouped
+cross-fitting, each trial's AIPW score computed once, 2,000 sponsor resamples of their mean;
+(c) the combination lever: among trials testing a drug not approved before registration (D-77's
+definition), those also testing one approved before it against those not, with
+`prior_fda_approval` out of that lever's adjustment set; (d) as read there. (b) is D-78.
+
+**D-78 (2026-11-12, owner on the assistant's proposal) Numeric levers in design advice compare
+typical trials around the 25th and the 75th percentile.** Trials whose value lies between the
+training side's 15th and 35th percentiles against those between its 65th and 85th: D-70's
+interquartile wording, kept inside the range where the trials a team brings sit (D-75). The
+advice quotes the two values. When the two windows overlap (heavily tied levers), the lever
+reports "no contrast in the typical range", never a forced estimate.
+
+**D-79 (2026-11-12, owner on the assistant's proposal) The scoring tool shows advancement with a
+warning and tail flags.** Inside the middle band it separates trials only slightly (D-75), so
+the tool says so in plain words; a trial in the top or bottom quarter of predictions is flagged
+with that quarter's historical rate. The after-result mode (step 5) is advancement's real
+remedy.
+
+**D-77 RESULT (2026-11-12; `build_drug_first_approvals_20261001.txt`,
+`build_features_20261001_v3.txt`, `train_endpoint_met_20261001_attempt3.txt`,
+`train_advancement_20261001_attempt3.txt`, `probe_middle_band_20261001_attempt3.txt`; §4).**
+- Endpoint met (attempt 3): bundle NOT adopted (validation 0.2158 against 0.2157), so the
+  served model no longer carries prior approval or the track records; recalibration ADOPTED
+  by a margin the 4-decimal print could not show (0.2157 both; the print now gives the
+  difference). Unshifted +0.0913 [+0.0743, +0.1083] (attempt 2 +0.0933); recalibrated
+  +0.0963 [+0.0784, +0.1135], ECE 0.0353 -> 0.0197. D-68: counts KEPT. Served shift -0.2187
+  logit, twice the headline's -0.1097: the flag D-77 set fired (D-80).
+- Advancement (attempt 3): bundle ADOPTED (0.1189 against 0.1190); +0.0453 [+0.0319,
+  +0.0594] (attempt 1 +0.0490); the candidate without the bundle +0.0418, so removing the
+  MeSH count cost about 0.007 of skill *(arithmetic)*, consistent with it carrying signal the
+  fix judged a look-ahead. D-68: counts dropped. Mixed-era gap unchanged (+0.0446), so the
+  MeSH count was not its cause.
+- Both bundle choices fell by 0.0001 of validation Brier and neither differs on test
+  (intervals span 0): the bundle is neutral in both targets and its in/out is noise.
+
+**D-73 BUILT (2026-11-12).** `train_target.py --sensitivity` reruns the target's pipeline on
+`training_design.sensitivity_label` (market W=3; advancement the family rule at W=3), with
+the target's own split rules (market keeps its 5-year lag, so the sides are chosen as for the
+headline), writing to `data/models/<target>__sensitivity/`. Never served; not an attempt on
+the headline label's test side; no recalibration. Endpoint met refuses (D-54 runs inside).
+
+**D-80 (2026-11-12, assistant; FOUND, ASKED of the owner, OPEN) D-77's shift ignores what the
+model already explains.** The shift compares raw rates (recent against fitted). When recent
+trials differ in make-up (more phase 2, more academic sponsors), the model already predicts
+them lower, and the raw-rate shift counts that part of the drop twice. The headline's shift
+worked on test (the middle band's 4-point bias fell to 1); the served shift, twice as large
+and from the 641 most recent outcomes, has no held-out check. Proposal: the served shift is
+the one that makes the model's OUT-OF-FOLD predictions on the recent trials (D-67's
+sponsor-grouped folds) average their observed rate, so only the drift the features do not
+explain is corrected. The headline's shift stays as scored. Rerunning endpoint met then
+reproduces every test-side figure (nothing scored changes) and only the served shift moves.
+- **Re-evaluated (2026-11-12, assistant, at the owner's request).** D-77's flag ("a served
+  shift far larger than the headline's means the window is unrepresentative") was the wrong
+  reading: the rate fell at every step (inner 64.0%, validation 60.6%, test 59.1%, latest 2
+  years 55.4%), and a steady decline makes a larger recent shift expected, not suspect. The
+  remaining case for the proposal is double counting alone: the out-of-fold shift equals
+  D-77's when the recent trials' make-up has not changed and is smaller when it has. The
+  validation slice cannot choose between them (D-77's shift was adopted there by under
+  0.00005). The 641-trial window's own uncertainty spans shifts of about -0.06 to -0.37
+  *(arithmetic, 95% binomial on 55.4%)*, so the run must print it. Reusing the headline's
+  -0.11 is weaker than first stated: under a continuing decline it is the likeliest to be
+  too small.
+- **DECIDED 2026-11-12 (owner): the proposal, BUILT.** `recalibration.matching_shift`: the
+  served shift is the one that makes the mixed-era OUT-OF-FOLD predictions of the trials
+  whose outcomes became known in the latest 2 years average their observed rate; its
+  interval comes from resampling those trials (`shift_interval`); D-77's raw-rate shift is
+  printed beside it, never used. A run whose mixed-era check is refused stops before
+  writing. The headline's shift and every test-side figure are unchanged: rerunning
+  endpoint met must reproduce them exactly.
+
+**D-83 (2026-11-12, owner on the assistant's recommendation) Market gets no recalibration.**
+Its labels over-represent drugs approved somewhere, which a shift cannot correct, and its
+397-trial validation slice cannot judge one. `RECALIBRATED_TARGETS` stays endpoint met only.
+
+**D-84 (2026-11-12) RESULTS: endpoint met's D-80 rerun, market attempt 1, both D-73
+sensitivities** (`train_endpoint_met_20261001_attempt3_d80.txt`, `train_market_20261001.txt`,
+`train_market_sensitivity_20261001.txt`, `train_advancement_sensitivity_20261001.txt`; §4).
+- **Endpoint met:** every scored figure identical to attempt 3. Served shift -0.1338
+  [-0.2978, +0.0348]: the recent 641 trials' out-of-fold mean 0.582 against observed 0.554,
+  so their make-up explained about half the fall from 0.607 *(arithmetic)*. Close to the
+  tested headline shift (-0.1097); its interval reaches 0.
+- **Market (attempt 1): FAILS D-55's bar.** Brier skill +0.0895 [-0.0168, +0.1923]; every
+  rolling boundary fails too. The rate ROSE (train 62.5%, test 71.0%) and the model
+  under-predicts. The with-bundle candidate would pass on test (+0.1352 [+0.0297,
+  +0.2361]), but the validation rule chose without it (0.1843 against 0.1861): it stays as
+  chosen; switching now would be choosing on the test side. Calendar variant better (-0.0125
+  [-0.0194, -0.0059]), mixed-era gap +0.0796: market leans on era. D-68 dropped the counts.
+- **Market W=3 sensitivity: also fails** (+0.0124 [-0.0608, +0.0802]); the conclusion does
+  not depend on the window.
+- **Advancement family-rule sensitivity: passes** (+0.0693 [+0.0539, +0.0842]); the
+  conclusion does not depend on the disease rule.
+- OPEN, asked of the owner: what the scoring tool does with market, and whether design
+  advice (D-70) keeps market as an outcome.
+
+**D-85 (2026-11-12; owner had no preference, assistant's recommendation taken) Market leaves
+design advice for now, and the scoring tool shows no market number.** Design advice (D-70)
+reports endpoint met (all-met, any-met beside it) and advancement; market returns only if
+D-86 makes it pass the bar. The scoring tool says market is "not validated yet".
+
+**D-86 (2026-11-12, assistant; PROPOSED at the owner's question, NOT BUILT) Data that could
+help market.** Market fails for three reasons: few labels (1,259 training trials), labels
+biased toward approved drugs (only drugs DrugCentral knows get one), and prediction made
+before the trial's own result. In order of expected value:
+- **The trial's own result** (the after-result mode, step 5): whether the pivotal trial met
+  its endpoint, already on disk. Published work counts trial outcome among the strongest
+  approval predictors (Lo et al. 2019, D-69's literature).
+- **Unbiased labels:** resolve investigational drugs too, through ChEMBL (research codes,
+  highest clinical phase) or FDA's GSRS substance registry (UNII). Trials of drugs never
+  approved would then get a 0 instead of no label. Free downloads; match rates need a probe.
+- **FDA orphan drug designations:** public, searchable, exportable to Excel, each with its
+  designation date (accessdata.fda.gov/scripts/opdlisting/oopd), so "held an orphan
+  designation before registration" can be dated without look-ahead.
+- **EMA authorisations:** approval in the EU before registration (EMA's medicines data).
+- Market's test side is 366 trials, so even a real gain may stay inside its interval until
+  more trials read out.
+
+**D-87 (2026-11-12, owner) Prediction first; design advice and investment use are SECONDARY.**
+Owner: the initial use case is predicting a trial; design advice (D-70) and use in something
+like stock-market prediction are two later uses beyond it. Design advice is deferred, with
+its decisions (D-70, D-72, D-78, D-85) kept as logged. An investment use is not built and
+would need its own test (does a prediction add anything beyond what prices already
+reflect); nothing the tool says is investment advice. The prediction work comes first: the
+scoring tool (step 6), the after-result mode (step 5), and D-86's data for market, in the
+order the owner chooses.
+
+**D-88 (2026-11-12, owner: "the best path to maximize the scores"; assistant designed it;
+PRE-REGISTERED before it runs) The registration-text screen** (`services/text_score.py`,
+`audit/screen_text_score.py`), endpoint met and advancement only (market held, D-85).
+- The models read the registry's prose only as counts and flags. This turns it into one
+  number: a word-weight model (TF-IDF 1-2 grams, min document frequency 5, at most 50,000
+  terms, L2 logistic C=1) trained on the label, read by the served model as a feature.
+- Three sources, judged apart: titles and brief summary; eligibility criteria; all
+  registration text (those plus condition MeSH terms and intervention names).
+- Guards: CROSS-FITTED (fitting trials get out-of-fold scores, folds by lead sponsor through
+  a stable hash; scored trials get a model fitted on every fitting trial; a trial both
+  fitted and scored is refused); 26 result words removed ('results', 'showed', 'terminated',
+  ...); letter tokens only.
+- Rule: D-81's, Bonferroni over the three sources: PASS when the adjusted interval of the
+  validation Brier difference lies wholly below 0 AND the early slice agrees. Training side
+  only; nothing changes through the script.
+- What would make a pass not good: a summary rewritten after the trial ended in words the
+  list misses; the score standing in for sponsor writing style rather than design.
+
+**D-88 RESULT (2026-11-12, `screen_text_score_20261001.txt`).** Advancement: ALL REGISTRATION
+TEXT PASSES (-0.0018 [-0.0033, -0.0004], early -0.0003; text-only AUROC on validation
+0.603); titles and summary -0.0014 [-0.0029, +0.0000] and eligibility -0.0006 [-0.0015,
++0.0002] do not. Endpoint met: none pass; all registration text -0.0045 [-0.0093, +0.0003]
+(early -0.0008, text-only AUROC 0.663) and titles and summary -0.0039 [-0.0083, +0.0003]
+miss by a hair. By the rule endpoint met gets no text score now; it is re-screened with
+D-82's candidates at the next data refresh, not before (changing the rule after seeing a
+near miss would be choosing on the result).
+
+**D-89 (2026-11-12, by D-88's rule; PRE-REGISTERED before it runs) Advancement attempt 4: the
+registration-text score.** Everything of D-77's pipeline unchanged, plus the cross-fitted
+all-registration-text score (`training_design.TEXT_SCORE_SOURCE`) in both D-69 candidates
+and in every variant except registration-only (it is trained on other trials' outcomes, like
+the bundle, so it is not a registration-only feature). Every fit computes it inside the fit:
+out-of-fold for the fitting trials, full-fit for the trials scored (validation, headline,
+variants, rolling boundaries, mixed-era folds). The served model keeps the text model fitted
+on every labelled trial (`final_model.pkl`: `text_model`, `text_source`). ADOPTED whatever
+it scores on test (the screen was the choice); D-69 and D-68 re-run as before.
+`TEST_SIDE_ATTEMPT` for advancement is 4.
+- What would make it not good: a test gain far below validation's -0.0018; the score
+  carrying sponsor writing style (it reads intervention names, so it can also recognise
+  drugs); within the training side, out-of-fold scores borrow other sponsors' LATER
+  outcomes, so the model may trust the score more than a new trial's score deserves.
+
+**D-90 (2026-11-12, owner) The after-result mode leaves out trials whose next-phase trial was
+registered before their results were public.** Owner: "leave them out for training". Read by
+the assistant as applying to the test score too, so the score measures the question the mode
+answers ("given this result, will they advance?"); a team whose next-phase trial already
+exists needs no prediction. NOT BUILT; the mode's other choices are logged when it is.
+
+**D-89 RESULT (2026-11-12, `train_advancement_20261001_attempt4.txt`; §4).** The text score
+did not carry to the test side: headline +0.0445 [+0.0295, +0.0600] against attempt 3's
++0.0453 (Brier 0.1163 against 0.1162), while validation had improved (0.1178 against 0.1189).
+The flag D-89 set fired. Kept, as pre-registered (adopted whatever it scored); reverting now
+would be a choice made on the test result. Worse at the top: 0.5-0.6 predicted 0.539,
+observed 0.319 (69 trials); mixed-era gap +0.0527 (attempt 3 +0.0446); 2019 boundary +0.0290
+(attempt 3 +0.0366); middle-band AUROC 0.559 [0.533, 0.585] (attempt 3 0.563). Bundle
+adopted (0.1178 against 0.1179); D-68 dropped the counts.
+
+**D-91 (2026-11-12, owner chose the after-result mode's exclusion, D-90; assistant designed the
+rest; PRE-REGISTERED before it runs) The after-result advancement model**
+(`services/after_result.py`, `scripts/build_after_result_labels.py`,
+`scripts/train_after_result.py`).
+- **Population:** advancement-labelled trials (W=3 exact) with an endpoint-met label and a
+  results-posting date. Left out: a next-phase trial registered on or before the day the
+  result was public (D-90); a result public after the window closed. The label of a kept
+  trial is its frozen headline label.
+- **Labels:** the builder rebuilds the links exactly as `build_targets.py` does and stops
+  unless they reproduce every frozen label; it writes only
+  `data/labels/after_result_advancement.csv`.
+- **Features:** advancement's served features without the text score, plus the trial's own
+  result: any primary met, all primaries met, days from readout to posting.
+- **Scoring:** advancement's split, lag and left cut; family chosen on validation; headline
+  scored once on its OWN test side (attempt 1, `AFTER_RESULT_ATTEMPT`) against this
+  population's training-side phase rate (D-55); beside it, the same model without the result
+  on the same trials (what the result adds); reliability; middle band.
+- **What would make it not good:** most advancing trials left out (sponsors often register
+  the next phase before posting results), so the mode answers a narrow question; only trials
+  that post results are covered (posting is selective); days to posting may stand for
+  sponsor habits; a small test side.
+
+**D-92 (2026-11-12, owner: "it's okay to decide based on the tests" for this feature) The
+text score is switched off; advancement serves attempt 3's configuration again.** Across the
+split dates the text score did not help forward prediction (Brier skill, attempt 3 ->
+attempt 4): 2015 +0.0404 -> +0.0412, 2017 +0.0453 -> +0.0445, 2019 +0.0366 -> +0.0290; it
+helped only the mixed-era check (+0.0899 -> +0.0972), which shuffles time: the pattern of a
+score that recognises drugs and sponsors rather than designs. Not paired comparisons, so no
+intervals *(differences read off the two runs)*. A choice made on test results, by the
+owner's leave, and recorded as such. `TEXT_SCORE_SOURCE` is empty; the code stays for
+D-82's revisit. Advancement has spent 4 attempts; rerunning it must reproduce attempt 3's
+figures exactly.
+
+**D-92 RERUN (2026-11-12, `train_advancement_20261001_d92.txt`):** every figure equals attempt
+3's (headline +0.0453 [+0.0319, +0.0594], Brier 0.1162). Served advancement = attempt 3's
+configuration.
+
+**D-91 RESULT (2026-11-12, `build_after_result_labels_20261001.txt`,
+`train_after_result_20261001.txt`): the after-result mode is NOT VIABLE on registry
+results.** Of 29,871 advancement-labelled trials, 27,312 have no public result with an
+endpoint label (early-phase trials rarely post, and a posting without a readable verdict
+gives no label); 976 posted after their window; 206 had already advanced. Kept 1,377, of
+which 40 advanced (2.9%). Test side 552 trials with 14 events: headline -0.0490 [-0.1981,
++0.0817] FAIL; without the result -0.0368; what the result adds +0.0004 [-0.0029,
++0.0031]. Too few events to learn or judge anything. The binding limit is the data: on
+ClinicalTrials.gov the decision to advance usually comes before, or without, a posted
+result.
+- For market the same route is compromised for a second reason: a sponsor seeking initial
+  approval may delay posting results until after approval (FDAAA's delayed-submission
+  certification), so a posted result often arrives with the answer.
+- A working after-result mode would need results from elsewhere, earlier and for early
+  phases (publications, conference abstracts, company announcements). Not built.
+
+**D-93 (2026-11-12, owner chose it; built under D-79 and D-85) The scoring tool**
+(`services/scoring.py`, `scripts/score_trial.py`). Give it NCT IDs from the snapshot; for
+endpoint met and advancement it prints the served probability (endpoint met with D-80's
+shift), the group it falls in among the model's own scored test trials (bottom quarter,
+middle half, top quarter) and how often trials in that group succeeded there, a plain
+caveat inside the middle half (with the band's ranking computed from the owner's files), the
+advancement caveat (D-79), "market: not validated yet" (D-85), whether the model applies
+(the trial's phase is one it was trained on), and IN-SAMPLE when the trial's outcome is
+already known (the served model was fitted on it: a fit, not a prediction). Every score is
+appended to `data/models/scoring_log.csv` with the model file's SHA-256, for the
+prospective check. Limits: only trials already in the features file (registered and in the
+snapshot); a model that reads a text score is refused (none does since D-92); the quarter
+edges come from the scored test run, whose model was fitted on the training side only.
+- Bug of the assistant's, caught in the smoke: `train_after_result.py` saved its model under
+  `model` where every served pickle uses `fitted`; fixed (no real run was affected: the
+  after-result model is not served).
+- Added 2026-11-12: `--pick N` scores the N most recently registered drug trials with no known
+  outcome whose phase a model was trained on (NCT numbers are issued in order), so the
+  tool can be tried without looking up IDs. The assistant's first usage line gave
+  placeholder IDs that exist in no snapshot.
+
+**D-94 (2026-11-12, owner) The scoring tool speaks to a lay reader.** Owner: the output must be
+understandable to someone who has never seen this code, from the beginning. `score_trial.py`
+now opens with what the tool estimates (main goal met; drug moves on, early phases only),
+how many past trials it learned from and was checked on, what trials it rated lower or
+higher than most actually did (as "N in 100"), and what it cannot know. Each card gives
+"about N%" with "LOWER than most / about typical / HIGHER than most", how trials rated like it
+turned out, a rough-number caution for typical trials, the coarser-signal caution for
+moving on, the tool's track record for the trial's own phase (errors N% smaller than a
+phase-only guess; phases with fewer than 50 scored test trials get "too few tested to
+say"), and ALREADY KNOWN for finished trials. No decision codes or jargon appear; every
+figure is computed from the owner's files at run time. Developer outputs (training,
+probes, screens) stay technical: they carry the audit trail.
+- Tidied 2026-11-12 after the owner's first real run: "no phase listed" replaces the doubled
+  parentheses; a phase whose test-side skill rounds to 0% or worse gets "WARNING: ... do not
+  rely on this number" (the no-phase-listed trials: errors 1% larger than the phase-only
+  guess, 65 tested); the "moving on is rougher" caution moved to the opening, once.
+
+**D-81 (2026-11-12, owner asked for it; assistant designed it; PRE-REGISTERED before it runs)
+The candidate-feature screen** (`services/candidate_features.py`,
+`audit/screen_candidate_features.py`). Factors beyond the drug, each read as of the trial's
+registration, judged on the TRAINING SIDE ONLY.
+- **Seven groups, 31 features:** A stop history (sponsor, sites, countries, drug: earlier
+  trials stopped early, and stops for accrual, efficacy or safety, business); B site track
+  record (sites' earlier endpoint-met share); C title design (non-inferiority, equivalence,
+  bioequivalence, pharmacokinetic, extension, first in human, dose escalation, pilot,
+  refractory, adjuvant or maintenance); D development pace (days since the drug's previous
+  trial, its earlier sponsors and disease categories within the lookback); E disease track
+  record (earlier endpoint-met share in the same phase and category); F site environment
+  (competing trials at the same sites and category in the year before; share of sites the
+  sponsor used before; the sponsor's focus on the category); G eligibility detail
+  (inclusion and exclusion items apart, performance status, prior-therapy condition,
+  laboratory thresholds).
+- **Dating:** another trial's ending counts from its actual completion date plus 30 days
+  (42 CFR 11.64's deadline for a status update), or from its last public update when no
+  actual date exists; endpoint outcomes from their results posting. The trial's own status,
+  later dates and results are never read. Shares are Laplace-shrunk; none earlier is
+  unknown, never 0. Drug shares take the name key with most earlier trials (one drug's keys
+  overlap); site and country shares are medians over the trial's sites and countries.
+- **The rule:** base = the served features and family (`final_model.pkl`; market, untrained:
+  the served groups without the bundle, family chosen on validation). For each target and
+  group, fitted on the inner training trials with and without the group and scored on the
+  validation slice; PASS when the paired interval of the Brier difference at
+  1 - 0.05/7 (Bonferroni over the seven groups, per target) lies wholly below 0 AND the
+  early slice (the 2 years before validation, the inner model refitted without them) moves
+  the same way. The test side is never fitted or scored; only label-free coverage is read
+  there.
+- **Afterwards:** passing groups are the candidates for ONE attempt (endpoint met and
+  advancement attempt 4; market attempt 1), logged before it runs, with the features
+  registered in `trial_features` and the leakage registry. Nothing passes into a served
+  model through this script.
+- **What would make a pass not good:** a group whose coverage climbs from training to test
+  side (histories fill up with time) can work as a calendar proxy, which D-60 keeps out;
+  the 30-day dating assumes timely updates, so a late-updated stop at another sponsor is a
+  small look-ahead; Bonferroni holds per target, not across all three; one validation
+  window, which the early-slice check only partly guards.
+
+**D-81 RESULT (2026-11-12, `screen_candidate_features_20261001.txt`; §4): NO GROUP PASSES, for
+any target.** No attempt 4; the served models stay as they are; market runs with the current
+features.
+- Closest, all inside 0: advancement development pace -0.0007 [-0.0017, +0.0003] (early
+  -0.0001); endpoint met site environment -0.0008 [-0.0029, +0.0011] (early +0.0003); market
+  site environment -0.0047 [-0.0132, +0.0046] (early -0.0094).
+- Market's site and disease track records came out exactly 0 [0, 0]: no inner market trial
+  had a value (results posting is too young for market's older trials), so the model held
+  them constant. They were UNTESTABLE for market, not shown to be useless.
+- Coverage shows the calendar-proxy risk D-81 named: site track record 24.7% -> 71.4%
+  (endpoint met), 12.0% -> 60.5% (advancement); disease track record 31.4% -> 88.7%
+  (advancement).
+- What would make this not good: the screen sees only effects larger than roughly a
+  thousandth of validation Brier; smaller real effects pass unseen, and Bonferroni makes it
+  conservative by design.
+- Reading, re-evaluated 2026-11-12: the intervals are about +/-0.002 to 0.003 wide for endpoint
+  met and advancement, so the screen rules out gains of that size, not the thousandths the
+  bundle showed. Several candidates also overlap what the base already holds (stop history
+  with sponsor experience and track records; site environment with site experience). So:
+  no detectable gain at the screen's resolution; the next gains are design advice (D-70)
+  and the after-result mode (step 5).
+
+**D-82 (2026-11-12, owner) The D-81 candidates stay out for now; REVISIT IN ABOUT TWO YEARS.**
+Owner: the newer data will fill them in, so they are worth keeping long term. Most are thin
+on the training side today (site track record on 24.7% of endpoint-met and 12.0% of
+advancement training trials), so a served weight would be learned from a small, newer
+slice and "blank" would stand in for "old trial". Plan, NOT BUILT: move
+`services/candidate_features.py` into the feature builder as a switched-off group (like
+entity experience), fit it as a named variant in every training run, and rerun D-81's
+screen on the training side at each data refresh; a group is switched on only when it
+passes. Trigger to revisit: a data refresh in about 2028, or training-side coverage of the
+track records above half.
+
+**D-73 (2026-11-12, assistant, PROPOSED) Two pre-registered sensitivities are not built.**
 D-36: market "reruns the same pipeline at W=3". D-51: advancement's family rule (C) "is the
 sensitivity", read here as the same kind of rerun. `train_target.py` runs neither.
 - Proposal: a `--sensitivity` option running the same pipeline on the other label, writing to
@@ -1373,7 +1860,86 @@ Refuted or corrected:
 
 ## 4. Measured on the owner's machine
 
-Advancement trained (`train_advancement_20261001.txt`, 2026-11-05):
+Advancement attempt 4 (`train_advancement_20261001_attempt4.txt`, 2026-11-12): validation
+without bundle 0.1179, with 0.1178 (ADOPTED); test Brier 0.1163, skill +0.0445 [+0.0295,
++0.0600], vs test phase rate +0.0409, AUROC 0.674, ECE 0.0199; without bundle +0.0385.
+Reliability 0.4-0.5 0.444 / 0.362 (207); 0.5-0.6 0.539 / 0.319 (69). Variants:
+registration-only -0.0004; calendar +0.0036; entity +0.0001; post-2017 -0.0001; without
+counts -0.0005 [-0.0010, +0.0000] (D-68 DROP); logistic +0.0013. Rolling: 2015 +0.0412,
+2017 +0.0445, 2019 +0.0290. Mixed-era +0.0972, +0.0527 above temporal. Middle band
+(`probe_middle_band_20261001_attempt4.txt`): advancement 0.067-0.198, AUROC 0.559 [0.533,
+0.585], skill +0.0128, 0.127 / 0.130; endpoint met unchanged; market (held) AUROC 0.633
+[0.531, 0.730], mean predicted 0.678, observed 0.753.
+
+D-84 runs, 2026-11-12:
+- Endpoint met rerun: scored figures identical to attempt 3; validation recalibration margin
+  -5.79e-05 (ADOPTED); served shift -0.1338 [-0.2978, +0.0348] (raw-rate -0.2187, not used).
+- Market: train 1,259 (62.5%), test 366 (71.0%), validation 397 (63.2%). Validation: without
+  bundle boosting 0.1843, with 0.1861 (NOT adopted). Test: Brier 0.1915, skill +0.0895
+  [-0.0168, +0.1923] FAIL, vs test phase rate +0.0526, AUROC 0.715, ECE 0.0927; with bundle
+  +0.1352 [+0.0297, +0.2361]. Variants: registration-only +0.0090; calendar -0.0125 [-0.0194,
+  -0.0059]; entity +0.0046; post-2017 -0.0022; without counts +0.0030 [-0.0014, +0.0071] (D-68
+  DROP); logistic +0.0118. Rolling: 2015 +0.0406, 2017 +0.0895, 2019 +0.1524 (all fail).
+  Mixed-era +0.1691, +0.0796 above temporal. Final model 95 features on 2,787.
+- Market W=3 sensitivity: train 1,260 (46.8%), test 576 (57.3%); skill +0.0124 [-0.0608,
+  +0.0802] FAIL; ECE 0.1573.
+- Advancement family sensitivity: train 9,792 (19.0%), test 7,476 (16.2%); bundle adopted;
+  skill +0.0693 [+0.0539, +0.0842] PASS; AUROC 0.695.
+
+Candidate screen (`screen_candidate_features_20261001.txt`, 2026-11-12): 461,824 trials,
+304,027 ended with a public day (completed 258,848; stopped 45,179: accrual 14,176, business
+5,315, efficacy or safety 3,518, other or none 22,170). Validation Brier difference with
+minus without each group [99.29% interval] | early slice:
+- Endpoint met (base 0.2157, early 0.2027): stop +0.0012 [-0.0020, +0.0047] | +0.0008; site
+  record -0.0000 [-0.0010, +0.0008] | +0.0001; title -0.0004 [-0.0019, +0.0012] | -0.0005;
+  pace -0.0000 [-0.0015, +0.0016] | +0.0023; disease record +0.0004 [-0.0014, +0.0022] |
+  +0.0014; site environment -0.0008 [-0.0029, +0.0011] | +0.0003; eligibility +0.0006
+  [-0.0012, +0.0025] | +0.0004.
+- Advancement (base 0.1188, early 0.1163): stop +0.0002 [-0.0018, +0.0020] | -0.0023; site
+  record +0.0002 [-0.0008, +0.0013] | +0.0000; title -0.0003 [-0.0010, +0.0004] | +0.0000;
+  pace -0.0007 [-0.0017, +0.0003] | -0.0001; disease record -0.0003 [-0.0018, +0.0012] |
+  +0.0000; site environment -0.0003 [-0.0012, +0.0007] | -0.0002; eligibility +0.0001
+  [-0.0007, +0.0008] | +0.0004.
+- Market (base 0.1843, early 0.2547; validation 397, 251 positive): stop +0.0045 [-0.0077,
+  +0.0162] | -0.0009; site record 0 [0, 0]; title +0.0004 [-0.0022, +0.0027] | +0.0000; pace
+  +0.0032 [-0.0039, +0.0113] | -0.0010; disease record 0 [0, 0]; site environment -0.0047
+  [-0.0132, +0.0046] | -0.0094; eligibility +0.0076 [-0.0019, +0.0188] | +0.0020.
+
+Attempt 3 (D-77), 2026-11-12:
+- First approvals (`build_drug_first_approvals_20261001.txt`): 14,395 products; 2,591 drugs
+  carried by a product; 2,172 DrugCentral FDA-dated; 2,581 drugs with a first approval (date
+  from a product 2,456, DrugCentral 125); 52 carried only by undated products.
+- Features (`build_features_20261001_v3.txt`): 111 features (served 98, registration-only
+  86); 26 disease codes; 93,084 trials with a dated tested drug.
+- Endpoint met (`train_endpoint_met_20261001_attempt3.txt`): train 7,303 (63.2%), test 3,950
+  (59.1%), validation 1,636 (60.6%). Validation: without bundle boosting 0.2157, with 0.2158.
+  Recalibration: inner 0.640, its last 2y 1,567 at 62.7%, shift -0.0532, validation 0.2157
+  -> 0.2157, ADOPTED. Test: headline Brier 0.2113, skill +0.0913 [+0.0743, +0.1083], vs test
+  phase rate +0.0793, AUROC 0.713, ECE 0.0353; with bundle +0.0921 (headline minus it +0.0002
+  [-0.0007, +0.0011]); recalibrated (shift -0.1097) Brier 0.2102, +0.0963 [+0.0784, +0.1135],
+  vs test phase rate +0.0843, ECE 0.0197. Phase x area: its own +0.0132; headline vs it
+  +0.0791. Recalibrated reliability: 0.3-0.4 0.357 / 0.287 (401); 0.4-0.5 0.452 / 0.442
+  (579); 0.5-0.6 0.550 / 0.518 (681); 0.6-0.7 0.652 / 0.653 (856); 0.7-0.8 0.746 / 0.742
+  (799); 0.8-0.9 0.840 / 0.862 (426). Variants (minus headline): registration-only +0.0039
+  [+0.0016, +0.0060]; calendar +0.0000; entity -0.0008 [-0.0026, +0.0010]; post-2017 +0.0000;
+  without counts +0.0019 [+0.0002, +0.0037] (D-68 KEEP); logistic +0.0029; all-met +0.1071
+  [+0.0904, +0.1238]. Rolling: 2015 +0.0788, 2017 +0.0913, 2019 +0.0942. Mixed-era +0.0974,
+  +0.0061 above temporal. Served: fitted 0.607; last 2y to 2026-05-28 641 at 55.4%; shift
+  -0.2187.
+- Advancement (`train_advancement_20261001_attempt3.txt`): validation without bundle 0.1190,
+  with 0.1189 (ADOPTED). Test: +0.0453 [+0.0319, +0.0594], vs test phase rate +0.0417, AUROC
+  0.671, ECE 0.0180; without bundle +0.0418 (headline minus it -0.0004 [-0.0010, +0.0001]).
+  Reliability: 0.3-0.4 0.343 / 0.265 (442); 0.4-0.5 0.442 / 0.345 (168); 0.5-0.6 0.539 /
+  0.423 (52). Variants: registration-only -0.0003; calendar +0.0031; without counts -0.0003
+  [-0.0008, +0.0001] (D-68 DROP; that variant +0.0479 [+0.0355, +0.0616]). Rolling: 2015
+  +0.0404, 2017 +0.0453, 2019 +0.0366. Mixed-era +0.0899, +0.0446 above temporal.
+- Middle band, served column (`probe_middle_band_20261001_attempt3.txt`): endpoint met band
+  0.476-0.732, AUROC 0.610 [0.585, 0.636] (reference 0.548), skill +0.0364 [+0.0210,
+  +0.0518], predicted 0.614 / observed 0.604, tails 0.352 / 0.806. Advancement band
+  0.068-0.193, AUROC 0.563 [0.537, 0.588] (reference 0.494), skill +0.0138 [+0.0053,
+  +0.0229], 0.124 / 0.130, tails 0.058 / 0.248.
+
+Advancement trained (`train_advancement_20261001.txt`, 2026-11-12):
 - Sides: train 10,587 (1,650 events, 15.6%), test 8,149 (1,152, 14.1%), validation inside
   train 3,341 (516); left cut 1,789, straddlers 9,334, undeterminable 12.
 - Family and attempt on validation: attempt 1 boosting 0.1183 Brier; attempt 2 boosting
@@ -1401,7 +1967,17 @@ Advancement trained (`train_advancement_20261001.txt`, 2026-11-05):
   temporal headline** (endpoint met's gap was +0.0086).
 - Final model: 96 features on all 28,082 labelled trials.
 
-Learned-code co-occurrence probe (`probe_code_cooccurrence_20261001.txt`, 2026-11-05):
+Middle-band report (`probe_middle_band_20261001.txt`, 2026-11-12; attempt 2 / attempt 1
+models, the `headline` column):
+- Endpoint met: band 0.500 to 0.752, n 1,974 (1,181 events); AUROC in band 0.618 [0.593,
+  0.642], phase-rate reference 0.544; Brier skill vs reference in band +0.0377 [+0.0208,
+  +0.0535]; mean predicted 0.637, observed 0.598; below the band 988 at 0.358, above 988 at
+  0.811.
+- Advancement: band 0.068 to 0.193, n 4,075 (531); AUROC in band 0.571 [0.545, 0.596],
+  reference 0.504; skill +0.0141 [+0.0056, +0.0233]; mean predicted 0.123, observed 0.130;
+  below 2,037 at 0.057, above 2,037 at 0.248.
+
+Learned-code co-occurrence probe (`probe_code_cooccurrence_20261001.txt`, 2026-11-12):
 - 664 learned codes; 1,747 tested agents decided through one, 1,633 resolved (matches the
   resolver's v10 count); none unidentified; 312 codes used by an agent.
 - 912,744 interventions in 461,824 trials, 473,014 distinct names; 1,262 trials list a learned
@@ -1785,14 +2361,74 @@ without its salt).
 
 ## 5. Built this session
 
-Middle-band delivery, 2026-11-05, NOT YET RUN:
+Scoring tool, 2026-11-12: `services/scoring.py` (new), `scripts/score_trial.py` (new),
+`tests/test_scoring.py` (new, 5); `scripts/train_after_result.py` (pickle key). Smoke on a
+synthetic fixture: in-sample, middle-half, not-applicable and not-found cases; the log
+written; identical under two hash seeds.
+
+After-result delivery, 2026-11-12: `services/after_result.py` (new),
+`scripts/build_after_result_labels.py` (new), `scripts/train_after_result.py` (new),
+`services/training_design.py` (`AFTER_RESULT_ATTEMPT`), `tests/test_after_result.py` (new, 5).
+Smoke on a synthetic fixture: links reproduce the labels, a corrupted label stops the build,
+both scripts identical under two hash seeds.
+
+Attempt-4 delivery, 2026-11-12: `scripts/train_target.py` (the cross-fitted text score in
+every fit, the text model kept with the served model); `services/text_score.py`
+(`fit_model`); `services/training_design.py` (`TEXT_SCORE_SOURCE`; advancement attempt 4);
+`tests/test_text_score_config.py` (new, 3). Smoke: advancement attempt 4 on a synthetic
+fixture, identical under two hash seeds; endpoint met's output unchanged.
+
+Text screen, 2026-11-12, NOT YET RUN on real data: `services/text_score.py` (new),
+`audit/screen_text_score.py` (new, read-only), `tests/test_text_score.py` (new, 6; one shows
+an in-sample score WOULD leak while the cross-fitted one does not; one under three hash
+seeds). Smoke on a synthetic fixture, identical under two hash seeds.
+
+D-80 delivery, 2026-11-12: `services/recalibration.py` (`matching_shift`, `shift_interval`);
+`scripts/train_target.py` (the served shift from the out-of-fold predictions);
+`tests/test_served_shift.py` (new, 6). Smoke: a synthetic endpoint-met rerun reproduced
+every scored figure; only the served shift moved.
+
+Candidate screen, 2026-11-12, NOT YET RUN on real data:
+- `services/candidate_features.py` (new, pure): closures and stop reasons, prefix histories,
+  median and largest shares, title flags, the drug timeline, dated indexes for competition
+  and familiarity, eligibility detail, the 31 candidate specs, D-81's level and rule.
+- `audit/screen_candidate_features.py` (new, read-only).
+- Tests: `tests/test_candidate_features.py` (new, 14; one under three hash seeds). Smoke on a
+  synthetic fixture: every group computed, both base paths (served model, untrained
+  market), output identical under two hash seeds.
+
+Market delivery, 2026-11-12:
+- `services/training_design.py`: `sensitivity_label`, `SENSITIVITY_SUFFIX` (D-73).
+- `scripts/build_features.py`: `sensitivity_column`.
+- `scripts/train_target.py`: `--sensitivity`; the recalibration margin printed in full.
+- Tests: `tests/test_sensitivity_label.py` (new, 4). Smoke (synthetic): market headline,
+  market and advancement sensitivities written to their own folders, endpoint met refused.
+
+Attempt-3 delivery, 2026-11-12, NOT YET RUN on real data:
+- `services/form_approval.py`: `drug_first_approvals` and its row helpers (D-77).
+- `scripts/build_drug_first_approvals.py` (new, thin): writes `drug_first_approvals.csv` and
+  its manifest; no label file.
+- `services/trial_features.py`: `n_intervention_mesh` removed; `prior_approval`'s input
+  restated. `scripts/build_features.py`: reads `drug_first_approvals.csv`, no longer the
+  form-level approvals file.
+- `services/recalibration.py` (new, pure): the prior shift and its rule.
+- `services/training_design.py`: `TEST_SIDE_ATTEMPT`, `RECALIBRATED_TARGETS`.
+- `scripts/train_target.py`: one attempt with D-69's two candidates; D-77's recalibration;
+  a `served` column; `logit_shift` in the pickle; attempt numbers from the constant.
+- `audit/probe_middle_band.py`: reads `served` when present.
+- Tests: `tests/test_first_approvals_and_recalibration.py` (new, 12; one under three hash
+  seeds). Smoke: a synthetic end-to-end run (first approvals, features, endpoint met with the
+  recalibration adopted, advancement without it, the band report), identical under two hash
+  seeds.
+
+Middle-band delivery, 2026-11-12, NOT YET RUN:
 - `services/band_metrics.py` (new, pure): D-75's band (the middle half of a model's own
   test-side predictions), band AUROC and Brier skill with paired-bootstrap intervals,
   calibration in the band, observed rates in the tails; fails closed on a one-class band.
 - `audit/probe_middle_band.py` (new, read-only, thin): reads each `predictions.csv` present.
 - Tests: `tests/test_band_metrics.py` (new, 6; one under three hash seeds).
 
-Probe delivery, 2026-11-05, NOT YET RUN:
+Probe delivery, 2026-11-12, NOT YET RUN:
 - `services/code_cooccurrence.py` (new, pure): D-71's rule (`contradictions`), reading a code
   from a pass-2 result (`code_of`, failing closed when the hit's drugs are not the learned
   ones), pass-1 drugs (`drugs_without_codes`), placebo words anywhere in a name, agents' codes
@@ -2020,19 +2656,31 @@ Form redesign, delivered 2026-10-07 as `form_redesign.zip` (includes fix1):
   on learned codes (D-50). Before market training: a co-occurrence probe (a code that is its
   own intervention in a trial where its learned drug is a separate intervention cannot be
   that drug's alias).
-- **(2026-11-05) The learned-code co-occurrence limitation (D-74).** Up to 12 headline market
+- **(2026-11-12) The learned-code co-occurrence limitation (D-74).** Up to 12 headline market
   labels (0.43%) rest on a code that some trial lists beside its learned drug; MK-8507-type
   errors (a code learned as a drug that never appears separately) are not measured.
-- **(2026-11-05) Advancement over-predicts its highest-ranked trials.** On the test side,
+- **(2026-11-12) Advancement over-predicts its highest-ranked trials.** On the test side,
   predictions of 0.3 to 0.7 ran 4 to 20 points above the observed rate, widening with the
   prediction (0.343 against 0.259 at 0.3-0.4; 0.639 against 0.435 at 0.6-0.7, 23 trials);
   the lowest bin runs 1.4 points low. A served "high" advancement probability overstates.
-- **(2026-11-05) Advancement's mixed-era score is far above its temporal one** (+0.0445;
+- **(2026-11-12) Advancement's mixed-era score is far above its temporal one** (+0.0445;
   endpoint met +0.0086). Sponsor grouping lets one drug's trials sit in different folds when
   different sponsors run them, and every early trial of a drug that advanced shares the label
   1, so the gap can be drug recognition rather than era. Either way the temporal score is the
   one that predicts a new trial.
-- **(2026-11-05) The two feature errors of D-76**, until D-76 is decided.
+- **(2026-11-12) Endpoint met's served shift is unverified (D-80).** It is twice the
+  headline's and rests on the 641 most recent outcomes; until D-80 is decided a served
+  endpoint-met probability may read low by a few points.
+- **(2026-11-12) Endpoint met keeps the registered outcome counts (D-68 KEEP).** They can be
+  revised at results posting; a team scoring a planned trial must enter its registration-time
+  counts.
+- **(2026-11-12) Advancement still over-predicts its top-ranked trials** after attempt 3
+  (0.442 against 0.345 at 0.4-0.5).
+- **(2026-11-12) The two feature errors of D-76:** fixed by D-77 for every target; the
+  attempt-2 and attempt-1 figures in §4 were measured with them.
+- **(2026-11-12) Most of each model's skill sits in its tails (D-75).** Inside the middle band,
+  where a team's trial usually lands, endpoint met keeps about two fifths of its overall skill
+  and advancement about three tenths *(arithmetic from §4)*.
 - **(2026-10-19) Endpoint met's served probabilities run high in the middle range.** On the
   test side, predictions of 0.3 to 0.6 were 4 to 8 points above the observed rate: the base
   rate drifts down (63.2% train, 59.1% test) and no model can foresee it. A recency
@@ -2093,11 +2741,13 @@ Form redesign, delivered 2026-10-07 as `form_redesign.zip` (includes fix1):
             fired; served Brier skill +0.0821 (§4, D-68). Any change after seeing the test
             side is a NEW pre-registered attempt, logged before it runs;
          1b. D-69: DONE 2026-10-19, attempt 2 adopted (D-69 result);
-         2. (2026-11-05: RUN, passes, §4; D-76 decides whether it gets an attempt 3)
+         1c. (2026-11-12) DONE, results in D-77 RESULT; D-80 open. Was: D-77: rebuild first approvals and features, then endpoint met
+             ATTEMPT 3, then advancement ATTEMPT 3, then the middle-band report (§1);
+         2. (2026-11-12: RUN, passes, §4; superseded by its attempt 3, step 1c)
             advancement: `train_target.py --target advancement` (no new code). Read against
             D-55's bar, the 'not good' checks (D-66 to D-69), whether D-69's attempt 2 is
             adopted, and the margin over the phase x area reference;
-         3. (2026-11-05: probe RUN, LIMITATION, D-74; market training waits on D-76;
+         3. (2026-11-12: probe RUN, LIMITATION, D-74; market is attempt 1 under D-77;
             D-73's W=3 sensitivity comes with the market delivery)
             market, experimental: FIRST the learned-code co-occurrence probe (§6: a code that
             is its own intervention in a trial where its learned drug is a separate

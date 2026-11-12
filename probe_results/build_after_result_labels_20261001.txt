@@ -1,0 +1,8 @@
+﻿  advancement label advancement_w3_exact_label (W=3, exact); result: endpoint_met_label and all_primary_met; public day: studies__results_first_posted_date
+  advancement-labelled trials 29871; links reproduce every label
+    kept                                                                               1377
+    excluded: next-phase trial registered by the day the result was public              206
+    excluded: result public after the advancement window closed                         976
+    excluded: no public result                                                        27312
+  kept 1377, advanced 40 (2.9%); no result-by-label table is printed: the test side's labels are not looked at here
+  wrote data\labels\after_result_advancement.csv (29871 rows, 1377 kept)

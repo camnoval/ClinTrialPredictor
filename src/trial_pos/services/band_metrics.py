@@ -25,7 +25,7 @@ import numpy as np
 from trial_pos.services.modeling import auroc, brier_skill, paired_bootstrap
 
 # The owner's middle half: "the 25-75th percentile of cases where we need distinguishing
-# power" (2026-11-05).
+# power" (2026-11-12).
 BAND_LOWER = 0.25
 BAND_UPPER = 0.75
 NO_DISCRIMINATION = 0.5          # AUROC of a ranking that carries no information

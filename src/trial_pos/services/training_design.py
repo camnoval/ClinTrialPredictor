@@ -42,6 +42,18 @@ from trial_pos.services.trial_features import (  # noqa: E402
 MARKET_HEADLINE_WINDOW_YEARS = 5
 # D-36: market's sensitivity window, rerun only to show whether conclusions depend on it.
 MARKET_SENSITIVITY_WINDOW_YEARS = 3
+# D-77: the attempt this code runs on each target's test side (endpoint met and advancement
+# each had two before the D-76 fixes; market has had none). Printed and written with every
+# run, so a later attempt must change it here, logged first.
+TEST_SIDE_ATTEMPT = {TARGET_ENDPOINT_MET: 3, TARGET_ADVANCEMENT: 4, TARGET_MARKET: 1}
+# D-89 served the registration-text score for advancement (attempt 4). D-92 (owner, on the
+# test results across split dates) switched it off: no target reads it. The machinery stays
+# for D-82's revisit. Advancement has spent 4 attempts; its served configuration is attempt 3's.
+TEXT_SCORE_SOURCE = {}
+# D-91: the after-result advancement model has its own test side; this is its first attempt.
+AFTER_RESULT_ATTEMPT = 1
+# D-77: the prior-shift recalibration is tried for endpoint met only (owner, 2026-11-12).
+RECALIBRATED_TARGETS = (TARGET_ENDPOINT_MET,)
 ADVANCEMENT_HEADLINE_WINDOW_YEARS = DEFAULT_ADVANCEMENT_WINDOW_YEARS
 # How long after the readout each label is known: the split's label lag (D-59).
 LABEL_LAG_YEARS = {TARGET_ENDPOINT_MET: 0,
@@ -70,3 +82,22 @@ def in_left_cut(target: str, readout) -> bool:
     """True when D-57 removes this trial from every fit: an advancement trial read out
     before the left cut. The mixed-era check and the final model honour it too."""
     return target == TARGET_ADVANCEMENT and (readout is None or readout < ADVANCEMENT_LEFT_CUT)
+
+
+# ---- D-73: the pre-registered label sensitivities, rerun through the same pipeline ----------
+# Market: D-36's W=3 window. Advancement: D-51's family disease rule at the headline window.
+# Endpoint met has none here: its D-54 all-primaries-met sensitivity runs inside every run.
+# The split rules stay the target's own (market keeps its 5-year label lag), so the sides
+# are chosen exactly as for the headline and only the label differs. Never served.
+SENSITIVITY_SUFFIX = "__sensitivity"
+
+
+def sensitivity_label(target: str) -> tuple:
+    """-> (window years, advancement disease rule or None) of the target's D-73 sensitivity.
+    Raises for a target without one."""
+    from trial_pos.services.advancement_label import DISEASE_FAMILY
+    if target == TARGET_MARKET:
+        return MARKET_SENSITIVITY_WINDOW_YEARS, None
+    if target == TARGET_ADVANCEMENT:
+        return ADVANCEMENT_HEADLINE_WINDOW_YEARS, DISEASE_FAMILY
+    raise ValueError(f"{target!r} has no D-73 sensitivity (endpoint met's runs inside: D-54)")

@@ -1,0 +1,37 @@
+﻿
+==============================================================================
+SETTINGS
+==============================================================================
+  after-result advancement (D-91) | attempt 1 on its own test side | split 2017-01-01, advancement's lag 3y and left cut | base 98 served features (text score left out) + 3 result features | families logistic_l2, shallow_boosting
+  kept trials 1377; train n 300, positive 16 (5.3%); test n 552, positive 14 (2.5%)
+  validation n 123, positive 9 (7.3%); inner n 177, positive 7 (4.0%)
+
+==============================================================================
+FAMILY, CHOSEN ON THE VALIDATION SLICE (test side untouched)
+==============================================================================
+  logistic_l2        validation Brier 0.0930
+  shallow_boosting   validation Brier 0.0744
+  chosen: shallow_boosting
+
+==============================================================================
+HEADLINE: scored once on the test side
+==============================================================================
+  headline (with own result)       Brier 0.0303  BSS -0.0490 [-0.1981, +0.0817]  bar FAIL  AUROC 0.642  ECE 0.0290
+  same model without the result    Brier 0.0300  BSS -0.0368 [-0.1755, +0.0887]  bar FAIL  AUROC 0.508  ECE 0.0260
+  reference itself                 Brier 0.0289  BSS +0.0000 [+0.0000, +0.0000]  bar FAIL  AUROC 0.421  ECE 0.0290
+  what the result adds: Brier with minus without +0.0004 [-0.0029, +0.0031] (negative: knowing the result helps)
+  reliability (test): bin | n | mean predicted | observed
+    0.0-0.1     491  0.019  0.026
+    0.1-0.2      35  0.137  0.000
+    0.2-0.3      12  0.251  0.083
+    0.3-0.4       8  0.334  0.000
+    0.4-0.5       5  0.457  0.000
+    0.5-0.6       1  0.546  0.000
+  middle band (D-75): predictions 0.004-0.040, n 276; AUROC 0.693 [0.516, 0.862]; mean predicted 0.015, observed 0.033
+
+==============================================================================
+FINAL MODEL: every kept trial
+==============================================================================
+  101 features; fitted on n 1377, positive 40 (2.9%)
+
+  WRITTEN: data\models\advancement_after_result\predictions.csv, data\models\advancement_after_result\metrics.json, data\models\advancement_after_result\final_model.pkl

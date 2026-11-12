@@ -1,0 +1,28 @@
+﻿==============================================================================
+MIDDLE BAND (D-75): test trials whose prediction lies between the 25th and 75th percentiles of the same predictions
+==============================================================================
+  a REPORT: nothing is chosen by it. A narrower range lowers AUROC for any model; the question is only whether the band AUROC's interval clears 0.5
+
+  endpoint_met: test n 3950, positive 2336; read column 'served'
+    band: predictions 0.476 to 0.732; n 1974, events 1192
+    AUROC in band 0.610 [0.585, 0.636] | phase-rate reference 0.548 on the same trials
+    Brier skill vs reference in band +0.0364 [+0.0210, +0.0518]
+    calibration in band: mean predicted 0.614, observed 0.604
+    tails: below the band n 988 observed 0.352 | above n 988 observed 0.806
+    ranks inside the band: YES (interval above 0.5)
+
+  advancement: test n 8149, positive 1152; read column 'served'
+    band: predictions 0.067 to 0.198; n 4076, events 531
+    AUROC in band 0.559 [0.533, 0.585] | phase-rate reference 0.492 on the same trials
+    Brier skill vs reference in band +0.0128 [+0.0048, +0.0216]
+    calibration in band: mean predicted 0.127, observed 0.130
+    tails: below the band n 2036 observed 0.056 | above n 2037 observed 0.249
+    ranks inside the band: YES (interval above 0.5)
+
+  market: test n 366, positive 260; read column 'served'
+    band: predictions 0.474 to 0.830; n 182, events 137
+    AUROC in band 0.633 [0.531, 0.730] | phase-rate reference 0.504 on the same trials
+    Brier skill vs reference in band +0.1006 [+0.0319, +0.1715]
+    calibration in band: mean predicted 0.678, observed 0.753
+    tails: below the band n 92 observed 0.478 | above n 92 observed 0.859
+    ranks inside the band: YES (interval above 0.5)
