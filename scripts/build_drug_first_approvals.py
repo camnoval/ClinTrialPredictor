@@ -32,8 +32,10 @@ from match_form_approvals import (  # noqa: E402
     FDA_AGENCY, OB_NEED, PURPLEBOOK_FILE, SUBMISSIONS,
 )
 from resolve_trial_drugs import (  # noqa: E402
-    DC_MANIFEST, DC_NEED, FDA_APPLICATIONS, FDA_PRODUCTS, load_fda, read_rows, sha256_of,
+    DC_MANIFEST, DC_NEED, FDA_APPLICATIONS, FDA_PRODUCTS, load_fda, load_unii_inputs,
+    read_rows, sha256_of, unii_run_checks,
 )
+from trial_pos.services.unii import FROZEN_LABELS_DIR, MANIFEST_UNII_KEY  # noqa: E402
 from trial_pos.services.drug_dictionary import build_dictionary  # noqa: E402
 from trial_pos.services.drugsatfda import decode, parse_tab, require_columns  # noqa: E402
 from trial_pos.services.form_approval import (  # noqa: E402
@@ -56,9 +58,14 @@ def main() -> int:
     ap.add_argument("--out-dir", type=Path, default=Path("data") / "labels")
     ap.add_argument("--purplebook", type=Path,
                     default=Path("data") / "purplebook" / PURPLEBOOK_FILE)
+    ap.add_argument("--unii-dir", type=Path, default=None,
+                    help="D-98: the UNII folder --out-dir's agents were resolved with")
     ap.add_argument("--overwrite", action="store_true")
     args = ap.parse_args()
     outs = {k: args.out_dir / k for k in (OUT_FIRST, OUT_FIRST_MANIFEST)}
+    # The output folder holds the resolution these approvals serve: same UNII files, or none.
+    unii_block = unii_run_checks(args.unii_dir, args.out_dir, args.out_dir, FROZEN_LABELS_DIR,
+                                 "build_drug_first_approvals.py")
     if any(p.exists() for p in outs.values()) and not args.overwrite:
         raise SystemExit("!! outputs exist; pass --overwrite: "
                          + ", ".join(str(p) for p in outs.values() if p.exists()))
@@ -81,9 +88,10 @@ def main() -> int:
                             "SubmissionStatusDate"), SUBMISSIONS)
     with args.purplebook.open(encoding="utf-8", newline="") as f:
         pb_rows, _pb = read_purplebook(csv.DictReader(f))
+    unii = load_unii_inputs(args.unii_dir, args.dc_dir, m)
     d = build_dictionary(dc["synonyms"], dc["structures"], dc["struct2parent"],
                          dc["ob_product"], dc["struct2obprod"], products_raw, applications,
-                         pb_rows)
+                         pb_rows, unii=unii)
     products, _audit = build_products(d, products_raw, applications, table["rows"],
                                       dc["ob_product"], dc["struct2obprod"], pb_rows)
     fda_first, fda_undated = fda_approval_dates(dc["approval"], FDA_AGENCY)
@@ -109,10 +117,12 @@ def main() -> int:
         inputs = {str(p): sha256_of(p) for p in sorted(
             [args.dc_dir / DC_MANIFEST, args.fda_dir / FDA_PRODUCTS,
              args.fda_dir / FDA_APPLICATIONS, sub_path, args.purplebook], key=str)}
-        partial[OUT_FIRST_MANIFEST].write_text(json.dumps({
-            "started": started, "inputs_sha256": inputs, "rows": len(first),
-            "by_source": dict(sorted(by_source.items())),
-            "output_sha256": sha256_of(partial[OUT_FIRST])}, indent=2), encoding="utf-8")
+        manifest = {"started": started, "inputs_sha256": inputs, "rows": len(first),
+                    "by_source": dict(sorted(by_source.items())),
+                    "output_sha256": sha256_of(partial[OUT_FIRST])}
+        if unii_block is not None:
+            manifest[MANIFEST_UNII_KEY] = unii_block
+        partial[OUT_FIRST_MANIFEST].write_text(json.dumps(manifest, indent=2), encoding="utf-8")
         for k, p in outs.items():
             os.replace(partial[k], p)
     except BaseException:

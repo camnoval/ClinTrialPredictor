@@ -1,0 +1,96 @@
+﻿
+==============================================================================
+1. ORPHAN CROSS-CHECK (today's approved designations; diagnostic only)
+==============================================================================
+  {'approved designations': 1122, 'distinct approved names': 883}
+  UNII data\UNII_Data_20260804: records 171912, substances with names 168564, legacy 162, DrugCentral-linked 5222
+    drugcentral UNII rows                                              5235
+    legacy code still a current record: not mapped                        2
+    legacy rows                                                         164
+    names rows                                                      1049998
+    names: UNII in no record and no legacy row, names dropped            24
+    names: the display name itself                                   124705
+    names: type bn                                                    24859
+    names: type cd                                                    76937
+    names: type cn                                                   505912
+    names: type mn                                                        3
+    names: type of                                                    26266
+    names: type sys                                                  416021
+    records                                                          171912
+    records: DAILYMED-listed                                          15146
+    records: ingredient type INGREDIENT SUBSTANCE                    171162
+    records: ingredient type IONIC MOIETY                               646
+    records: ingredient type MOLECULAR FRAGMENT                           1
+    records: ingredient type SPECIFIED SUBSTANCE                         90
+    records: ingredient type UNSPECIFIED INGREDIENT                      13
+    UNIIs whose names were dropped (no record, no legacy row): 0Y8U0650U5, 3X48A86C8K, F89Y03724A, J3S6AF5L76, QAH7NRB2WB
+  Products.txt         rows    51866  malformed 0  utf-8
+  Applications.txt     rows    29380  malformed 0  utf-8
+  approved names resolved 829, not resolved 54 (6.1%: these cannot be checked)
+
+  CONTRADICTIONS: 7 resolved drugs approved per the orphan file but with no first approval in our files
+  (drugs | designation names | market W=5 states of trials testing them)
+    benzoic acid + phenol                    | Benzoate and phenylacetate               | trials    6 labelled {}
+    pentetic acid                            | Diethylenetriaminepentaacetic acid (DTPA | trials    5 labelled {}
+    hemin                                    | Hemin                                    | trials    3 labelled {}
+    pentastarch [UNII]                       | Pentastarch                              | trials    2 labelled {}
+    respiratory syncytial virus immune globu | Respiratory syncytial virus immune globu | trials    1 labelled {'0': 1}
+    doruxapapogene ralaplasmid [UNII] + lali | doruxapapogene ralaplasmid and lalikinog | trials    0 labelled {}
+    satumomab pendetide [UNII]               | Satumomab pendetide                      | trials    0 labelled {}
+
+  market W=5 zeros testing a contradicted drug: 1 (each a possible wrong 0)
+
+  approved names not resolved, first 40 (sorted):
+    Antihemophilic factor/von Willebrand factor complex (human), dried, pasteurized
+    Antivenin, crotalidae polyvalent immune Fab (ovine)
+    Buffered intrathecal electrolyte/dextrose injection
+    Calcitonin-human for injection
+    Citric acid, glucono-delta-lactone and magnesium carbonate
+    Coagulation factor IX
+    Combination of nivolumab and ipilimumab
+    Cytarabine:daunorubicin liposome injection; daunorubicin and cytarabine (liposome); daunor
+    Diazepam viscous solution for rectal administration
+    Doxorubicin liposome
+    Fluocinolone
+    Follitropin alfa, recombinant
+    Gallium [Ga-68]-N-[(4,7,10-Tricarboxymethyl-1,4,7,10-tetraazacyclododec-1-yl)acetyl]-D-phe
+    Gallium-68 (DOTA0-Phel-Tyr3)octreotide
+    Ganciclovir intravitreal implant
+    Icodextrin 7.5% with Electrolytes Peritoneal Dialysis Solution
+    Idarubicin HCl for injection
+    Morphine sulfate concentrate (preservative free)
+    Pulmonary surfactant replacement, porcine
+    Recombinant human luteinizing hormone
+    Ritonavir powder for oral suspension
+    Somatrem for injection
+    Technetium Tc99m sulfur colloid injection, lyophilized
+    Tobramycin for inhalation
+    acetylcysteine effervescent tablets for oral solution
+    bendamustine for 50 ml admixture
+    bendamustine for 50ml admixture
+    bicarbonate infusate
+    bictegravir, emtricitabine, and tenofovir alafenamide
+    buprenorphine in combination with naloxone
+    calcium, magnesium, potassium, and sodium oxybates
+    coccidioidin SD Skin Test Antigen
+    cysteamine enteric coated
+    d6-tetrabenazine, deutetrabenazine
+    dantrolene sodium suspension for injection
+    dexamethasone intravitreal implant
+    doxorubicin HCL liposome injection
+    elexacaftor, tezacaftor, and ivacaftor; ivacaftor
+    fenfluramine HCI
+    human fibrinogen concentrate, pasteurized
+
+==============================================================================
+2. POSITIVE RATE BY READOUT BAND, SPLIT BY ROUTE (W=5, 3-year bands)
+==============================================================================
+  band                      a new UNII identity    an existing drug, through a UN             existing sources only
+  1998-2000                      1 at    100.0%                    0 at undefined                    2 at    100.0%
+  2001-2003                     12 at      0.0%                    4 at     75.0%                   30 at     50.0%
+  2004-2006                     65 at      0.0%                   27 at     74.1%                  220 at     65.5%
+  2007-2009                    181 at      0.6%                   67 at     44.8%                  525 at     61.9%
+  2010-2012                    157 at      0.0%                   71 at     73.2%                  521 at     64.9%
+  2013-2015                    231 at      2.6%                   97 at     73.2%                  436 at     67.7%
+  2016-2018                    243 at      0.8%                   74 at     66.2%                  428 at     65.0%
+  2019-2021                    299 at      2.0%                   25 at     44.0%                  354 at     73.2%

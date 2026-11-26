@@ -62,10 +62,10 @@ from datetime import date
 from typing import Iterable, NamedTuple, Optional
 
 from trial_pos.services.drug_dictionary import (
-    ALKYL_ROOT, DRUGCENTRAL_NAME_SOURCES, HIT_RESOLVED, DrugDictionary, fda_product_link,
+    ALKYL_ROOT, HIT_RESOLVED, DrugDictionary, fda_product_link,
     ob_product_index, parse_struct_id,
 )
-from trial_pos.services.purplebook import inn_spelling
+from trial_pos.services.purplebook import NO_BRAND, inn_spelling
 from trial_pos.services.drug_names import (
     BIOSIMILAR_SUFFIX, ELEMENT_ROOTS, FORM_CLASSES, FORM_CLASS_WORDS, FORM_WORD_CLASS,
     comma_components, drop_parentheticals, drop_salt, key, stated_salts,
@@ -267,6 +267,11 @@ class Product(NamedTuple):
 DATE_ORIGINAL = "application_original"
 DATE_OB_PRODUCT = "orange_book_product"
 DATE_PURPLE_BOOK = "purple_book_product"
+# D-108: a Purple Book product also counted for the identity its brand names among UNII brand
+# names; its product id carries this suffix so the matcher can list every one.
+PB_BRAND_LINK_SUFFIX = "-UNII-BRAND"
+PB_BRAND_LINKED = "purple book: product also linked through its UNII brand name (D-108)"
+PB_BRAND_AMBIGUOUS = "purple book: brand names several UNII identities, not linked (D-108)"
 DATE_NONE = "undated"
 # Purple Book products are keyed apart from Drugs@FDA's (appl, ProductNo), which can share
 # the BLA number: they are extra evidence, never a replacement.
@@ -291,15 +296,17 @@ _WORDS = re.compile(r"[a-z0-9]+")
 
 
 def resolve_part(d: DrugDictionary, text: str, cache: Optional[dict] = None) -> Part:
+    """An ingredient part read against DrugCentral names, or once UNII data is in (D-98)
+    against UNII names where DrugCentral's have no entry (`d.product_sources`)."""
     if cache is not None and text in cache:
         return cache[text]
     k = key(text)
-    hit, _v = d.resolve_name(k, DRUGCENTRAL_NAME_SOURCES)
+    hit, _v = d.resolve_name(k, d.product_sources)
     direct = hit.drugs if hit.status == HIT_RESOLVED else frozenset()
     stripped = frozenset()
     root = drop_salt(k)
     if root != k and root not in ELEMENT_ROOTS and not ALKYL_ROOT.search(root):
-        h2, _v2 = d.resolve_name(root, DRUGCENTRAL_NAME_SOURCES)
+        h2, _v2 = d.resolve_name(root, d.product_sources)
         if h2.status == HIT_RESOLVED:
             stripped = h2.drugs
     if not direct and not stripped:
@@ -308,7 +315,7 @@ def resolve_part(d: DrugDictionary, text: str, cache: Optional[dict] = None) -> 
         # applied here.
         root = BIOSIMILAR_SUFFIX.sub("", k)
         if root != k:
-            h3, _v3 = d.resolve_name(root, DRUGCENTRAL_NAME_SOURCES)
+            h3, _v3 = d.resolve_name(root, d.product_sources)
             if h3.status == HIT_RESOLVED:
                 direct = h3.drugs
     if not direct and not stripped:
@@ -317,7 +324,7 @@ def resolve_part(d: DrugDictionary, text: str, cache: Optional[dict] = None) -> 
         # 2026-10-13). Every comma component must resolve, or the part stays unknown.
         pieces = comma_components(k)
         if len(pieces) > 1:
-            found = [d.resolve_name(c, DRUGCENTRAL_NAME_SOURCES)[0] for c in pieces]
+            found = [d.resolve_name(c, d.product_sources)[0] for c in pieces]
             if all(h.status == HIT_RESOLVED for h in found):
                 direct = frozenset().union(*(h.drugs for h in found))
     part = Part(text, stated_salts(text), direct, stripped)
@@ -439,6 +446,21 @@ def purplebook_products(d: DrugDictionary, rows: Iterable, audit: Counter) -> li
                            dosage, items, keys, words, (part,), frozenset(res.drugs), None,
                            r.approved, DATE_PURPLE_BOOK if r.approved else DATE_NONE))
         audit[f"dates: {DATE_PURPLE_BOOK if r.approved else DATE_NONE}"] += 1
+        # D-108: Purple Book names many biologics by class ('antihemophilic factor
+        # (recombinant)'); UNII files the brand (NUWIQ) under the INN identity trials use.
+        if key(r.proprietary or "") in ("", key(NO_BRAND)):
+            continue
+        found = d.unii_brand_identities(r.proprietary)
+        if len(found) > 1:
+            audit[PB_BRAND_AMBIGUOUS] += 1
+        elif found and found[0] != frozenset(res.drugs):
+            b = frozenset(found[0])
+            bpart = Part(r.proper, stated_salts(r.proper), b, frozenset())
+            out.append(Product(norm_appl(r.bla), PB_PRODUCT_PREFIX + r.product
+                               + PB_BRAND_LINK_SUFFIX, APPL_BLA, r.form, dosage, items, keys,
+                               words, (bpart,), b, None, r.approved,
+                               DATE_PURPLE_BOOK if r.approved else DATE_NONE))
+            audit[PB_BRAND_LINKED] += 1
     return out
 
 
@@ -494,9 +516,11 @@ def build_products(d: DrugDictionary, fda_products, fda_applications, submission
 
 class ProductIndex:
     def __init__(self, products: Iterable[Product], fda_approved: Iterable[int] = (),
-                 fda_first: Optional[dict] = None, fda_undated: Iterable[int] = ()):
+                 fda_first: Optional[dict] = None, fda_undated: Iterable[int] = (),
+                 listed: Iterable[int] = ()):
         self.products = list(products)
         self.fda_approved = frozenset(fda_approved)   # DrugCentral FDA-approved structures
+        self.listed = frozenset(listed)               # D-100: UNII identities listed today
         self.fda_first = dict(fda_first or {})       # D-42: structure -> first FDA date
         self.fda_undated = frozenset(fda_undated)     # D-42: an FDA row with no date
         self.by_moiety = defaultdict(list)
@@ -518,8 +542,15 @@ class ProductIndex:
         return out
 
     def source_gap(self, moieties: frozenset) -> bool:
-        """D-31: a moiety DrugCentral says FDA approved that no NDA/BLA product carries."""
-        return any(x in self.fda_approved and not self.by_moiety.get(x) for x in moieties)
+        """D-31: a moiety DrugCentral says FDA approved that no NDA/BLA product carries.
+        D-100: likewise a new UNII identity with a DailyMed listing today: it is on the US
+        market under something this project cannot date, so 'never approved' is unproved."""
+        return any((x in self.fda_approved or x in self.listed) and not self.by_moiety.get(x)
+                   for x in moieties)
+
+    def listed_gap(self, moieties: frozenset) -> bool:
+        """The D-100 part of `source_gap` alone, for the audit."""
+        return any(x in self.listed and not self.by_moiety.get(x) for x in moieties)
 
 
 def identity_match(p: Product, moieties: frozenset, rule: str) -> bool:

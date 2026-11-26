@@ -1,0 +1,291 @@
+﻿
+==============================================================================
+SETTINGS
+==============================================================================
+  snapshot 2026-10-01 | AACT as_of 2026-10-01 | Drugs@FDA latest approval 2026-10-02 | market windows (3, 5, 10) | lag follow-up (10, 5) | show 25
+  approvals file settings: {'set_rule': 'contained', 'brand_rule': 'pin', 'fda_agency': 'FDA'}
+  resolution: WITH UNII (D-98) {'legacy': {'file': 'Legacy UNIIs.txt', 'sha256': '7d98ce74b63d0e2bbd50ee6bfbbadd38747ef92194608a757ac475b3b24a5423'}, 'names': {'file': 'UNII_Names_4Aug2026.txt', 'sha256': '8269172c761da300aa26f3a0e4718d961771058dc9fe880ee0c92b317e62fb59'}, 'records': {'file': 'UNII_Records_4Aug2026.txt', 'sha256': 'e391e7478cc012890931ae5f65f126f9c83ce61e09f348179578b326cc2af56f'}}
+  label rows 461824; trials with a resolution row 222329; trials with resolved agents 124235
+
+==============================================================================
+1. ENDPOINT MET (eligibility.eligible_for_endpoint_met, strict label)
+==============================================================================
+  eligible            13487
+  ineligible         448319
+  undeterminable         18
+    not_a_drug_trial                                       239495
+    no_primary_analysis_posted                             206977
+    label_rests_on_a_non_headline_tier                        941
+    registered_after_primary_completion                       600
+    endpoint_gate_refuses_this_trial                          306
+    registration_timing_unknown                                18
+  eligible labelled: {'met': 8187, 'not_met': 5300}
+
+==============================================================================
+2. READOUT-TO-FIRST-APPROVAL LAG (D-10), new-at-readout identities, pivotal
+==============================================================================
+  D-45 loose regimens left out of the lag: 442 pivotal agent records
+  pivotal agent records with an actual readout 23370; identities 4759
+
+  H=10: decisive identities 1329 (readout on or before 2016-10-01)
+    loose   approved within 10y: 576 (43.3%)  p50 2.42y  p75 4.06y  p90 6.15y
+            <= 3y 348 (60.4%)  <= 5y 477 (82.8%)
+            D-10: beyond D-10's decision line (p90 over 5 years): the owner decides
+    strict  approved within 10y: 572 (43.0%)  p50 2.41y  p75 4.06y  p90 6.07y
+            <= 3y 347 (60.7%)  <= 5y 474 (82.9%)
+            D-10: beyond D-10's decision line (p90 over 5 years): the owner decides
+    tail: strict lag over 3y, 262 identities; longest 25 (nct | readout | first loose | first strict | drug [salts|words|brand]):
+      NCT00009620 1995-02-28 2022-11-17 2022-11-17  phenobarbital [||]
+      NCT00212654 2006-04-30 2024-11-22 2024-11-22  landiolol [||]
+      NCT00228982 2005-12-31 2024-04-03 2024-04-03  ceftobiprole medocaril [||]
+      NCT00280410 2006-10-31 2024-11-27 2024-11-27  iomeprol [||]
+      NCT00987844 2000-11-30 2018-12-14 2018-12-14  prucalopride [||]
+      NCT01200251 2007-09-30 2025-09-09 2025-09-09  bimatoprost [|gel|]
+      NCT00046943 2007-06-30 2025-04-02 2025-04-02  atrasentan [hydrochloride||]
+      NCT00406211 2004-12-31 2022-06-03 2022-06-03  measles, mumps and rubella vaccine live [||]
+      NCT00573157 2009-04-30 2026-07-07 2026-07-07  atacicept-vymj [||]
+      NCT00383227 2000-11-30 2017-11-09 2017-11-09  hepatitis b vaccine (recombinant), adjuv [||]
+      NCT00050336 2004-02-29 2020-11-20 2020-11-20  lonafarnib [||]
+      NCT00403702 2006-08-31 2023-05-18 2023-05-18  perfluorohexyloctane [||]
+      NCT00089570 2006-03-31 2022-09-14 2022-09-14  terlipressin [||]
+      NCT00955045 2003-10-31 2019-08-27 2019-08-27  istradefylline [||]
+      NCT00321165 2008-03-31 2023-11-15 2023-11-15  taurolidine [||]
+      NCT00967850 2011-06-30 2017-09-14 2026-07-24  bevacizumab [|intravitreal|]
+      NCT00339768 1996-06-10 2011-02-08 2011-02-08  amoxicillin + omeprazole [||]
+      NCT00292279 2003-11-30 2018-07-27 2018-07-27  fish oil triglycerides [UNII] [||omegaven]
+      NCT00032942 2004-10-31 2018-05-16 2018-05-16  lofexidine [||]
+      NCT00170690 2011-12-31 2025-01-21 2025-01-21  treosulfan [||]
+      NCT00411645 2008-11-10 2021-11-23 2021-11-23  maribavir [||]
+      NCT00385697 2010-06-30 2022-11-17 2022-11-17  teplizumab [||]
+      NCT00257205 2010-08-31 2022-10-21 2022-10-21  tremelimumab [||]
+      NCT00146627 2008-06-30 2020-08-06 2020-08-06  nifurtimox [||]
+      NCT00315445 1998-05-31 2010-06-30 2010-06-30  buprenorphine [|patch|transdermal|]
+    impossible cases (approval before readout, or loose after strict): 0
+
+  H=5: decisive identities 1917 (readout on or before 2021-10-01)
+    loose   approved within 5y: 667 (34.8%)  p50 1.98y  p75 3.07y  p90 4.06y
+            <= 3y 494 (74.1%)  <= 5y 667 (100.0%)
+            D-10: W=5 becomes the headline, W=3 the sensitivity (p90 between 3 and 5 years)
+    strict  approved within 5y: 663 (34.6%)  p50 1.98y  p75 3.07y  p90 4.06y
+            <= 3y 492 (74.2%)  <= 5y 663 (100.0%)
+            D-10: W=5 becomes the headline, W=3 the sensitivity (p90 between 3 and 5 years)
+    tail: strict lag over 3y, 325 identities; longest 25 (nct | readout | first loose | first strict | drug [salts|words|brand]):
+      NCT00009620 1995-02-28 2022-11-17 2022-11-17  phenobarbital [||]
+      NCT00212654 2006-04-30 2024-11-22 2024-11-22  landiolol [||]
+      NCT00228982 2005-12-31 2024-04-03 2024-04-03  ceftobiprole medocaril [||]
+      NCT00280410 2006-10-31 2024-11-27 2024-11-27  iomeprol [||]
+      NCT00987844 2000-11-30 2018-12-14 2018-12-14  prucalopride [||]
+      NCT01200251 2007-09-30 2025-09-09 2025-09-09  bimatoprost [|gel|]
+      NCT00046943 2007-06-30 2025-04-02 2025-04-02  atrasentan [hydrochloride||]
+      NCT00406211 2004-12-31 2022-06-03 2022-06-03  measles, mumps and rubella vaccine live [||]
+      NCT00573157 2009-04-30 2026-07-07 2026-07-07  atacicept-vymj [||]
+      NCT00383227 2000-11-30 2017-11-09 2017-11-09  hepatitis b vaccine (recombinant), adjuv [||]
+      NCT00050336 2004-02-29 2020-11-20 2020-11-20  lonafarnib [||]
+      NCT00403702 2006-08-31 2023-05-18 2023-05-18  perfluorohexyloctane [||]
+      NCT00089570 2006-03-31 2022-09-14 2022-09-14  terlipressin [||]
+      NCT00955045 2003-10-31 2019-08-27 2019-08-27  istradefylline [||]
+      NCT00321165 2008-03-31 2023-11-15 2023-11-15  taurolidine [||]
+      NCT00967850 2011-06-30 2017-09-14 2026-07-24  bevacizumab [|intravitreal|]
+      NCT00339768 1996-06-10 2011-02-08 2011-02-08  amoxicillin + omeprazole [||]
+      NCT00292279 2003-11-30 2018-07-27 2018-07-27  fish oil triglycerides [UNII] [||omegaven]
+      NCT00032942 2004-10-31 2018-05-16 2018-05-16  lofexidine [||]
+      NCT00170690 2011-12-31 2025-01-21 2025-01-21  treosulfan [||]
+      NCT00411645 2008-11-10 2021-11-23 2021-11-23  maribavir [||]
+      NCT00385697 2010-06-30 2022-11-17 2022-11-17  teplizumab [||]
+      NCT00257205 2010-08-31 2022-10-21 2022-10-21  tremelimumab [||]
+      NCT00146627 2008-06-30 2020-08-06 2020-08-06  nifurtimox [||]
+      NCT00315445 1998-05-31 2010-06-30 2010-06-30  buprenorphine [|patch|transdermal|]
+    impossible cases (approval before readout, or loose after strict): 0
+
+==============================================================================
+3. MARKET LABEL (market_fda_any_pivotal_w3, market_fda_any_pivotal_w5, market_fda_any_pivotal_w10)
+==============================================================================
+
+  W=3: eligible 4536  ineligible 409969  undeterminable 47319   labelled 1: 1656  0: 2880  positive rate 36.5%
+    ineligible      not_a_drug_trial                                       239495
+    ineligible      not_a_pivotal_phase                                    124159
+    ineligible      post_approval_phase                                     30954
+    ineligible      every_tested_agent_approved_before_readout               8606
+    ineligible      window_has_not_closed                                    3406
+    ineligible      registered_after_primary_completion                      3060
+    ineligible      tested_agents_approved_or_a_loose_regimen_of_approved_drugs      289
+    undeterminable  phase_absent_or_unrecognised                            24158
+    undeterminable  readout_date_is_planned_or_absent                       14278
+    undeterminable  tested_agent_undeterminable                              4267
+    undeterminable  no_tested_agent_resolved                                 3351
+    undeterminable  tested_agents_only_partly_resolved                        633
+    undeterminable  a_tested_agent_prior_approval_undeterminable              478
+    undeterminable  a_tested_agent_not_resolved                               151
+    undeterminable  approval_within_window_undeterminable                       3
+    positive rate by readout band (3-year bands):
+      1998-2000  labelled      3  positive     1  33.3%
+      2001-2003  labelled     46  positive    16  34.8%
+      2004-2006  labelled    312  positive   126  40.4%
+      2007-2009  labelled    770  positive   279  36.2%
+      2010-2012  labelled    743  positive   284  38.2%
+      2013-2015  labelled    762  positive   325  42.7%
+      2016-2018  labelled    741  positive   273  36.8%
+      2019-2021  labelled    741  positive   236  31.8%
+      2022-2024  labelled    418  positive   116  27.8%
+
+  W=5: eligible 4070  ineligible 411539  undeterminable 46215   labelled 1: 1908  0: 2162  positive rate 46.9%
+    ineligible      not_a_drug_trial                                       239495
+    ineligible      not_a_pivotal_phase                                    124159
+    ineligible      post_approval_phase                                     30954
+    ineligible      every_tested_agent_approved_before_readout               7683
+    ineligible      window_has_not_closed                                    6135
+    ineligible      registered_after_primary_completion                      2847
+    ineligible      tested_agents_approved_or_a_loose_regimen_of_approved_drugs      266
+    undeterminable  phase_absent_or_unrecognised                            24158
+    undeterminable  readout_date_is_planned_or_absent                       14278
+    undeterminable  tested_agent_undeterminable                              3797
+    undeterminable  no_tested_agent_resolved                                 2876
+    undeterminable  tested_agents_only_partly_resolved                        560
+    undeterminable  a_tested_agent_prior_approval_undeterminable              433
+    undeterminable  a_tested_agent_not_resolved                               109
+    undeterminable  approval_within_window_undeterminable                       4
+    positive rate by readout band (3-year bands):
+      1998-2000  labelled      3  positive     3  100.0%
+      2001-2003  labelled     46  positive    18  39.1%
+      2004-2006  labelled    312  positive   164  52.6%
+      2007-2009  labelled    773  positive   356  46.1%
+      2010-2012  labelled    749  positive   390  52.1%
+      2013-2015  labelled    764  positive   372  48.7%
+      2016-2018  labelled    745  positive   329  44.2%
+      2019-2021  labelled    678  positive   276  40.7%
+
+  W=10: eligible 2823  ineligible 415342  undeterminable 43659   labelled 1: 1560  0: 1263  positive rate 55.3%
+    ineligible      not_a_drug_trial                                       239495
+    ineligible      not_a_pivotal_phase                                    124159
+    ineligible      post_approval_phase                                     30954
+    ineligible      window_has_not_closed                                   12889
+    ineligible      every_tested_agent_approved_before_readout               5235
+    ineligible      registered_after_primary_completion                      2420
+    ineligible      tested_agents_approved_or_a_loose_regimen_of_approved_drugs      190
+    undeterminable  phase_absent_or_unrecognised                            24158
+    undeterminable  readout_date_is_planned_or_absent                       14278
+    undeterminable  tested_agent_undeterminable                              2563
+    undeterminable  no_tested_agent_resolved                                 1870
+    undeterminable  tested_agents_only_partly_resolved                        415
+    undeterminable  a_tested_agent_prior_approval_undeterminable              297
+    undeterminable  a_tested_agent_not_resolved                                73
+    undeterminable  approval_within_window_undeterminable                       5
+    positive rate by readout band (3-year bands):
+      1998-2000  labelled      3  positive     3  100.0%
+      2001-2003  labelled     46  positive    20  43.5%
+      2004-2006  labelled    313  positive   176  56.2%
+      2007-2009  labelled    777  positive   423  54.4%
+      2010-2012  labelled    751  positive   441  58.7%
+      2013-2015  labelled    764  positive   417  54.6%
+      2016-2018  labelled    169  positive    80  47.3%
+
+==============================================================================
+3b. D-40/D-45 at W=5: labelled trials holding a combination of drugs each already FDA-approved (loose regimens are now excluded, D-45)
+==============================================================================
+  a combination product exists                     label 0:     26 agents
+  a combination product exists                     label 1:     95 agents
+  no combination product ever (a loose regimen)    label 0:      2 agents
+  no combination product ever (a loose regimen)    label 1:      5 agents
+
+==============================================================================
+4. ADVANCEMENT (advancement_same_disease_w2_exact, advancement_same_disease_w2_family, advancement_same_disease_w3_exact, advancement_same_disease_w3_family, advancement_same_disease_w5_exact, advancement_same_disease_w5_family)
+==============================================================================
+  headline: W=3, disease rule 'exact' (D-37, owner's B); 'family' is the sensitivity (C)
+
+  W=2 exact: eligible 31816  ineligible 330277  undeterminable 99731   labelled 1: 4620  0: 27196  positive rate 14.5%
+    ineligible      not_a_drug_trial                                       239495
+    ineligible      post_approval_phase                                     30954
+    ineligible      not_an_early_phase                                      23615
+    ineligible      a_later_phase_trial_in_this_disease_registered_first    15585
+    ineligible      registered_after_primary_completion                     11516
+    ineligible      window_has_not_closed                                    9112
+    undeterminable  readout_date_is_planned_or_absent                       55953
+    undeterminable  phase_absent_or_unrecognised                            24158
+    undeterminable  no_condition_terms                                      11243
+    undeterminable  no_tested_agent_name_key                                 8377
+
+  W=2 family: eligible 29155  ineligible 332938  undeterminable 99731   labelled 1: 5061  0: 24094  positive rate 17.4%
+    ineligible      not_a_drug_trial                                       239495
+    ineligible      post_approval_phase                                     30954
+    ineligible      not_an_early_phase                                      23615
+    ineligible      a_later_phase_trial_in_this_disease_registered_first    18246
+    ineligible      registered_after_primary_completion                     11516
+    ineligible      window_has_not_closed                                    9112
+    undeterminable  readout_date_is_planned_or_absent                       55953
+    undeterminable  phase_absent_or_unrecognised                            24158
+    undeterminable  no_condition_terms                                      11243
+    undeterminable  no_tested_agent_name_key                                 8377
+
+  W=3 exact: eligible 29867  ineligible 333569  undeterminable 98388   labelled 1: 4802  0: 25065  positive rate 16.1%
+    ineligible      not_a_drug_trial                                       239495
+    ineligible      post_approval_phase                                     30954
+    ineligible      not_an_early_phase                                      22314
+    ineligible      window_has_not_closed                                   15100
+    ineligible      a_later_phase_trial_in_this_disease_registered_first    14601
+    ineligible      registered_after_primary_completion                     11105
+    undeterminable  readout_date_is_planned_or_absent                       55953
+    undeterminable  phase_absent_or_unrecognised                            24158
+    undeterminable  no_condition_terms                                      10324
+    undeterminable  no_tested_agent_name_key                                 7953
+    positive rate by readout band (3-year bands):
+      1998-2000  labelled    119  positive    70  58.8%
+      2001-2003  labelled    531  positive   246  46.3%
+      2004-2006  labelled   1145  positive   305  26.6%
+      2007-2009  labelled   3877  positive   654  16.9%
+      2010-2012  labelled   5076  positive   719  14.2%
+      2013-2015  labelled   5041  positive   742  14.7%
+      2016-2018  labelled   5209  positive   737  14.1%
+      2019-2021  labelled   5401  positive   842  15.6%
+      2022-2024  labelled   3468  positive   487  14.0%
+
+  W=3 family: eligible 27384  ineligible 336052  undeterminable 98388   labelled 1: 5226  0: 22158  positive rate 19.1%
+    ineligible      not_a_drug_trial                                       239495
+    ineligible      post_approval_phase                                     30954
+    ineligible      not_an_early_phase                                      22314
+    ineligible      a_later_phase_trial_in_this_disease_registered_first    17084
+    ineligible      window_has_not_closed                                   15100
+    ineligible      registered_after_primary_completion                     11105
+    undeterminable  readout_date_is_planned_or_absent                       55953
+    undeterminable  phase_absent_or_unrecognised                            24158
+    undeterminable  no_condition_terms                                      10324
+    undeterminable  no_tested_agent_name_key                                 7953
+    positive rate by readout band (3-year bands):
+      1998-2000  labelled    109  positive    62  56.9%
+      2001-2003  labelled    476  positive   216  45.4%
+      2004-2006  labelled   1063  positive   317  29.8%
+      2007-2009  labelled   3616  positive   747  20.7%
+      2010-2012  labelled   4670  positive   835  17.9%
+      2013-2015  labelled   4647  positive   820  17.6%
+      2016-2018  labelled   4767  positive   812  17.0%
+      2019-2021  labelled   4872  positive   913  18.7%
+      2022-2024  labelled   3164  positive   504  15.9%
+
+  W=5 exact: eligible 25924  ineligible 340389  undeterminable 95511   labelled 1: 4665  0: 21259  positive rate 18.0%
+    ineligible      not_a_drug_trial                                       239495
+    ineligible      post_approval_phase                                     30954
+    ineligible      window_has_not_closed                                   27324
+    ineligible      not_an_early_phase                                      19798
+    ineligible      a_later_phase_trial_in_this_disease_registered_first    12575
+    ineligible      registered_after_primary_completion                     10243
+    undeterminable  readout_date_is_planned_or_absent                       55953
+    undeterminable  phase_absent_or_unrecognised                            24158
+    undeterminable  no_condition_terms                                       8477
+    undeterminable  no_tested_agent_name_key                                 6923
+
+  W=5 family: eligible 23805  ineligible 342508  undeterminable 95511   labelled 1: 5063  0: 18742  positive rate 21.3%
+    ineligible      not_a_drug_trial                                       239495
+    ineligible      post_approval_phase                                     30954
+    ineligible      window_has_not_closed                                   27324
+    ineligible      not_an_early_phase                                      19798
+    ineligible      a_later_phase_trial_in_this_disease_registered_first    14694
+    ineligible      registered_after_primary_completion                     10243
+    undeterminable  readout_date_is_planned_or_absent                       55953
+    undeterminable  phase_absent_or_unrecognised                            24158
+    undeterminable  no_condition_terms                                       8477
+    undeterminable  no_tested_agent_name_key                                 6923
+
+==============================================================================
+WRITTEN
+==============================================================================
+  data\labels_unii\trial_targets.csv
+  data\labels_unii\trial_targets.manifest.json

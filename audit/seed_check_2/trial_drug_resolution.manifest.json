@@ -1,0 +1,79 @@
+{
+  "script": "resolve_trial_drugs.py",
+  "started_utc": "2026-11-26T20:18:38+00:00",
+  "finished_utc": "2026-11-26T20:23:45+00:00",
+  "inputs_sha256": {
+    "data\\aact\\trial_labels.csv": "5cc4276686c7fc365eb2327f87055b5e8b47bbdd9378c6c8531cc4b00b6e4db6",
+    "data\\aact\\rows.manifest.json": "894cf892a080d1a2ba2e9ab9e3b1231bb0b20c84fd0d14bec5817306a09fd897",
+    "data\\drugcentral\\drugcentral.manifest.json": "8e14299a5aa01b574c64d47d05aed0d8efb3742a0b1a8a0af6335ac2c0f68479",
+    "data\\drugsatfda\\Products.txt": "a43b3ccaeb621cd17e3ea3008e3e9dd7eb70736676740b00021b7b1b41847fde",
+    "data\\drugsatfda\\Applications.txt": "3884a9dd98cb73ea5f58d7a3f98bcc37d491ba90deabecf3726876ef40f7f2ef"
+  },
+  "drug_trials": 222329,
+  "selection": {
+    "arm_rule": 162520,
+    "no_arms_fallback": 17300,
+    "no_drug_intervention": 0,
+    "no_drug_intervention_linked_to_an_arm": 26,
+    "no_experimental_arm_and_some_arms_untyped": 0,
+    "no_experimental_arm": 30212,
+    "every_experimental_drug_also_in_a_comparator_arm": 9958,
+    "experimental_arms_carry_no_drug": 2103,
+    "every_candidate_is_a_placebo": 210
+  },
+  "agent_status": {
+    "resolved": 194278,
+    "partial": 10506,
+    "ambiguous": 178,
+    "unresolved": 78594
+  },
+  "matched": {
+    "True": 124235,
+    "False": 48378,
+    "None": 49716
+  },
+  "match_classes": {
+    "full": 124235,
+    "partial_only": 7207,
+    "none": 48378,
+    "undeterminable": 42509
+  },
+  "outputs": {
+    "trial_drug_agents.csv": {
+      "bytes": 40273183,
+      "sha256": "7acf2c5be75dc87d3f7c0a6eaccfcb8658ca431d093b8c3e90c2b70c42bda944"
+    },
+    "trial_drug_resolution.csv": {
+      "bytes": 15854092,
+      "sha256": "019301d99af06548ce024bbd5777c4a2b429b88024ec9537b040870f7619a404"
+    },
+    "learned_codes.csv": {
+      "bytes": 13271,
+      "sha256": "edce28e7f5a3902d44bc25f8342258156023739011abccd39b1e1b9f8ddad65c"
+    },
+    "unii_identities.csv": {
+      "bytes": 16141872,
+      "sha256": "0c9d83b59181cbb6a4a1cdf6c1534faccb62e247765d485f15c8871546813fff"
+    }
+  },
+  "learned_codes": {
+    "learned codes: kept": 623,
+    "learned codes: already resolve, not needed": 2595,
+    "learned codes: evidence names several drug sets, refused": 39,
+    "learned codes: fewer than 2 trials, refused": 1023
+  },
+  "unii": {
+    "legacy": {
+      "file": "Legacy UNIIs.txt",
+      "sha256": "7d98ce74b63d0e2bbd50ee6bfbbadd38747ef92194608a757ac475b3b24a5423"
+    },
+    "names": {
+      "file": "UNII_Names_4Aug2026.txt",
+      "sha256": "8269172c761da300aa26f3a0e4718d961771058dc9fe880ee0c92b317e62fb59"
+    },
+    "records": {
+      "file": "UNII_Records_4Aug2026.txt",
+      "sha256": "e391e7478cc012890931ae5f65f126f9c83ce61e09f348179578b326cc2af56f"
+    }
+  }
+}

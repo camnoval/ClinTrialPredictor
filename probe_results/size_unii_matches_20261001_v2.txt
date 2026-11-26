@@ -1,0 +1,370 @@
+﻿
+==============================================================================
+0. INPUTS: the dictionary the rebuilt labels were resolved with
+==============================================================================
+  UNII data\UNII_Data_20260804: records 171912, substances with names 168564, legacy 162, DrugCentral-linked 5222
+    drugcentral UNII rows                                              5235
+    legacy code still a current record: not mapped                        2
+    legacy rows                                                         164
+    names rows                                                      1049998
+    names: UNII in no record and no legacy row, names dropped            24
+    names: the display name itself                                   124705
+    names: type bn                                                    24859
+    names: type cd                                                    76937
+    names: type cn                                                   505912
+    names: type mn                                                        3
+    names: type of                                                    26266
+    names: type sys                                                  416021
+    records                                                          171912
+    records: DAILYMED-listed                                          15146
+    records: ingredient type INGREDIENT SUBSTANCE                    171162
+    records: ingredient type IONIC MOIETY                               646
+    records: ingredient type MOLECULAR FRAGMENT                           1
+    records: ingredient type SPECIFIED SUBSTANCE                         90
+    records: ingredient type UNSPECIFIED INGREDIENT                      13
+    UNIIs whose names were dropped (no record, no legacy row): 0Y8U0650U5, 3X48A86C8K, F89Y03724A, J3S6AF5L76, QAH7NRB2WB
+  Products.txt         rows    51866  malformed 0  utf-8
+  Applications.txt     rows    29380  malformed 0  utf-8
+  UNII files {"legacy": {"file": "Legacy UNIIs.txt", "sha256": "7d98ce74b63d0e2bbd50ee6bfbbadd38747ef92194608a757ac475b3b24a5423"}, "names": {"file": "UNII_Names_4Aug2026.txt", "sha256": "8269172c761da300aa26f3a0e4718d961771058dc9fe880ee0c92b317e62fb59"}, "records": {"file": "UNII_Records_4Aug2026.txt", "sha256": "e391e7478cc012890931ae5f65f126f9c83ce61e09f348179578b326cc2af56f"}}
+  resolved agents through a UNII name 46241; with a UNII-decided component found 46241
+
+==============================================================================
+1. AGENTS each guard would stop
+==============================================================================
+  R1             751  R1 short UNII name
+  R2            9309  R2 weak name type only
+  R3            4840  R3 new identity without INN, USAN, official name or code
+  R1 + R2       9507  R1 short UNII name | R2 weak name type only
+  R1 + R3       5590  R1 short UNII name | R3 new identity without INN, USAN, official name or code
+  R2 + R3      11990  R2 weak name type only | R3 new identity without INN, USAN, official name or code
+  R1 + R2 + R3   12188  R1 short UNII name | R2 weak name type only | R3 new identity without INN, USAN, official name or code
+
+==============================================================================
+2. TRIALS each guard set touches, by rebuilt market W=5 state (a tested agent stopped)
+==============================================================================
+
+  R1: 657 trials
+       375  unlabelled: not_a_pivotal_phase
+        82  unlabelled: every_tested_agent_approved_before_readout
+        69  unlabelled: post_approval_phase
+        45  unlabelled: phase_absent_or_unrecognised
+        30  unlabelled: readout_date_is_planned_or_absent
+        18  1
+        13  unlabelled: window_has_not_closed
+        11  0
+
+  R2: 8274 trials
+      5271  unlabelled: not_a_pivotal_phase
+       880  unlabelled: post_approval_phase
+       761  unlabelled: phase_absent_or_unrecognised
+       430  unlabelled: readout_date_is_planned_or_absent
+       284  unlabelled: every_tested_agent_approved_before_readout
+       173  0
+       170  unlabelled: window_has_not_closed
+       104  unlabelled: registered_after_primary_completion
+
+  R3: 4018 trials
+      3051  unlabelled: not_a_pivotal_phase
+       316  unlabelled: phase_absent_or_unrecognised
+       235  unlabelled: post_approval_phase
+       159  unlabelled: readout_date_is_planned_or_absent
+        98  0
+        59  unlabelled: window_has_not_closed
+        45  unlabelled: registered_after_primary_completion
+        40  unlabelled: a_tested_agent_prior_approval_undeterminable
+
+  R1 + R2: 8430 trials
+      5341  unlabelled: not_a_pivotal_phase
+       898  unlabelled: post_approval_phase
+       770  unlabelled: phase_absent_or_unrecognised
+       440  unlabelled: readout_date_is_planned_or_absent
+       322  unlabelled: every_tested_agent_approved_before_readout
+       175  0
+       175  unlabelled: window_has_not_closed
+       105  unlabelled: a_tested_agent_prior_approval_undeterminable
+
+  R1 + R3: 4662 trials
+      3413  unlabelled: not_a_pivotal_phase
+       361  unlabelled: phase_absent_or_unrecognised
+       304  unlabelled: post_approval_phase
+       189  unlabelled: readout_date_is_planned_or_absent
+       109  0
+        84  unlabelled: every_tested_agent_approved_before_readout
+        72  unlabelled: window_has_not_closed
+        50  unlabelled: registered_after_primary_completion
+
+  R2 + R3: 10369 trials
+      6906  unlabelled: not_a_pivotal_phase
+       993  unlabelled: post_approval_phase
+       905  unlabelled: phase_absent_or_unrecognised
+       514  unlabelled: readout_date_is_planned_or_absent
+       285  unlabelled: every_tested_agent_approved_before_readout
+       231  0
+       200  unlabelled: window_has_not_closed
+       117  unlabelled: registered_after_primary_completion
+
+  R1 + R2 + R3: 10524 trials
+      6975  unlabelled: not_a_pivotal_phase
+      1011  unlabelled: post_approval_phase
+       914  unlabelled: phase_absent_or_unrecognised
+       524  unlabelled: readout_date_is_planned_or_absent
+       323  unlabelled: every_tested_agent_approved_before_readout
+       233  0
+       205  unlabelled: window_has_not_closed
+       118  unlabelled: registered_after_primary_completion
+
+==============================================================================
+3. TOP 25 names each guard stops (agents | name used | matched | UNII name [type] | identity)
+==============================================================================
+
+  R1 short UNII name: 757 component matches
+       65  rbv                          RBV [cn]                                   ribavirin
+       44  ara-c                        ARA-C [cn]                                 cytarabine
+       27  mdma                         MDMA [cn]                                  methamphetamine
+       26  bcg                          BCG [cn]                                   bcg vaccine
+       26  gnrh                         GNRH [cn]                                  gonadorelin
+       25  sof                          SOF [cn]                                   sofosbuvir
+       24  3tc                          3TC [cd]                                   lamivudine
+       23  atra                         ATRA [cn]                                  tretinoin
+       21  hcg                          HCG [cn]                                   chorionic gonadotrophin
+       20  cbd                          CBD [cn]                                   cannabidiol
+       19  dhea                         DHEA [cn]                                  prasterone
+       19  pa21                         PA21 [cd]                                  sucroferric oxyhydroxide
+       17  taf                          TAF [cn]                                   tenofovir alafenamide
+       14  rt-pa                        RT-PA [cd]                                 alteplase
+       13  5-ala                        5-ALA [cn]                                 aminolevulinic acid
+       13  bcnu                         BCNU [cd]                                  carmustine
+       12  rtv                          RTV [cn]                                   ritonavir
+       11  mtx                          MTX [cn]                                   methotrexate
+       11  peg                          PEG [cn]                                   macrogol
+       10  a-101                        A-101 [cd]                                 hydrogen peroxide
+       10  arac                         ARA-C [cn]                                 cytarabine
+       10  r744                         R744 [cd]                                  methoxy polyethylene glycol-epoeti
+       10  rtpa                         RT-PA [cd]                                 alteplase
+        9  co2                          CO2 [cn]                                   carbon dioxide
+        9  dfmo                         DFMO [cn]                                  eflornithine
+
+  R2 weak name type only: 9498 component matches
+      247  anlotinib                    ANLOTINIB [cn]                             catequentinib [UNII]
+      180  interleukin-2                INTERLEUKIN-2 [cn]                         human interleukin-2 [UNII]
+      117  liposomal bupivacaine        LIPOSOMAL BUPIVACAINE [cn]                 bupivacaine
+       93  anlotinib hydrochloride      ANLOTINIB HYDROCHLORIDE [cn]               catequentinib [UNII]
+       76  fluzoparib                   FLUZOPARIB [cn]                            fuzuloparib [UNII]
+       71  endostar                     ENDOSTAR [bn]                              endostatin, n-terminal-mggshhhhh [
+       69  d-cycloserine                D-CYCLOSERINE [cn]                         cycloserine
+       67  botulinum toxin a            BOTULINUM TOXIN A [cn]                     botulinum toxin type A
+       65  rbv                          RBV [cn]                                   ribavirin
+       61  cannabis                     CANNABIS [cn]                              cannabis sativa subsp. indica top 
+       61  tmc435                       TMC435 [cn]                                simeprevir
+       59  n-acetyl cysteine            N-ACETYL CYSTEINE [sys]                    acetylcysteine
+       58  18f-fdg                      18F-FDG [cn]                               fludeoxyglucose (18F)
+       56  atengenal                    ATENGENAL [cn]                             antineoplaston a10 [UNII]
+       56  doxil                        DOXIL [bn]                                 doxorubicin
+       53  caelyx                       CAELYX [bn]                                doxorubicin
+       53  cyclosporine a               CYCLOSPORINE A [cn]                        ciclosporin
+       51  growth hormone               GROWTH HORMONE [cn]                        somatropin
+       48  plateletrichfibrin           PLATELET-RICH-FIBRIN [cn]                  p-prf [UNII]
+       45  ciprofol                     Ciprofol [cn]                              cipepofol [UNII]
+       44  ara-c                        ARA-C [cn]                                 cytarabine
+       44  furmonertinib                FURMONERTINIB [cn]                         firmonertinib [UNII]
+       42  bibw 2992                    BIBW 2992 [cn]                             afatinib
+       41  polyiclc                     POLY(ICLC) [cn]                            hiltonol [UNII]
+       40  all-trans retinoic acid      ALL-TRANS RETINOIC ACID [cn]               tretinoin
+
+  R3 new identity without INN, USAN, official name or code: 4901 component matches
+      180  interleukin-2                INTERLEUKIN-2 [cn]                         human interleukin-2 [UNII]
+       82  platelet rich plasma         PLATELET RICH PLASMA [display]             platelet rich plasma [UNII]
+       71  endostar                     ENDOSTAR [bn]                              endostatin, n-terminal-mggshhhhh [
+       61  cannabis                     CANNABIS [cn]                              cannabis sativa subsp. indica top 
+       56  atengenal                    ATENGENAL [cn]                             antineoplaston a10 [UNII]
+       54  incomplete freund's adjuvant INCOMPLETE FREUND'S ADJUVANT [display]     incomplete freund's adjuvant [UNII
+       53  granulocyte colony-stimulati GRANULOCYTE COLONY-STIMULATING FAC [display] granulocyte colony-stimulating fac
+       50  cho cell                     CHO CELL [display]                         cho cell [UNII]
+       48  plateletrichfibrin           PLATELET-RICH-FIBRIN [cn]                  p-prf [UNII]
+       41  polyiclc                     POLY(ICLC) [cn]                            hiltonol [UNII]
+       38  gp100 antigen                GP100 ANTIGEN [cn]                         gp-100 antigen [UNII]
+       37  silver diamine fluoride      Silver diamine fluoride [cn]               silver diammine fluoride [UNII]
+       36  plateletrichplasma           PLATELET RICH PLASMA [display]             platelet rich plasma [UNII]
+       35  berberine                    BERBERINE [display]                        berberine [UNII]
+       33  coronavac                    CORONAVAC [bn]                             sars-cov-2 cn2 strain .beta.-propi
+       33  poly-iclc                    POLY-ICLC [cn]                             hiltonol [UNII]
+       33  rhtpo                        RH-TPO [cn]                                thrombopoietin [UNII]
+       31  granulocytecolonystimulating GRANULOCYTE COLONY-STIMULATING FAC [display] granulocyte colony-stimulating fac
+       28  pf-05175157                  PF-05175157 [display]                      pf-05175157 [UNII]
+       27  fish oil                     FISH OIL [display]                         fish oil [UNII]
+       24  pf-05190457                  PF-05190457 [cn]                           pf-5190457 [UNII]
+       23  azd1981                      AZD1981 [cn]                               azd-1981 [UNII]
+       21  mva85a                       MVA85A [cn]                                modified vaccinia virus ankara-85a
+       20  flonoltinib                  FLONOLTINIB [display]                      flonoltinib [UNII]
+       20  pf-04634817                  PF-04634817 [display]                      pf-04634817 [UNII]
+
+==============================================================================
+4. NEWLY LABELLED 0s through a new UNII identity that NO guard stops: top names
+==============================================================================
+  agents 1180
+       21  tanezumab                                    tanezumab [UNII]
+       15  masitinib                                    masitinib [UNII]
+       15  tak-875                                      fasiglifam hemihydrate [UNII]
+       15  taspoglutide                                 taspoglutide [UNII]
+       11  bifeprunox                                   bifeprunox [UNII]
+       11  pd 0332334                                   imagabalin [UNII]
+       11  vilaprisan (bay1002670)                      vilaprisan [UNII]
+        9  dasotraline                                  dasotraline [UNII]
+        9  rapastinel                                   rapastinel [UNII]
+        9  sr58611a                                     amibegron [UNII]
+        8  ly2127399                                    tabalumab [UNII]
+        7  anacetrapib                                  anacetrapib [UNII]
+        7  epratuzumab                                  epratuzumab [UNII]
+        7  gsk1605786a                                  vercirnon [UNII]
+        7  ly2605541                                    insulin peglispro [UNII]
+        7  sirukumab                                    sirukumab [UNII]
+        7  ym150                                        darexaban [UNII]
+        6  aleglitazar                                  aleglitazar [UNII]
+        6  asoprisnil                                   asoprisnil [UNII]
+        6  epacadostat                                  epacadostat [UNII]
+        6  ontamalimab                                  ontamalimab [UNII]
+        6  pardoprunox                                  pardoprunox [UNII]
+        5  asp1585                                      bixalomer [UNII]
+        5  etrolizumab                                  etrolizumab [UNII]
+        5  licarbazepine                                licarbazepine [UNII]
+
+==============================================================================
+5. INSPECTIONS: every agent of these names (trial | phase | readout | drugs | strict dates | loose dates | gap | W=5 old -> new)
+==============================================================================
+
+  'jaktinib': 12 agents
+    NCT04539639 early    2022-05-19 resolved   momelotinib                      s[2023-09-15] l[2023-09-15] gap False | unlabelled: not_a_pivota -> unlabelled: not_a_pivota
+    NCT04539639 early    2022-05-19 resolved   momelotinib                      s[2023-09-15] l[2023-09-15] gap False | unlabelled: not_a_pivota -> unlabelled: not_a_pivota
+    NCT04539639 early    2022-05-19 resolved   momelotinib                      s[2023-09-15] l[2023-09-15] gap False | unlabelled: not_a_pivota -> unlabelled: not_a_pivota
+    NCT04612699 early    2022-08-15 resolved   momelotinib                      s[2023-09-15] l[2023-09-15] gap False | unlabelled: not_a_pivota -> unlabelled: not_a_pivota
+    NCT04617028 pivotal  2023-10-18 resolved   momelotinib                      s[2023-09-15] l[2023-09-15] gap False | unlabelled: window_has_n -> unlabelled: window_has_n
+    NCT04866056 early    2022-06-10 resolved   momelotinib                      s[2023-09-15] l[2023-09-15] gap False | unlabelled: not_a_pivota -> unlabelled: not_a_pivota
+    NCT05051761 pivotal  2023-12-27 resolved   momelotinib                      s[2023-09-15] l[2023-09-15] gap False | unlabelled: window_has_n -> unlabelled: window_has_n
+    NCT05255237 pivotal  2024-06-28 resolved   momelotinib                      s[2023-09-15] l[2023-09-15] gap False | unlabelled: window_has_n -> unlabelled: window_has_n
+    NCT05672888 early               resolved   momelotinib                      s[2023-09-15] l[2023-09-15] gap False | unlabelled: not_a_pivota -> unlabelled: not_a_pivota
+    NCT05861102 pivotal  2025-06-09 resolved   momelotinib                      s[2023-09-15] l[2023-09-15] gap False | unlabelled: window_has_n -> unlabelled: window_has_n
+    NCT05861128 pivotal  2026-03-04 resolved   momelotinib                      s[2023-09-15] l[2023-09-15] gap False | unlabelled: window_has_n -> unlabelled: window_has_n
+    NCT06193148 early    2024-06-18 resolved   momelotinib                      s[2023-09-15] l[2023-09-15] gap False | unlabelled: not_a_pivota -> unlabelled: not_a_pivota
+
+  'midomafetamine': 8 agents
+    NCT01458327 early    2014-06-27 resolved   methamphetamine                  s[1943-12-31] l[1943-12-31] gap False | unlabelled: not_a_pivota -> unlabelled: not_a_pivota
+    NCT03181763 early    2020-08-01 resolved   methamphetamine                  s[1943-12-31] l[1943-12-31] gap False | unlabelled: not_a_pivota -> unlabelled: not_a_pivota
+    NCT03282123 early    2019-08-10 resolved   methamphetamine                  s[1943-12-31] l[1943-12-31] gap False | unlabelled: not_a_pivota -> unlabelled: not_a_pivota
+    NCT04077437 pivotal  2022-10-30 resolved   methamphetamine                  s[1943-12-31] l[1943-12-31] gap False | unlabelled: window_has_n -> unlabelled: window_has_n
+    NCT04454684 early               resolved   methamphetamine                  s[1943-12-31] l[1943-12-31] gap False | unlabelled: not_a_pivota -> unlabelled: not_a_pivota
+    NCT04968938 early               resolved   methamphetamine                  s[1943-12-31] l[1943-12-31] gap False | unlabelled: not_a_pivota -> unlabelled: not_a_pivota
+    NCT05173831 early               resolved   methamphetamine                  s[1943-12-31] l[1943-12-31] gap False | unlabelled: not_a_pivota -> unlabelled: not_a_pivota
+    NCT06418178 early               resolved   methamphetamine                  s[1943-12-31] l[1943-12-31] gap False | unlabelled: not_a_pivota -> unlabelled: not_a_pivota
+
+  'granulocyte colony-stimulating factor': 26 agents
+    NCT00001842 early               resolved   granulocyte colony-stimulating f s[] l[] gap False | unlabelled: not_a_pivota -> unlabelled: not_a_pivota
+    NCT00005782 pivotal             resolved   granulocyte colony-stimulating f s[] l[] gap False | unlabelled: readout_date -> unlabelled: readout_date
+    NCT00185692 early    2010-12-31 resolved   granulocyte colony-stimulating f s[] l[] gap False | unlabelled: not_a_pivota -> unlabelled: not_a_pivota
+    NCT00686556 early    2016-11-30 resolved   granulocyte colony-stimulating f s[] l[] gap False | unlabelled: not_a_pivota -> unlabelled: not_a_pivota
+    NCT00862134 early    2010-01-31 resolved   granulocyte colony-stimulating f s[] l[] gap False | unlabelled: not_a_pivota -> unlabelled: not_a_pivota
+    NCT02331745 post_app 2016-04-30 resolved   granulocyte colony-stimulating f s[] l[] gap False | unlabelled: post_approva -> unlabelled: post_approva
+    NCT02766465 early    2023-05-02 resolved   granulocyte colony-stimulating f s[] l[] gap False | unlabelled: not_a_pivota -> unlabelled: not_a_pivota
+    NCT02855632 unknown             resolved   granulocyte colony-stimulating f s[] l[] gap False | unlabelled: phase_absent -> unlabelled: phase_absent
+    NCT03012672 early    2020-12-10 resolved   granulocyte colony-stimulating f s[] l[] gap False | unlabelled: not_a_pivota -> unlabelled: not_a_pivota
+    NCT03395028 early    2020-01-31 resolved   granulocyte colony-stimulating f s[] l[] gap False | unlabelled: not_a_pivota -> unlabelled: not_a_pivota
+    NCT03549728 early               resolved   granulocyte colony-stimulating f s[] l[] gap False | unlabelled: not_a_pivota -> unlabelled: not_a_pivota
+    NCT03823950 post_app            resolved   granulocyte colony-stimulating f s[] l[] gap False | unlabelled: post_approva -> unlabelled: post_approva
+    NCT03909412 early               resolved   granulocyte colony-stimulating f s[] l[] gap False | unlabelled: not_a_pivota -> unlabelled: not_a_pivota
+    NCT04002115 early    2022-08-30 resolved   granulocyte colony-stimulating f s[] l[] gap False | unlabelled: not_a_pivota -> unlabelled: not_a_pivota
+    NCT04254640 early               resolved   granulocyte colony-stimulating f s[] l[] gap False | unlabelled: not_a_pivota -> unlabelled: not_a_pivota
+    NCT04262843 early               resolved   granulocyte colony-stimulating f s[] l[] gap False | unlabelled: not_a_pivota -> unlabelled: not_a_pivota
+    NCT05520723 early    2023-10-18 resolved   granulocyte colony-stimulating f s[] l[] gap False | unlabelled: not_a_pivota -> unlabelled: not_a_pivota
+    NCT05726110 pivotal             resolved   granulocyte colony-stimulating f s[] l[] gap False | unlabelled: readout_date -> unlabelled: readout_date
+    NCT05805072 unknown             resolved   granulocyte colony-stimulating f s[] l[] gap False | unlabelled: phase_absent -> unlabelled: phase_absent
+    NCT06001788 early               resolved   granulocyte colony-stimulating f s[] l[] gap False | unlabelled: not_a_pivota -> unlabelled: not_a_pivota
+    NCT06007911 early               resolved   granulocyte colony-stimulating f s[] l[] gap False | unlabelled: not_a_pivota -> unlabelled: not_a_pivota
+    NCT06034470 early    2026-05-31 resolved   granulocyte colony-stimulating f s[] l[] gap False | unlabelled: not_a_pivota -> unlabelled: not_a_pivota
+    NCT06316960 early               resolved   granulocyte colony-stimulating f s[] l[] gap False | unlabelled: not_a_pivota -> unlabelled: not_a_pivota
+    NCT06708572 unknown             resolved   granulocyte colony-stimulating f s[] l[] gap False | unlabelled: phase_absent -> unlabelled: phase_absent
+    NCT06752694 early    2026-01-23 resolved   granulocyte colony-stimulating f s[] l[] gap False | unlabelled: not_a_pivota -> unlabelled: not_a_pivota
+
+==============================================================================
+6. MARKET LABELS that flipped between 0 and 1
+==============================================================================
+
+  W=5: 2 trials
+    NCT00103610 1 -> 0  granulocyte colony-stimu -> granulocyte colony-stimu
+    NCT00103662 1 -> 0  granulocyte colony-stimu -> granulocyte colony-stimu
+
+  W=3: 3 trials
+    NCT00103610 1 -> 0  granulocyte colony-stimu -> granulocyte colony-stimu
+    NCT00103662 1 -> 0  granulocyte colony-stimu -> granulocyte colony-stimu
+    NCT00594516 0 -> 1  tapentadol (cg5503) imme -> tapentadol; tapentadol (cg5503) exte -> tapentadol; tapentadol (cg5503) imme -> tapentadol
+
+==============================================================================
+7. D-24's FLOOR at W=5: 'full' trials with a tested agent NOT resolved (the label reads resolved agents only)
+==============================================================================
+
+  1: 101 of 1908 (5.3%)
+    2001-2003      1
+    2004-2006      7
+    2007-2009     17
+    2010-2012     24
+    2013-2015     23
+    2016-2018     14
+    2019-2021     15
+
+  unlabelled: every_tested_agent_approved_before_readout: 471 of 7683 (6.1%)
+    1998-2000      3
+    2001-2003     20
+    2004-2006     45
+    2007-2009    106
+    2010-2012     61
+    2013-2015     96
+    2016-2018     78
+    2019-2021     62
+
+==============================================================================
+8. D-105: guard L1 on rule-2 links (L1 a rule-2 link made only through common, systematic or undocumented names)
+==============================================================================
+  rule-2 links 5770; L1 would refuse 763 (13.2%); by how they linked:
+       263  compact
+       167  dictionary_salt_stripped
+       162  no_salt
+       114  exact
+        20  compact|dictionary_salt_stripped
+        15  compact|exact
+         6  compact|exact|word_set
+         5  exact|no_salt
+
+  trials touched 364, by rebuilt market W=5 state:
+       244  unlabelled: not_a_pivotal_phase
+        29  unlabelled: every_tested_agent_approved_before_readout
+        23  unlabelled: phase_absent_or_unrecognised
+        23  unlabelled: post_approval_phase
+        17  unlabelled: readout_date_is_planned_or_absent
+        17  unlabelled: window_has_not_closed
+         6  unlabelled: registered_after_primary_completion
+         3  0
+
+  top 25 links L1 would refuse (agents | UNII record | joined drug | linking name types): right or wrong, judge each
+       71  MIDOMAFETAMINE                     -> methamphetamine                [cn]
+       49  LAPINE T-LYMPHOCYTE IMMUNE GLOBULI -> anti-thymocyte globulin (rabbi [cn]
+       31  JAKTINIB                           -> momelotinib                    [cn]
+       30  ENCLOMIPHENE CITRATE               -> clomifene                      [cn]
+       28  BACILLUS CALMETTE-GUERIN LIVE ANTI -> bcg vaccine                    [cn]
+       25  HUMAN PLASMA                       -> pooled plasma (human), solvent [cn]
+       23  DEXMECAMYLAMINE                    -> mecamylamine                   [cn]
+       16  DEXPRAMIPEXOLE                     -> pramipexole                    [cn]
+       12  ESMETHADONE                        -> methadone                      [cn]
+       11  ALBINTERFERON ALFA-2B              -> interferon alfa-2b             [cn]
+        8  ACP-001                            -> lonapegsomatropin              [cn]
+        8  CLOSTRIDIUM TETANI TOXOID ANTIGEN  -> tetanus toxoid adsorbed        [cn]
+        8  ESMIRTAZAPINE                      -> mirtazapine                    [cn]
+        8  ESREBOXETINE                       -> reboxetine                     [cn]
+        7  ARPRAZIQUANTEL                     -> praziquantel                   [cn]
+        7  HUMAN HEPATITIS B VIRUS IMMUNE GLO -> hepatitis b immune globulin (h [cn]
+        6  DEXTROSE, UNSPECIFIED FORM         -> glucose                        [cn]
+        5  HEPATITIS B VIRUS HBSAG SURFACE PR -> hepatitis b vaccine (recombina [cn]
+        4  APIS MELLIFERA VENOM               -> venoms, honey bee venom        [cn]
+        4  TARENFLURBIL                       -> flurbiprofen                   [cn]
+        3  DERMATOPHAGOIDES FARINAE           -> insects (whole body), mite der [cn]
+        3  FELIS CATUS HAIR                   -> animal allergens, standardized [cn]
+        3  NITRITE ION                        -> sodium nitrite                 [cn|sys]
+        3  POLYETHYLENE GLYCOL 4000           -> macrogol                       [cn]
+        2  5-METHYLTETRAHYDROFOLIC ACID       -> levomefolic acid               [cn]

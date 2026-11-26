@@ -52,9 +52,12 @@ REASON_PRIOR_APPROVAL = "every_tested_agent_approved_before_readout"
 REASON_PRIOR_UNKNOWN = "a_tested_agent_prior_approval_undeterminable"
 REASON_WINDOW_UNKNOWN = "approval_within_window_undeterminable"
 REASON_LOOSE_REGIMEN = "tested_agents_approved_or_a_loose_regimen_of_approved_drugs"
+# D-105 (2026-11-16): fail closed. A 0 says no tested drug reached the market; with a tested
+# agent unresolved (or partly resolved, or ambiguous) that is unproved.
+REASON_TESTED_UNRESOLVED = "a_tested_agent_not_resolved"
 MARKET_LABEL_REASONS = (REASON_PARTIAL_ONLY, REASON_UNRESOLVED, REASON_SELECTION_UNDETERMINABLE,
                         REASON_PRIOR_APPROVAL, REASON_PRIOR_UNKNOWN, REASON_WINDOW_UNKNOWN,
-                        REASON_LOOSE_REGIMEN)
+                        REASON_LOOSE_REGIMEN, REASON_TESTED_UNRESOLVED)
 _MATCH_REASON = {MATCH_PARTIAL_ONLY: REASON_PARTIAL_ONLY, MATCH_NONE: REASON_UNRESOLVED,
                  MATCH_UNDETERMINABLE: REASON_SELECTION_UNDETERMINABLE}
 
@@ -79,11 +82,12 @@ def is_loose_regimen(a: AgentApproval, moieties: Iterable[int], readout: date,
 
 def trial_market_label(eligibility: dict, match_class: str, agents: list,
                        readout: Optional[date], window_years: int,
-                       loose: Optional[list] = None) -> dict:
+                       loose: Optional[list] = None, *, all_tested_resolved: bool) -> dict:
     """One trial -> {verdict, reason, label}. `eligibility` is eligible_for_market's record;
     `agents` the AgentApproval of every fully resolved tested agent; `loose`, aligned with
     `agents`, which of them are D-45 loose regimens (treated like agents approved before
-    the readout)."""
+    the readout); `all_tested_resolved`, whether EVERY tested agent fully resolved (D-105:
+    a 0 needs it; a 1 does not, since one approved agent proves it)."""
     if eligibility["verdict"] != ELIGIBLE:
         return _record(eligibility["verdict"], eligibility["reason"], None)
     if match_class != MATCH_FULL:
@@ -111,7 +115,17 @@ def trial_market_label(eligibility: dict, match_class: str, agents: list,
                        None)
     if any(w is None for w in within):
         return _record(UNDETERMINABLE, REASON_WINDOW_UNKNOWN, None)
+    if not all_tested_resolved:
+        return _record(UNDETERMINABLE, REASON_TESTED_UNRESOLVED, None)
     return _record(ELIGIBLE, "", LABEL_NEGATIVE)
+
+
+def every_tested_agent_resolved(agent_rows: Iterable[dict], resolved_status: str) -> dict:
+    """{trial: True when every tested agent row of the trial has `resolved_status`}."""
+    out = {}
+    for r in agent_rows:
+        out[r["nct_id"]] = out.get(r["nct_id"], True) and r.get("agent_status") == resolved_status
+    return dict(sorted(out.items()))
 
 
 # ---- the lag -------------------------------------------------------------------------------

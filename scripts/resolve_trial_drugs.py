@@ -11,8 +11,14 @@ drug_resolution.py; this script reads files and prints the audit. Fails closed: 
 input column, an unparseable id, or an arm link outside its trial stops the run before
 anything is written (files go to .partial and are renamed at the end).
 
+With --unii-dir (D-98, D-99) FDA's UNII names join the dictionary. That run must write into
+its own folder (data\\labels_unii), never data\\labels, and adds two outputs:
+  unii_identities.csv                  every UNII substance given an identity, and how
+  the manifest's "unii" block          each UNII file's name and sha256; later scripts check it
+
 Usage (PowerShell):
   python scripts\\resolve_trial_drugs.py | Out-File -Encoding utf8 resolve_trial_drugs_20261001.txt
+  python scripts\\resolve_trial_drugs.py --unii-dir data\\UNII_DATA_20260804 --out-dir data\\labels_unii
 """
 from __future__ import annotations
 
@@ -33,7 +39,12 @@ if str(ROOT / "src") not in sys.path:
 from trial_pos.services.aact_fields import MESH_LIST  # noqa: E402
 from trial_pos.services.aact_rows import MANIFEST_FILE as ROWS_MANIFEST, file_name  # noqa: E402
 from trial_pos.services.drug_dictionary import (  # noqa: E402
-    HIT_NONE, SRC_LEARNED_CODE, build_dictionary,
+    HIT_NONE, SRC_LEARNED_CODE, UNII_CREATED, UNII_KINDS, UNII_KNOWN_ERROR, UNII_REFUSALS,
+    UNII_SHORT_SKIPPED, UNII_WEAK_LINK, build_dictionary,
+)
+from trial_pos.services.unii import (  # noqa: E402
+    FROZEN_LABELS_DIR, MANIFEST_UNII_KEY, RESOLUTION_MANIFEST, check_same_unii, load_unii_dir,
+    name_class, refuse_frozen, unii_manifest,
 )
 from trial_pos.services.learned_codes import LEARNED_OUTCOMES, Evidence, learn_codes  # noqa: E402
 from trial_pos.services.purplebook import read_purplebook  # noqa: E402
@@ -65,8 +76,12 @@ FDA_APPLICATIONS = "Applications.txt"
 OUT_AGENTS = "trial_drug_agents.csv"
 PURPLEBOOK_FILE = "Advanced_Search.csv"
 OUT_TRIALS = "trial_drug_resolution.csv"
-OUT_MANIFEST = "trial_drug_resolution.manifest.json"
+OUT_MANIFEST = RESOLUTION_MANIFEST                    # services/unii.py names it
 OUT_LEARNED = "learned_codes.csv"
+OUT_UNII = "unii_identities.csv"
+UNII_COLUMNS = ("unii", "display_name", "drugs", "kind", "listed", "name_class",
+                "substance_type", "link_name_types", "link_hows")  # D-105: what made a link
+DC_IDENTIFIER_NEED = ("identifier", "id_type", "struct_id")
 PARTIAL = ".partial"
 HASH_CHUNK = 1 << 20
 PIVOTAL = "pivotal"
@@ -142,6 +157,43 @@ def load_fda(folder: Path, name: str) -> list:
     return table["rows"]
 
 
+def load_unii_inputs(unii_dir, dc_dir: Path, dc_manifest: dict):
+    """D-98: the UNII folder and DrugCentral's UNII identifiers -> unii.UniiData, or None
+    without --unii-dir. Shared by every script that builds the dictionary. Stops on any
+    reader refusal."""
+    if unii_dir is None:
+        return None
+    meta = dc_manifest["tables"].get("identifier")
+    if meta is None:
+        raise SystemExit("!! DrugCentral manifest lacks identifier (needed for UNII links)")
+    identifiers = list(read_rows(dc_dir / meta["file"], DC_IDENTIFIER_NEED))
+    try:
+        unii = load_unii_dir(unii_dir, identifiers)
+    except ValueError as exc:
+        raise SystemExit(f"!! UNII: {exc}. Nothing written.")
+    print(f"  UNII {unii_dir}: records {len(unii.records)}, substances with names "
+          f"{len(unii.names)}, legacy {len(unii.legacy)}, DrugCentral-linked "
+          f"{len(unii.dc_links)}")
+    for k, v in sorted(unii.audit.items()):
+        print(f"    {k:62s} {v:8d}")
+    print(f"    UNIIs whose names were dropped (no record, no legacy row): "
+          f"{', '.join(unii.dropped) or '-'}")
+    return unii
+
+
+def unii_run_checks(unii_dir, labels_dir: Path, out_dir: Path, frozen: Path,
+                    script: str):
+    """D-99: a UNII run writes outside the frozen folder, and reads a labels folder resolved
+    with exactly these UNII files (a run without UNII may not read one resolved with it).
+    Returns the UNII block to record in this script's manifest, or None."""
+    try:
+        if unii_dir is not None:
+            refuse_frozen(out_dir, frozen, script)
+        return check_same_unii(labels_dir, unii_dir)
+    except ValueError as exc:
+        raise SystemExit(f"!! {exc}. Nothing written.")
+
+
 def main() -> int:
     # Redirected output on Windows is cp1252, which cannot encode e.g. the Greek beta in
     # 'interleukin-1\u03b2'. Escape what the console cannot show rather than crash.
@@ -154,13 +206,21 @@ def main() -> int:
     ap.add_argument("--purplebook", type=Path,
                     default=Path("data") / "purplebook" / PURPLEBOOK_FILE,
                     help="the Purple Book Advanced Search export (D-46)")
+    ap.add_argument("--unii-dir", type=Path, default=None,
+                    help="FDA's UNII records, names and legacy files (D-98); off by default")
     ap.add_argument("--show", type=int, default=DEFAULT_SHOW)
     ap.add_argument("--show-per-route", type=int, default=DEFAULT_SHOW_PER_ROUTE,
                     help="name -> drug pairs printed for every route but plain exact")
     ap.add_argument("--overwrite", action="store_true")
     args = ap.parse_args()
     outs = {k: args.out_dir / k
-            for k in (OUT_AGENTS, OUT_TRIALS, OUT_MANIFEST, OUT_LEARNED)}
+            for k in (OUT_AGENTS, OUT_TRIALS, OUT_MANIFEST, OUT_LEARNED)
+            + ((OUT_UNII,) if args.unii_dir else ())}
+    if args.unii_dir:
+        try:
+            refuse_frozen(args.out_dir, FROZEN_LABELS_DIR, "resolve_trial_drugs.py")
+        except ValueError as exc:
+            raise SystemExit(f"!! {exc}. Nothing written.")
     if any(p.exists() for p in outs.values()) and not args.overwrite:
         raise SystemExit("!! outputs exist; pass --overwrite: "
                          + ", ".join(str(p) for p in outs.values() if p.exists()))
@@ -230,13 +290,24 @@ def main() -> int:
     with args.purplebook.open(encoding="utf-8", newline="") as f:
         pb_rows, _pb_audit = read_purplebook(csv.DictReader(f))
     print(f"  Purple Book {args.purplebook.name:13s} rows {len(pb_rows):8d}")
+    unii = load_unii_inputs(args.unii_dir, args.dc_dir, dc_manifest)
 
     _rule("DICTIONARY")
     d = build_dictionary(dc["synonyms"], dc["structures"], dc["struct2parent"],
                          dc["ob_product"], dc["struct2obprod"], fda_products,
-                         fda_applications, pb_rows)
+                         fda_applications, pb_rows, unii=unii)
     for k, v in sorted(d.audit.items()):
         print(f"  {k:60s} {v:8d}")
+    if unii is not None:
+        _rule("UNII (D-98, D-100): identities, refusals, listed today")
+        kinds = Counter(kind for _drugs, kind in d.unii_identity.values())
+        for k in UNII_KINDS:                         # zero printed, never omitted
+            print(f"  substances given an identity by {k:30s} {kinds[k]:8d}")
+        for k in UNII_REFUSALS + (UNII_KNOWN_ERROR, UNII_WEAK_LINK, UNII_CREATED,
+                                  UNII_SHORT_SKIPPED):
+            print(f"  {k:66s} {d.audit[k]:8d}")
+        print(f"  new identities with a DailyMed listing today (D-100: never 'not approved' "
+              f"without a product): {len(d.unii_listed)}")
 
     selections = {}
     for nct in sorted(drug, key=lambda s: s.encode("utf-8")):
@@ -344,6 +415,7 @@ def main() -> int:
           "(plain exact whole-name matches omitted)")
     # Drugs are parent ids already; name each by its OWN structure row, never a salt's.
     name_of = {int(r["id"]): r["name"] for r in dc["structures"]}
+    name_of.update({k: f"{v} [UNII]" for k, v in d.unii_names.items()})   # empty without UNII
     pairs = defaultdict(Counter)
     for t in results:
         for a in t.agents:
@@ -392,6 +464,22 @@ def main() -> int:
             for t in results:
                 wt.writerow(trial_row(t))
                 wa.writerows(agent_rows(t))
+        if unii is not None:
+            with partial[OUT_UNII].open("w", newline="", encoding="utf-8") as fu:
+                wu = csv.DictWriter(fu, fieldnames=UNII_COLUMNS)
+                wu.writeheader()
+                for code in sorted(d.unii_identity):
+                    drugs, kind = d.unii_identity[code]
+                    rec = unii.records[code]
+                    wu.writerow({"unii": code, "display_name": rec.name,
+                                 "drugs": DRUG_SEP.join(str(x) for x in sorted(drugs)),
+                                 "kind": kind, "listed": rec.listed,
+                                 "name_class": name_class(rec, unii.names.get(code, ())),
+                                 "substance_type": rec.substance_type,
+                                 "link_name_types": DRUG_SEP.join(
+                                     d.unii_link.get(code, ((), ()))[0]),
+                                 "link_hows": DRUG_SEP.join(
+                                     d.unii_link.get(code, ((), ()))[1])})
         with partial[OUT_LEARNED].open("w", newline="", encoding="utf-8") as fl:
             wl = csv.writer(fl)
             wl.writerow(("code", "drugs", "trials"))
@@ -412,7 +500,9 @@ def main() -> int:
             "outputs": {k: {"rows": None} for k in (OUT_AGENTS, OUT_TRIALS)},
         }
         manifest["learned_codes"] = {k: learned_audit[k] for k in LEARNED_OUTCOMES}
-        for k in (OUT_AGENTS, OUT_TRIALS, OUT_LEARNED):
+        if unii is not None:
+            manifest[MANIFEST_UNII_KEY] = unii_manifest(args.unii_dir)
+        for k in (OUT_AGENTS, OUT_TRIALS, OUT_LEARNED) + ((OUT_UNII,) if unii else ()):
             manifest["outputs"][k] = {"bytes": partial[k].stat().st_size,
                                       "sha256": sha256_of(partial[k])}
         partial[OUT_MANIFEST].write_text(json.dumps(manifest, indent=2), encoding="utf-8")

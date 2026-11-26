@@ -62,6 +62,9 @@ from build_targets import OUT_TARGETS  # noqa: E402
 from pull_aact_fields import OUT_FIELDS, OUT_TEXT  # noqa: E402
 from resolve_trial_drugs import OUT_AGENTS  # noqa: E402
 from trial_pos.services import grouped_split as G  # noqa: E402
+from trial_pos.services.unii import (  # noqa: E402
+    FROZEN_MODELS_DIR, manifest_unii, resolution_unii,
+)
 from trial_pos.services import modeling as M  # noqa: E402
 from trial_pos.services import reference_rates as R  # noqa: E402
 from trial_pos.services import recalibration as RC  # noqa: E402
@@ -204,6 +207,14 @@ def main() -> int:
 
     # ---- 1. the features file must be the code's, and the registry must pass ---------------
     manifest = json.loads(paths["manifest"].read_text(encoding="utf-8"))
+    try:
+        labels_unii = resolution_unii(args.labels_dir)
+    except ValueError as e:
+        raise SystemExit(f"!! {e}. Nothing written.")
+    refusal = D.labels_refusal(target, labels_unii, manifest_unii(manifest), args.out_dir,
+                               FROZEN_MODELS_DIR)
+    if refusal:
+        raise SystemExit(f"!! {refusal}. Nothing written.")
     names = [f["name"] for f in manifest["features"]]
     codes = F.disease_codes_from_names(names)
     specs = F.build_specs(codes)
@@ -234,6 +245,9 @@ def main() -> int:
     run_kind = (f"SENSITIVITY (D-73), label {label_col}: never served, and not an attempt on "
                 "the headline label's test side" if sensitivity
                 else f"attempt {attempt_no} on this test side (D-77)")
+    if labels_unii is not None:
+        run_kind += (" | labels rebuilt with UNII names (D-98 to D-100, D-103); the test side "
+                     "overlaps attempt 1's")
 
     _rule("SETTINGS")
     print(f"  target {target} | label {label_col} | split {D.SPLIT_BOUNDARY} "

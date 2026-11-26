@@ -17,6 +17,10 @@ the pivotal new-molecule status.
 Needs the trial_drug_agents.csv written AFTER D-28 (hydrate words are not salts): an older
 file stops the run, because its stated salts would exclude products wrongly.
 
+--unii-dir (D-98): the same UNII folder the agents were resolved with (checked against the
+resolver's manifest); the run must write outside data\\labels (D-99). New UNII identities
+listed on DailyMed today with no NDA/BLA product are undeterminable (D-100).
+
 Usage (PowerShell), one per block:
   python scripts\\match_form_approvals.py --overwrite |
       Out-File -Encoding utf8 match_form_approvals_20261001_v2.txt
@@ -41,8 +45,9 @@ for p in (ROOT / "src", ROOT / "scripts"):
 
 from resolve_trial_drugs import (  # noqa: E402
     DC_MANIFEST, DC_NEED, FDA_APPLICATIONS, FDA_PRODUCTS, LABELS_FILE, OUT_AGENTS, PARTIAL,
-    load_fda, read_rows, sha256_of,
+    load_fda, load_unii_inputs, read_rows, sha256_of, unii_run_checks,
 )
+from trial_pos.services.unii import FROZEN_LABELS_DIR, MANIFEST_UNII_KEY  # noqa: E402
 from trial_pos.services.drug_dictionary import (  # noqa: E402
     OB_KEY_DRUGS_DIFFER, OB_KEY_REPEATED, PB_IDENTITIES_CREATED, SRC_FDA_BRAND, SRC_OB_TRADE,
     build_dictionary,
@@ -58,7 +63,8 @@ from trial_pos.services.drugsatfda import (  # noqa: E402
 from trial_pos.services.eligibility import phase_class, readout_date, years_after  # noqa: E402
 from trial_pos.services.form_approval import (  # noqa: E402
     APPROVAL_COLUMNS, BEFORE_STATUSES as STATUSES, BRAND_MOIETY, BRAND_PIN, BRAND_RULES,
-    CONFIRMED, EXCLUDED, POSSIBLE, SET_CONTAINED, SET_EXACT, SET_RULES, STATUS_BOUNDS,
+    CONFIRMED, EXCLUDED, PB_BRAND_AMBIGUOUS, PB_BRAND_LINK_SUFFIX, POSSIBLE, SET_CONTAINED,
+    SET_EXACT, SET_RULES, STATUS_BOUNDS,
     approved_before, approved_within, original_dates,
     STATUS_DC_EARLIER, STATUS_DC_UNDATED, STATUS_GAP, STATUS_NOT, STATUS_UNDATED,
     ProductIndex, Query, approval_row, approvals,
@@ -117,6 +123,8 @@ def main() -> int:
     ap.add_argument("--purplebook", type=Path,
                     default=Path("data") / "purplebook" / PURPLEBOOK_FILE,
                     help="the Purple Book Advanced Search export (D-41)")
+    ap.add_argument("--unii-dir", type=Path, default=None,
+                    help="the UNII folder the agents were resolved with (D-98)")
     ap.add_argument("--inspect", action="append", default=[],
                     help="a drug name whose products and evidence to print; repeatable")
     ap.add_argument("--show", type=int, default=DEFAULT_SHOW)
@@ -126,9 +134,12 @@ def main() -> int:
     if any(p.exists() for p in outs.values()) and not args.overwrite:
         raise SystemExit("!! outputs exist; pass --overwrite: "
                          + ", ".join(str(p) for p in outs.values() if p.exists()))
+    unii_block = unii_run_checks(args.unii_dir, args.labels_dir, args.out_dir,
+                                 FROZEN_LABELS_DIR, "match_form_approvals.py")
     started = datetime.now(timezone.utc).isoformat(timespec="seconds")
 
     _rule("SETTINGS")
+    print(f"  UNII {args.unii_dir or 'off'}")
     print(f"  set rule {args.set_rule} | brand rule {args.brand_rule} | DrugCentral agency "
           f"{FDA_AGENCY!r} | show {args.show}")
 
@@ -160,16 +171,18 @@ def main() -> int:
         pb_rows, pb_audit = read_purplebook(csv.DictReader(f))
     print(f"  Purple Book {args.purplebook.name:13s} rows {len(pb_rows):8d}  "
           f"{dict(sorted(pb_audit.items()))}")
+    unii = load_unii_inputs(args.unii_dir, args.dc_dir, m)
     d = build_dictionary(dc["synonyms"], dc["structures"], dc["struct2parent"],
                          dc["ob_product"], dc["struct2obprod"], products_raw, applications,
-                         pb_rows)
+                         pb_rows, unii=unii)
     products, build_audit = build_products(d, products_raw, applications, submissions,
                                            dc["ob_product"], dc["struct2obprod"], pb_rows)
     fda_ok = fda_approved_structures(dc["approval"], FDA_AGENCY)
     fda_first, fda_undated = fda_approval_dates(dc["approval"], FDA_AGENCY)
-    index = ProductIndex(products, fda_ok, fda_first, fda_undated)
+    index = ProductIndex(products, fda_ok, fda_first, fda_undated, listed=d.unii_listed)
     name_of = {parse_struct_id(r["id"]): r["name"] for r in dc["structures"]}
     name_of.update(d.pb_names)                       # D-46 identities print by proper name
+    name_of.update({k: f"{v} [UNII]" for k, v in d.unii_names.items()})  # D-98; empty if off
 
     def names(ids):
         return " + ".join(sorted(name_of.get(x, str(x)) for x in ids)) if ids else "-"
@@ -295,6 +308,15 @@ def main() -> int:
         agents.append((r, Query(ms, salts, split_list(r["stated_form_words"]), brand), ph, ro))
     print(f"\n  resolved agents {len(agents)}; matched through a brand "
           f"{sum(1 for _r, q, _p, _o in agents if q.brand)}")
+    if unii is not None:                       # D-108: judge each one
+        linked = sorted((p for p in products if p.prod.endswith(PB_BRAND_LINK_SUFFIX)),
+                        key=lambda p: (p.appl, p.prod))
+        print(f"\n  Purple Book products also linked through a UNII brand name (D-108): "
+              f"{len(linked)}; ambiguous brands {build_audit[PB_BRAND_AMBIGUOUS]}")
+        for p in linked:
+            print(f"    {p.appl}/{p.prod[:-len(PB_BRAND_LINK_SUFFIX)]:8s} {p.approved or '-'!s:10s} "
+                  f"{sorted(p.brand_keys)[0] if p.brand_keys else '-':24s} -> "
+                  f"{' + '.join(sorted(str(name_of.get(x, x)) for x in p.link))}")
 
     results = [approvals(index, q, args.set_rule, args.brand_rule) for _r, q, _p, _o in agents]
 
@@ -339,6 +361,11 @@ def main() -> int:
         print(f"\n  {group}: {n}")
         for s in STATUSES:
             print(f"    {s:{width}s} {by[group][s]:7d}  {_pct(by[group][s], n)}")
+    if unii is not None:
+        listed = sum(1 for i in piv if main_status[i] == STATUS_GAP
+                     and index.listed_gap(agents[i][1].moieties))
+        print(f"\n  of '{STATUS_GAP}': a new UNII identity listed on DailyMed today with no "
+              f"NDA/BLA product (D-100): {listed}")
     for s in (STATUS_BOUNDS, STATUS_UNDATED, STATUS_GAP, STATUS_DC_EARLIER, STATUS_DC_UNDATED,
               STATUS_NOT):
         top = Counter((key(agents[i][0]["name_used"])[:40], names(agents[i][1].moieties)[:30],
@@ -417,6 +444,8 @@ def main() -> int:
             "outputs": {OUT_APPROVALS: {"bytes": partial[OUT_APPROVALS].stat().st_size,
                                         "sha256": sha256_of(partial[OUT_APPROVALS])}},
         }
+        if unii_block is not None:
+            manifest[MANIFEST_UNII_KEY] = unii_block
         partial[OUT_MANIFEST].write_text(json.dumps(manifest, indent=2), encoding="utf-8")
         for k, p in outs.items():
             os.replace(partial[k], p)

@@ -1,0 +1,49 @@
+{
+  "script": "match_form_approvals.py",
+  "started_utc": "2026-11-17T19:22:47+00:00",
+  "finished_utc": "2026-11-17T19:27:05+00:00",
+  "settings": {
+    "set_rule": "contained",
+    "brand_rule": "pin",
+    "fda_agency": "FDA"
+  },
+  "inputs_sha256": {
+    "data\\labels_unii\\trial_drug_agents.csv": "055071702c28695f7180d35740e6ccf7b3724fa9745ae0ce51295bd7271622a3",
+    "data\\aact\\trial_labels.csv": "5cc4276686c7fc365eb2327f87055b5e8b47bbdd9378c6c8531cc4b00b6e4db6",
+    "data\\drugcentral\\drugcentral.manifest.json": "8e14299a5aa01b574c64d47d05aed0d8efb3742a0b1a8a0af6335ac2c0f68479",
+    "data\\drugsatfda\\Products.txt": "a43b3ccaeb621cd17e3ea3008e3e9dd7eb70736676740b00021b7b1b41847fde",
+    "data\\drugsatfda\\Applications.txt": "3884a9dd98cb73ea5f58d7a3f98bcc37d491ba90deabecf3726876ef40f7f2ef",
+    "data\\drugsatfda\\Submissions.txt": "67fc58a38dd16d192499fe31b1ed3cfd465e68e269e2371b4f68fae7c456f3f4"
+  },
+  "agents": 195482,
+  "products": 14395,
+  "pivotal_status": {
+    "approved before readout": 15733,
+    "not approved before readout": 7417,
+    "undeterminable: strict and loose disagree": 161,
+    "undeterminable: an undated product": 23,
+    "undeterminable: moiety absent from Drugs@FDA (D-31)": 491,
+    "undeterminable: DrugCentral dates an earlier FDA approval (D-42a)": 10,
+    "undeterminable: DrugCentral FDA approval undated (D-42c)": 47
+  },
+  "outputs": {
+    "trial_drug_form_approvals.csv": {
+      "bytes": 34451321,
+      "sha256": "aea3153accaa177c14b52fcfb5eaf6dccf2ee615f749db9de74c695a87c66699"
+    }
+  },
+  "unii": {
+    "legacy": {
+      "file": "Legacy UNIIs.txt",
+      "sha256": "7d98ce74b63d0e2bbd50ee6bfbbadd38747ef92194608a757ac475b3b24a5423"
+    },
+    "names": {
+      "file": "UNII_Names_4Aug2026.txt",
+      "sha256": "8269172c761da300aa26f3a0e4718d961771058dc9fe880ee0c92b317e62fb59"
+    },
+    "records": {
+      "file": "UNII_Records_4Aug2026.txt",
+      "sha256": "e391e7478cc012890931ae5f65f126f9c83ce61e09f348179578b326cc2af56f"
+    }
+  }
+}

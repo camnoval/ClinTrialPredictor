@@ -1,0 +1,6 @@
+﻿  population (labelled W=5 trials) by stratum:
+    a new UNII identity                          1189   drawn 134
+    an existing drug, through a UNII name         365   drawn 133
+    existing sources only                        2516   drawn 133
+  wrote audit\review_sample_20261116.csv (400 rows) and audit\review_sample_20261116.json
+  Fill drug_right with y / n / ? in sheet order; stop only at row 200 or 400; save as CSV UTF-8.

@@ -1,0 +1,66 @@
+﻿
+==============================================================================
+0. THE SHEET IS THE DRAW
+==============================================================================
+  seed 20261116; rows reviewed 400 of 400; population {'a new UNII identity': 1189, 'an existing drug, through a UNII name': 365, 'existing sources only': 2516}
+
+==============================================================================
+1. WRONG SHARE: at least one tested agent matched to the wrong drug
+==============================================================================
+  a new UNII identity                        rows  134  right  128  wrong    6  unsure   0  wrong      4.5% [2.1%, 9.4%]  weight 0.292
+  an existing drug, through a UNII name      rows  133  right  131  wrong    2  unsure   0  wrong      1.5% [0.4%, 5.3%]  weight 0.090
+  existing sources only                      rows  133  right  133  wrong    0  unsure   0  wrong      0.0% [0.0%, 2.8%]  weight 0.618
+
+  overall (weighted by population): 1.4% [0.4%, 2.5%] at 95%
+
+==============================================================================
+2. ROWS MARKED n (read each: which agent, and why)
+==============================================================================
+    23 NCT02135692 [an existing drug, through a UNII name] label 0
+       Mepolizumab -> mepolizumab (matched 'mepolizumab' by synonym) || SOC -> sodium chlorite (matched 'soc' by unii)
+       note: pre-screen: 'SOC' (standard of care) matched sodium chlorite through a short UNII name; mepolizumab approved before readout
+    68 NCT02757443 [an existing drug, through a UNII name] label 0
+       Phosphocreatine sodium tetrahydrate after anaesthesia induction [also: Neoton] -> creatinolfosfate (matched 'neoton' by unii) || Phosphocreatine sodium tetrahydrate added to cardioplegia [also: Neoton] -> creatinolfosfate (matched 'neoton' by unii) || Phosphocreatine sodium tetrahydrate after heart 
+       note: pre-screen: Neoton is phosphocreatine, not creatinolfosfate
+   121 NCT02172001 [a new UNII identity] label 0
+       Iron isomaltoside 1000 -> iron isomaltoside 1000 [UNII] (matched 'iron isomaltoside 1000' by unii)
+       note: pre-screen: iron isomaltoside 1000 = ferric derisomaltose (Monoferric, 2020-01) but a separate identity; should be 1
+   139 NCT01814800 [a new UNII identity] label 0
+       RI-002 [also: Immune Globulin (Human)] -> respiratory syncytial virus immune globulin intravenous (human) [UNII] (matched 'ri-002' by unii)
+       note: pre-screen: RI-002 is ADMA's Asceniv (2019-04), not the RespiGam record; should be 1
+   181 NCT01599702 [a new UNII identity] label 0
+       Iron Isomaltoside 1000 [also: Monofer] -> iron isomaltoside 1000 [UNII] (matched 'iron isomaltoside 1000' by unii)
+       note: pre-screen: iron isomaltoside 1000 = ferric derisomaltose, separate identity (label 0 right by date)
+   199 NCT01895205 [a new UNII identity] label 0
+       Iron isomaltoside 1000 [also: Monofer«] -> iron isomaltoside 1000 [UNII] (matched 'iron isomaltoside 1000' by unii)
+       note: pre-screen: iron isomaltoside 1000 = ferric derisomaltose (2020-01); should be 1
+   259 NCT02744742 [a new UNII identity] label 0
+       Decitabine -> decitabine (matched 'decitabine' by synonym) || Granulocyte Colony-Stimulating Factor(G-CSF) -> granulocyte colony-stimulating factor [UNII] (matched 'granulocyte colony-stimulating factor' by unii)
+       note: pre-screen: G-CSF reached the natural protein, not filgrastim (approved before); decitabine approved before too
+   280 NCT01895231 [a new UNII identity] label 0
+       Iron isomaltoside 1000 (Monofer«) [also: Monofer«] -> iron isomaltoside 1000 [UNII] (matched 'iron isomaltoside 1000' by unii)
+       note: pre-screen: iron isomaltoside 1000 = ferric derisomaltose (2020-01); should be 1
+
+==============================================================================
+3. LABELS MARKED AS LOOKING WRONG (optional column; not a rate)
+==============================================================================
+  19 marked
+     4 NCT00133861 label 1 first approval -  note: pre-screen: generic 'botulinum toxin' reached an unspecified record, not type A (Botox, approved long before); label should not be 0
+    23 NCT02135692 label 0 first approval 11/4/2015  note: pre-screen: 'SOC' (standard of care) matched sodium chlorite through a short UNII name; mepolizumab approved before readout
+    93 NCT00777023 label 0 first approval -  note: pre-screen: Gralise (gabapentin ER, 2011) lacks 'extended' in its Drugs@FDA form, so the ER check finds no product
+   102 NCT00080301 label 0 first approval -  note: pre-screen: Ixempra (2007-10) approved with capecitabine; the all-moieties combination rule gives 0 (open question)
+   106 NCT00232622 label 0 first approval -  note: pre-screen: streptokinase was licensed in the US (Streptase), now withdrawn; no product in our files (verify date - oct 15 1977)
+   116 NCT01992549 label 0 first approval -  note: pre-screen: simoctocog alfa = Nuwiq, FDA 2015; no approval linked
+   121 NCT02172001 label 0 first approval -  note: pre-screen: iron isomaltoside 1000 = ferric derisomaltose (Monoferric, 2020-01) but a separate identity; should be 1
+   139 NCT01814800 label 0 first approval -  note: pre-screen: RI-002 is ADMA's Asceniv (2019-04), not the RespiGam record; should be 1
+   162 NCT00037544 label 0 first approval -  note: pre-screen: moroctocog alfa = ReFacto (2000) / Xyntha (2008); no approval linked
+   164 NCT01027364 label 0 first approval 2/11/1997  note: pre-screen: eftrenonacog alfa = Alprolix (2014-03); no approval linked; should be 1
+   199 NCT01895205 label 0 first approval -  note: pre-screen: iron isomaltoside 1000 = ferric derisomaltose (2020-01); should be 1
+   233 NCT01125813 label 0 first approval -  note: pre-screen: simoctocog alfa = Nuwiq (2015-09), within 5 years; should be 1
+   245 NCT00356109 label 0 first approval 6/27/2014  note: pre-screen: Exubera (2006) approved then withdrawn 2007 due to poor sales
+   259 NCT02744742 label 0 first approval 5/2/2006  note: pre-screen: G-CSF reached the natural protein, not filgrastim (approved before); decitabine approved before too
+   263 NCT00447213 label 0 first approval 10/28/1982  note: pre-screen: Exubera (2006) approved then withdrawn 2007 due to poor sales
+   280 NCT01895231 label 0 first approval -  note: pre-screen: iron isomaltoside 1000 = ferric derisomaltose (2020-01); should be 1
+   308 NCT01712438 label 0 first approval -  note: pre-screen: simoctocog alfa = Nuwiq (2015), approved before readout
+   335 NCT00355849 label 0 first approval 4/20/2000  note: pre-screen: Exubera (2006) approved then withdrawn 2007 due to poor sales
+   365 NCT00463606 label 0 first approval -  note: pre-screen: Trilipix (2008-12) approved for use with statins; the all-moieties combination rule gives 0 (open question)

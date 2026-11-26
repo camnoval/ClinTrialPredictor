@@ -41,6 +41,40 @@ rev 10 figure that §3 does not list as verified.
 
 ## 1. State
 
+- **SESSION SUMMARY, 2026-11-16 (read this first in a new conversation).** Market data
+  (D-86). Decisions D-96 to D-106 in §2; limitations §6; next runs §7. Delivery
+  `session_20261116_all_v4.zip` (cumulative; before it `_all_v3`, which went RED under pytest
+  on the owner's machine: 1247 passed, 1 error, §8; `_all_v2`; `_all`; and
+  `session_20261113_all.zip`, misdated, D-104), gate **1248 expected** (1194 + 54; confirm on
+  install). The owner prefers ONE command for long runs: `scripts\run_market_diagnostics.ps1`. The owner's UNII runs, sizing probe and inspections are in §4.
+  - **Read (D-104):** the rebuilt market labels hold FALSE UNII MATCHES ('IVA' read as a
+    yarrow flower, 'S-1' as centella triterpenoids, target proteins as drugs), so by D-101's
+    rule they are fixed before any training. Known codes are right; endpoint met is identical.
+  - **The UNII Names file was needed (D-96)** and is on disk:
+    `data\UNII_Data_20260804\UNII_Names_4Aug2026.txt`, the same release as the records file.
+  - **Built:** readers for the UNII records, names and legacy files (D-97) and for the orphan
+    designations (D-102); UNII names as an opt-in dictionary source (D-98) through the
+    resolver, matcher, first approvals, target builder and feature builder; the DailyMed
+    guard (D-100); the label probe (D-101, `audit\compare_market_labels.py`); market attempt
+    2's rules in `train_target.py` (D-103).
+  - **Isolation (D-99):** the UNII run lives in `data\labels_unii`, `data\features_unii`,
+    `data\models_unii`. Every script refuses to mix a UNII resolution with a non-UNII one or
+    to write it into the frozen folders. Endpoint met and advancement, their models and the
+    scoring tool are untouched.
+  - **Decided (D-105, owner):** short UNII names are not indexed for NEW identities (R1); a
+    market 0 needs every tested agent resolved. Also built: UNII links respect the known
+    source errors; each rule-2 link records the names that made it.
+  - **Diagnostics before building further (D-106, owner):** a random review sample of 400
+    market labels (stop at 200 or 400 by time), an orphan-approval cross-check, and the
+    positive rate by band split by route.
+  - **2026-11-18 (D-107, D-108):** the second run is read (§4); the sheet is pre-screened
+    by the assistant for the owner to confirm; the owner chose L1'; L1' and fix A (Purple
+    Book brands) are built. Delivery `session_20261118_all_v3.zip`, gate **1252 expected**.
+    The baseline review score is in §4; the run after it used the earlier zip (gate 1249),
+    so D-108 has not yet run on the owner's machine.
+  - **Next (§7):** confirm and score the current sheet; set it aside; rerun the chain; read
+    D-101 and the brand links; draw and review the new sample. Not yet: features, D-102,
+    attempt 2.
 - **SESSION SUMMARY, 2026-11-12 (read this first in a new conversation).** Every decision of
   this session is D-71 to D-94 in §2; figures in §4; limitations in §6. Dates: this session's
   entries were first written as 2026-11-05 (the assistant read the date from file
@@ -67,17 +101,54 @@ rev 10 figure that §3 does not list as verified.
     the check must take each trial's FIRST score per model fingerprint.
   - **Deferred by the owner (D-87):** design advice (D-70; its choices D-72, D-78, D-85 are
     kept) and any investment use.
-  - **NEXT (new conversation): market data, D-86.** The owner downloads FDA's UNII data
-    (precision.fda.gov/uniisearch/archive, "Download UNII Data") into `data\gsrs\` and the
-    orphan designations (accessdata.fda.gov/scripts/opdlisting/oopd, exported, saved as CSV
-    UTF-8) into `data\orphan\`, and sends the first lines of each; the readers are built
-    from those. UNII names let trials of never-approved drugs resolve, so market labels are
+  - **NEXT (new conversation): market data, D-86.** Both inputs are on disk (below); the
+    first job is to read the UNII files' columns and build the readers
+    from those. DOWNLOADED 2026-11-13 (owner's machine, under the repo's `data\`):
+    - `data\orphan_designations.csv`: the OOPD results page (no export button) converted
+      OUTSIDE the repo with a standalone script (`convert_orphan_html.py`, D-95). Columns
+      row_number (the page's alphabetical position, no meaning), generic_name,
+      orphan_designation, designation_date (YYYY-MM-DD), designation_status; sorted by
+      date. 7,940 rows, 1983-11-10 to 2026-11-12 (the converter's own count, run in the
+      sandbox and by the owner). ONLY generic_name and designation_date may become
+      features: the status is TODAY's status ("Designated/Approved" ...) and reveals
+      approval; a withdrawal has no date, so a designation counts from its date.
+    - `data\UNII_DATA_20260804\`: `UNII_Records_4Aug2026.txt` (38 MB), `Legacy UNIIs.txt`,
+      `READ ME UNII Lists.txt`. NOT YET READ: first check its columns. If the records file
+      carries one preferred name per substance but not its synonyms and research codes,
+      FDA's separate UNII NAMES file (same archive page) is needed too, because matching
+      trial interventions needs every name a substance goes by.
+    UNII names let trials of never-approved drugs resolve, so market labels are
     rebuilt (D-53's freeze is lifted for market only, as a logged decision) and market gets
     a new attempt on the rebuilt test side. Endpoint met and advancement labels do not move.
   - **Open small items:** the owner's latest scoring run (2026-11-12 17:51 UTC) still printed
     the pre-tidy wording, so the D-94 tidy-up was not yet installed (it is in the final zip); D-73's
     sensitivities ran (market fails at both windows; advancement passes under the family
     rule).
+- **2026-11-18 (`session_20261118_all_v3.zip`, cumulative):** gate **1252 expected**: v2's
+  1251 + 1 `test_review_sample.py`. The scorer reports labels from the labels file and flags
+  label cells edited in the sheet (§8).
+- **2026-11-18 (`session_20261118_all_v2.zip`, cumulative):** gate **1251 expected**: the
+  1249 below + 2 `test_unii_dictionary.py` (D-108: L1' and fix A).
+- **2026-11-18 (`session_20261118_all.zip`, cumulative):** gate **1249 expected**: v4's 1248
+  + 1 `test_review_sample.py`. New `audit/fill_review_prescreen.py` (D-107).
+- **2026-11-16 (`session_20261116_all_v4.zip`, cumulative):** gate **1248 expected**: v3's
+  1247 + 1 `test_collection_rules.py`. `market_label.tested_fully_resolved` renamed
+  `every_tested_agent_resolved` (pytest collected it as a test, §8); new
+  `scripts\run_market_diagnostics.ps1` runs §7 steps 1 to 4 as one command.
+- **2026-11-16 (`session_20261116_all_v3.zip`, cumulative):** gate **1247 expected**: the
+  1239 below, + 6 `test_review_sample.py` + 1 `test_orphan.py` + 1
+  `test_label_comparison.py` (D-106). Run §7.
+- **2026-11-16 (`session_20261116_all_v2.zip`, cumulative):** gate **1239 expected**: the
+  1232 below, + 3 `test_unii_dictionary.py` + 3 `test_market_label.py` + 1
+  `test_unii_audit.py` (D-105). Run §7.
+- **2026-11-16 (`session_20261116_all.zip`, cumulative):** gate **1232 expected** (1194 + 13
+  `test_unii.py` + 8 `test_unii_dictionary.py` + 5 `test_label_comparison.py` + 3
+  `test_orphan.py` + 3 `test_unii_training.py` + 5 `test_unii_audit.py`). D-96 to D-104.
+  The same day's first zip, `session_20261113_all.zip` (gate 1227, misdated), was run by the
+  owner for §7 steps 2 to 6; this one adds D-104's probe and corrects the dates.
+- **2026-11-13 (Handoff only; code as `session_20261112_all.zip`, gate 1194):** the
+  market inputs are downloaded (see NEXT in the summary: real paths and the UNII check).
+  `session_20261112b_all.zip` (an in-repo converter) was declined: do not install it.
 - **2026-11-12 (`session_20261112_all.zip`, cumulative, the final delivery of the session):**
   gate **1194 passed**. Same code as `session_20261105u_all.zip`; the Handoff gains this
   summary and the corrected dates.
@@ -1732,6 +1803,14 @@ edges come from the scored test run, whose model was fitted on the training side
   tool can be tried without looking up IDs. The assistant's first usage line gave
   placeholder IDs that exist in no snapshot.
 
+**D-95 (2026-11-13, owner) The orphan designations are a table, made outside the repo.** The
+saved OOPD page is converted to `data\orphan_designations.csv` by a standalone,
+standard-library script (`convert_orphan_html.py`, kept by the owner, not in the repo): it
+reads the one results table with the HTML parser and stops without writing on a changed
+header, a short row, an unreadable date, a blank name or repeated row numbers. The owner
+declined a converter inside the repo. The market work reads the CSV; the status column is
+never a feature.
+
 **D-94 (2026-11-12, owner) The scoring tool speaks to a lay reader.** Owner: the output must be
 understandable to someone who has never seen this code, from the beginning. `score_trial.py`
 now opens with what the tool estimates (main goal met; drug moves on, early phases only),
@@ -1830,6 +1909,388 @@ sensitivity", read here as the same kind of rerun. `train_target.py` runs neithe
   headline runs now without it.
 
 
+Entries D-96 onwards were made 2026-11-16 (session clock), at the start of the market-data
+work (D-86). Figures from the UNII and orphan files below were read in the assistant's sandbox
+from the owner's own files; none is written here until a run on the owner's machine prints
+it (§7).
+
+**D-96 (2026-11-16) The UNII records file names each substance once: FDA's UNII Names file is
+needed, and is now on disk.** The records file's 25 columns carry one DISPLAY_NAME per UNII
+and cross-references; `INN_ID` and `USAN_ID` are registry numbers, not names. Codes trials
+use (SHR-1210, MK-3475, MK-8507, LCZ696, IBI308) are absent from it, though their substances
+are present under their INNs. The owner downloaded `UNII_Names_4Aug2026.txt` (same release)
+into `data\UNII_Data_20260804\`. In it those codes are research codes (type `cd`) of
+camrelizumab, pembrolizumab, ulonivirine, sacubitril valsartan sodium hydrate and sintilimab.
+QVA149 is not in it.
+
+**D-97 (2026-11-16) The UNII readers (`services/unii.py`), fail closed, checked on the owner's
+three files.** Each run prints the readers' counts.
+- Records: the README's 25 columns exactly; 10-character codes; no repeated UNII; no blank
+  name; ingredient type one of the README's five.
+- Legacy: header exactly (Legacy UNII, UNII, PT); the current UNII must be a record with the
+  same name (same release). A retired code that is still a current record of a different
+  substance (this release has such codes) is NOT mapped: the record wins.
+- Names: the header the FILE writes, NAME / TYPE / UNII / DISPLAY_NAME (the README's
+  "Display Name" is refused). Types of / sys / cn / cd / bn, plus `mn` (not in the README; a
+  few ordinary names such as "Sodium Hydroxide Flakes", read as names; any other new type
+  stops). A UNII in no record and no legacy row cannot get an identity: its names are dropped
+  and every run lists those codes. Display names must equal the record's once double
+  quotes are removed, because the records file writes none where the names file keeps them
+  (`1',4"-SOPHOROLACTONE`); any other disagreement stops (not one release).
+- **Assistant's bug:** the names reader was first built from the README, whose header
+  spelling is wrong. It refused the real file, as fail-closed intends, and was rebuilt from
+  the file. Lesson: a reader built from documentation is unverified until the file is read.
+
+**D-98 (2026-11-16) UNII names as a dictionary source (`drug_dictionary.add_unii`), opt-in
+(`--unii-dir`); without it every output is as before (the 1194 earlier tests pass unchanged).**
+- Order: after the Purple Book, before learned codes (`SRC_UNII`): a curated name always wins.
+- Only the README's ingredient roles (INGREDIENT SUBSTANCE, SPECIFIED SUBSTANCE) get an
+  identity; ionic moieties, fragments and unspecified ingredients do not.
+- Identity, decided from the OTHER sources only (order-independent, like D-46):
+  1. DrugCentral's own `identifier` row of type UNII (retired codes mapped forward), naming
+     exactly one structure: that structure. Several: no identity;
+  2. else the drug set its names resolve to (display name and every Names-file name; exact
+     key, key without trailing salt words, compact key, DrugCentral's salt-stripped index,
+     the Purple Book word set; abbreviation-length names skipped, D-20), when every
+     resolving name agrees. A disagreement or an ambiguous name: no identity;
+  3. else a new negative id from SHA-256 of 'unii:' + the code (`unii.unii_identity_id`).
+     Purple Book ids hash case-folded keys, so the inputs never coincide; a collision still
+     raises. A salt whose display name, salt words removed, is exactly one other new
+     substance's display name shares that identity (D-13: the id is the moiety).
+- Every name of the substance, research codes included, is then indexed for that identity.
+- Drugs@FDA products no DrugCentral name could read are read again with UNII names, in the
+  dictionary and in the matcher (`DrugDictionary.product_sources`), so a drug DrugCentral
+  lacks can still be dated by its own product.
+- **Scope: every substance in those roles**, not only those with an INN, USAN or code: D-86's
+  goal is that never-approved drugs get a 0 with no new selection rule. The probe (D-101 §5)
+  prints the new labels by name class, so a restriction can be chosen with numbers.
+- Checked in the sandbox at full UNII scale with a synthetic DrugCentral (no figures from it
+  here): SHR-1210 reached camrelizumab where the frozen resolver's other-name route reached
+  apatinib (D-50's error); LCZ696 reached sacubitril + valsartan through the brand ENTRESTO in
+  its UNII names (rule 2), and so Entresto's 2015 product; outputs were byte-identical under
+  two hash seeds. Cost: each of the three scripts that build the dictionary runs noticeably
+  longer and needs more memory; the owner's runs will show how much.
+
+**D-99 (2026-11-16; the owner lifted D-53's freeze for market only, 2026-11-12) The UNII run is
+isolated.**
+- It writes only into `data\labels_unii`, `data\features_unii` and `data\models_unii`
+  (`unii.FROZEN_*` and `unii.UNII_*`). Every script refuses a UNII run into a frozen folder.
+- The resolver's manifest records each UNII file's sha256 (`"unii"` block). The matcher and
+  first approvals need the same files (`unii.check_same_unii`); the target builder needs the
+  approvals file to agree with the resolution; the feature builder needs its first approvals
+  to; a run without UNII refuses a folder resolved with it.
+- `train_target.py` (`training_design.labels_refusal`): endpoint met and advancement refuse a
+  UNII resolution (their served models rest on the frozen labels); market refuses labels
+  WITHOUT one and refuses `data\models`, which keeps attempt 1; features and labels must
+  share their UNII files.
+- Endpoint met must come out identical in the UNII folder (it never reads resolution): D-101
+  stops otherwise. Advancement will differ: its links read the agent's `name_used`, which
+  moves when a UNII name now resolves (`drug_resolution.resolve_agent`). Those columns are
+  printed and never trained on.
+
+**D-100 (2026-11-16) A new UNII identity listed on DailyMed today and carried by no NDA/BLA
+product is undeterminable, never 'not approved'** (`form_approval.ProductIndex.listed`; D-31's
+rule for UNII identities). It is on the US market under something this project cannot date:
+an approval Drugs@FDA lacks, an ANDA, an OTC monograph, an unapproved marketed drug, or a
+listed inactive ingredient. DAILYMED is today's status: it may only remove a label, never
+create one, and is never a feature. Cost, printed by the matcher: a drug approved after its
+window and listed today loses a true 0.
+
+**D-101 (2026-11-16; PRE-REGISTERED before it runs) The label probe**
+(`services/label_comparison.py`, `audit/compare_market_labels.py`). Reads the frozen and
+rebuilt folders; writes nothing; chooses nothing.
+- Sections: (1) endpoint met identical, or STOP; (2) advancement differences and how many
+  have a moved `name_used`; (3) market W=5 and W=3 labelled, positive rate, transitions; (4)
+  W=5 positive rate by 3-year readout band, old and new; (5) rebuilt labels by how their drugs
+  were found (a new UNII identity / an existing drug through a UNII name / existing sources)
+  and new identities by least official name class; (6) top names among newly labelled 0 and
+  1; (7) the known codes LCZ696, QVA149, AC2993, SHR-1210, MK-8507, before and after; (8) the
+  still-unresolved share by band; (9) after attempt 2 only, with `--predictions`: skill on
+  trials labelled alike in both runs against newly labelled ones.
+- **What would make the rebuilt labels not good:** new 0s whose top names are not the tested
+  drug (false resolution); a code of an approved drug labelled 0; a positive rate that still
+  climbs by readout band (selection by later approval); a high unresolved share in recent
+  bands (residual selection).
+- **Rule:** if section 6 or 7 shows either of the first two, fix before training. That is
+  label work, read off labels, not a choice made on any test side. Otherwise D-102, then D-103.
+
+**D-102 (2026-11-16; PRE-REGISTERED; reader built, screen not built) Orphan designations enter
+only through D-81's screen.**
+- Reader (`services/orphan.py`): the converter's five columns exactly (D-95); ISO dates;
+  unique integer row numbers; non-blank names and statuses. The status is checked and counted
+  and kept in NO returned object.
+- Feature (not built): `orphan_designation_before_registration`: a resolved tested agent's
+  drug (the UNII dictionary) held a designation dated strictly before the trial's
+  registration. Designations are resolved by their generic name as a registry name is; an
+  unresolved agent or designation reads False, as D-69 reads prior approval. A designation
+  counts from its date for ever after (withdrawals have no date, D-95).
+- Screen: D-81's rule for ONE group (the paired validation-Brier interval at 95%, Bonferroni
+  over one group, wholly below 0, and the early slice moving the same way), on the REBUILT
+  market training side only. Built after D-101 is read, because it needs the rebuilt
+  training side. If it passes, the feature joins attempt 2; if not, attempt 2 runs without it.
+
+**D-103 (2026-11-16; PRE-REGISTERED before it runs) Market attempt 2.**
+- Labels `data\labels_unii\trial_targets.csv` (D-98 to D-100); features
+  `data\features_unii`; models `data\models_unii`. W=5 headline, W=3 sensitivity (D-36, D-73).
+- Pipeline unchanged from D-77: D-69's bundle chosen on validation, D-68's count rule, no
+  recalibration (D-83), D-67's diagnostics, D-55's bar. The only addition is D-102's feature,
+  if it passes.
+- `TEST_SIDE_ATTEMPT` market = 2. Its test side overlaps attempt 1's (trials labelled under
+  both resolutions were seen once); every report says so.
+- **What would make a pass not good:** skill carried by the new easy 0s (new identities from
+  academic or supplement trials) rather than on trials labelled alike in both runs (D-101 §9
+  prints both); the calendar variant again far better, or the mixed-era gap again large
+  (market leaning on era, D-84); a test interval still wide.
+- If it fails: market stays held (D-85).
+
+**D-104 (2026-11-16) D-101 read against its rule: false UNII matches are present, so the
+labels are fixed before training; a sizing probe is pre-registered first.** From the owner's
+run (§4).
+- (1) Endpoint met identical: met. (b) Known codes: right. LCZ696 7 labels of 1; AC2993 3 of
+  1 (unresolved before); SHR-1210 now camrelizumab (apatinib before, D-50's error) and
+  MK-8507 ulonivirine; QVA149 resolves as before (rebuilt: 12 labels of 1, 1 of 0).
+- (a) **FIRED.** In §6's top 25 newly labelled 0s, 'iva' resolved to a common name of a yarrow
+  flower (ACHILLEA ERBA-ROTTA SUBSP. MOSCHATA). The resolver's route review shows more of the
+  same: 'S-1' as CENTELLA ASIATICA TRITERPENOIDS (116 agents on one route); trial text
+  ('d1', 'mg/m2') as receptors (D(1A) DOPAMINE RECEPTOR, MUSCARINIC ... M2); target proteins
+  read as drugs ('pd-1/pd-l1 inhibitor', VEGFR2, MUC1, NEPRILYSIN); 'r21' as a refrigerant;
+  pesticide brands 'select' and 'rugby'. By D-101's rule they are fixed before training.
+- (c) The W=5 positive rate no longer rises by readout band; it falls, from 50.3% (2010-12)
+  to 39.0% (2019-21). Only a rise was pre-registered as a failure; a fall is recorded and is
+  not read as one.
+- (d) The unresolved share of market-eligible trials stays high in recent bands (40.6% in
+  2019-21, against 23.5% in 2004-06): residual selection remains.
+- Also raised, not yet judged: 'human insulin inhalation powder' resolved to insulin human,
+  and 9 such agents sit in trials newly labelled 0 (§6 counts agents, not trials), although
+  inhaled insulin products were approved. D-104's
+  probe prints those trials' approval rows first.
+- Found while reading: D-24 makes a trial 'full' when ONE tested agent resolves, and the
+  market label reads resolved agents only (`market_label.trial_market_label`). So a full
+  trial with an unresolved tested agent can be labelled 0, or called 'every tested agent
+  approved before readout'. 114 trials moved from that reason to 0 once their new drug
+  resolved. Not changed; sized by the probe (§7).
+- **The sizing probe** (`services/unii_audit.py`, `audit/size_unii_matches.py`) reads only,
+  chooses nothing, and sizes three candidate guards alone and in unions:
+  - R1: a UNII name whose compact key is at most D-20's capitalised limit (4 characters,
+    digits counted: UNII writes every name in capitals, and these are codes);
+  - R2: a component matched only through a common, brand, systematic or undocumented name
+    (never the display name, an official name or a code);
+  - R3: a new identity in D-98's 'other' class (no INN, USAN, official name or code).
+  It also prints the trials each guard set touches by rebuilt market state, the names each
+  stops, the newly labelled 0s that no guard stops, inspections ('iva', 'human insulin
+  inhalation powder', 's-1', 'neprilysin'), label flips between 0 and 1, and the D-24
+  floor's size by band.
+- **Open, the owner's choice after the probe:** which guards to adopt, and whether D-24's
+  floor changes for market. Both are label rules decided on labels, before any test side is
+  touched. Then the UNII chain reruns into `data\labels_unii` and D-101 is read again.
+- **What would make a guard not good:** R1 stopping real development codes (section 3 shows
+  what it removes); R2 stopping foreign brand names of real investigational drugs; R3
+  stopping substances that are real tested drugs (herbal medicines registered as drug
+  trials), turning true 0s into no label, which is a new selection.
+- **Assistant's bug:** D-96 to D-103, the session summary and the first zip were dated
+  2026-11-13, the previous session's date, not the session clock's 2026-11-16. This is the
+  same error the 2026-11-12 session recorded. All are corrected; the zip already run keeps its
+  name.
+
+**D-105 (2026-11-16, owner) Two label rules chosen from D-104's numbers; a fix that applies
+the known-error list to UNII links; and provenance for one more rule.** From the owner's
+sizing run and inspections (§4).
+- **R1 on new identities only (owner).** A UNII name whose compact key has at most 4
+  characters (D-20's capitalised limit, digits counted, `UNII_SHORT_NAME_MAX`) is not indexed
+  for a NEW identity. Existing drugs keep their short UNII names, which D-104 §3 showed right
+  (RBV, ARA-C, 3TC, SOF, ATRA, HCG, CBD). D-20 still decides use: an abbreviation is read only
+  as a whole intervention name.
+  - R2 rejected on its evidence: its top stops were right (anlotinib, Doxil, BIBW 2992,
+    TMC435).
+  - R3 not adopted: it stops real never-approved substances (PF-05175157, poly-ICLC,
+    Endostar, CoronaVac, antineoplaston A10), which would be a new selection.
+- **Fail closed for market zeros (owner; amends D-24's consequence for market only).** A 0
+  needs every tested agent fully resolved (`trial_market_label(..., all_tested_resolved=)`,
+  required); otherwise undeterminable, `a_tested_agent_not_resolved`. Unchanged: a 1 (one
+  approved agent proves it), and the 'every tested agent approved before readout'
+  exclusion (unlabelled either way). Sized at 112 of 2,304 W=5 zeros (D-104 §7). A rebuild
+  of the frozen labels folder would apply it too; that folder is not rebuilt.
+- **Fix, applying the logged known-error list (no new choice).** UNII links now respect
+  `KNOWN_SOURCE_ERRORS`. The monomethyl fumarate record (names include BAFIERTAM and MMF)
+  had joined diroximel fumarate, most likely through DrugCentral's identifier table, which
+  repeats the error the log already removes from DrugCentral's names. That link is now
+  refused and monomethyl fumarate is its own identity, so 'MMF' no longer reaches diroximel
+  fumarate.
+- **Inspections (owner's run):**
+  - **Exubera** is in neither Drugs@FDA nor the Purple Book files: insulin human's
+    inhalation products are Afrezza's alone (2014-06-27, 2015-04-17). The 9 'human insulin
+    inhalation powder' trials (readout 2008) are therefore 0 by our sources, although an
+    inhaled insulin human was approved in 2006 (D-13 identity). Recorded in §6, not changed.
+  - **Jaktinib → momelotinib, midomafetamine → methamphetamine, dexmecamylamine →
+    mecamylamine** are all D-98 rule-2 links.
+    - Dexmecamylamine's link was reproduced in the sandbox: its common name
+      '(+)-Mecamylamine' compacts to 'mecamylamine', the racemate.
+    - Jaktinib's names are a deuterated systematic name, 'Jaktinib' and 'MOMELOTINIB
+      (4-MORPHOLINYL-3,3,5,5-D4)'. Midomafetamine's are its display name plus 25 common or
+      systematic names, street names among them.
+    - None of the three linked through a display name, an official name, a code or a brand.
+    - Consequences: jaktinib's trials can carry wrong 1s (momelotinib approved 2023); the
+      other two make never-approved drugs 'approved before readout'.
+  - **G-CSF:** 'granulocyte colony-stimulating factor' resolves to a new identity for the
+    natural protein (ZV5KFQ5P2K), never approved, while trials mean the recombinant products.
+    This is behind D-104 §6's two 1 → 0 flips (NCT00103610, NCT00103662). Recorded in §6,
+    not changed.
+- **Pre-registered for the next decision: guard L1 on rule 2.** `unii_identities.csv` now
+  records, for each rule-2 link, every name type and way that made it (`link_name_types`,
+  `link_hows`). D-104's probe section 8 sizes L1: a rule-2 link made only through common,
+  systematic or undocumented names is refused, and the substance becomes its own identity.
+  - What would make L1 not good: right links lost, where an approved drug's record links only
+    through a common name and becomes a new identity. D-100 makes that undeterminable when
+    listed; otherwise its trials could carry a wrong 0. Section 8 lists the links L1 refuses
+    for judging, one by one.
+- **Smoke (sandbox fixture with the real UNII files; no figures):** 'IVA' and 'MMF' no
+  longer resolve; monomethyl fumarate is its own identity; dexmecamylamine's link is recorded
+  as (cn, compact) and section 8 flags it.
+
+**D-106 (2026-11-16, owner: "about 200; 400 if it's quick") Diagnostics before building
+further, and a random review sample, PRE-REGISTERED before it is drawn.**
+- **Why.** D-101 and D-104 show what changed between builds and what is frequent. An error
+  both builds share (Exubera, D-105), or one affecting a single trial, never reaches them.
+  Only a random sample measures the labels' error rate, and that is what matters before
+  training.
+- **The sample** (`services/review_sample.py`, `audit/draw_review_sample.py`,
+  `audit/score_review_sample.py`). This is D-25's deferred sample, now that the matcher
+  exists.
+  - Population: the market W=5 labelled trials of the D-105 rerun.
+  - Strata: D-101's three routes, equal allocation, interleaved, so every prefix of the sheet
+    is itself a stratified random sample.
+  - Order: SHA-256 of the seed (20261116) and the trial id, so the draw does not depend on
+    the Python version or hash seed. 400 rows are drawn.
+  - **Stopping: only at row 200 or row 400, chosen by time spent, never by what has been
+    found.**
+  - The question per row: is every tested agent matched to the right drug (y / n / ?).
+    Optionally, 'label looks wrong', only when the reviewer already knows. Approval is not
+    asked (D-25: it needs a lookup).
+  - Each row shows the intervention and other names, the matched drug with the matched text
+    and source, up to 6 official, code, common or brand registry names per drug (so a code can
+    be checked by eye, the D-25 condition), the readout, the label and the first strict
+    approval.
+  - Scoring: per stratum, the wrong share of rows answered y or n with a Wilson 95%
+    interval; overall, the strata weighted by their share of the population, with a normal
+    interval. Unsure rows are counted and left out of the rates.
+  - The scorer refuses a sheet sorted or edited away from the draw, a gap, a stop other than
+    200 or 400, or a labels file changed since the draw (the sidecar records its sha256).
+- **What would make the result not good.**
+  - A high wrong share in the new-identity stratum. Those labels are about 99% zeros, so a
+    wrong identity there hides in the 0 class.
+  - Many unsure rows: then the rows cannot be answered from the sheet, the D-25 condition.
+  - The n rows clustering on one mechanism: that points to a rule to fix, after which the
+    labels change and the sample is redrawn.
+- **After.** Any fix changes the labels, so the scorer refuses the old sheet and a new
+  sample is drawn on the new labels. The error rate reported is the last sample's.
+- **Diagnostics** (`audit/diagnose_market_labels.py`; read-only, choose nothing):
+  1. Orphan cross-check. Generic names with an approved designation today, read by
+     `orphan.approved_designation_names`, which is DIAGNOSTIC ONLY: never a feature, never a
+     label rule, and never called by the feature path (D-95's reader still drops the status).
+     The names are resolved with the labels' own dictionary. A resolved drug with no first
+     approval in our files is listed with its market trials, for a person to judge.
+  2. The W=5 positive rate by readout band, split by route: does D-104's fall come from new
+     identities, or from existing drugs (which would point at an error)?
+  3. Recommended, no code: a hash-seed check on the owner's machine. Run the resolver twice
+     under two PYTHONHASHSEED values and compare the output hashes.
+- **Assistant's bugs, caught before delivery:** a draw script importing a module that does
+  not exist (caught by the help run); Wilson's lower bound at zero errors computed as 3e-17
+  instead of 0 (caught by its test, fixed in the function); a clumsy lookup helper in the
+  scorer, replaced by a one-line check.
+- **Smoke** (sandbox fixture, real UNII and orphan files; no figures): the draw refused labels
+  that disagree with the agents; the sheet showed dexmecamylamine → mecamylamine plainly; the
+  scorer's weighting checked by hand; the re-sorted sheet refused.
+
+**D-107 (2026-11-18) The second UNII run read; the review sheet pre-screened; two fixes
+pre-registered, one waiting on the owner.** From the owner's run of
+`run_market_diagnostics.ps1` (§4).
+- **Determinism on the owner's machine:** the resolver run twice under two PYTHONHASHSEED
+  values wrote identical agents, resolution and identities files.
+- **D-105 works as built.**
+  - The fail-closed floor made W=5 zeros undeterminable as `a_tested_agent_not_resolved`
+    (D-104 had sized it from the first run); positives are unchanged.
+  - 'iva' no longer resolves to the yarrow flower.
+  - The top newly labelled 0s are real never-approved drugs, apart from inhaled insulin
+    (Exubera, §6).
+  - Known codes are right; endpoint met is identical.
+- **D-101 (c) explained.** Within each route the W=5 positive rate is flat. The overall fall
+  comes from the share of new UNII identities (almost all 0s), which rises from about a
+  fifth of the labels in 2004-06 to over two fifths in 2019-21. It is a change in who is
+  tested, not an error in the labels.
+- **Orphan cross-check:** few contradictions. It cannot see class-named biologics, whose
+  designations ('Coagulation factor IX') do not resolve to the INN identity trials use.
+- **The pre-screen (the owner's choice).** The assistant read all 400 rows and
+  `audit/fill_review_prescreen.py` writes its answers into the sheet, flagged rows noted
+  'pre-screen:', for the owner to confirm before `score_review_sample.py`. No rate is
+  written here until the owner's scorer run prints it.
+- **Wrong drugs seen:**
+  - generic names reaching an unspecified or natural record ('botulinum toxin', 'G-CSF');
+  - a short UNII name on an existing drug ('SOC' → sodium chlorite);
+  - a code carried by two substances (LX201);
+  - a brand filed under another substance (Neoton);
+  - a renamed drug left as a separate identity (iron isomaltoside 1000, which is ferric
+    derisomaltose).
+- **Wrong labels on right drugs, the larger risk:**
+  - Biologics with no approval date: Nuwiq (simoctocog alfa), ReFacto/Xyntha (moroctocog
+    alfa), Alprolix (eftrenonacog alfa), hepatitis B immune globulin.
+  - The all-moieties combination rule: ixabepilone + capecitabine, ABT-335 + rosuvastatin.
+    This is the matcher's open section 5.
+  - Exubera missing, and Gralise's form lacking 'extended'.
+- **D-106's design gap (the assistant's):** the sheet's main question asks about identity
+  only, while label errors on right drugs were the bigger finding. The optional column
+  carried it. The next sample keeps both and reports the label marks as a count.
+- **Pre-registered fix A, to build next: Purple Book products linked through their brand.**
+  - Evidence: UNII files NUWIQ under simoctocog alfa, ALPROLIX under eftrenonacog alfa and
+    XYNTHA under moroctocog alfa, as brand names (type bn). Purple Book names these products
+    by class ('antihemophilic factor (recombinant)'), so they never reached the INN identity
+    trials use.
+  - Rule: a Purple Book product whose proprietary name resolves through UNII brand names to
+    exactly one identity, other than its proper-name identity, also counts as that
+    identity's product, with its own date. This applies D-98's reading of products through
+    UNII names to Purple Book brands.
+  - What would make it not good: a brand naming several substances (refused when
+    ambiguous), or a date reaching an identity it does not belong to. The matcher prints
+    every product it links this way.
+- **Pre-registered for the owner's decision: L1 or a narrower L1'.**
+  - D-104 §8: L1 would refuse 763 of 5,770 rule-2 links, touching 3 W=5 zeros and 29
+    'approved before' exclusions.
+  - Its top refusals are of two kinds. Wrong links, mostly enantiomers and analogues given
+    their parent's identity (midomafetamine, jaktinib, enclomiphene, dexmecamylamine,
+    dexpramipexole, esmethadone, esmirtazapine, esreboxetine, arpraziquantel, tarenflurbil,
+    albinterferon). Right links for biologics and class names (rabbit ATG, BCG, tetanus
+    toxoid, HBIG, allergens, dextrose, PEG 4000, ACP-001).
+  - L1' would refuse only when the substance has its own INN, USAN or official name: an
+    INN names a distinct drug, which is why enantiomers get their own. It keeps the class
+    links. Jaktinib (no INN) would remain, recorded in §6.
+- **Order:** the owner confirms the sheet and scores it, giving the baseline on the current
+  labels. Then the owner decides L1, A and L1 are built, the chain reruns, D-101 is read
+  again, and a new sample is drawn (the scorer refuses the old one once the labels change).
+
+**D-108 (2026-11-18, owner: L1') Guard L1' on rule-2 links, and fix A (Purple Book brands),
+built.**
+- **L1' (`drug_dictionary.add_unii`, `UNII_WEAK_LINK`):** a UNII substance with its own INN,
+  USAN or official name (`unii.name_class` 'official') is not joined to an existing drug when
+  none of the names that made the link is a display, official, code or brand name
+  (`LINK_STRONG_TYPES`). It becomes its own identity instead. Class-named substances
+  without such a name keep their links (rabbit ATG, BCG, allergens).
+  - Known miss, recorded in §6: jaktinib has no INN, so it still joins momelotinib.
+- **Fix A (`form_approval.purplebook_products`):** a Purple Book product whose proprietary
+  name resolves through UNII brand names (type bn) to exactly one identity, other than its
+  proper-name identity, is also emitted for that identity. It carries its own date and the
+  product id suffix `-UNII-BRAND`. A brand naming several identities is counted and not used.
+  The class-named product stays. Without UNII data nothing changes (tested).
+- **What would make either not good, read on the rerun:**
+  - L1' refusing right links: the resolver prints the count, and D-104's probe lists links.
+  - Fix A dating an identity a brand does not belong to: the matcher prints every
+    brand-linked product, one line each, for judging.
+  - D-101 read again against its rule.
+- **Order:** the owner scores the current sheet first (the baseline on the labels it was
+  drawn from), then sets it aside, reruns the chain, and draws a new sample. The same seed
+  gives a valid stratified sample of the new labels, and most rows will recur.
+- **Smoke** (sandbox fixture, real UNII files; no figures): dexmecamylamine now has its own
+  identity. The fixture's DrugCentral lacks simoctocog alfa, so its Nuwiq brand already
+  reached the Purple Book identity; the brand-link path itself is covered by the unit test.
+
 ---
 
 ## 3. Rev 10 claims, checked
@@ -1859,6 +2320,89 @@ Refuted or corrected:
 ---
 
 ## 4. Measured on the owner's machine
+
+Review sample baseline, owner's scorer run 2026-11-18 (`score_review_sample_20261001.txt`;
+the owner's review of the assistant's pre-screen, three calls changed: rows 4 and 37 to 'y',
+row 239's label mark removed). Labels: the second UNII run's (D-107). Wrong drug match, by
+stratum: new UNII identity 6 of 134, 4.5% [2.1%, 9.4%]; existing drug through a UNII name 2
+of 133, 1.5% [0.4%, 5.3%]; existing sources only 0 of 133, 0.0% [0.0%, 2.8%]; overall
+weighted by population 1.4% [0.4%, 2.5%] at 95%. Labels marked as looking wrong: 19 of 400.
+- The third run (`run_market_diagnostics.ps1`, same day) ran on `session_20261118_all.zip`
+  (gate 1249), not `_v2`: no L1' or brand-link lines; labels identical (W=5 4,070); the new
+  draw identical to the reviewed sample; seed check identical again.
+
+Second UNII run, owner's machine 2026-11-18 (`run_market_diagnostics.ps1`; files in
+`probe_results\`, `_v2` / `_v4` suffixes): gate 1248 passed; seed check identical for
+trial_drug_agents.csv, trial_drug_resolution.csv and unii_identities.csv.
+- Targets: market W=5 labelled 4,070 (1 1,908, 0 2,162) at 46.9%; W=3 4,536 at 36.5%; W=10
+  2,823 at 55.3%. `a_tested_agent_not_resolved`: W=3 151, W=5 109, W=10 73.
+- D-101: endpoint met 0 trials differ. W=5 frozen 2,787 at 65.1%, rebuilt 4,070 at 46.9%.
+  By band, rebuilt: 2004-06 52.6%, 2007-09 46.1%, 2010-12 52.1%, 2013-15 48.7%, 2016-18
+  44.2%, 2019-21 40.7%. Routes: new UNII identity 1,189 at 1.3%; existing drug through a
+  UNII name 365 at 64.7%; existing sources only 2,516 at 65.8%. Unresolved share of
+  market-eligible trials 2019-21 41.3%.
+- D-104 §8: rule-2 links 5,770; L1 would refuse 763 (13.2%); trials touched 364, of which
+  W=5 labelled 0: 3.
+- D-106 diagnose: approved orphan names resolved 829, not 54; contradictions 7 (1 labelled
+  W=5 trial, a 0). Band by route, 2004-06 then 2019-21: new identity 65 at 0.0% then 299 at
+  2.0%; existing through UNII 27 at 74.1% then 25 at 44.0%; existing only 220 at 65.5% then
+  354 at 73.2%.
+- Review sample drawn: population new identity 1,189, existing through UNII 365, existing
+  only 2,516; 134 / 133 / 133 rows.
+
+D-104 sizing probe and inspections, owner's runs 2026-11-16 (`size_unii_matches_20261001.txt`,
+`inspect_unii_20261001.txt`, `inspect_unii_identities_20261001.csv`):
+- Agents resolved through a UNII name 47,599. Agents each guard would stop: R1 2,272; R2
+  9,956; R3 5,385; all three 13,633. Rebuilt W=5 zeros touched: R1 52, R2 208, R3 130, all
+  three 288 (of 2,304).
+- Newly labelled 0s through a new UNII identity that no guard stops: 1,224 agents, led by
+  tanezumab, masitinib, fasiglifam, taspoglutide.
+- Inspections: 'iva' 32 agents resolving to a yarrow flower (by their NCT ids, the
+  assistant reads them as Vertex's cystic fibrosis trials, where IVA is ivacaftor); 'human insulin
+  inhalation powder' 9 agents, readout 2008, approval dates only 2014-06-27 and 2015-04-17;
+  's-1' 123 agents, the 25 printed all with the D-100 gap; 'neprilysin' 1 agent
+  (post-approval).
+- Flips between 0 and 1: W=5 NCT00103610 and NCT00103662 (1 to 0, G-CSF); W=3 also
+  NCT00594516 (0 to 1, tapentadol).
+- D-24 floor at W=5, full trials with a tested agent not resolved: 0s 112 of 2,304 (4.9%);
+  1s 101 of 1,908 (5.3%); 'every tested agent approved before readout' 469 of 7,669 (6.1%).
+- Identities: JAKTINIB, MIDOMAFETAMINE and DEXMECAMYLAMINE are `name_resolves` links to
+  DrugCentral 5745, 1732 and 1646 (momelotinib, methamphetamine, mecamylamine); their salt or
+  stereo records are separate new identities. GRANULOCYTE COLONY-STIMULATING FACTOR is a new
+  identity (protein); DIROXIMEL FUMARATE links by DrugCentral's identifier.
+
+Market UNII rebuild, owner's runs 2026-11-16 (`resolve_trial_drugs_20261001_unii.txt`,
+`match_form_approvals_20261001_unii.txt`, `build_drug_first_approvals_20261001_unii.txt`,
+`build_targets_20261001_unii.txt`, `compare_market_labels_20261001.txt`):
+- UNII readers: records 171,912; with names 168,564; names rows 1,049,998; legacy rows 164, of
+  which 162 mapped (2 still current records); 24 name rows of 5 UNIIs dropped; DailyMed-listed
+  15,146; DrugCentral UNII rows 5,235 linking 5,222 UNIIs.
+- Dictionary: substances given an identity by DrugCentral's identifier 5,202, by a resolving
+  name 5,770, as new 160,151 (153,328 identities after salts); refused: not an ingredient role
+  660, several structures 13, an ambiguous name 45, names disagree 71; new identities listed
+  today 11,156. Drugs@FDA products linked only through UNII names 578.
+- Resolution (all drug trials): tested agents resolved 195,482 (68.9%), partial 10,845,
+  ambiguous 190, unresolved 77,039; decided by a UNII name alone 48,283. Full trials 125,034
+  of 179,820 determinable (69.5%); pivotal 25,677 of 34,774 (73.8%). Learned codes kept 604
+  (1,182 agents).
+- Matcher, pivotal agents with an actual readout 23,882 in 17,783 trials: approved before
+  65.9%, not 31.1%, D-31 gap 491 (of them D-100 288). First approvals: 2,689 drugs (2,565
+  from a product, 124 from DrugCentral).
+- Targets: endpoint met eligible 13,487 (met 8,187, not met 5,300), identical to the frozen
+  file. Lag H=5 p90 4.06 years, so D-10 keeps W=5 headline and W=3 sensitivity. Market W=5
+  labelled 4,212 at 45.3% (1,908 positive); W=3 4,733 at 35.0%; W=10 2,911 at 53.6%.
+- Probe (D-101): advancement differs in 321 to 403 trials by window and rule (205 to 275 with
+  a moved name_used). Market W=5 frozen 2,787 at 65.1%, rebuilt 4,212 at 45.3%; W=3 3,008 at
+  52.1%, rebuilt 4,733 at 35.0%. W=5 moves: unresolved to 0 1,183; unresolved to 1 102;
+  unresolved to every-agent-approved 315; every-agent-approved to 0 114; 1 to
+  every-agent-approved 21; 1 to 0 2.
+  - W=5 positive rate by band, frozen then rebuilt: 2004-06 64.9 / 50.2; 2007-09 61.8 /
+    44.8; 2010-12 64.7 / 50.3; 2013-15 68.5 / 47.3; 2016-18 63.6 / 42.8; 2019-21 70.0 / 39.0.
+  - Rebuilt W=5 labels by route: a new UNII identity 1,274 at 1.3%; an existing drug through
+    a UNII name 369 at 63.7%; existing sources only 2,569 at 64.5%. Newly labelled through a
+    new identity, by class: official 992 at 0.8%, code 113 at 0.0%, other 155 at 1.3%.
+  - Unresolved share of market-eligible trials, frozen then rebuilt: 2004-06 42.3 / 23.5%;
+    2019-21 70.6 / 40.6%.
 
 Advancement attempt 4 (`train_advancement_20261001_attempt4.txt`, 2026-11-12): validation
 without bundle 0.1179, with 0.1178 (ADOPTED); test Brier 0.1163, skill +0.0445 [+0.0295,
@@ -2710,10 +3254,54 @@ Form redesign, delivered 2026-10-07 as `form_redesign.zip` (includes fix1):
 - **(2026-10-19) `eligibility.DEFAULT_MARKET_WINDOW_YEARS` is still 3** against D-36's W=5.
   `build_targets.py` passes W explicitly; training code must too, never the default.
 
+- **(2026-11-18) Class-named biologics lack approval dates** (D-107): Purple Book names them
+  by class and DrugCentral's approval table omits them, so their trials can carry 0s until
+  fix A is built.
+- **(2026-11-18) Jaktinib still joins momelotinib** (D-108): it has no INN, so L1' does not
+  refuse its weak-name link; its trials can carry wrong 1s.
+- **(2026-11-18) Renamed drugs can be split** (D-107): 'iron isomaltoside 1000' and
+  'ferric derisomaltose' are separate UNII records and separate identities.
+- **(2026-11-16) Exubera is missing from our approval sources** (D-105): inhaled insulin human
+  is dated 2014 (Afrezza), not 2006, so 9 trials of Lilly's inhaled insulin (readout 2008)
+  are 0 where D-13's identity would call the form approved before.
+- **(2026-11-16) Generic protein names reach new identities** (D-105): 'granulocyte
+  colony-stimulating factor' reaches the natural protein, never approved, not the approved
+  recombinant products. Two positives were lost (NCT00103610, NCT00103662).
+- **(2026-11-16) Rule-2 links through common names can be wrong** (jaktinib → momelotinib,
+  wrong 1s possible) until L1 is decided (D-105).
+- **(2026-11-16) The rebuilt market labels hold false UNII matches (D-104)** until guards are
+  chosen; market attempt 2 waits on them.
+- **(2026-11-16) D-24's floor:** a full trial with an unresolved tested agent can carry a 0,
+  or be called 'every tested agent approved before readout'. Sized by D-104's probe.
+- **(2026-11-16) A UNII identity can be linked to the wrong drug by its names (D-98 rule 2).**
+  A never-approved substance whose UNII names include an approved product's brand would be
+  read as that product; an approved combination whose UNII carries no resolving name would be
+  a new identity, labelled 0 unless D-100 catches it. D-101 §6 and §7 are the check.
+- **(2026-11-16) D-100 removes true 0s:** a drug approved after its window and listed on
+  DailyMed today becomes undeterminable.
+- **(2026-11-16) Residual selection:** a drug never registered with FDA's substance registry
+  (a code-only compound that failed early) still does not resolve, and its trials stay
+  unlabelled. D-101 §8 measures what is left.
+- **(2026-11-16) A few UNIIs in the 4 Aug 2026 names file have no record** (D-97): their names
+  are not used; every run lists them.
+- **(2026-11-16) The UNII files, the orphan designations and the Purple Book export are not in
+  the pinned Zenodo bundle** (`data_registry.BUNDLE` declares none of them). Until a new
+  bundle version holds them, market attempt 2 cannot be reproduced from the DOI alone.
+- **(2026-11-16) The UNII run costs time and memory** in each dictionary build (resolver,
+  matcher, first approvals); record the owner's figures when they run.
 ---
 
 ## 7. Next, in order
 
+0. **(2026-11-18) MARKET DATA (D-96 to D-108), in order, each read before the next:**
+   1. done: the baseline review score (§4), the scored sheet in `audit\scored\`;
+   2. install `session_20261118_all_v3.zip`; the run's gate must print **1252**;
+   3. remove the unfilled copy the last run drew (`audit\review_sample_20261116.*`);
+   4. `scripts\run_market_diagnostics.ps1`: the gate, the UNII chain with D-108, the probes,
+      a new draw and the seed check;
+   5. read D-101, the brand-linked products and the L1' count; review and score the new
+      sample;
+   6. then features into `data\features_unii`, D-102's screen, market attempt 2 (D-103).
 1. ~~Form redesign~~ built (§5).
 2. ~~Rerun and review~~ done (v6 is current).
 3. ~~Draw tranche 1~~ DEFERRED (D-25).
@@ -2858,6 +3446,21 @@ anyone. The superseded files are kept in `data/aact_live_20261005/` only until t
 revision is accepted.
 
 ---
+- (2026-11-16) The owner's gate runs **pytest**; the sandbox has none and runs
+  `tests/_run_stdlib.py`. pytest collects every callable named `test*` in a test module,
+  IMPORTED ones too; the stdlib runner only `test_*` functions defined there. A helper named
+  `tested_fully_resolved`, imported into a test module, passed in the sandbox and errored on
+  the owner's machine. Never start a non-test name with "test". `tests/test_collection_rules.py`
+  now fails the stdlib gate on the same thing.
+- (2026-11-16) A stop message must point where the output went. The first one-command block
+  sent the gate to a file and told the owner to read the screen.
+- (2026-11-16) The 2026-10-13 lesson above was broken again: this session's first entries
+  were dated from the handoff's last date, not the session clock (D-104).
+- (2026-11-18) Excel rewrites ISO dates as m/d/yyyy when it saves a CSV, and a reviewer can
+  edit any cell. The scorer reads only the answer columns and the row order, and now reports
+  labels from the labels file, flagging any label cell edited in the sheet.
+- (2026-11-18) Check the gate count of every run, not only of the install: a run on an older
+  zip is silent otherwise (the third run printed 1249, not 1251).
 
 ## §0 — STATE
 

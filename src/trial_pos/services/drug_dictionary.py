@@ -39,6 +39,16 @@ Three guards, each from a failure the probe showed:
 Orange Book and Drugs@FDA names are excluded: pooling them produced 'dalteparin ->
 bemiparin' in the probe.
 
+UNII (D-98, added 2026-11-16): FDA's substance registry, last but for learned codes, only
+when `build_dictionary` is given UNII data. Each UNII substance gets an identity decided
+from the OTHER sources alone (so the result does not depend on row order): DrugCentral's
+own UNII identifier; else the drug set its names resolve to, when every resolving name
+agrees; else a new negative id (`unii.unii_identity_id`), shared by its salts when a salt's
+display name minus salt words is exactly another new substance's. Then every name of the
+substance, research codes included, is indexed for that identity. Products whose
+ingredient DrugCentral names cannot read are tried against UNII names too
+(`DrugDictionary.product_sources`), so a drug DrugCentral lacks can still be dated.
+
 AMBIGUITY IS KEPT, NOT RESOLVED. A key that maps to more than one distinct drug set within
 its deciding source is AMBIGUOUS: the resolver stops there and records it, rather than
 picking one or falling through to a lower-priority source that happens to be unique.
@@ -51,13 +61,18 @@ from collections import Counter, defaultdict
 from typing import Iterable, NamedTuple, Optional
 
 from trial_pos.services.drug_names import (
-    ELEMENT_ROOTS, INDEX_COMPACT, INDEX_EXACT, STEP_EXACT, STEP_NO_DOSE_FORM,
-    STEP_NO_PARENTHETICALS, STEP_PARENTHETICAL, Variant, compact, drop_dose_and_form,
-    drop_parentheticals, drop_salt, has_salt_word, is_abbreviation, key, variants,
+    CAPITALISED_ABBREVIATION_LENGTH, ELEMENT_ROOTS, INDEX_COMPACT, INDEX_EXACT, STEP_COMPACT, STEP_EXACT, STEP_NO_DOSE_FORM,
+    STEP_NO_PARENTHETICALS, STEP_NO_SALT, STEP_PARENTHETICAL, Variant, compact,
+    drop_dose_and_form, drop_parentheticals, drop_salt, has_salt_word, is_abbreviation, key,
+    variants,
 )
 from trial_pos.services.drugsatfda import INGREDIENT_SEPARATORS, norm_appl, norm_product
 from trial_pos.services.purplebook import (
     inn_spelling, purple_book_id, purple_book_identity_key,
+)
+from trial_pos.services.unii import (
+    IDENTITY_INGREDIENT_TYPES, NAME_BRAND, NAME_CLASSES, NAME_CODE, NAME_OFFICIAL, name_class,
+    unii_identity_id,
 )
 
 _WORD = re.compile(r"[a-z0-9]+")
@@ -70,10 +85,12 @@ SRC_FDA_BRAND = "fda_brand"
 SRC_FDA_INGREDIENT = "fda_ingredient"
 # D-46: last, so a DrugCentral or Drugs@FDA name always wins over a Purple Book identity.
 SRC_PURPLE_BOOK = "purple_book"
+# D-98: FDA's UNII names, after every curated source; empty unless UNII data is given.
+SRC_UNII = "unii"
 # D-47: development codes learned from guarded registry resolutions; the very last source.
 SRC_LEARNED_CODE = "learned_code"
 SOURCES = (SRC_SYNONYM, SRC_STRUCTURE, SRC_OB_TRADE, SRC_OB_INGREDIENT, SRC_FDA_BRAND,
-           SRC_FDA_INGREDIENT, SRC_PURPLE_BOOK, SRC_LEARNED_CODE)
+           SRC_FDA_INGREDIENT, SRC_PURPLE_BOOK, SRC_UNII, SRC_LEARNED_CODE)
 # D-46: the word-order-free lookup, Purple Book identities only ('13-valent pneumococcal
 # conjugate vaccine' is 'Pneumococcal 13-valent Conjugate Vaccine (Diphtheria CRM197...)').
 SRC_PURPLE_BOOK_WORDS = "purple_book_words"
@@ -81,6 +98,34 @@ STEP_WORD_SET = "word_set"
 PB_IDENTITIES_CREATED = "purple book: identities created"
 MIN_WORD_SET = 2                  # one word is an exact key already
 DRUGCENTRAL_NAME_SOURCES = (SRC_SYNONYM, SRC_STRUCTURE)
+# D-98: what a Drugs@FDA ingredient part is read against once UNII data is in.
+PRODUCT_SOURCES_WITH_UNII = DRUGCENTRAL_NAME_SOURCES + (SRC_UNII,)
+UNII_CREATED = "unii: identities created"
+UNII_KIND_DRUGCENTRAL = "drugcentral_identifier"
+UNII_KIND_NAME = "name_resolves"
+UNII_KIND_CREATED = "created"
+UNII_KINDS = (UNII_KIND_DRUGCENTRAL, UNII_KIND_NAME, UNII_KIND_CREATED)
+# D-105 (2026-11-16): R1 limited to new identities. UNII writes every name in capitals, so
+# D-20's capitalised limit applies to all of them, digits counted (these names are codes).
+UNII_SHORT_NAME_MAX = CAPITALISED_ABBREVIATION_LENGTH
+UNII_SHORT_SKIPPED = "unii: short name of a new identity, not indexed (D-105)"
+UNII_KNOWN_ERROR = "unii: a name is a known source error of the drug it would join (D-105)"
+UNII_DISPLAY = "display"           # the record's display name, typed for link provenance
+LINK_EXACT, LINK_NO_SALT, LINK_COMPACT = "exact", "no_salt", "compact"
+LINK_SALT_STRIPPED, LINK_WORD_SET = "dictionary_salt_stripped", "word_set"
+LINK_DRUGCENTRAL_IDENTIFIER = "drugcentral_identifier"
+LINK_HOWS = (LINK_EXACT, LINK_NO_SALT, LINK_COMPACT, LINK_SALT_STRIPPED, LINK_WORD_SET,
+             LINK_DRUGCENTRAL_IDENTIFIER)
+# D-108 (2026-11-18, owner: L1'). Names that identify the substance itself; a rule-2 link made
+# through none of them, by a substance that has its own INN, USAN or official name, is
+# refused: an INN names a distinct drug (enantiomers get their own).
+LINK_STRONG_TYPES = (UNII_DISPLAY, NAME_OFFICIAL, NAME_CODE, NAME_BRAND)
+NAME_CLASS_OFFICIAL = NAME_CLASSES[0]
+UNII_WEAK_LINK = "unii: a named substance joined only through weak names, refused (D-108)"
+UNII_REFUSALS = ("unii: not an ingredient role (README), no identity",
+                 "unii: DrugCentral's UNII identifier names several structures, no identity",
+                 "unii: a name resolves ambiguously, no identity",
+                 "unii: names resolve to different drugs, no identity")
 SRC_DRUGCENTRAL_SALT_STRIPPED = "drugcentral_salt_stripped"
 STEP_DICTIONARY_NO_SALT = "dictionary_no_salt"
 # Query spellings the salt-stripped lookup may use: never the query's own salt-stripped or
@@ -184,6 +229,13 @@ class DrugDictionary:
         self.pb_word_sets = defaultdict(set)   # D-46: frozenset of words -> {Purple Book id}
         self.pb_names = {}                 # D-46: Purple Book id -> identity key
         self.pb_identity_of = {}           # D-46: key(proper, INN spelling) -> Purple Book id
+        # D-98. Without UNII data these stay empty and products read DrugCentral names only.
+        self.product_sources = DRUGCENTRAL_NAME_SOURCES
+        self.unii_identity = {}            # UNII -> (frozenset of drug ids, kind)
+        self.unii_names = {}               # created id -> display name of its base UNII
+        self.unii_listed = frozenset()     # created ids with a DailyMed-listed UNII (D-100)
+        self.unii_link = {}                # UNII -> (name types, hows) that made its link (D-105)
+        self.unii_brand_of = {}            # D-108: key(UNII brand name) -> set of drug sets
 
     def set_source_errors(self, errors: Iterable[SourceError], structure_ids: dict) -> None:
         """`structure_ids`: {structure name key: id}. An entry whose drug is not in
@@ -333,7 +385,7 @@ class DrugDictionary:
         Proper names that resolve (DrugCentral, Drugs@FDA) are left to that identity."""
         seen = {}
         others = tuple(src for src in SOURCES
-                       if src not in (SRC_PURPLE_BOOK, SRC_LEARNED_CODE))
+                       if src not in (SRC_PURPLE_BOOK, SRC_UNII, SRC_LEARNED_CODE))
         for r in rows:
             proper = inn_spelling(r.proper)
             # Only DrugCentral and Drugs@FDA names decide: never another Purple Book entry,
@@ -366,6 +418,140 @@ class DrugDictionary:
                 self.pb_word_sets[words].add(pid)
 
 
+    # ---- D-98: UNII ----------------------------------------------------------------------
+    def _link_lookup(self, name, sources: tuple) -> tuple:
+        """How a UNII name is read against the other sources -> (Hit, how): its exact key,
+        its key without trailing salt words (never down to a bare element or an alkyl
+        fragment), its compact key, DrugCentral's salt-stripped index, then the Purple Book
+        word set. Narrower than `resolve`: no parenthetical contents, no dose or form
+        stripping. Abbreviation-length names are never read (D-20); UNII writes every name
+        in capitals. `how` is one of LINK_HOWS, or '' with no hit."""
+        k = key(name)
+        if not k or is_abbreviation(k, str(name)):
+            return NO_HIT, ""
+        tries = [(LINK_EXACT, Variant(STEP_EXACT, k, INDEX_EXACT))]
+        root = drop_salt(k)
+        if root != k and root not in ELEMENT_ROOTS and not ALKYL_ROOT.search(root):
+            tries.append((LINK_NO_SALT, Variant(STEP_NO_SALT, root, INDEX_EXACT)))
+        if compact(k):
+            tries.append((LINK_COMPACT, Variant(STEP_COMPACT, compact(k), INDEX_COMPACT)))
+        for how, v in tries:
+            hit = self.lookup(v, sources)
+            if hit.status != HIT_NONE:
+                return hit, how
+        hit, _v = self.resolve_salt_stripped(k, original=str(name))
+        if hit.status != HIT_NONE:
+            return hit, LINK_SALT_STRIPPED
+        hit = self.resolve_word_set(k)[0]
+        return hit, (LINK_WORD_SET if hit.status != HIT_NONE else "")
+
+    def unii_brand_identities(self, brand: str) -> tuple:
+        """D-108: the drug sets a brand names among UNII brand names (type bn), sorted. One
+        set is a link; several are ambiguous; none, no link."""
+        return tuple(sorted(self.unii_brand_of.get(key(brand or ""), ()), key=sorted))
+
+    def _known_error(self, names: Iterable[str], drugs: frozenset) -> bool:
+        """D-105: one of a substance's names is a KNOWN_SOURCE_ERRORS name of a drug it would
+        join, so the link would repeat a source error already logged."""
+        keys = [key(n) for n in names]
+        return any(sid in drugs and any(k and pattern.search(k) for k in keys)
+                   for pattern, sid, _e in self.source_errors)
+
+    def add_unii(self, data) -> None:
+        """D-98: an identity for every UNII substance in an ingredient role, decided from the
+        other sources only, then every one of its names indexed under SRC_UNII. D-105: no
+        link that repeats a known source error, and no short name indexed for a new
+        identity. `data` is a unii.UniiData. Iterates in UNII order; nothing depends on it."""
+        others = tuple(s for s in SOURCES if s not in (SRC_UNII, SRC_LEARNED_CODE))
+        created = []
+        for code in sorted(data.records):
+            rec = data.records[code]
+            if rec.ingredient_type not in IDENTITY_INGREDIENT_TYPES:
+                self.audit[UNII_REFUSALS[0]] += 1
+                continue
+            typed = ((rec.name, UNII_DISPLAY),) + tuple(data.names.get(code, ()))
+            names = tuple(n for n, _t in typed)
+            linked = data.dc_links.get(code)
+            if linked:
+                if len(linked) > 1:
+                    self.audit[UNII_REFUSALS[1]] += 1
+                    continue
+                if self._known_error(names, frozenset(linked)):
+                    self.audit[UNII_KNOWN_ERROR] += 1
+                    created.append(code)
+                    continue
+                self.unii_identity[code] = (frozenset(linked), UNII_KIND_DRUGCENTRAL)
+                self.unii_link[code] = ((), (LINK_DRUGCENTRAL_IDENTIFIER,))
+                continue
+            sets, ambiguous, types, hows = set(), False, set(), set()
+            for n, t in typed:
+                hit, how = self._link_lookup(n, others)
+                if hit.status == HIT_AMBIGUOUS:
+                    ambiguous = True
+                    break
+                if hit.status == HIT_RESOLVED:
+                    sets.add(hit.drugs)
+                    types.add(t)
+                    hows.add(how)
+            if ambiguous:
+                self.audit[UNII_REFUSALS[2]] += 1
+            elif len(sets) > 1:
+                self.audit[UNII_REFUSALS[3]] += 1
+            elif sets and self._known_error(names, next(iter(sets))):
+                self.audit[UNII_KNOWN_ERROR] += 1
+                created.append(code)
+            elif (sets and not types & set(LINK_STRONG_TYPES)
+                  and name_class(rec, data.names.get(code, ())) == NAME_CLASS_OFFICIAL):
+                self.audit[UNII_WEAK_LINK] += 1                # D-108, L1'
+                created.append(code)
+            elif sets:
+                self.unii_identity[code] = (next(iter(sets)), UNII_KIND_NAME)
+                self.unii_link[code] = (tuple(sorted(types)), tuple(sorted(hows)))
+            else:
+                created.append(code)
+        # New identities: a salt shares the identity of the one new substance its display
+        # name names once salt words are removed (D-13: the id is the moiety).
+        by_name = defaultdict(list)
+        for code in created:
+            by_name[key(data.records[code].name)].append(code)
+        taken = {pid: f"purple book {nm}" for pid, nm in self.pb_names.items()}
+        listed = set()
+        for code in created:
+            k = key(data.records[code].name)
+            root = drop_salt(k)
+            base = code
+            if root != k and root not in ELEMENT_ROOTS and not ALKYL_ROOT.search(root):
+                found = by_name.get(root, [])
+                if len(found) == 1:
+                    base = found[0]
+                    self.audit["unii: new salt given its moiety's new identity"] += 1
+                elif len(found) > 1:
+                    self.audit["unii: salt root names several new substances, own identity"] += 1
+            uid = unii_identity_id(base)
+            if taken.setdefault(uid, base) not in (base,):
+                raise ValueError(f"UNII identity id collision: {base} and {taken[uid]}")
+            if uid not in self.unii_names:
+                self.audit[UNII_CREATED] += 1
+            self.unii_names[uid] = data.records[base].name
+            self.unii_identity[code] = (frozenset({uid}), UNII_KIND_CREATED)
+            if data.records[code].listed:
+                listed.add(uid)
+        self.unii_listed = frozenset(listed)
+        for code in sorted(self.unii_identity):
+            drugs, kind = self.unii_identity[code]
+            self.audit[f"unii: identity by {kind}"] += 1
+            rec = data.records[code]
+            for n in sorted({rec.name} | {n for n, _t in data.names.get(code, ())}):
+                if kind == UNII_KIND_CREATED and len(compact(key(n))) <= UNII_SHORT_NAME_MAX:
+                    self.audit[UNII_SHORT_SKIPPED] += 1       # D-105, R1 on new identities
+                    continue
+                self.add(SRC_UNII, n, drugs)
+            for n, t in data.names.get(code, ()):
+                if t == NAME_BRAND and key(n):
+                    self.unii_brand_of.setdefault(key(n), set()).add(drugs)
+        self.product_sources = PRODUCT_SOURCES_WITH_UNII
+
+
 def _ingredient_parts(value: str) -> list:
     parts = [value or ""]
     for sep in INGREDIENT_SEPARATORS:
@@ -374,9 +560,12 @@ def _ingredient_parts(value: str) -> list:
 
 
 def build_dictionary(synonyms, structures, struct2parent, ob_product, struct2obprod,
-                     fda_products, fda_applications, purplebook: Iterable = ()) -> DrugDictionary:
+                     fda_products, fda_applications, purplebook: Iterable = (),
+                     unii=None) -> DrugDictionary:
     """Every argument is an iterable of dict rows as read from the CSV / tab files, except
-    `purplebook`: purplebook.PurpleBookRow tuples (D-46), added after everything else."""
+    `purplebook`: purplebook.PurpleBookRow tuples (D-46), added after everything else, and
+    `unii`: a unii.UniiData (D-98), added after the Purple Book. Without `unii` the result
+    is exactly what it was before D-98."""
     d = DrugDictionary(parent_map(struct2parent))
     structures = list(structures)
     d.set_source_errors(KNOWN_SOURCE_ERRORS,
@@ -401,6 +590,7 @@ def build_dictionary(synonyms, structures, struct2parent, ob_product, struct2obp
         d.add(SRC_OB_INGREDIENT, r.get("ingredient"), drugs)
 
     known_appl = {norm_appl(r.get("ApplNo")) for r in fda_applications}
+    unlinked = []
     for r in fda_products:
         if norm_appl(r.get("ApplNo")) not in known_appl:
             d.audit["fda_product: application absent from Applications"] += 1
@@ -409,8 +599,19 @@ def build_dictionary(synonyms, structures, struct2parent, ob_product, struct2obp
         if drugs:
             d.add(SRC_FDA_BRAND, r.get("DrugName"), drugs)
             d.add(SRC_FDA_INGREDIENT, r.get("ActiveIngredient"), drugs)
+        elif how == FDA_UNLINKED:
+            unlinked.append(r)
     d.index_salt_stripped()
     d.add_purple_book(purplebook)
+    if unii is not None:
+        d.add_unii(unii)
+        # D-98: products no DrugCentral name could read, read again with UNII names.
+        for r in unlinked:
+            drugs, how = fda_product_link(d, r, by_product, by_application)
+            if drugs:
+                d.audit["fda_product: unlinked before UNII, linked through UNII names"] += 1
+                d.add(SRC_FDA_BRAND, r.get("DrugName"), drugs)
+                d.add(SRC_FDA_INGREDIENT, r.get("ActiveIngredient"), drugs)
     return d
 
 
@@ -469,13 +670,14 @@ def fda_product_link(d: DrugDictionary, row: dict, by_product: dict,
 
 
 def _drugs_from_ingredient(d: DrugDictionary, value):
-    """Each ingredient part must resolve UNIQUELY against DrugCentral names alone."""
+    """Each ingredient part must resolve UNIQUELY against DrugCentral names alone, or, once
+    UNII data is in (D-98), against UNII names where DrugCentral's have no entry."""
     parts = _ingredient_parts(value)
     if not parts:
         return None, FDA_UNLINKED
     drugs = set()
     for part in parts:
-        hit, _v = d.resolve_name(part, DRUGCENTRAL_NAME_SOURCES)
+        hit, _v = d.resolve_name(part, d.product_sources)
         if hit.status == HIT_AMBIGUOUS:
             return None, FDA_AMBIGUOUS
         if hit.status != HIT_RESOLVED:

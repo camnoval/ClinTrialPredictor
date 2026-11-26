@@ -45,7 +45,9 @@ MARKET_SENSITIVITY_WINDOW_YEARS = 3
 # D-77: the attempt this code runs on each target's test side (endpoint met and advancement
 # each had two before the D-76 fixes; market has had none). Printed and written with every
 # run, so a later attempt must change it here, logged first.
-TEST_SIDE_ATTEMPT = {TARGET_ENDPOINT_MET: 3, TARGET_ADVANCEMENT: 4, TARGET_MARKET: 1}
+# D-103: market's attempt 2 runs on the labels rebuilt with UNII names (D-98 to D-100). Its
+# test side overlaps attempt 1's: trials labelled under both resolutions were seen once.
+TEST_SIDE_ATTEMPT = {TARGET_ENDPOINT_MET: 3, TARGET_ADVANCEMENT: 4, TARGET_MARKET: 2}
 # D-89 served the registration-text score for advancement (attempt 4). D-92 (owner, on the
 # test results across split dates) switched it off: no target reads it. The machinery stays
 # for D-82's revisit. Advancement has spent 4 attempts; its served configuration is attempt 3's.
@@ -101,3 +103,33 @@ def sensitivity_label(target: str) -> tuple:
     if target == TARGET_ADVANCEMENT:
         return ADVANCEMENT_HEADLINE_WINDOW_YEARS, DISEASE_FAMILY
     raise ValueError(f"{target!r} has no D-73 sensitivity (endpoint met's runs inside: D-54)")
+
+
+# ---- D-99 and D-103: which labels each target may train on ----------------------------------
+# Market's attempt 2 is defined on a UNII resolution. Endpoint met and advancement serve models
+# fitted on the frozen labels (D-53), so a UNII resolution may never retrain them.
+UNII_LABEL_TARGETS = (TARGET_MARKET,)
+
+
+def labels_refusal(target: str, labels_unii, features_unii, out_dir, frozen_models) -> str:
+    """'' when `target` may train on these inputs, else the reason it may not. `labels_unii`
+    and `features_unii` are the UNII blocks of the labels folder's resolution and of the
+    features manifest (None without UNII)."""
+    from pathlib import Path
+    if target not in TARGETS:
+        return f"target {target!r} not in {TARGETS}"
+    if labels_unii != features_unii:
+        return ("the features file and the labels were built with different UNII files (or "
+                "one without): rebuild the features from these labels")
+    if target in UNII_LABEL_TARGETS:
+        if labels_unii is None:
+            return (f"{target} attempt {TEST_SIDE_ATTEMPT[target]} is defined on labels "
+                    "rebuilt with UNII names (D-103): pass the UNII labels and features folders")
+        if Path(out_dir).resolve() == Path(frozen_models).resolve():
+            return (f"{target} attempt {TEST_SIDE_ATTEMPT[target]} writes to its own models "
+                    f"folder, never {frozen_models}, which keeps attempt 1 (D-99)")
+        return ""
+    if labels_unii is not None:
+        return (f"{target}'s served model rests on the frozen labels (D-53, D-99): it may not "
+                "train on a UNII resolution")
+    return ""

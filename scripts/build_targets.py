@@ -39,10 +39,13 @@ from audit_posting_bias import load_primary_classes, load_submitted_dates, read_
 from pull_aact_results import manifest_path  # noqa: E402  the writer's own naming rule
 from match_form_approvals import OUT_APPROVALS, OUT_MANIFEST as APPROVALS_MANIFEST  # noqa: E402
 from resolve_trial_drugs import (  # noqa: E402
-    DC_MANIFEST, OUT_AGENTS, OUT_TRIALS, PARTIAL, PURPLEBOOK_FILE, sha256_of,
+    DC_MANIFEST, OUT_AGENTS, OUT_TRIALS, OUT_UNII, PARTIAL, PURPLEBOOK_FILE, sha256_of,
 )
-from trial_pos.services.drug_dictionary import parse_struct_id  # noqa: E402
-from trial_pos.services.drug_resolution import DRUG_SEP  # noqa: E402
+from trial_pos.services.drug_dictionary import UNII_KIND_CREATED, parse_struct_id  # noqa: E402
+from trial_pos.services.unii import (  # noqa: E402
+    FROZEN_LABELS_DIR, MANIFEST_UNII_KEY, refuse_frozen, resolution_unii,
+)
+from trial_pos.services.drug_resolution import AGENT_RESOLVED, DRUG_SEP  # noqa: E402
 from trial_pos.services.drugsatfda import APPROVED, decode, parse_date, parse_tab  # noqa: E402
 from trial_pos.services.eligibility import (  # noqa: E402
     ELIGIBILITY_VERDICTS, ELIGIBLE, MARKET_WINDOW_YEARS_REPORTED, eligible_for_endpoint_met,
@@ -66,7 +69,7 @@ from trial_pos.services.market_label import (  # noqa: E402
     is_loose_regimen,
     BOUNDS, D10_LOWER_YEARS, D10_UPPER_YEARS, LABEL_NEGATIVE, LABEL_POSITIVE,
     LAG_DECISION_PERCENTILE, TARGET_NAME, decision_line, decisive_cases,
-    identity_key, lag_summary, trial_market_label,
+    identity_key, lag_summary, every_tested_agent_resolved, trial_market_label,
 )
 
 csv.field_size_limit(10 ** 9)
@@ -147,6 +150,13 @@ def main() -> int:
         raise SystemExit("!! outputs exist; pass --overwrite: "
                          + ", ".join(str(p) for p in outs.values() if p.exists()))
     started = datetime.now(timezone.utc).isoformat(timespec="seconds")
+    # D-99: labels built from a UNII resolution never land in the frozen folder.
+    try:
+        unii_block = resolution_unii(args.labels_dir)
+        if unii_block is not None:
+            refuse_frozen(args.out_dir, FROZEN_LABELS_DIR, "build_targets.py")
+    except ValueError as exc:
+        raise SystemExit(f"!! {exc}. Nothing written.")
 
     labels_path = args.aact_dir / "trial_labels.csv"
     fields_path = args.aact_dir / "trial_registration_fields.csv"
@@ -171,6 +181,10 @@ def main() -> int:
           f"{fda_currency} | market windows {MARKET_WINDOW_YEARS_REPORTED} | lag follow-up "
           f"{FOLLOW_UP_YEARS} | show {args.show}")
     print(f"  approvals file settings: {approvals_manifest.get('settings')}")
+    print(f"  resolution: {'WITH UNII (D-98) ' + str(unii_block) if unii_block else 'without UNII'}")
+    if approvals_manifest.get(MANIFEST_UNII_KEY) != unii_block:
+        raise SystemExit("!! the approvals file and the resolution used different UNII files "
+                         "(or one used none): rerun match_form_approvals.py. Nothing written.")
     if aact_currency is None or snapshot > min(aact_currency, fda_currency):
         raise SystemExit(f"!! snapshot {snapshot} is later than a source's currency "
                          f"(AACT {aact_currency}, Drugs@FDA {fda_currency}). Nothing written.")
@@ -193,11 +207,18 @@ def main() -> int:
         for r in read_purplebook(csv.DictReader(f))[0]:     # D-46 identities print by name
             ik = purple_book_identity_key(r.proper)
             name_of.setdefault(purple_book_id(ik), ik)
+    if unii_block is not None:                      # D-98 identities print by display name
+        for r in read_csv(args.labels_dir / OUT_UNII):
+            if r["kind"] == UNII_KIND_CREATED:
+                for x in r["drugs"].split(DRUG_SEP):
+                    name_of.setdefault(int(x), f"{r['display_name'].lower()} [UNII]")
 
     # ---- advancement facts (D-37): every drug trial, as a focal trial and a later rung ----
     agent_names = defaultdict(set)
-    for r in read_csv(args.labels_dir / OUT_AGENTS):
+    agent_rows = list(read_csv(args.labels_dir / OUT_AGENTS))   # read twice below
+    for r in agent_rows:
         agent_names[r["nct_id"]] |= name_keys(r["name_used"])
+    fully_resolved = every_tested_agent_resolved(agent_rows, AGENT_RESOLVED)     # D-105
     mesh, ancestors = defaultdict(set), defaultdict(set)
     for r in read_csv(args.aact_dir / CONDITIONS_FILE):
         if r.get("mesh_type") == MESH_LIST_TYPE:
@@ -252,7 +273,8 @@ def main() -> int:
                  if readout is not None else [False] * len(items))
         for w in MARKET_WINDOW_YEARS_REPORTED:
             rec = trial_market_label(eligible_for_market(row, snapshot, w),
-                                     match_class.get(nct, ""), trial_agents, readout, w, loose)
+                                     match_class.get(nct, ""), trial_agents, readout, w, loose,
+                                     all_tested_resolved=fully_resolved.get(nct, False))
             vc, rc, lc = market_columns(w)
             out[vc], out[rc] = rec["verdict"], rec["reason"]
             out[lc] = "" if rec["label"] is None else str(rec["label"])
@@ -429,6 +451,8 @@ def main() -> int:
             "outputs": {OUT_TARGETS: {"bytes": partial[OUT_TARGETS].stat().st_size,
                                       "sha256": sha256_of(partial[OUT_TARGETS])}},
         }
+        if unii_block is not None:
+            manifest[MANIFEST_UNII_KEY] = unii_block
         partial[OUT_TARGETS_MANIFEST].write_text(json.dumps(manifest, indent=2, default=str),
                                                  encoding="utf-8")
         for k, p in outs.items():

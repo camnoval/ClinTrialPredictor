@@ -1,0 +1,27 @@
+﻿  Products.txt         rows    51866  malformed 0  utf-8
+  Applications.txt     rows    29380  malformed 0  utf-8
+  UNII data\UNII_Data_20260804: records 171912, substances with names 168564, legacy 162, DrugCentral-linked 5222
+    drugcentral UNII rows                                              5235
+    legacy code still a current record: not mapped                        2
+    legacy rows                                                         164
+    names rows                                                      1049998
+    names: UNII in no record and no legacy row, names dropped            24
+    names: the display name itself                                   124705
+    names: type bn                                                    24859
+    names: type cd                                                    76937
+    names: type cn                                                   505912
+    names: type mn                                                        3
+    names: type of                                                    26266
+    names: type sys                                                  416021
+    records                                                          171912
+    records: DAILYMED-listed                                          15146
+    records: ingredient type INGREDIENT SUBSTANCE                    171162
+    records: ingredient type IONIC MOIETY                               646
+    records: ingredient type MOLECULAR FRAGMENT                           1
+    records: ingredient type SPECIFIED SUBSTANCE                         90
+    records: ingredient type UNSPECIFIED INGREDIENT                      13
+    UNIIs whose names were dropped (no record, no legacy row): 0Y8U0650U5, 3X48A86C8K, F89Y03724A, J3S6AF5L76, QAH7NRB2WB
+  products 14395; drugs carried by a product 2710; DrugCentral FDA-dated drugs 2172
+  drugs with a first approval 2690; earliest date from drugcentral_fda 124, nda_bla_product 2566
+  drugs carried only by undated products (no date, so never 'approved before'): 61
+  wrote data\labels_unii\drug_first_approvals.csv (2690 rows) and data\labels_unii\drug_first_approvals.manifest.json

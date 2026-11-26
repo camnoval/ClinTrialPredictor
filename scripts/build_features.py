@@ -38,7 +38,10 @@ for p in (ROOT / "src", ROOT / "scripts"):
 
 from audit_posting_bias import read_csv  # noqa: E402
 from build_targets import OUT_TARGETS, advancement_columns, market_columns  # noqa: E402
-from build_drug_first_approvals import OUT_FIRST  # noqa: E402
+from build_drug_first_approvals import OUT_FIRST, OUT_FIRST_MANIFEST  # noqa: E402
+from trial_pos.services.unii import (  # noqa: E402
+    FROZEN_FEATURES_DIR, MANIFEST_UNII_KEY, refuse_frozen, resolution_unii,
+)
 from pull_aact_fields import OUT_FIELDS, OUT_PROVENANCE, OUT_TEXT  # noqa: E402
 from resolve_trial_drugs import OUT_AGENTS  # noqa: E402
 from trial_pos.services import trial_features as F  # noqa: E402
@@ -105,6 +108,21 @@ def main() -> int:
     ap.add_argument("--out-dir", type=Path, default=Path("data") / "features")
     ap.add_argument("--show", type=int, default=DEFAULT_SHOW)
     args = ap.parse_args()
+    # D-99: features built on a UNII resolution never replace the served features file, and
+    # their first approvals must come from the same UNII files.
+    try:
+        args.unii_block = resolution_unii(args.labels_dir)
+        if args.unii_block is not None:
+            refuse_frozen(args.out_dir, FROZEN_FEATURES_DIR, "build_features.py")
+    except ValueError as exc:
+        raise SystemExit(f"!! {exc}. Nothing written.")
+    first_manifest = args.labels_dir / OUT_FIRST_MANIFEST
+    if args.unii_block is not None and (
+            not first_manifest.exists()
+            or json.loads(first_manifest.read_text(encoding="utf-8")).get(MANIFEST_UNII_KEY)
+            != args.unii_block):
+        raise SystemExit(f"!! {first_manifest}: not built with the resolution's UNII files; "
+                         "rerun build_drug_first_approvals.py --unii-dir. Nothing written.")
     a = args.aact_dir
     paths = {"targets": args.labels_dir / OUT_TARGETS, "agents": args.labels_dir / OUT_AGENTS,
              "first_approvals": args.labels_dir / OUT_FIRST,
@@ -304,6 +322,8 @@ def _finish(args, specs, names, rows, paths, tmp, tmp_man, out_path, man_path, c
         "biomarker_terms": list(F.BIOMARKER_TERMS),
         "inputs": {k: {"file": str(p), "sha256": sha256(p)} for k, p in sorted(paths.items())},
     }
+    if args.unii_block is not None:
+        manifest[MANIFEST_UNII_KEY] = args.unii_block
     with open(tmp_man, "w", encoding="utf-8") as f:
         json.dump(manifest, f, indent=1, sort_keys=True)
     os.replace(tmp, out_path)
