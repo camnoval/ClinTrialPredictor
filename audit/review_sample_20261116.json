@@ -1,0 +1,1617 @@
+{
+  "decision": "D-106",
+  "seed": 20261116,
+  "stop_points": [
+    200,
+    400
+  ],
+  "window_years": 5,
+  "population": {
+    "a new UNII identity": 1211,
+    "an existing drug, through a UNII name": 361,
+    "existing sources only": 2511
+  },
+  "targets_sha256": "7dfd7d917eddaa6b198d50146890a5f10f8e9427f3cdb99f0d36a5c8c545031a",
+  "order": [
+    [
+      "a new UNII identity",
+      "NCT01383148"
+    ],
+    [
+      "an existing drug, through a UNII name",
+      "NCT00709436"
+    ],
+    [
+      "existing sources only",
+      "NCT00272948"
+    ],
+    [
+      "a new UNII identity",
+      "NCT00133861"
+    ],
+    [
+      "an existing drug, through a UNII name",
+      "NCT00814307"
+    ],
+    [
+      "existing sources only",
+      "NCT01239797"
+    ],
+    [
+      "a new UNII identity",
+      "NCT00633477"
+    ],
+    [
+      "an existing drug, through a UNII name",
+      "NCT01366638"
+    ],
+    [
+      "existing sources only",
+      "NCT04345367"
+    ],
+    [
+      "a new UNII identity",
+      "NCT03494504"
+    ],
+    [
+      "an existing drug, through a UNII name",
+      "NCT01348243"
+    ],
+    [
+      "existing sources only",
+      "NCT01326026"
+    ],
+    [
+      "a new UNII identity",
+      "NCT04682873"
+    ],
+    [
+      "an existing drug, through a UNII name",
+      "NCT00780416"
+    ],
+    [
+      "existing sources only",
+      "NCT02942017"
+    ],
+    [
+      "a new UNII identity",
+      "NCT03907072"
+    ],
+    [
+      "an existing drug, through a UNII name",
+      "NCT00109486"
+    ],
+    [
+      "existing sources only",
+      "NCT01829711"
+    ],
+    [
+      "a new UNII identity",
+      "NCT00812240"
+    ],
+    [
+      "an existing drug, through a UNII name",
+      "NCT02240030"
+    ],
+    [
+      "existing sources only",
+      "NCT01653262"
+    ],
+    [
+      "a new UNII identity",
+      "NCT01283594"
+    ],
+    [
+      "an existing drug, through a UNII name",
+      "NCT02135692"
+    ],
+    [
+      "existing sources only",
+      "NCT00224107"
+    ],
+    [
+      "a new UNII identity",
+      "NCT03559517"
+    ],
+    [
+      "an existing drug, through a UNII name",
+      "NCT00233402"
+    ],
+    [
+      "existing sources only",
+      "NCT02012218"
+    ],
+    [
+      "a new UNII identity",
+      "NCT01277666"
+    ],
+    [
+      "an existing drug, through a UNII name",
+      "NCT00543725"
+    ],
+    [
+      "existing sources only",
+      "NCT02274766"
+    ],
+    [
+      "a new UNII identity",
+      "NCT04830943"
+    ],
+    [
+      "an existing drug, through a UNII name",
+      "NCT01909453"
+    ],
+    [
+      "existing sources only",
+      "NCT01685827"
+    ],
+    [
+      "a new UNII identity",
+      "NCT01188187"
+    ],
+    [
+      "an existing drug, through a UNII name",
+      "NCT00424190"
+    ],
+    [
+      "existing sources only",
+      "NCT00622284"
+    ],
+    [
+      "a new UNII identity",
+      "NCT00447187"
+    ],
+    [
+      "an existing drug, through a UNII name",
+      "NCT00740831"
+    ],
+    [
+      "existing sources only",
+      "NCT01787396"
+    ],
+    [
+      "a new UNII identity",
+      "NCT03615677"
+    ],
+    [
+      "an existing drug, through a UNII name",
+      "NCT02735915"
+    ],
+    [
+      "existing sources only",
+      "NCT00525044"
+    ],
+    [
+      "a new UNII identity",
+      "NCT02292771"
+    ],
+    [
+      "an existing drug, through a UNII name",
+      "NCT00594516"
+    ],
+    [
+      "existing sources only",
+      "NCT00002719"
+    ],
+    [
+      "a new UNII identity",
+      "NCT00464061"
+    ],
+    [
+      "an existing drug, through a UNII name",
+      "NCT02603107"
+    ],
+    [
+      "existing sources only",
+      "NCT02168946"
+    ],
+    [
+      "a new UNII identity",
+      "NCT02348489"
+    ],
+    [
+      "an existing drug, through a UNII name",
+      "NCT01376388"
+    ],
+    [
+      "existing sources only",
+      "NCT00563459"
+    ],
+    [
+      "a new UNII identity",
+      "NCT00262990"
+    ],
+    [
+      "an existing drug, through a UNII name",
+      "NCT00212667"
+    ],
+    [
+      "existing sources only",
+      "NCT02248961"
+    ],
+    [
+      "a new UNII identity",
+      "NCT00625612"
+    ],
+    [
+      "an existing drug, through a UNII name",
+      "NCT01395810"
+    ],
+    [
+      "existing sources only",
+      "NCT00135499"
+    ],
+    [
+      "a new UNII identity",
+      "NCT03808844"
+    ],
+    [
+      "an existing drug, through a UNII name",
+      "NCT01701401"
+    ],
+    [
+      "existing sources only",
+      "NCT03761537"
+    ],
+    [
+      "a new UNII identity",
+      "NCT00704509"
+    ],
+    [
+      "an existing drug, through a UNII name",
+      "NCT02646566"
+    ],
+    [
+      "existing sources only",
+      "NCT00527787"
+    ],
+    [
+      "a new UNII identity",
+      "NCT02187003"
+    ],
+    [
+      "an existing drug, through a UNII name",
+      "NCT00108914"
+    ],
+    [
+      "existing sources only",
+      "NCT02347332"
+    ],
+    [
+      "a new UNII identity",
+      "NCT00359437"
+    ],
+    [
+      "an existing drug, through a UNII name",
+      "NCT02757443"
+    ],
+    [
+      "existing sources only",
+      "NCT01699178"
+    ],
+    [
+      "a new UNII identity",
+      "NCT02915744"
+    ],
+    [
+      "an existing drug, through a UNII name",
+      "NCT00809497"
+    ],
+    [
+      "existing sources only",
+      "NCT00604279"
+    ],
+    [
+      "a new UNII identity",
+      "NCT02325791"
+    ],
+    [
+      "an existing drug, through a UNII name",
+      "NCT03921775"
+    ],
+    [
+      "existing sources only",
+      "NCT03137173"
+    ],
+    [
+      "a new UNII identity",
+      "NCT03222843"
+    ],
+    [
+      "an existing drug, through a UNII name",
+      "NCT00118703"
+    ],
+    [
+      "existing sources only",
+      "NCT04292899"
+    ],
+    [
+      "a new UNII identity",
+      "NCT02605122"
+    ],
+    [
+      "an existing drug, through a UNII name",
+      "NCT02452866"
+    ],
+    [
+      "existing sources only",
+      "NCT02132117"
+    ],
+    [
+      "a new UNII identity",
+      "NCT01598090"
+    ],
+    [
+      "an existing drug, through a UNII name",
+      "NCT00195585"
+    ],
+    [
+      "existing sources only",
+      "NCT00703326"
+    ],
+    [
+      "a new UNII identity",
+      "NCT00040404"
+    ],
+    [
+      "an existing drug, through a UNII name",
+      "NCT01387269"
+    ],
+    [
+      "existing sources only",
+      "NCT01309841"
+    ],
+    [
+      "a new UNII identity",
+      "NCT01131637"
+    ],
+    [
+      "an existing drug, through a UNII name",
+      "NCT00239811"
+    ],
+    [
+      "existing sources only",
+      "NCT00035490"
+    ],
+    [
+      "a new UNII identity",
+      "NCT01244191"
+    ],
+    [
+      "an existing drug, through a UNII name",
+      "NCT01581203"
+    ],
+    [
+      "existing sources only",
+      "NCT00777023"
+    ],
+    [
+      "a new UNII identity",
+      "NCT00399035"
+    ],
+    [
+      "an existing drug, through a UNII name",
+      "NCT02503176"
+    ],
+    [
+      "existing sources only",
+      "NCT01050543"
+    ],
+    [
+      "a new UNII identity",
+      "NCT04511819"
+    ],
+    [
+      "an existing drug, through a UNII name",
+      "NCT00239876"
+    ],
+    [
+      "existing sources only",
+      "NCT00730171"
+    ],
+    [
+      "a new UNII identity",
+      "NCT00336713"
+    ],
+    [
+      "an existing drug, through a UNII name",
+      "NCT00732615"
+    ],
+    [
+      "existing sources only",
+      "NCT00080301"
+    ],
+    [
+      "a new UNII identity",
+      "NCT01382602"
+    ],
+    [
+      "an existing drug, through a UNII name",
+      "NCT01625000"
+    ],
+    [
+      "existing sources only",
+      "NCT01749371"
+    ],
+    [
+      "a new UNII identity",
+      "NCT00232622"
+    ],
+    [
+      "an existing drug, through a UNII name",
+      "NCT00126425"
+    ],
+    [
+      "existing sources only",
+      "NCT00506441"
+    ],
+    [
+      "a new UNII identity",
+      "NCT01696643"
+    ],
+    [
+      "an existing drug, through a UNII name",
+      "NCT01289782"
+    ],
+    [
+      "existing sources only",
+      "NCT00005636"
+    ],
+    [
+      "a new UNII identity",
+      "NCT03742518"
+    ],
+    [
+      "an existing drug, through a UNII name",
+      "NCT01991821"
+    ],
+    [
+      "existing sources only",
+      "NCT01358578"
+    ],
+    [
+      "a new UNII identity",
+      "NCT01480479"
+    ],
+    [
+      "an existing drug, through a UNII name",
+      "NCT00190268"
+    ],
+    [
+      "existing sources only",
+      "NCT00294723"
+    ],
+    [
+      "a new UNII identity",
+      "NCT00913120"
+    ],
+    [
+      "an existing drug, through a UNII name",
+      "NCT01940341"
+    ],
+    [
+      "existing sources only",
+      "NCT00628043"
+    ],
+    [
+      "a new UNII identity",
+      "NCT02172001"
+    ],
+    [
+      "an existing drug, through a UNII name",
+      "NCT00361582"
+    ],
+    [
+      "existing sources only",
+      "NCT00097695"
+    ],
+    [
+      "a new UNII identity",
+      "NCT03413579"
+    ],
+    [
+      "an existing drug, through a UNII name",
+      "NCT01492686"
+    ],
+    [
+      "existing sources only",
+      "NCT00622635"
+    ],
+    [
+      "a new UNII identity",
+      "NCT00389779"
+    ],
+    [
+      "an existing drug, through a UNII name",
+      "NCT01479868"
+    ],
+    [
+      "existing sources only",
+      "NCT00461630"
+    ],
+    [
+      "a new UNII identity",
+      "NCT02961504"
+    ],
+    [
+      "an existing drug, through a UNII name",
+      "NCT02418845"
+    ],
+    [
+      "existing sources only",
+      "NCT00917306"
+    ],
+    [
+      "a new UNII identity",
+      "NCT03080805"
+    ],
+    [
+      "an existing drug, through a UNII name",
+      "NCT01165229"
+    ],
+    [
+      "existing sources only",
+      "NCT02879305"
+    ],
+    [
+      "a new UNII identity",
+      "NCT02260648"
+    ],
+    [
+      "an existing drug, through a UNII name",
+      "NCT02675907"
+    ],
+    [
+      "existing sources only",
+      "NCT01849497"
+    ],
+    [
+      "a new UNII identity",
+      "NCT01814800"
+    ],
+    [
+      "an existing drug, through a UNII name",
+      "NCT00224523"
+    ],
+    [
+      "existing sources only",
+      "NCT00986258"
+    ],
+    [
+      "a new UNII identity",
+      "NCT03420781"
+    ],
+    [
+      "an existing drug, through a UNII name",
+      "NCT03247530"
+    ],
+    [
+      "existing sources only",
+      "NCT00064415"
+    ],
+    [
+      "a new UNII identity",
+      "NCT00245154"
+    ],
+    [
+      "an existing drug, through a UNII name",
+      "NCT00930176"
+    ],
+    [
+      "existing sources only",
+      "NCT00163137"
+    ],
+    [
+      "a new UNII identity",
+      "NCT00523211"
+    ],
+    [
+      "an existing drug, through a UNII name",
+      "NCT02187159"
+    ],
+    [
+      "existing sources only",
+      "NCT03197766"
+    ],
+    [
+      "a new UNII identity",
+      "NCT02565173"
+    ],
+    [
+      "an existing drug, through a UNII name",
+      "NCT02052609"
+    ],
+    [
+      "existing sources only",
+      "NCT00219011"
+    ],
+    [
+      "a new UNII identity",
+      "NCT02514967"
+    ],
+    [
+      "an existing drug, through a UNII name",
+      "NCT01290679"
+    ],
+    [
+      "existing sources only",
+      "NCT00091793"
+    ],
+    [
+      "a new UNII identity",
+      "NCT01779271"
+    ],
+    [
+      "an existing drug, through a UNII name",
+      "NCT03247556"
+    ],
+    [
+      "existing sources only",
+      "NCT02339064"
+    ],
+    [
+      "a new UNII identity",
+      "NCT00003010"
+    ],
+    [
+      "an existing drug, through a UNII name",
+      "NCT01027364"
+    ],
+    [
+      "existing sources only",
+      "NCT00037544"
+    ],
+    [
+      "a new UNII identity",
+      "NCT02272699"
+    ],
+    [
+      "an existing drug, through a UNII name",
+      "NCT00239863"
+    ],
+    [
+      "existing sources only",
+      "NCT02972359"
+    ],
+    [
+      "a new UNII identity",
+      "NCT01970137"
+    ],
+    [
+      "an existing drug, through a UNII name",
+      "NCT01469039"
+    ],
+    [
+      "existing sources only",
+      "NCT00139841"
+    ],
+    [
+      "a new UNII identity",
+      "NCT03607539"
+    ],
+    [
+      "an existing drug, through a UNII name",
+      "NCT02639247"
+    ],
+    [
+      "existing sources only",
+      "NCT01092546"
+    ],
+    [
+      "a new UNII identity",
+      "NCT03605849"
+    ],
+    [
+      "an existing drug, through a UNII name",
+      "NCT01007708"
+    ],
+    [
+      "existing sources only",
+      "NCT03255382"
+    ],
+    [
+      "a new UNII identity",
+      "NCT00744926"
+    ],
+    [
+      "an existing drug, through a UNII name",
+      "NCT00424463"
+    ],
+    [
+      "existing sources only",
+      "NCT00803205"
+    ],
+    [
+      "a new UNII identity",
+      "NCT03795922"
+    ],
+    [
+      "an existing drug, through a UNII name",
+      "NCT01170221"
+    ],
+    [
+      "existing sources only",
+      "NCT00073762"
+    ],
+    [
+      "a new UNII identity",
+      "NCT01599702"
+    ],
+    [
+      "an existing drug, through a UNII name",
+      "NCT01626859"
+    ],
+    [
+      "existing sources only",
+      "NCT01376245"
+    ],
+    [
+      "a new UNII identity",
+      "NCT01591161"
+    ],
+    [
+      "an existing drug, through a UNII name",
+      "NCT00212719"
+    ],
+    [
+      "existing sources only",
+      "NCT00350168"
+    ],
+    [
+      "a new UNII identity",
+      "NCT02760433"
+    ],
+    [
+      "an existing drug, through a UNII name",
+      "NCT00347932"
+    ],
+    [
+      "existing sources only",
+      "NCT01879319"
+    ],
+    [
+      "a new UNII identity",
+      "NCT00829374"
+    ],
+    [
+      "an existing drug, through a UNII name",
+      "NCT01455181"
+    ],
+    [
+      "existing sources only",
+      "NCT00597584"
+    ],
+    [
+      "a new UNII identity",
+      "NCT00345098"
+    ],
+    [
+      "an existing drug, through a UNII name",
+      "NCT01513239"
+    ],
+    [
+      "existing sources only",
+      "NCT00094770"
+    ],
+    [
+      "a new UNII identity",
+      "NCT02210325"
+    ],
+    [
+      "an existing drug, through a UNII name",
+      "NCT01615198"
+    ],
+    [
+      "existing sources only",
+      "NCT01500213"
+    ],
+    [
+      "a new UNII identity",
+      "NCT01895205"
+    ],
+    [
+      "an existing drug, through a UNII name",
+      "NCT01054885"
+    ],
+    [
+      "existing sources only",
+      "NCT01032395"
+    ],
+    [
+      "a new UNII identity",
+      "NCT01741545"
+    ],
+    [
+      "an existing drug, through a UNII name",
+      "NCT01227824"
+    ],
+    [
+      "existing sources only",
+      "NCT00072683"
+    ],
+    [
+      "a new UNII identity",
+      "NCT01870778"
+    ],
+    [
+      "an existing drug, through a UNII name",
+      "NCT00491530"
+    ],
+    [
+      "existing sources only",
+      "NCT00134563"
+    ],
+    [
+      "a new UNII identity",
+      "NCT01461785"
+    ],
+    [
+      "an existing drug, through a UNII name",
+      "NCT02344004"
+    ],
+    [
+      "existing sources only",
+      "NCT00361894"
+    ],
+    [
+      "a new UNII identity",
+      "NCT00658515"
+    ],
+    [
+      "an existing drug, through a UNII name",
+      "NCT01682720"
+    ],
+    [
+      "existing sources only",
+      "NCT00591773"
+    ],
+    [
+      "a new UNII identity",
+      "NCT01355484"
+    ],
+    [
+      "an existing drug, through a UNII name",
+      "NCT01599104"
+    ],
+    [
+      "existing sources only",
+      "NCT00702468"
+    ],
+    [
+      "a new UNII identity",
+      "NCT00868166"
+    ],
+    [
+      "an existing drug, through a UNII name",
+      "NCT01290731"
+    ],
+    [
+      "existing sources only",
+      "NCT00853606"
+    ],
+    [
+      "a new UNII identity",
+      "NCT03262935"
+    ],
+    [
+      "an existing drug, through a UNII name",
+      "NCT00229008"
+    ],
+    [
+      "existing sources only",
+      "NCT03406078"
+    ],
+    [
+      "a new UNII identity",
+      "NCT00319709"
+    ],
+    [
+      "an existing drug, through a UNII name",
+      "NCT00701077"
+    ],
+    [
+      "existing sources only",
+      "NCT00321737"
+    ],
+    [
+      "a new UNII identity",
+      "NCT02709486"
+    ],
+    [
+      "an existing drug, through a UNII name",
+      "NCT01917331"
+    ],
+    [
+      "existing sources only",
+      "NCT04280705"
+    ],
+    [
+      "a new UNII identity",
+      "NCT01661634"
+    ],
+    [
+      "an existing drug, through a UNII name",
+      "NCT01125813"
+    ],
+    [
+      "existing sources only",
+      "NCT00110760"
+    ],
+    [
+      "a new UNII identity",
+      "NCT01968954"
+    ],
+    [
+      "an existing drug, through a UNII name",
+      "NCT02784704"
+    ],
+    [
+      "existing sources only",
+      "NCT03004625"
+    ],
+    [
+      "a new UNII identity",
+      "NCT01550484"
+    ],
+    [
+      "an existing drug, through a UNII name",
+      "NCT01513850"
+    ],
+    [
+      "existing sources only",
+      "NCT02603120"
+    ],
+    [
+      "a new UNII identity",
+      "NCT00042406"
+    ],
+    [
+      "an existing drug, through a UNII name",
+      "NCT01244984"
+    ],
+    [
+      "existing sources only",
+      "NCT00205842"
+    ],
+    [
+      "a new UNII identity",
+      "NCT01305226"
+    ],
+    [
+      "an existing drug, through a UNII name",
+      "NCT00356109"
+    ],
+    [
+      "existing sources only",
+      "NCT00796510"
+    ],
+    [
+      "a new UNII identity",
+      "NCT01792284"
+    ],
+    [
+      "an existing drug, through a UNII name",
+      "NCT00413439"
+    ],
+    [
+      "existing sources only",
+      "NCT01632163"
+    ],
+    [
+      "a new UNII identity",
+      "NCT02371408"
+    ],
+    [
+      "an existing drug, through a UNII name",
+      "NCT00350948"
+    ],
+    [
+      "existing sources only",
+      "NCT00265096"
+    ],
+    [
+      "a new UNII identity",
+      "NCT00496652"
+    ],
+    [
+      "an existing drug, through a UNII name",
+      "NCT00220402"
+    ],
+    [
+      "existing sources only",
+      "NCT00821977"
+    ],
+    [
+      "a new UNII identity",
+      "NCT02694146"
+    ],
+    [
+      "an existing drug, through a UNII name",
+      "NCT02201953"
+    ],
+    [
+      "existing sources only",
+      "NCT03840278"
+    ],
+    [
+      "a new UNII identity",
+      "NCT01408576"
+    ],
+    [
+      "an existing drug, through a UNII name",
+      "NCT01655095"
+    ],
+    [
+      "existing sources only",
+      "NCT03731182"
+    ],
+    [
+      "a new UNII identity",
+      "NCT02744742"
+    ],
+    [
+      "an existing drug, through a UNII name",
+      "NCT00447213"
+    ],
+    [
+      "existing sources only",
+      "NCT01041638"
+    ],
+    [
+      "a new UNII identity",
+      "NCT00924989"
+    ],
+    [
+      "an existing drug, through a UNII name",
+      "NCT00764374"
+    ],
+    [
+      "existing sources only",
+      "NCT02224703"
+    ],
+    [
+      "a new UNII identity",
+      "NCT03173391"
+    ],
+    [
+      "an existing drug, through a UNII name",
+      "NCT03525444"
+    ],
+    [
+      "existing sources only",
+      "NCT00504127"
+    ],
+    [
+      "a new UNII identity",
+      "NCT03941444"
+    ],
+    [
+      "an existing drug, through a UNII name",
+      "NCT00256750"
+    ],
+    [
+      "existing sources only",
+      "NCT02817841"
+    ],
+    [
+      "a new UNII identity",
+      "NCT00608959"
+    ],
+    [
+      "an existing drug, through a UNII name",
+      "NCT01310894"
+    ],
+    [
+      "existing sources only",
+      "NCT02974153"
+    ],
+    [
+      "a new UNII identity",
+      "NCT03073486"
+    ],
+    [
+      "an existing drug, through a UNII name",
+      "NCT01970878"
+    ],
+    [
+      "existing sources only",
+      "NCT01646177"
+    ],
+    [
+      "a new UNII identity",
+      "NCT00927914"
+    ],
+    [
+      "an existing drug, through a UNII name",
+      "NCT00117325"
+    ],
+    [
+      "existing sources only",
+      "NCT02618720"
+    ],
+    [
+      "a new UNII identity",
+      "NCT01895231"
+    ],
+    [
+      "an existing drug, through a UNII name",
+      "NCT02530294"
+    ],
+    [
+      "existing sources only",
+      "NCT00281554"
+    ],
+    [
+      "a new UNII identity",
+      "NCT01829464"
+    ],
+    [
+      "an existing drug, through a UNII name",
+      "NCT02503189"
+    ],
+    [
+      "existing sources only",
+      "NCT01034462"
+    ],
+    [
+      "a new UNII identity",
+      "NCT00104013"
+    ],
+    [
+      "an existing drug, through a UNII name",
+      "NCT02234583"
+    ],
+    [
+      "existing sources only",
+      "NCT03568331"
+    ],
+    [
+      "a new UNII identity",
+      "NCT01469221"
+    ],
+    [
+      "an existing drug, through a UNII name",
+      "NCT00487435"
+    ],
+    [
+      "existing sources only",
+      "NCT01040130"
+    ],
+    [
+      "a new UNII identity",
+      "NCT01525836"
+    ],
+    [
+      "an existing drug, through a UNII name",
+      "NCT00960440"
+    ],
+    [
+      "existing sources only",
+      "NCT00542997"
+    ],
+    [
+      "a new UNII identity",
+      "NCT02670720"
+    ],
+    [
+      "an existing drug, through a UNII name",
+      "NCT03788967"
+    ],
+    [
+      "existing sources only",
+      "NCT00172120"
+    ],
+    [
+      "a new UNII identity",
+      "NCT02336685"
+    ],
+    [
+      "an existing drug, through a UNII name",
+      "NCT00039013"
+    ],
+    [
+      "existing sources only",
+      "NCT02918071"
+    ],
+    [
+      "a new UNII identity",
+      "NCT02019472"
+    ],
+    [
+      "an existing drug, through a UNII name",
+      "NCT00624338"
+    ],
+    [
+      "existing sources only",
+      "NCT00982644"
+    ],
+    [
+      "a new UNII identity",
+      "NCT03231800"
+    ],
+    [
+      "an existing drug, through a UNII name",
+      "NCT01845649"
+    ],
+    [
+      "existing sources only",
+      "NCT02200614"
+    ],
+    [
+      "a new UNII identity",
+      "NCT02136069"
+    ],
+    [
+      "an existing drug, through a UNII name",
+      "NCT00412893"
+    ],
+    [
+      "existing sources only",
+      "NCT00309777"
+    ],
+    [
+      "a new UNII identity",
+      "NCT00415142"
+    ],
+    [
+      "an existing drug, through a UNII name",
+      "NCT00269217"
+    ],
+    [
+      "existing sources only",
+      "NCT02107859"
+    ],
+    [
+      "a new UNII identity",
+      "NCT00398866"
+    ],
+    [
+      "an existing drug, through a UNII name",
+      "NCT02469090"
+    ],
+    [
+      "existing sources only",
+      "NCT00043381"
+    ],
+    [
+      "a new UNII identity",
+      "NCT01180400"
+    ],
+    [
+      "an existing drug, through a UNII name",
+      "NCT01034267"
+    ],
+    [
+      "existing sources only",
+      "NCT01512745"
+    ],
+    [
+      "a new UNII identity",
+      "NCT01937806"
+    ],
+    [
+      "an existing drug, through a UNII name",
+      "NCT03434275"
+    ],
+    [
+      "existing sources only",
+      "NCT01270464"
+    ],
+    [
+      "a new UNII identity",
+      "NCT02923921"
+    ],
+    [
+      "an existing drug, through a UNII name",
+      "NCT04016779"
+    ],
+    [
+      "existing sources only",
+      "NCT01471171"
+    ],
+    [
+      "a new UNII identity",
+      "NCT00103922"
+    ],
+    [
+      "an existing drug, through a UNII name",
+      "NCT01665144"
+    ],
+    [
+      "existing sources only",
+      "NCT01405560"
+    ],
+    [
+      "a new UNII identity",
+      "NCT02792088"
+    ],
+    [
+      "an existing drug, through a UNII name",
+      "NCT00355849"
+    ],
+    [
+      "existing sources only",
+      "NCT00794664"
+    ],
+    [
+      "a new UNII identity",
+      "NCT03285308"
+    ],
+    [
+      "an existing drug, through a UNII name",
+      "NCT01895855"
+    ],
+    [
+      "existing sources only",
+      "NCT02257697"
+    ],
+    [
+      "a new UNII identity",
+      "NCT03917719"
+    ],
+    [
+      "an existing drug, through a UNII name",
+      "NCT00075270"
+    ],
+    [
+      "existing sources only",
+      "NCT00704730"
+    ],
+    [
+      "a new UNII identity",
+      "NCT00010452"
+    ],
+    [
+      "an existing drug, through a UNII name",
+      "NCT02201901"
+    ],
+    [
+      "existing sources only",
+      "NCT03127644"
+    ],
+    [
+      "a new UNII identity",
+      "NCT01493960"
+    ],
+    [
+      "an existing drug, through a UNII name",
+      "NCT00856544"
+    ],
+    [
+      "existing sources only",
+      "NCT03765827"
+    ],
+    [
+      "a new UNII identity",
+      "NCT02391272"
+    ],
+    [
+      "an existing drug, through a UNII name",
+      "NCT04382924"
+    ],
+    [
+      "existing sources only",
+      "NCT03402386"
+    ],
+    [
+      "a new UNII identity",
+      "NCT02929329"
+    ],
+    [
+      "an existing drug, through a UNII name",
+      "NCT03019575"
+    ],
+    [
+      "existing sources only",
+      "NCT01074125"
+    ],
+    [
+      "a new UNII identity",
+      "NCT01940887"
+    ],
+    [
+      "an existing drug, through a UNII name",
+      "NCT01803646"
+    ],
+    [
+      "existing sources only",
+      "NCT00987636"
+    ],
+    [
+      "a new UNII identity",
+      "NCT02684279"
+    ],
+    [
+      "an existing drug, through a UNII name",
+      "NCT00035984"
+    ],
+    [
+      "existing sources only",
+      "NCT01090310"
+    ],
+    [
+      "a new UNII identity",
+      "NCT00795821"
+    ],
+    [
+      "an existing drug, through a UNII name",
+      "NCT01593787"
+    ],
+    [
+      "existing sources only",
+      "NCT03895697"
+    ],
+    [
+      "a new UNII identity",
+      "NCT02107196"
+    ],
+    [
+      "an existing drug, through a UNII name",
+      "NCT00463606"
+    ],
+    [
+      "existing sources only",
+      "NCT00121667"
+    ],
+    [
+      "a new UNII identity",
+      "NCT00542685"
+    ],
+    [
+      "an existing drug, through a UNII name",
+      "NCT00330681"
+    ],
+    [
+      "existing sources only",
+      "NCT00866645"
+    ],
+    [
+      "a new UNII identity",
+      "NCT00837265"
+    ],
+    [
+      "an existing drug, through a UNII name",
+      "NCT00478647"
+    ],
+    [
+      "existing sources only",
+      "NCT01106690"
+    ],
+    [
+      "a new UNII identity",
+      "NCT00566657"
+    ],
+    [
+      "an existing drug, through a UNII name",
+      "NCT00479401"
+    ],
+    [
+      "existing sources only",
+      "NCT04146363"
+    ],
+    [
+      "a new UNII identity",
+      "NCT01894568"
+    ],
+    [
+      "an existing drug, through a UNII name",
+      "NCT02100631"
+    ],
+    [
+      "existing sources only",
+      "NCT01104779"
+    ],
+    [
+      "a new UNII identity",
+      "NCT00407095"
+    ],
+    [
+      "an existing drug, through a UNII name",
+      "NCT01968551"
+    ],
+    [
+      "existing sources only",
+      "NCT01165138"
+    ],
+    [
+      "a new UNII identity",
+      "NCT02135029"
+    ],
+    [
+      "an existing drug, through a UNII name",
+      "NCT00784277"
+    ],
+    [
+      "existing sources only",
+      "NCT00644007"
+    ],
+    [
+      "a new UNII identity",
+      "NCT03668496"
+    ],
+    [
+      "an existing drug, through a UNII name",
+      "NCT00448747"
+    ],
+    [
+      "existing sources only",
+      "NCT02004522"
+    ],
+    [
+      "a new UNII identity",
+      "NCT02394028"
+    ],
+    [
+      "an existing drug, through a UNII name",
+      "NCT01805830"
+    ],
+    [
+      "existing sources only",
+      "NCT01499199"
+    ],
+    [
+      "a new UNII identity",
+      "NCT03326674"
+    ],
+    [
+      "an existing drug, through a UNII name",
+      "NCT01026831"
+    ],
+    [
+      "existing sources only",
+      "NCT04139798"
+    ],
+    [
+      "a new UNII identity",
+      "NCT03107026"
+    ],
+    [
+      "an existing drug, through a UNII name",
+      "NCT01854658"
+    ],
+    [
+      "existing sources only",
+      "NCT00796367"
+    ],
+    [
+      "a new UNII identity",
+      "NCT02049905"
+    ],
+    [
+      "an existing drug, through a UNII name",
+      "NCT03525548"
+    ],
+    [
+      "existing sources only",
+      "NCT01864915"
+    ],
+    [
+      "a new UNII identity",
+      "NCT04045327"
+    ],
+    [
+      "an existing drug, through a UNII name",
+      "NCT02040194"
+    ],
+    [
+      "existing sources only",
+      "NCT02031081"
+    ],
+    [
+      "a new UNII identity",
+      "NCT00811785"
+    ],
+    [
+      "an existing drug, through a UNII name",
+      "NCT00949650"
+    ],
+    [
+      "existing sources only",
+      "NCT00031096"
+    ],
+    [
+      "a new UNII identity",
+      "NCT03849768"
+    ]
+  ]
+}

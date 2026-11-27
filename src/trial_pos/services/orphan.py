@@ -127,3 +127,33 @@ def approved_designation_names(rows: Iterable) -> tuple:
             audit["approved designations"] += 1
     audit["distinct approved names"] = len(names)
     return tuple(sorted(names)), audit
+
+
+# ---- D-102: the feature, as of registration -------------------------------------------------
+ORPHAN_FEATURE = "orphan_designation_before_registration"
+GROUP_ORPHAN = "orphan designation"
+ORPHAN_SOURCES = (("orphan_designations", "designation_date"),)
+
+
+def orphan_spec():
+    """The feature's spec, shaped as trial_features' candidates (tri-state)."""
+    from trial_pos.services.trial_features import KIND_TRISTATE, FeatureSpec
+    return FeatureSpec(ORPHAN_FEATURE, GROUP_ORPHAN, KIND_TRISTATE, ORPHAN_SOURCES,
+                       "a resolved tested agent's drug held an orphan designation dated "
+                       "strictly before the trial's registration (D-102)")
+
+
+def trial_orphan_values(agent_rows: Iterable[dict], registered: dict, first: dict,
+                        resolved_status: str, drug_sep: str) -> dict:
+    """{trial: True / False / None}. A trial's drugs are those of its RESOLVED tested agents;
+    an unresolved agent adds nothing (reads False, as D-69 reads prior approval); None only
+    without a registration date."""
+    drugs = defaultdict(set)
+    trials = set()
+    for r in agent_rows:
+        trials.add(r["nct_id"])
+        if r.get("agent_status") == resolved_status:
+            drugs[r["nct_id"]] |= {int(x) for x in (r.get("drugs") or "").split(drug_sep)
+                                   if x.strip()}
+    return {n: designated_before(drugs.get(n, ()), registered.get(n), first)
+            for n in sorted(trials)}

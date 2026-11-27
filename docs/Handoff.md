@@ -69,7 +69,9 @@ rev 10 figure that §3 does not list as verified.
     positive rate by band split by route.
   - **2026-11-18 (D-107, D-108):** the second run is read (§4); the sheet is pre-screened
     by the assistant for the owner to confirm; the owner chose L1'; L1' and fix A (Purple
-    Book brands) are built. Delivery `session_20261118_all_v3.zip`, gate **1252 expected**.
+    Book brands) are built and run (D-109); the second review completed (D-110). Delivery
+    `session_20261118_all_v6.zip`, gate **1254 expected**. Next (D-111):
+    `run_market_attempt2.ps1`: features, the D-102 screen, then market attempt 2.
     The baseline review score is in §4; the run after it used the earlier zip (gate 1249),
     so D-108 has not yet run on the owner's machine.
   - **Next (§7):** confirm and score the current sheet; set it aside; rerun the chain; read
@@ -124,6 +126,14 @@ rev 10 figure that §3 does not list as verified.
     the pre-tidy wording, so the D-94 tidy-up was not yet installed (it is in the final zip); D-73's
     sensitivities ran (market fails at both windows; advancement passes under the family
     rule).
+- **2026-11-18 (`session_20261118_all_v6.zip`, cumulative):** gate **1254 expected**: v5's
+  1253 + 1 `test_orphan.py`. New `audit/screen_orphan_market.py` and
+  `scripts/run_market_attempt2.ps1` (D-111).
+- **2026-11-18 (`session_20261118_all_v5.zip`, cumulative):** gate **1253 expected** (no
+  code change); ships the completed review sheet (D-110).
+- **2026-11-18 (`session_20261118_all_v4.zip`, cumulative):** gate **1253 expected**: v3's
+  1252 + 1 `test_review_sample.py`. New `audit/carry_review_answers.py`; the runner's probes
+  and seed check opt-in (D-109).
 - **2026-11-18 (`session_20261118_all_v3.zip`, cumulative):** gate **1252 expected**: v2's
   1251 + 1 `test_review_sample.py`. The scorer reports labels from the labels file and flags
   label cells edited in the sheet (§8).
@@ -2291,6 +2301,62 @@ built.**
   identity. The fixture's DrugCentral lacks simoctocog alfa, so its Nuwiq brand already
   reached the Purple Book identity; the brand-link path itself is covered by the unit test.
 
+**D-109 (2026-11-18) D-108 run and read; the review carried over; the runner slimmed.** From
+the owner's fourth run (§4).
+- **L1'** refused 87 links; **fix A** linked 76 Purple Book products through UNII brands, with
+  no ambiguous brand. The assistant read every line, and all are right: Nuwiq → simoctocog
+  alfa, Alprolix → eftrenonacog alfa, Eloctate, Novoeight, Idelvion, Afstyla, Esperoct,
+  Altuviiio, Andexxa, Ruconest, Obizur, Ngenla, MACI, Botox/Dysport/Daxxify → botulinum toxin
+  type A, Jeuveau → prabotulinumtoxinA, Granix → filgrastim.
+- **The reviewed biologics moved as intended.** Alprolix and one Nuwiq trial went from 0 to 1;
+  two Nuwiq trials read out after its 2015 approval and are now excluded as approved before.
+  ReFacto AF is still 0: its US brand Xyntha is not among the brand links, recorded in §6.
+- **The review carries over.** The same seed on the new labels redrew 397 of the 400 reviewed
+  trials, none with a changed match. `audit/carry_review_answers.py`
+  (`review_sample.carry_answers`) keeps the owner's answers for unchanged trials, flags label
+  marks whose label moved, and leaves new or changed trials blank, so the scorer refuses the
+  sheet until a person answers them.
+- **The runner, the owner's request (runs too long):** `run_market_diagnostics.ps1` now runs
+  the gate, the chain, D-101 and the draw. D-104's probe and D-106's diagnostics need
+  `-Probes`, and the seed check needs `-SeedCheck`; the seed check had passed three times.
+
+**D-110 (2026-11-18, owner) The second review completed by the assistant, the owner agreeing;
+next, training.** The owner accepted the assistant's calls on the seven rows the carry-over
+flagged:
+- row 4 keeps its label mark (the flag came from the owner's edit of the label cell);
+- rows 161 and 230 lose theirs (Alprolix and Nuwiq, dated by fix A);
+- row 257 stays 'y' (only the registry names shown changed);
+- new rows 316, 395 and 398 are 'y'.
+The assistant wrote the sheet (`audit/review_sample_20261116.csv`, shipped in the zip; the
+owner's 397 carried answers plus these). The owner judged the per-run gains small and asked to
+move on: after the score, the next delivery builds features into `data\features_unii`, D-102's
+orphan screen and market attempt 2 (D-103). No figure from the assistant's preview of the score
+is written here; the owner's scorer run prints the record.
+
+**D-111 (2026-11-18; PRE-REGISTERED before it runs) The D-102 screen built, and the run that
+leads to market attempt 2.**
+- **The screen** (`audit/screen_orphan_market.py`; the feature in `services/orphan.py`:
+  `ORPHAN_FEATURE`, `trial_orphan_values`, `orphan_spec`) follows D-102 exactly:
+  - designations are resolved with the labels' own UNII dictionary, and their status is
+    never read;
+  - the feature is tri-state, from resolved tested agents only;
+  - D-81's market base and family choice;
+  - D-81's rule at the level for one group (`candidate_features.screen_level(1, ·)`);
+  - the training side only, the test side read only for label-free coverage.
+  It exits with `PASS_EXIT` on a pass.
+- **The runner** (`scripts/run_market_attempt2.ps1`), in this order: the gate; features
+  for the rebuilt labels into `data\features_unii`; the screen; then, ONLY on no pass, market
+  attempt 2 (W=5) and its W=3 sensitivity into `data\models_unii`. On a pass it stops; the
+  feature is then built into the features file in a new delivery, logged before attempt 2
+  runs.
+- **Attempt 2 is D-103 unchanged:** the D-77 pipeline, D-69's bundle chosen on validation,
+  D-68, no recalibration (D-83), D-55's bar, `TEST_SIDE_ATTEMPT` market 2, and every report
+  saying the test side overlaps attempt 1's. What would make a pass not good is listed in
+  D-103, and D-101 §9 (with `--predictions`) prints skill on trials labelled alike in both
+  runs against newly labelled ones.
+- **Not run in the sandbox:** the screen needs the owner's full features file. Its new parts
+  are unit-tested, and its modeling path is D-81's, already run on the owner's machine.
+
 ---
 
 ## 3. Rev 10 claims, checked
@@ -2320,6 +2386,20 @@ Refuted or corrected:
 ---
 
 ## 4. Measured on the owner's machine
+
+Second review score, owner's scorer run 2026-11-18 (`score_review_sample_20261118.txt`; gate
+1253; labels after D-108): wrong drug match by stratum, new UNII identity 6 of 134, 4.5% [2.1%,
+9.4%]; existing drug through a UNII name 2 of 133, 1.5% [0.4%, 5.3%]; existing sources only 0
+of 133, 0.0% [0.0%, 2.8%]; overall weighted by population (weights 0.297 / 0.088 / 0.615)
+1.5% [0.4%, 2.5%] at 95%. Labels marked as looking wrong: 15 of 400 (19 before D-108).
+
+Fourth UNII run, owner's machine 2026-11-18 (`session_20261118_all_v3.zip`, gate 1252):
+L1' refused 87 rule-2 links; Purple Book products linked through a UNII brand 76 (ambiguous
+0). Market W=5 labelled 4,083 (1 1,927, 0 2,156) at 47.2%; W=3 4,550 at 36.7%;
+`a_tested_agent_not_resolved` W=3 149, W=5 107, W=10 71. D-101: endpoint met 0 trials differ;
+routes, new UNII identity 1,211 at 1.3%, existing through UNII 361 at 68.1%, existing only
+2,511 at 66.3%. New draw: 397 of 400 trials recur, 0 with changed matches, 2 with changed
+labels, 3 new.
 
 Review sample baseline, owner's scorer run 2026-11-18 (`score_review_sample_20261001.txt`;
 the owner's review of the assistant's pre-screen, three calls changed: rows 4 and 37 to 'y',
@@ -3257,6 +3337,8 @@ Form redesign, delivered 2026-10-07 as `form_redesign.zip` (includes fix1):
 - **(2026-11-18) Class-named biologics lack approval dates** (D-107): Purple Book names them
   by class and DrugCentral's approval table omits them, so their trials can carry 0s until
   fix A is built.
+- **(2026-11-18) ReFacto AF / Xyntha (moroctocog alfa) still undated** (D-109): its brand is
+  not among the Purple Book brand links, so its trials can still carry 0s.
 - **(2026-11-18) Jaktinib still joins momelotinib** (D-108): it has no INN, so L1' does not
   refuse its weak-name link; its trials can carry wrong 1s.
 - **(2026-11-18) Renamed drugs can be split** (D-107): 'iron isomaltoside 1000' and

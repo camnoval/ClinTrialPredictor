@@ -4,7 +4,7 @@
 ==============================================================================
   frozen data\labels | rebuilt data\labels_unii
   UNII files: {"legacy": {"file": "Legacy UNIIs.txt", "sha256": "7d98ce74b63d0e2bbd50ee6bfbbadd38747ef92194608a757ac475b3b24a5423"}, "names": {"file": "UNII_Names_4Aug2026.txt", "sha256": "8269172c761da300aa26f3a0e4718d961771058dc9fe880ee0c92b317e62fb59"}, "records": {"file": "UNII_Records_4Aug2026.txt", "sha256": "e391e7478cc012890931ae5f65f126f9c83ce61e09f348179578b326cc2af56f"}}
-  trials: frozen 461824, rebuilt 461824; agents 283556 / 283556; UNII identities 171123 (new 153329)
+  trials: frozen 461824, rebuilt 461824; agents 283556 / 283556; UNII identities 171123 (new 153383)
 
 ==============================================================================
 1. ENDPOINT MET: must be identical (it never reads drug resolution)
@@ -14,86 +14,91 @@
 ==============================================================================
 2. ADVANCEMENT: differences, and whether the agent's name_used moved (expected)
 ==============================================================================
-  W=2 exact  : trials differing    345; of them with a moved name_used    219
-  W=2 family : trials differing    396; of them with a moved name_used    264
-  W=3 exact  : trials differing    339; of them with a moved name_used    212
-  W=3 family : trials differing    388; of them with a moved name_used    257
-  W=5 exact  : trials differing    309; of them with a moved name_used    193
-  W=5 family : trials differing    355; of them with a moved name_used    235
+  W=2 exact  : trials differing    346; of them with a moved name_used    220
+  W=2 family : trials differing    398; of them with a moved name_used    265
+  W=3 exact  : trials differing    340; of them with a moved name_used    213
+  W=3 family : trials differing    390; of them with a moved name_used    258
+  W=5 exact  : trials differing    310; of them with a moved name_used    194
+  W=5 family : trials differing    357; of them with a moved name_used    236
   The UNII folder's advancement columns are never trained on (D-99, D-103).
 
 ==============================================================================
 3. MARKET W=5 (HEADLINE): labelled, positive rate, transitions
 ==============================================================================
   frozen   labelled   2787  positive   1815  rate 65.1%
-  rebuilt  labelled   4070  positive   1908  rate 46.9%
+  rebuilt  labelled   4083  positive   1927  rate 47.2%
 
   old state -> new state (trials):
-      1120  unlabelled: no_tested_agent_resolved         -> 0
-       316  unlabelled: no_tested_agent_resolved         -> unlabelled: every_tested_agent_approved_befo
-       130  unlabelled: no_tested_agent_resolved         -> unlabelled: a_tested_agent_prior_approval_un
-       102  unlabelled: no_tested_agent_resolved         -> 1
-        97  unlabelled: every_tested_agent_approved_befo -> 0
+      1133  unlabelled: no_tested_agent_resolved         -> 0
+       296  unlabelled: no_tested_agent_resolved         -> unlabelled: every_tested_agent_approved_befo
+       131  unlabelled: no_tested_agent_resolved         -> unlabelled: a_tested_agent_prior_approval_un
+       108  unlabelled: no_tested_agent_resolved         -> 1
+        96  unlabelled: every_tested_agent_approved_befo -> 0
         84  unlabelled: no_tested_agent_resolved         -> unlabelled: tested_agents_only_partly_resolv
-        57  0                                            -> unlabelled: a_tested_agent_not_resolved
+        55  0                                            -> unlabelled: a_tested_agent_not_resolved
         39  unlabelled: no_tested_agent_resolved         -> unlabelled: a_tested_agent_not_resolved
         33  unlabelled: tested_agents_only_partly_resolv -> 0
         21  1                                            -> unlabelled: every_tested_agent_approved_befo
         17  unlabelled: every_tested_agent_approved_befo -> unlabelled: a_tested_agent_prior_approval_un
         13  unlabelled: tested_agents_only_partly_resolv -> unlabelled: a_tested_agent_prior_approval_un
+        11  0                                            -> 1
+        10  0                                            -> unlabelled: every_tested_agent_approved_befo
         10  unlabelled: every_tested_agent_approved_befo -> unlabelled: a_tested_agent_not_resolved
         10  unlabelled: tested_agents_only_partly_resolv -> unlabelled: every_tested_agent_approved_befo
+         8  unlabelled: every_tested_agent_approved_befo -> 1
          8  unlabelled: every_tested_agent_approved_befo -> unlabelled: no_tested_agent_resolved
-         7  unlabelled: every_tested_agent_approved_befo -> 1
          7  unlabelled: tested_agents_only_partly_resolv -> 1
          7  unlabelled: tested_agents_only_partly_resolv -> unlabelled: tested_agents_approved_or_a_loos
          4  0                                            -> unlabelled: a_tested_agent_prior_approval_un
          3  unlabelled: tested_agents_only_partly_resolv -> unlabelled: a_tested_agent_not_resolved
          2  1                                            -> 0
          2  unlabelled: tested_agents_approved_or_a_loos -> 0
-         1  0                                            -> unlabelled: every_tested_agent_approved_befo
          1  0                                            -> unlabelled: no_tested_agent_resolved
          1  0                                            -> unlabelled: tested_agents_only_partly_resolv
+         1  unlabelled: a_tested_agent_prior_approval_un -> 1
+         1  unlabelled: a_tested_agent_prior_approval_un -> unlabelled: every_tested_agent_approved_befo
          1  unlabelled: a_tested_agent_prior_approval_un -> unlabelled: no_tested_agent_resolved
          1  unlabelled: tested_agents_approved_or_a_loos -> unlabelled: a_tested_agent_prior_approval_un
-    unchanged 459730
+    unchanged 459710
 
 ==============================================================================
 3. MARKET W=3 (sensitivity): labelled, positive rate, transitions
 ==============================================================================
   frozen   labelled   3008  positive   1567  rate 52.1%
-  rebuilt  labelled   4536  positive   1656  rate 36.5%
+  rebuilt  labelled   4550  positive   1671  rate 36.7%
 
   old state -> new state (trials):
-      1374  unlabelled: no_tested_agent_resolved         -> 0
-       352  unlabelled: no_tested_agent_resolved         -> unlabelled: every_tested_agent_approved_befo
-       152  unlabelled: no_tested_agent_resolved         -> unlabelled: a_tested_agent_prior_approval_un
-       118  unlabelled: every_tested_agent_approved_befo -> 0
+      1393  unlabelled: no_tested_agent_resolved         -> 0
+       328  unlabelled: no_tested_agent_resolved         -> unlabelled: every_tested_agent_approved_befo
+       153  unlabelled: no_tested_agent_resolved         -> unlabelled: a_tested_agent_prior_approval_un
+       117  unlabelled: every_tested_agent_approved_befo -> 0
         97  unlabelled: no_tested_agent_resolved         -> unlabelled: tested_agents_only_partly_resolv
-        92  unlabelled: no_tested_agent_resolved         -> 1
-        81  0                                            -> unlabelled: a_tested_agent_not_resolved
+        96  unlabelled: no_tested_agent_resolved         -> 1
+        79  0                                            -> unlabelled: a_tested_agent_not_resolved
         54  unlabelled: no_tested_agent_resolved         -> unlabelled: a_tested_agent_not_resolved
         38  unlabelled: tested_agents_only_partly_resolv -> 0
+        18  0                                            -> unlabelled: every_tested_agent_approved_befo
         18  unlabelled: every_tested_agent_approved_befo -> unlabelled: a_tested_agent_prior_approval_un
         16  1                                            -> unlabelled: every_tested_agent_approved_befo
         14  unlabelled: tested_agents_only_partly_resolv -> unlabelled: every_tested_agent_approved_befo
         13  unlabelled: every_tested_agent_approved_befo -> unlabelled: a_tested_agent_not_resolved
         13  unlabelled: tested_agents_only_partly_resolv -> unlabelled: a_tested_agent_prior_approval_un
         11  unlabelled: every_tested_agent_approved_befo -> unlabelled: no_tested_agent_resolved
+        10  0                                            -> 1
         10  unlabelled: tested_agents_only_partly_resolv -> unlabelled: tested_agents_approved_or_a_loos
          9  unlabelled: tested_agents_only_partly_resolv -> 1
-         6  0                                            -> unlabelled: every_tested_agent_approved_befo
+         6  unlabelled: every_tested_agent_approved_befo -> 1
          5  0                                            -> unlabelled: a_tested_agent_prior_approval_un
-         5  unlabelled: every_tested_agent_approved_befo -> 1
          3  unlabelled: tested_agents_only_partly_resolv -> unlabelled: a_tested_agent_not_resolved
          2  1                                            -> 0
          2  unlabelled: tested_agents_approved_or_a_loos -> 0
-         1  0                                            -> 1
          1  0                                            -> unlabelled: no_tested_agent_resolved
          1  0                                            -> unlabelled: tested_agents_only_partly_resolv
+         1  unlabelled: a_tested_agent_prior_approval_un -> 1
+         1  unlabelled: a_tested_agent_prior_approval_un -> unlabelled: every_tested_agent_approved_befo
          1  unlabelled: a_tested_agent_prior_approval_un -> unlabelled: no_tested_agent_resolved
          1  unlabelled: tested_agents_approved_or_a_loos -> unlabelled: a_tested_agent_prior_approval_un
-    unchanged 459334
+    unchanged 459313
 
 ==============================================================================
 4. MARKET W=5: positive rate by readout band (3-year bands)
@@ -101,28 +106,28 @@
   1998-2000  frozen      4 at     75.0%  rebuilt      3 at    100.0%
   2001-2003  frozen     32 at     46.9%  rebuilt     46 at     39.1%
   2004-2006  frozen    248 at     64.9%  rebuilt    312 at     52.6%
-  2007-2009  frozen    578 at     61.8%  rebuilt    773 at     46.1%
-  2010-2012  frozen    583 at     64.7%  rebuilt    749 at     52.1%
-  2013-2015  frozen    495 at     68.5%  rebuilt    764 at     48.7%
-  2016-2018  frozen    467 at     63.6%  rebuilt    745 at     44.2%
-  2019-2021  frozen    380 at     70.0%  rebuilt    678 at     40.7%
+  2007-2009  frozen    578 at     61.8%  rebuilt    777 at     46.1%
+  2010-2012  frozen    583 at     64.7%  rebuilt    759 at     52.6%
+  2013-2015  frozen    495 at     68.5%  rebuilt    772 at     49.0%
+  2016-2018  frozen    467 at     63.6%  rebuilt    739 at     44.8%
+  2019-2021  frozen    380 at     70.0%  rebuilt    675 at     40.9%
 
 ==============================================================================
 5. MARKET W=5: rebuilt labels by how their drugs were found (D-98)
 ==============================================================================
 
-  all rebuilt labels: 4070
-    a new UNII identity                          1189  positive 1.3%
-    an existing drug, through a UNII name         365  positive 64.7%
-    existing sources only                        2516  positive 65.8%
+  all rebuilt labels: 4083
+    a new UNII identity                          1211  positive 1.3%
+    an existing drug, through a UNII name         361  positive 68.1%
+    existing sources only                        2511  positive 66.3%
 
-  newly labelled: 1368
-    a new UNII identity                          1176  positive 0.8%
-    an existing drug, through a UNII name         190  positive 56.3%
-    existing sources only                           2  positive 0.0%
+  newly labelled: 1388
+    a new UNII identity                          1198  positive 0.8%
+    an existing drug, through a UNII name         187  positive 61.0%
+    existing sources only                           3  positive 33.3%
 
   newly labelled with a new UNII identity, by its least official name class:
-    official      956  positive 0.8%
+    official      978  positive 0.8%
     code           99  positive 0.0%
     other         121  positive 0.8%
 
@@ -130,7 +135,7 @@
 6. MARKET W=5: top 25 names among newly labelled trials
 ==============================================================================
 
-  newly labelled 1: 116 trials (agents | name | drugs)
+  newly labelled 1: 124 trials (agents | name | drugs)
         7  nonacog beta pegol                                 -187724654273991
         6  ac2993                                             exenatide
         6  gw685698x                                          fluticasone furoate
@@ -140,6 +145,7 @@
         3  apd421                                             amisulpride
         3  drm04                                              glycopyrronium bromide
         3  gsk573719                                          umeclidinium
+        3  human-cl rhfviii                                   simoctocog alfa
         3  isavuconazole                                      isavuconazonium
         3  npsp558                                            parathyroid hormone
         2  antihemophilic factor (recombinant) - plasma/album -115890390103526
@@ -155,9 +161,8 @@
         2  mk-6072                                            bezlotoxumab
         2  mp-214                                             cariprazine
         2  mp-214 3mg                                         cariprazine
-        2  mp-214 6mg                                         cariprazine
 
-  newly labelled 0: 1252 trials (agents | name | drugs)
+  newly labelled 0: 1264 trials (agents | name | drugs)
        21  tanezumab                                          tanezumab [UNII]
        15  masitinib                                          masitinib [UNII]
        15  tak-875                                            fasiglifam hemihydrate [UNII]
@@ -181,8 +186,8 @@
         6  asoprisnil                                         asoprisnil [UNII]
         6  cisplatin                                          cisplatin
         6  epacadostat                                        epacadostat [UNII]
+        6  esmirtazapine                                      esmirtazapine [UNII]
         6  ontamalimab                                        ontamalimab [UNII]
-        6  pardoprunox                                        pardoprunox [UNII]
 
 ==============================================================================
 7. KNOWN CODES: resolution before and after, and the rebuilt labels

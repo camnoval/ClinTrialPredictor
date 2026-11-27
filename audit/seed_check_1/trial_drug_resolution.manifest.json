@@ -1,7 +1,7 @@
 {
   "script": "resolve_trial_drugs.py",
-  "started_utc": "2026-11-26T20:13:31+00:00",
-  "finished_utc": "2026-11-26T20:18:35+00:00",
+  "started_utc": "2026-11-26T21:16:56+00:00",
+  "finished_utc": "2026-11-26T21:32:46+00:00",
   "inputs_sha256": {
     "data\\aact\\trial_labels.csv": "5cc4276686c7fc365eb2327f87055b5e8b47bbdd9378c6c8531cc4b00b6e4db6",
     "data\\aact\\rows.manifest.json": "894cf892a080d1a2ba2e9ab9e3b1231bb0b20c84fd0d14bec5817306a09fd897",
@@ -22,38 +22,38 @@
     "every_candidate_is_a_placebo": 210
   },
   "agent_status": {
-    "resolved": 194278,
-    "partial": 10506,
+    "resolved": 194258,
+    "partial": 10507,
     "ambiguous": 178,
-    "unresolved": 78594
+    "unresolved": 78613
   },
   "matched": {
-    "True": 124235,
-    "False": 48378,
-    "None": 49716
+    "True": 124219,
+    "False": 48393,
+    "None": 49717
   },
   "match_classes": {
-    "full": 124235,
-    "partial_only": 7207,
-    "none": 48378,
+    "full": 124219,
+    "partial_only": 7208,
+    "none": 48393,
     "undeterminable": 42509
   },
   "outputs": {
     "trial_drug_agents.csv": {
-      "bytes": 40273183,
-      "sha256": "7acf2c5be75dc87d3f7c0a6eaccfcb8658ca431d093b8c3e90c2b70c42bda944"
+      "bytes": 40276063,
+      "sha256": "ee81ccd40a089856073013b53d1a7096fc6882792a9a47c420d09d86eceac5ac"
     },
     "trial_drug_resolution.csv": {
-      "bytes": 15854092,
-      "sha256": "019301d99af06548ce024bbd5777c4a2b429b88024ec9537b040870f7619a404"
+      "bytes": 15856804,
+      "sha256": "26b4db7bd7d1fe8ea6b81c2729e357361685f96769e71ff1acba867b279e5d84"
     },
     "learned_codes.csv": {
-      "bytes": 13271,
-      "sha256": "edce28e7f5a3902d44bc25f8342258156023739011abccd39b1e1b9f8ddad65c"
+      "bytes": 13295,
+      "sha256": "732055219971524661858f85d1da51f8536678ba46c879a33ebf8e235f727bd2"
     },
     "unii_identities.csv": {
-      "bytes": 16141872,
-      "sha256": "0c9d83b59181cbb6a4a1cdf6c1534faccb62e247765d485f15c8871546813fff"
+      "bytes": 16140965,
+      "sha256": "cc41dc35af2e16466092b01c8cfcbe491458a7560dc3c3715eb2373f06ab4046"
     }
   },
   "learned_codes": {

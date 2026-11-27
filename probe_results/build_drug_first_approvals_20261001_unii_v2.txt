@@ -21,7 +21,7 @@
     records: ingredient type SPECIFIED SUBSTANCE                         90
     records: ingredient type UNSPECIFIED INGREDIENT                      13
     UNIIs whose names were dropped (no record, no legacy row): 0Y8U0650U5, 3X48A86C8K, F89Y03724A, J3S6AF5L76, QAH7NRB2WB
-  products 14395; drugs carried by a product 2710; DrugCentral FDA-dated drugs 2172
-  drugs with a first approval 2690; earliest date from drugcentral_fda 124, nda_bla_product 2566
+  products 14471; drugs carried by a product 2724; DrugCentral FDA-dated drugs 2172
+  drugs with a first approval 2703; earliest date from drugcentral_fda 123, nda_bla_product 2580
   drugs carried only by undated products (no date, so never 'approved before'): 61
-  wrote data\labels_unii\drug_first_approvals.csv (2690 rows) and data\labels_unii\drug_first_approvals.manifest.json
+  wrote data\labels_unii\drug_first_approvals.csv (2703 rows) and data\labels_unii\drug_first_approvals.manifest.json

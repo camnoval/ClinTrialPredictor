@@ -1,13 +1,15 @@
 # D-106 (2026-11-16): the market-data run in one command (the owner's preference for long runs).
-# Gate, the UNII chain into data\labels_unii, D-101's and D-104's probes, D-106's diagnostics,
-# the review-sample draw, and a hash-seed check of the resolver. Stops at the first failing step
-# and prints the end of that step's output file. Never scores the sample (that needs answers).
+# By default: the gate, the UNII chain into data\labels_unii, D-101's comparison and the
+# review-sample draw. Opt in to the heavier checks (2026-11-18, the owner: runs too long):
+#   -Probes     D-104's sizing probe and D-106's diagnostics (each builds the dictionary)
+#   -SeedCheck  two extra resolver runs under two hash seeds (passed three times by then)
+# Stops at the first failing step and prints the end of that step's output file. Never scores
+# the sample (that needs answers).
 #
 # Run from the repo root (Windows PowerShell 5.1 or PowerShell 7):
 #   powershell -NoProfile -ExecutionPolicy Bypass -File scripts\run_market_diagnostics.ps1
-# Skip the two extra resolver runs of the seed check:
-#   powershell -NoProfile -ExecutionPolicy Bypass -File scripts\run_market_diagnostics.ps1 -SkipSeedCheck
-param([switch]$SkipSeedCheck)
+#   powershell -NoProfile -ExecutionPolicy Bypass -File scripts\run_market_diagnostics.ps1 -Probes -SeedCheck
+param([switch]$Probes, [switch]$SeedCheck)
 
 $ErrorActionPreference = 'Stop'
 $U = 'data\UNII_Data_20260804'
@@ -45,14 +47,16 @@ Step 'targets' $f { python scripts\build_targets.py --snapshot 2026-10-01 --labe
 
 $f = "$O\compare_market_labels_20261001_v2.txt"
 Step 'D-101 compare' $f { python audit\compare_market_labels.py | Out-File -Encoding utf8 $f }
-$f = "$O\size_unii_matches_20261001_v2.txt"
-Step 'D-104 sizing' $f { python audit\size_unii_matches.py --name jaktinib --name midomafetamine --name "granulocyte colony-stimulating factor" | Out-File -Encoding utf8 $f }
-$f = "$O\diagnose_market_labels_20261001.txt"
-Step 'D-106 diagnose' $f { python audit\diagnose_market_labels.py | Out-File -Encoding utf8 $f }
+if ($Probes) {
+    $f = "$O\size_unii_matches_20261001_v2.txt"
+    Step 'D-104 sizing' $f { python audit\size_unii_matches.py --name jaktinib --name midomafetamine --name "granulocyte colony-stimulating factor" | Out-File -Encoding utf8 $f }
+    $f = "$O\diagnose_market_labels_20261001.txt"
+    Step 'D-106 diagnose' $f { python audit\diagnose_market_labels.py | Out-File -Encoding utf8 $f }
+}
 $f = "$O\draw_review_sample_20261001.txt"
 Step 'D-106 draw' $f { python audit\draw_review_sample.py | Out-File -Encoding utf8 $f }
 
-if (-not $SkipSeedCheck) {
+if ($SeedCheck) {
     try {
         $env:PYTHONHASHSEED = '1'
         Step 'seed check run 1' '' { python scripts\resolve_trial_drugs.py --unii-dir $U --out-dir audit\seed_check_1 --overwrite | Out-Null }

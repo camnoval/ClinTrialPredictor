@@ -87,3 +87,28 @@ def test_edited_labels_compares_the_sheet_with_the_labels_file():
     rows = [{"row": "1", "nct_id": "A", "label_w5": "0"}, {"row": "2", "nct_id": "B", "label_w5": "1"}]
     assert S.edited_labels(rows, {"A": "0", "B": "0"}, "label_w5") == [(2, "1", "0")]
     assert S.edited_labels(rows, {"A": "0", "B": "1"}, "label_w5") == []
+
+
+def test_carry_answers_keeps_reviews_and_flags_what_changed():
+    old = [{"row": "1", "nct_id": "A", "tested_agents": "a->x", "label_w5": "0",
+            "drug_right": "y", "label_looks_wrong": "x", "note": "mine"},
+           {"row": "2", "nct_id": "B", "tested_agents": "b->y", "label_w5": "0",
+            "drug_right": "n", "label_looks_wrong": "", "note": ""},
+           {"row": "3", "nct_id": "C", "tested_agents": "c->z", "label_w5": "1",
+            "drug_right": "y", "label_looks_wrong": "", "note": ""}]
+    new = [{"row": "1", "nct_id": "B", "tested_agents": "b->y", "label_w5": "0",
+            "drug_right": "", "label_looks_wrong": "", "note": ""},
+           {"row": "2", "nct_id": "A", "tested_agents": "a->x", "label_w5": "1",
+            "drug_right": "", "label_looks_wrong": "", "note": ""},
+           {"row": "3", "nct_id": "C", "tested_agents": "c->CHANGED", "label_w5": "1",
+            "drug_right": "", "label_looks_wrong": "", "note": ""},
+           {"row": "4", "nct_id": "D", "tested_agents": "d", "label_w5": "0",
+            "drug_right": "", "label_looks_wrong": "", "note": ""}]
+    todo = S.carry_answers(new, old, "drug_right", "label_looks_wrong", "note",
+                           ("tested_agents",), "label_w5")
+    assert [r["drug_right"] for r in new] == ["n", "y", "", ""]
+    assert new[1]["label_looks_wrong"] == "x" and new[1]["note"].startswith("re-check")
+    assert [n for n, _w in todo] == [2, 3, 4]
+    assert new[2]["note"] == S.CARRY_MATCH_CHANGED and new[3]["note"] == S.CARRY_NEW
+    assert _raises(S.carry_answers, new, old, "drug_right", "label_looks_wrong", "note",
+                   ("tested_agents",), "label_w5")

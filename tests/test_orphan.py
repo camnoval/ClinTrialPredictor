@@ -64,3 +64,18 @@ def test_approved_names_are_diagnostic_and_fail_closed_on_new_statuses():
     assert names == ("a", "b") and audit["approved designations"] == 3
     assert _raises(O.approved_designation_names, [HDR, _r(1, status="Approved?")])
     assert all(s in O.KNOWN_STATUSES for s in ("Designated", "Designated/Approved"))
+
+
+def test_trial_values_read_resolved_agents_only_and_need_a_registration_date():
+    first = {7: date(2005, 1, 1)}
+    agents = [{"nct_id": "A", "agent_status": "resolved", "drugs": "7"},
+              {"nct_id": "B", "agent_status": "resolved", "drugs": "7"},
+              {"nct_id": "C", "agent_status": "unresolved", "drugs": "7"},
+              {"nct_id": "D", "agent_status": "resolved", "drugs": "8|7"}]
+    reg = {"A": date(2006, 1, 1), "B": date(2004, 1, 1), "C": date(2006, 1, 1),
+           "D": date(2006, 1, 1)}
+    got = O.trial_orphan_values(agents + [{"nct_id": "E", "agent_status": "resolved",
+                                           "drugs": "7"}], reg, first, "resolved", "|")
+    assert got == {"A": True, "B": False, "C": False, "D": True, "E": None}
+    spec = O.orphan_spec()
+    assert spec.name == O.ORPHAN_FEATURE and spec.group == O.GROUP_ORPHAN

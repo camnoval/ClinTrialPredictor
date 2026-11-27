@@ -43,7 +43,7 @@ INPUTS
 ==============================================================================
 1. BUILD: NDA/BLA products, identity, dates
 ==============================================================================
-  NDA/BLA products 14395 (by type {'BLA': 3095, 'NDA': 11300}); DrugCentral FDA-approved structures 2675
+  NDA/BLA products 14471 (by type {'BLA': 3171, 'NDA': 11300}); DrugCentral FDA-approved structures 2675
   dates: Orange Book date before the original (original used)                   10
   dates: application_original                                                 3700
   dates: earliest product after its original, clamped to it                    197
@@ -58,6 +58,7 @@ INPUTS
   products: linked by ob_product                                             10494
   products: linked by unlinked                                                 112
   products: tentative approval only (not an approval, not used)                144
+  purple book: product also linked through its UNII brand name (D-108)          76
   purple book: product used (CBER)                                            1054
   purple book: product used (CDER)                                            1197
   dictionary: ob_product: (appl_no, product_no) on more than one row          7339
@@ -102,7 +103,85 @@ INPUTS
   not-resolved agents naming an unlinked CDER product: 0 agents, 0 names; top 12:
   not-resolved agents naming an unlinked CBER product: 0 agents, 0 names; top 12:
 
-  resolved agents 194278; matched through a brand 4027
+  resolved agents 194258; matched through a brand 4027
+
+  Purple Book products also linked through a UNII brand name (D-108): 76; ambiguous brands 0
+    103000/PB003    1991-12-09 botox                    -> botulinum toxin type A
+    103000/PB004    1991-12-09 botox                    -> botulinum toxin type A
+    103000/PB005    1991-12-09 botox                    -> botulinum toxin type A
+    125274/PB001    2009-04-29 dysport                  -> botulinum toxin type A
+    125274/PB002    2009-04-29 dysport                  -> botulinum toxin type A
+    125294/PB001    2012-08-29 granix                   -> filgrastim
+    125294/PB002    2012-08-29 granix                   -> filgrastim
+    125294/PB003    2018-07-31 granix                   -> filgrastim
+    125294/PB004    2018-07-31 granix                   -> filgrastim
+    125398/PB001    2013-12-23 tretten                  -> catridecacog
+    125444/PB001    2014-03-28 alprolix                 -> eftrenonacog alfa
+    125444/PB002    2014-03-28 alprolix                 -> eftrenonacog alfa
+    125444/PB003    2014-03-28 alprolix                 -> eftrenonacog alfa
+    125444/PB004    2014-03-28 alprolix                 -> eftrenonacog alfa
+    125444/PB005    2016-02-18 alprolix                 -> eftrenonacog alfa
+    125444/PB006    2016-07-14 alprolix                 -> eftrenonacog alfa
+    125466/PB001    2013-10-15 novoeight                -> turoctocog alfa
+    125466/PB002    2013-10-15 novoeight                -> turoctocog alfa
+    125466/PB003    2013-10-15 novoeight                -> turoctocog alfa
+    125466/PB004    2013-10-15 novoeight                -> turoctocog alfa
+    125466/PB005    2013-10-15 novoeight                -> turoctocog alfa
+    125466/PB006    2013-10-15 novoeight                -> turoctocog alfa
+    125487/PB001    2014-06-06 eloctate                 -> efmoroctocog alfa
+    125487/PB002    2014-06-06 eloctate                 -> efmoroctocog alfa
+    125487/PB003    2014-06-06 eloctate                 -> efmoroctocog alfa
+    125487/PB004    2014-06-06 eloctate                 -> efmoroctocog alfa
+    125487/PB005    2014-06-06 eloctate                 -> efmoroctocog alfa
+    125487/PB006    2014-06-06 eloctate                 -> efmoroctocog alfa
+    125487/PB007    2014-06-06 eloctate                 -> efmoroctocog alfa
+    125487/PB008    2017-01-27 eloctate                 -> efmoroctocog alfa
+    125487/PB009    2017-01-27 eloctate                 -> efmoroctocog alfa
+    125487/PB010    2017-01-27 eloctate                 -> efmoroctocog alfa
+    125495/PB001    2014-07-16 ruconest                 -> conestat alfa
+    125512/PB001    2014-10-23 obizur                   -> susoctocog alfa
+    125555/PB001    2015-09-04 nuwiq                    -> simoctocog alfa
+    125555/PB002    2015-09-04 nuwiq                    -> simoctocog alfa
+    125555/PB003    2015-09-04 nuwiq                    -> simoctocog alfa
+    125555/PB004    2015-09-04 nuwiq                    -> simoctocog alfa
+    125555/PB005    2017-07-07 nuwiq                    -> simoctocog alfa
+    125555/PB006    2017-07-07 nuwiq                    -> simoctocog alfa
+    125555/PB007    2017-07-07 nuwiq                    -> simoctocog alfa
+    125555/PB008    2021-12-07 nuwiq                    -> simoctocog alfa
+    125582/PB001    2016-03-04 idelvion                 -> albutrepenonacog alfa
+    125582/PB002    2016-03-04 idelvion                 -> albutrepenonacog alfa
+    125582/PB003    2016-03-04 idelvion                 -> albutrepenonacog alfa
+    125582/PB004    2016-03-04 idelvion                 -> albutrepenonacog alfa
+    125582/PB005    2018-05-30 idelvion                 -> albutrepenonacog alfa
+    125586/PB001    2018-05-03 andexxa                  -> andexanet alfa
+    125586/PB002    2018-12-31 andexxa                  -> andexanet alfa
+    125591/PB001    2016-05-25 afstyla                  -> lonoctocog alfa
+    125591/PB002    2016-05-25 afstyla                  -> lonoctocog alfa
+    125591/PB003    2016-05-25 afstyla                  -> lonoctocog alfa
+    125591/PB004    2016-05-25 afstyla                  -> lonoctocog alfa
+    125591/PB005    2016-05-25 afstyla                  -> lonoctocog alfa
+    125591/PB006    2017-03-31 afstyla                  -> lonoctocog alfa
+    125591/PB007    2017-03-31 afstyla                  -> lonoctocog alfa
+    125603/PB001    2016-12-13 maci                     -> autologous cultured chondrocytes
+    125671/PB001    2019-02-19 esperoct                 -> turoctocog alfa pegol
+    125671/PB002    2019-02-19 esperoct                 -> turoctocog alfa pegol
+    125671/PB003    2019-02-19 esperoct                 -> turoctocog alfa pegol
+    125671/PB004    2019-02-19 esperoct                 -> turoctocog alfa pegol
+    125671/PB005    2019-02-19 esperoct                 -> turoctocog alfa pegol
+    125671/PB006    2024-07-03 esperoct                 -> turoctocog alfa pegol
+    125671/PB007    2024-07-03 esperoct                 -> turoctocog alfa pegol
+    125771/PB001    2023-02-22 altuviiio                -> efanesoctocog alfa
+    125771/PB002    2023-02-22 altuviiio                -> efanesoctocog alfa
+    125771/PB003    2023-02-22 altuviiio                -> efanesoctocog alfa
+    125771/PB004    2023-02-22 altuviiio                -> efanesoctocog alfa
+    125771/PB005    2023-02-22 altuviiio                -> efanesoctocog alfa
+    125771/PB006    2023-02-22 altuviiio                -> efanesoctocog alfa
+    125771/PB007    2023-02-22 altuviiio                -> efanesoctocog alfa
+    761085/PB001    2019-02-01 jeuveau                  -> prabotulinumtoxinA
+    761127/PB001    2022-09-07 daxxify                  -> botulinum toxin type A
+    761127/PB002    2022-09-07 daxxify                  -> botulinum toxin type A
+    761184/PB001    2023-06-27 ngenla                   -> somatrogon
+    761184/PB002    2023-06-27 ngenla                   -> somatrogon
 
 ==============================================================================
 2. LINE-UP CHECK: each stated value against the agent's products (all phases)
@@ -120,20 +199,20 @@ INPUTS
   modifier  delayed_release             94         62         0        21          11
   modifier  extended_release          1646       1172       208        81         185
   modifier  implant                     59         54         0         3           2
-  modifier  liposomal                  671        503        77         3          88
+  modifier  liposomal                  671        503        78         3          87
   modifier  modified_release            48         33         3         7           5
-  modifier  orally_disintegrating       27         18         0         9           0
+  modifier  orally_disintegrating       27         18         0         7           2
   route     buccal                      27         15         0        10           2
   route     inhalation                 465        330         0        67          68
-  route     intramuscular               97         38        34         7          18
+  route     intramuscular               97         57        15         7          18
   route     intrathecal                 49          3        34         0          12
-  route     intravenous               1643        798       352       129         364
+  route     intravenous               1642        799       352       129         362
   route     intravitreal                65         54         4         1           6
   route     nasal                      373        250         1        87          35
   route     ophthalmic                 541        360         9        13         159
   route     oral                      2159       1592         2       145         420
   route     rectal                       6          3         0         3           0
-  route     subcutaneous               461        262        60        16         123
+  route     subcutaneous               460        262        59        16         123
   route     sublingual                  48         35         0         9           4
   route     topical                    470        255        14       125          76
   route     transdermal                207        184         1        17           5
@@ -148,10 +227,10 @@ INPUTS
   salt      butyrate                    21          1         7         5           8
   salt      calcium                    465        432         4         1          28
   salt      camsylate                    8          8         0         0           0
-  salt      citrate                    425        360         6        12          47
+  salt      citrate                    425        337         6        12          70
   salt      cypionate                   31         31         0         0           0
   salt      decanoate                   42         39         0         0           3
-  salt      dihydrochloride            129         85         1         4          39
+  salt      dihydrochloride            129         83         1         4          41
   salt      dipropionate                50         48         1         0           1
   salt      disodium                   164        137         1         0          26
   salt      enanthate                   23         22         0         0           1
@@ -163,11 +242,11 @@ INPUTS
   salt      hemitartrate                 1          0         0         0           1
   salt      hyclate                     15         15         0         0           0
   salt      hydrobromide                60         43         2         0          15
-  salt      hydrochloride             4556       4036        57        14         449
+  salt      hydrochloride             4557       4015        57        14         471
   salt      lactate                     34         17         0         0          17
   salt      magnesium                   74         12         8         5          49
   salt      malate                     164        145         0         1          18
-  salt      maleate                    182         74         6         1         101
+  salt      maleate                    182         74         4         1         103
   salt      meglumine                   20         20         0         0           0
   salt      mesylate                   758        528         1         2         227
   salt      napsylate                    1          1         0         0           0
@@ -300,10 +379,9 @@ INPUTS
           4  pirfenidone modified-release tablets     pirfenidone
           3  ach-0144471 (formerly)                   danicopan
 
-    modifier orally_disintegrating: 9 agents
+    modifier orally_disintegrating: 7 agents
           3  acarbose (glucobay odt, bayg5421)        acarbose
           2  fe 992026                                desmopressin
-          2  msc 2499550a                             praziquantel
           1  apt-1011                                 fluticasone propionate
           1  prasugrel (orally disintegrating tablet  prasugrel
 
@@ -590,9 +668,9 @@ INPUTS
   agents 23812 in 17726 trials
 
   all: 23812
-    approved before readout                                             15769  66.2%
-    not approved before readout                                          7346  30.8%
-    undeterminable: strict and loose disagree                             161  0.7%
+    approved before readout                                             15755  66.2%
+    not approved before readout                                          7362  30.9%
+    undeterminable: strict and loose disagree                             159  0.7%
     undeterminable: an undated product                                     23  0.1%
     undeterminable: moiety absent from Drugs@FDA (D-31)                   456  1.9%
     undeterminable: DrugCentral dates an earlier FDA approval (D-42a)      10  0.0%
@@ -617,24 +695,24 @@ INPUTS
     undeterminable: DrugCentral FDA approval undated (D-42c)                2  0.4%
 
   form stated: 3438
-    approved before readout                                              2216  64.5%
-    not approved before readout                                           985  28.7%
-    undeterminable: strict and loose disagree                             161  4.7%
+    approved before readout                                              2203  64.1%
+    not approved before readout                                          1000  29.1%
+    undeterminable: strict and loose disagree                             159  4.6%
     undeterminable: an undated product                                      8  0.2%
     undeterminable: moiety absent from Drugs@FDA (D-31)                    58  1.7%
     undeterminable: DrugCentral dates an earlier FDA approval (D-42a)       0  0.0%
     undeterminable: DrugCentral FDA approval undated (D-42c)               10  0.3%
 
   no form stated: 20374
-    approved before readout                                             13553  66.5%
-    not approved before readout                                          6361  31.2%
+    approved before readout                                             13552  66.5%
+    not approved before readout                                          6362  31.2%
     undeterminable: strict and loose disagree                               0  0.0%
     undeterminable: an undated product                                     15  0.1%
     undeterminable: moiety absent from Drugs@FDA (D-31)                   398  2.0%
     undeterminable: DrugCentral dates an earlier FDA approval (D-42a)      10  0.0%
     undeterminable: DrugCentral FDA approval undated (D-42c)               37  0.2%
 
-  of 'undeterminable: moiety absent from Drugs@FDA (D-31)': a new UNII identity listed on DailyMed today with no NDA/BLA product (D-100): 252
+  of 'undeterminable: moiety absent from Drugs@FDA (D-31)': a new UNII identity listed on DailyMed today with no NDA/BLA product (D-100): 254
 
   undeterminable: strict and loose disagree: top 12 (agents | name | moiety | stated)
         7  dactinomycin                             dactinomycin                   [iv]
@@ -648,7 +726,7 @@ INPUTS
         2  cam2029 (octreotide subcutaneous depot)  octreotide                     [depot|subcutaneous]
         2  ciclosporine (csa)                       ciclosporin                    [eye-drops|topical]
         2  ct-p13 sc (infliximab)                   infliximab                     [sc]
-        2  esmirtazapine                            mirtazapine                    [maleate]
+        2  fk506e                                   tacrolimus                     [modified-release]
 
   undeterminable: an undated product: top 12 (agents | name | moiety | stated)
         4  syntocinon                               oxytocin                       [intranasal]

@@ -149,3 +149,39 @@ def edited_labels(rows: list, labels: dict, label_col: str) -> list:
         if (r.get(label_col) or "").strip() != (want or "").strip():
             out.append((int(r["row"]), (r.get(label_col) or "").strip(), want))
     return out
+
+
+CARRY_NEW = "new in this draw: review"
+CARRY_MATCH_CHANGED = "matches changed since the last review: review"
+CARRY_LABEL_CHANGED = "re-check the label mark: the label is now {now} (was {was})"
+
+
+def carry_answers(new_rows: list, old_rows: list, answer_col: str, mark_col: str,
+                  note_col: str, same_cols: tuple, label_col: str) -> list:
+    """Carry a reviewed sheet's answers into a fresh draw of the same seed. A trial is carried
+    when it was reviewed and every `same_cols` value is unchanged; its label mark is kept, but
+    flagged when the label moved. New or changed trials are left blank with a note, so the
+    scorer refuses the sheet until a person answers them. -> [(row, reason)] to look at."""
+    if any((r.get(answer_col) or "").strip() for r in new_rows):
+        raise ValueError("the new sheet already holds answers")
+    old = {r["nct_id"]: r for r in old_rows}
+    todo = []
+    for r in new_rows:
+        o = old.get(r["nct_id"])
+        if o is None:
+            r[note_col] = CARRY_NEW
+            todo.append((int(r["row"]), CARRY_NEW))
+            continue
+        if any((r.get(c) or "") != (o.get(c) or "") for c in same_cols):
+            r[note_col] = CARRY_MATCH_CHANGED
+            todo.append((int(r["row"]), CARRY_MATCH_CHANGED))
+            continue
+        r[answer_col] = o.get(answer_col, "")
+        r[mark_col] = o.get(mark_col, "")
+        r[note_col] = o.get(note_col, "")
+        was, now = (o.get(label_col) or "").strip(), (r.get(label_col) or "").strip()
+        if (r[mark_col] or "").strip() and was != now:
+            why = CARRY_LABEL_CHANGED.format(now=now, was=was)
+            r[note_col] = (why + "; " + r[note_col]).strip("; ")
+            todo.append((int(r["row"]), why))
+    return todo
