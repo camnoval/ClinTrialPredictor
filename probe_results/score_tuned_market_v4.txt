@@ -1,0 +1,60 @@
+﻿
+==============================================================================
+SETTINGS (D-114): market
+==============================================================================
+  tuned: shallow_boosting l2_regularization=1.0,learning_rate=0.05,max_depth=5,max_iter=300,min_samples_leaf=20, calibration isotonic | current: shallow_boosting defaults, no calibration | base 98 served features
+  train 1650 (inner 1138, validation 512, early 548) | test 618, positive 277
+  the test side has been seen before: a guide, not proof
+
+==============================================================================
+1. TRAINING-SIDE CHECK OF THE ORDER: calibrator fitted on the early slice, applied to the later validation slice
+==============================================================================
+  validation skill, model on the trials before the early slice: raw -0.1551; calibrated in the proper order -0.0247
+
+==============================================================================
+2. TEST SIDE: the reference is the training side's phase rate (D-55)
+==============================================================================
+  train: result known today 408, submitted within 1 year of readout 50 of 1650
+  test: result known today 248, submitted within 1 year of readout 103 of 618
+  current settings                 BSS +0.0156 [-0.0555, +0.0833]  bar FAIL  AUROC 0.670  ECE 0.0964
+  tuned + calibrated               BSS +0.0162 [-0.0512, +0.0810]  bar FAIL  AUROC 0.654  ECE 0.0943
+  current + own result, TODAY's snapshot BSS +0.0884 [+0.0134, +0.1592]  bar PASS  AUROC 0.722  ECE 0.1104
+  current + own result, AS OF readout+1y BSS +0.0047 [-0.0682, +0.0754]  bar FAIL  AUROC 0.667  ECE 0.1119
+  tuned + calibrated minus current, Brier -0.0001 [-0.0083, +0.0079]
+  current + own result, TODAY's snapshot minus current, Brier -0.0176 [-0.0272, -0.0078]
+  current + own result, AS OF readout+1y minus current, Brier +0.0026 [-0.0001, +0.0055]
+  today  result known  n  248: own-result BSS +0.1478 [+0.0108, +0.2680]; current without it +0.0052
+  today  result blank  n  370: own-result BSS +0.0483 [-0.0406, +0.1380]; current without it +0.0226
+  as of  result known  n  103: own-result BSS -0.1249 [-0.3266, +0.0749]; current without it -0.0424
+  as of  result blank  n  515: own-result BSS +0.0308 [-0.0407, +0.1037]; current without it +0.0272
+
+==============================================================================
+3. THE READOUT IS KNOWN (the trading use): among trials WITH a result, does knowing whether it met its endpoint help?
+==============================================================================
+  train 408 (positive 295), test 248 (positive 146); reference: the group's own training phase rate
+  without the result   BSS -0.1058 [-0.2163, +0.0054]  AUROC 0.565
+  with the result      BSS +0.0480 [-0.0717, +0.1552]  AUROC 0.656
+  with minus without, Brier -0.0385 [-0.0576, -0.0184]
+  test trials whose result met    :  185, approved within 5 years 72.4%
+  test trials whose result not met:   63, approved within 5 years 19.0%
+
+==============================================================================
+4. THE CHAIN: P(approval) = P(met) x P(approval | met) + (1 - P(met)) x P(approval | not met)
+==============================================================================
+  P(met): shallow_boosting on endpoint met's training side (7303 trials, market test trials removed)
+  training rates: approved after met 77.0%, after not met 47.7% (trials with a posted result: enriched for approval)
+  current market model   BSS +0.0156 [-0.0555, +0.0833]  AUROC 0.670  ECE 0.0964  mean 0.505 (observed 0.448)
+  chain, model odds      BSS -0.2346 [-0.3252, -0.1513]  AUROC 0.562  ECE 0.2017  mean 0.632 (observed 0.448)
+  chain, training rates  BSS -0.2307 [-0.3090, -0.1575]  AUROC 0.645  ECE 0.2426  mean 0.691 (observed 0.448)
+  chain, model odds minus current, Brier +0.0606 [+0.0397, +0.0815]
+  chain, training rates minus current, Brier +0.0596 [+0.0369, +0.0806]
+
+==============================================================================
+5. RELIABILITY OF THE TUNED, CALIBRATED MODEL (test): bin | n | predicted | observed
+==============================================================================
+  0.000 | 0.100 | 51 | 0.064 | 0.196
+  0.200 | 0.300 | 23 | 0.222 | 0.348
+  0.300 | 0.400 | 114 | 0.344 | 0.360
+  0.400 | 0.500 | 158 | 0.423 | 0.373
+  0.600 | 0.700 | 96 | 0.617 | 0.448
+  0.700 | 0.800 | 176 | 0.789 | 0.659

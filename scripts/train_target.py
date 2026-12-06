@@ -90,6 +90,12 @@ MARKET_CAVEAT = (
     "DrugCentral, a database of approved drugs, so labelled trials over-represent drugs later "
     "approved somewhere (Handoff section 6). Its positive rate and any skill score here do not "
     "transfer to an unselected pivotal trial.")
+# D-112 (2026-11-18): the caption for labels rebuilt with UNII names (D-98 to D-100). The old one
+# above describes the frozen labels only; printing it beside UNII labels was the assistant's bug.
+MARKET_CAVEAT_UNII = (
+    "EXPERIMENTAL. Labels rebuilt with FDA's UNII names (D-98 to D-100): trials of never-approved "
+    "drugs now carry 0s, but a trial still needs every tested agent resolved to carry a 0 "
+    "(D-105), and unresolved agents remain most common in recent years (Handoff section 6).")
 VARIANTS = (  # (name, groups added to the served ones; None = registration-only)
     ("registration_only", None),
     ("with_calendar", (F.GROUP_CALENDAR,)),
@@ -261,7 +267,7 @@ def main() -> int:
           f"{M.BOOTSTRAP_REPLICATES} seed {M.BOOTSTRAP_SEED}")
     print("  leakage registry: no violation")
     if target == F.TARGET_MARKET:
-        print(f"\n  {MARKET_CAVEAT}")
+        print(f"\n  {MARKET_CAVEAT_UNII if labels_unii is not None else MARKET_CAVEAT}")
 
     # ---- 2. labelled trials on the decided split -------------------------------------------
     label, readout = {}, {}

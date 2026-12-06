@@ -41,6 +41,23 @@ rev 10 figure that §3 does not list as verified.
 
 ## 1. State
 
+- **SESSION SUMMARY, 2026-11-18 (read this first in a new conversation).**
+  - **Where things stand.** Endpoint met and advancement are served and pass D-55's bar
+    (§4). Market attempt 2 FAILS and stays held (D-112). Tuning was tried for all three and
+    gives nothing that survives a proper-order test (D-113 to D-115). Every use of the
+    trial's own result is out (D-118).
+  - **The owner's goals (D-113):** trial-design advice for biotech companies and trading
+    biotech stocks. Both predict BEFORE a trial reads out (D-118).
+  - **Working rule (D-113):** iterate freely on the training side; measure a final model
+    once on trials it never saw. The definitive measure is a forward test.
+  - **Next (§7, D-119, D-120):** a sanitization and bug-fix session; then D-118 B (market's
+    labels) in one batch and a new market attempt; then new framings and new information
+    (D-120); then the live mode and the forward-test freeze. D-118 A, the forward-test
+    protocol, is APPROVED (D-119).
+  - **Delivery** `session_20261118_all_v15.zip`, gate **1259 expected**. The next
+    conversation opens with `docs/Next_session_opener.md`. The assistant's
+    sandbox was reset once (D-115); the repo was rebuilt from the original upload plus the
+    last cumulative zip.
 - **SESSION SUMMARY, 2026-11-16 (read this first in a new conversation).** Market data
   (D-86). Decisions D-96 to D-106 in §2; limitations §6; next runs §7. Delivery
   `session_20261116_all_v4.zip` (cumulative; before it `_all_v3`, which went RED under pytest
@@ -70,8 +87,14 @@ rev 10 figure that §3 does not list as verified.
   - **2026-11-18 (D-107, D-108):** the second run is read (§4); the sheet is pre-screened
     by the assistant for the owner to confirm; the owner chose L1'; L1' and fix A (Purple
     Book brands) are built and run (D-109); the second review completed (D-110). Delivery
-    `session_20261118_all_v6.zip`, gate **1254 expected**. Next (D-111):
-    `run_market_attempt2.ps1`: features, the D-102 screen, then market attempt 2.
+    `session_20261118_all_v8.zip`, gate **1259 expected**. D-111 ran: market attempt 2 FAILS
+    and stays held (D-112). The owner then set the direction: raise every model's edge, with
+    the process relaxed and one rule kept (D-113). The sweep ran (D-114): only market's
+    winner holds; tuning then failed the proper-order test, and the after-result pass is
+    re-scored as of readout (D-115); that adds nothing but had little to learn from, so the
+    readout's value is tested within trials with a result (D-116): a strong signal. The
+    chained forecast is built (D-117). Delivery `session_20261118_all_v12.zip`. Next:
+    `audit\score_tuned.py --target market` again.
     The baseline review score is in §4; the run after it used the earlier zip (gate 1249),
     so D-108 has not yet run on the owner's machine.
   - **Next (§7):** confirm and score the current sheet; set it aside; rerun the chain; read
@@ -126,6 +149,24 @@ rev 10 figure that §3 does not list as verified.
     the pre-tidy wording, so the D-94 tidy-up was not yet installed (it is in the final zip); D-73's
     sensitivities ran (market fails at both windows; advancement passes under the family
     rule).
+- **2026-11-18 (`session_20261118_all_v15.zip`, cumulative):** gate **1259 expected**; D-120
+  and the opener's Part 3. The full snapshot `trial_pos_full_20261118.zip` is rebuilt as of v15.
+- **2026-11-18 (`session_20261118_all_v14.zip`, cumulative):** gate **1259 expected**; D-119
+  and `docs/Next_session_opener.md`.
+- **2026-11-18 (`session_20261118_all_v13.zip`, cumulative):** gate **1259 expected**;
+  handoff only: D-117's result, D-118's review, §1, §6 and §7 brought up to date.
+- **2026-11-18 (`session_20261118_all_v12.zip`, cumulative):** gate **1259 expected**;
+  `score_tuned.py` section 4, the chained forecast (D-117).
+- **2026-11-18 (`session_20261118_all_v11.zip`, cumulative):** gate **1259 expected**;
+  `score_tuned.py` section 3 tests the readout's value within trials with a result (D-116).
+- **2026-11-18 (`session_20261118_all_v10.zip`, cumulative):** gate **1259 expected**;
+  `audit/score_tuned.py` scores the after-result feature as of readout plus one year (D-115).
+- **2026-11-18 (`session_20261118_all_v9.zip`, cumulative):** gate **1259 expected**; new
+  `audit/score_tuned.py` (D-114).
+- **2026-11-18 (`session_20261118_all_v8.zip`, cumulative):** gate **1259 expected**: v7's
+  1254 + 5 `test_edge_sweep.py` (D-113: the edge sweep).
+- **2026-11-18 (`session_20261118_all_v7.zip`, cumulative):** gate **1254 expected** (the
+  market caption for UNII runs, D-112).
 - **2026-11-18 (`session_20261118_all_v6.zip`, cumulative):** gate **1254 expected**: v5's
   1253 + 1 `test_orphan.py`. New `audit/screen_orphan_market.py` and
   `scripts/run_market_attempt2.ps1` (D-111).
@@ -2357,6 +2398,233 @@ leads to market attempt 2.**
 - **Not run in the sandbox:** the screen needs the owner's full features file. Its new parts
   are unit-tested, and its modeling path is D-81's, already run on the owner's machine.
 
+**D-112 (2026-11-18) RESULTS: the orphan feature does not pass; market attempt 2 FAILS D-55's
+bar and stays held (D-85).** §4.
+- **D-102:** the feature changed no prediction: the validation difference is exactly zero.
+  The shallow boosted model never split on it beside 98 features that include the drug's
+  history and prior approval. The feature does reach the model: the encoder reads tri-state
+  columns, on D-81's own path. Attempt 2 ran without it, as pre-registered.
+- **Attempt 2, W=5:** BSS +0.0242 [-0.0455, +0.0930] against the training-side phase rate.
+  The interval holds 0, so it FAILS. AUROC 0.681 against the reference's 0.547.
+- **The W=3 sensitivity also fails:** BSS -0.0317 [-0.0823, +0.0175].
+- **Read against D-103's list:**
+  - The calendar variant is worse than the headline, so the model is not reading the
+    calendar.
+  - The mixed-era score sits above the temporal one by 0.059, so some era reliance remains.
+  - The test interval is still wide, about 0.14.
+  - Reliability is poor at both ends (ECE 0.10): it predicts 0.93 where 0.76 is observed,
+    and 0.07 where 0.26 is observed.
+- **Against attempt 1** (+0.0895 [-0.0168, +0.1923], on labels selected on later approval):
+  the skill fell once the selection was removed. That is what D-86 expected; part of attempt
+  1's skill was the selection.
+- **Assistant's bug:** the training report printed the frozen labels' caption ('labels exist
+  only for trials whose agents resolve to DrugCentral') beside UNII labels. It now prints
+  `MARKET_CAVEAT_UNII` for a UNII run.
+- **Open, the owner's choice:** where market goes next (D-86's list). The others serve as
+  they are.
+
+**D-113 (2026-11-18, owner) Raise the edge of all three models; the process relaxed, one rule
+kept.** The owner, after D-112: "dont worry about the rules we've artificially set, we're
+trying to make this successful". The end goals are trial-design advice for biotech companies
+and trading biotech stocks, and both gain from a larger edge, so the edges come first.
+- **The working rule from here:** iterate freely on the training side (validation and early
+  slices), with no sign-off per step. Kept: measure the final model ONCE on trials it never
+  saw. A test score tuned against is a backtest that flatters and then loses. Market's test
+  side has been seen twice, so the final measure becomes a forward test on trials that read
+  out after the snapshot.
+- **The first lever, the edge sweep** (`services/edge_sweep.py`, `audit/edge_sweep.py`,
+  `scripts/run_edge_sweep.ps1`; `modeling.fit` now takes settings, with the defaults
+  unchanged). Per target, on the training side only:
+  - a grid of 57 model settings (the current defaults among them);
+  - for the five best, no calibration, cross-fitted Platt or cross-fitted isotonic (market is
+    overconfident at both ends, D-112);
+  - the winner against the current settings, with a paired interval on the validation slice
+    (optimistic, being picked there) and a second look on the early slice it was not picked
+    on;
+  - for market, the after-result feature: the trial's own endpoint-met result.
+- **What would make a winner not good:** a gain on validation that does not hold on the early
+  slice (the winner's curse). A setting is taken only if it wins on both.
+- **Smoke** (synthetic data shaped as the real files; no figures): runs end to end for
+  endpoint met and market; the after-result path finds a dependence built into the data.
+- **Next:** take the winners that win on both slices into `train_target.py` (settings and
+  calibration from a file), score each once on its test side (reported as seen), then set
+  up the forward test.
+
+**D-114 (2026-11-18) The sweep read: market's winner taken; endpoint met and advancement keep
+their settings; the tuned market scored on its test side.** §4.
+- **Market:** the winner (depth 5, leaves of 20, isotonic calibration) wins on BOTH slices,
+  the early slice by a clear interval. With the trial's own result it gains about 5 points
+  more on both. The current settings' early-slice skill (-0.12) shows overconfidence that
+  isotonic calibration removes.
+- **Endpoint met and advancement:** their winners lose on the early slice, so they are lucky
+  picks on validation and the settings stay. Their next gains need new information, not
+  tuning.
+- **A caveat on the sweep's calibration** (the assistant's design): cross-fitting within a
+  slice lets the calibrator learn that slice's era. In use it is fitted on past trials and
+  applied to later ones. `audit/score_tuned.py` therefore fits it in that order:
+  - a training-side check: calibrator fitted on the early slice, applied to the later
+    validation slice;
+  - the test score: the model on the whole training side, the calibrator from the inner
+    model's validation predictions.
+  It scores the current settings, the tuned model, and the tuned model with the trial's own
+  result (overall and where the result is known), with paired intervals. The test side has
+  been seen before, so it is reported as a guide.
+- **What would make the tuned market not good:** a proper-order check far below the sweep's
+  cross-fitted figure (the gain was the slice's era, not the model); a test score whose
+  interval still holds 0; an own-result gain confined to the quarter of trials that have the
+  result.
+
+**D-115 (2026-11-18) Tuning does not help market; the after-result pass is suspected of a
+leak and re-scored as of readout.** §4.
+- **Tuning:** the proper-order check takes the sweep's early-slice gain from +0.0513 to
+  -0.0247, and on the test side tuned equals current (-0.0001 in Brier). The sweep's gain was
+  the calibrator learning each slice's own era (D-114's caveat). Market keeps its current
+  settings; D-113's grid is done for all three targets.
+- **The after-result pass (+0.1116, PASS) is not yet trusted.** The feature read the trial's
+  result from TODAY's snapshot. FDAAA lets a sponsor delay posting results until approval, so
+  "a result is posted" can partly mean "approved", which is the outcome being predicted. The
+  output hints at it: the overall gain is larger than the known rows (40% of the test side)
+  can carry on their own, so the blank rows gain too.
+- **The fix:** `audit/score_tuned.py` now also scores the feature AS OF readout plus one year
+  (`RESULT_HORIZON`, FDAAA's deadline for unconditional posting), reading
+  `studies__results_first_submitted_date` from the fields file already on disk; no re-pull.
+  At that point, both a posted result and its absence are public. Both versions are printed,
+  each split by result known and result blank.
+- **What would make the as-of result not good:** an interval that holds 0; a gain carried by
+  the blank rows rather than the known ones.
+- **The assistant's sandbox was reset during this step.** The repo was rebuilt from the
+  original upload plus `session_20261118_all_v9.zip`; the gate gave 1259 there before any
+  edit.
+
+**D-116 (2026-11-18) The as-of after-result feature adds nothing, but it had almost nothing
+to learn from; the trading question is tested within the trials that have a result.** §4.
+- **As of readout + 1 year:** +0.0047, no better than without the result. But only 50 of
+  1,650 training trials had their result submitted within a year, so the as-of model barely
+  learned the feature. This is no evidence that the result is worthless.
+- **Today's snapshot:** the gain sits mostly in the rows with a result (+0.1478 against
+  +0.0052 without it), the blank rows gaining less (+0.0483 against +0.0226). So the result's
+  value probably carries information. The bias is in WHICH trials have a posted result, and
+  that is entangled with approval (FDAAA's delay until approval).
+- **The trading use** learns the readout from the sponsor's announcement on the day, not
+  from the registry. So the honest test fits and scores only trials that have a result, with
+  the group's own phase rate as the reference: one model with the result's value, one
+  without (`score_tuned.py` section 3). The only difference between them is met or not met.
+- **What would make that not good:** an interval on 'with minus without' that holds 0; a
+  met/not-met gap in approval rates too small to trade on.
+
+**D-117 (2026-11-18) The readout is a strong signal for approval; the chained forecast built
+to test whether endpoint met's edge carries over.** §4.
+- **Within trials with a result,** knowing met or not met clearly improves the approval
+  forecast (Brier -0.0385 [-0.0576, -0.0184]). Approval within 5 years is 72.4% after a met
+  readout against 19.0% after one that was not met. That group is enriched for approval (it
+  posted results), so the absolute rates run high; the gap is what matters.
+- **The chain** (`score_tuned.py` section 4): P(approval) = P(met) x P(approval | met) +
+  (1 - P(met)) x P(approval | not met).
+  - P(met) comes from an endpoint-met model fitted in the script on endpoint met's own
+    training side, with every market test trial removed (the served model saw all its
+    trials).
+  - P(approval | met / not met) comes two ways: the section-3 model read at each value, and
+    the plain training rates of the trials with a result.
+  - Each is scored on all of market's test trials against the current market model, with
+    paired intervals and mean against observed, since the conditional rates come from an
+    approval-enriched group.
+- **What would make the chain not good:** no gain over the current model; a mean forecast
+  well above the observed rate (the enrichment carried into every forecast); a gain that
+  comes from calibration alone, not from AUROC.
+
+**D-117 RESULT (2026-11-18): the chain FAILS.** Its forecasts average 0.63 to 0.69 against
+0.448 observed: the approval rates after a readout came from trials that posted results, a
+group enriched for approval, and the enrichment inflated every forecast. Its AUROC (0.562
+and 0.645) is below the current model's 0.670, so it does not rank better either. Dropped.
+
+**D-118 (2026-11-18, owner) Predictions are made BEFORE a trial reads out; the open cases
+reviewed before the live builds.** The owner: "when we put in the trial ID itself it likely
+wouldnt have those results posted yet, we're predicting trials before that point for stock
+market predictions and we're trying to optimize trials before that point for clinical
+trial optimization."
+- **Ruled out for both products:** every use of the trial's own result (D-114 to D-117).
+  What it taught: the readout moves approval odds hugely (72.4% after met against 19.0%
+  after not met, within trials with a result, D-116). Before a readout, the edge therefore
+  has to come from forecasting the readout itself, which is endpoint met's job.
+- **The served models are pre-readout by design.** Post-hoc fields are never features
+  (D-56). Editable fields are admitted at their current values, and a registration-only
+  model is fitted beside each. Brier minus headline, on the SERVED attempts (§4): endpoint
+  met attempt 3 +0.0039 [+0.0016, +0.0060]; advancement attempt 3 -0.0003 (printed without
+  an interval); market attempt 2 +0.0064. (The assistant first quoted attempt 1's intervals;
+  corrected the same day.)
+- **Open cases, reviewed against the two builds (the assistant's proposal, for the owner):**
+  - **A. These affect live predictions and are settled before the freeze:**
+    1. Editable fields at serving. Training sees FINAL values (completed trials, registered
+       outcome counts revised at posting, D-68); a running trial shows current ones. Live
+       trials get the REGISTRATION-ONLY model of each target (the cost is measured above).
+    2. Endpoint met is conditional on posting (§6): a probability of meeting given that a
+       headline analysis is posted. The forward test scores endpoint met when results post
+       within 24 months of the primary completion date; trials with nothing by then are
+       reported apart, as 'no result', never as failures.
+    3. Calibration: served as is. Endpoint met carries D-80's matching shift (decided and
+       built 2026-11-12, D-84); advancement's top-end over-prediction stays a caveat, since no
+       recalibration survived the sweep (D-114). The forward test measures both.
+    4. Live data: the local AACT snapshot is 2026-10-01. The freeze pulls the running
+       trials' fields afresh (the same columns and provenance), records the pull date and
+       the files' hashes, and never refits a model.
+    5. Horizons: endpoint met as in 2; advancement at D-51's W=3; market held, so frozen
+       for the record only (its 5-year window).
+  - **B. These affect only market's labels; market is held, and endpoint met and advancement
+    use the frozen labels and features, not the UNII run, so none blocks the builds:** the
+    all-moieties combination rule (matcher section 5: 25 agents would flip); renamed drugs
+    split (iron isomaltoside 1000 against ferric derisomaltose); jaktinib → momelotinib;
+    ReFacto AF / Xyntha undated; Exubera and Streptase missing; generic protein names (G-CSF)
+    reaching natural-protein records; the short alias 'SOC'; Gralise's form word; UNII code
+    and brand quirks (LX201, Neoton, RI-002); the 41% unresolved share in 2019-21. Batch-fixed
+    when market is revisited.
+  - **C. Hygiene, no effect on results:** `eligibility.DEFAULT_MARKET_WINDOW_YEARS` is 3
+    against W=5 (callers pass W explicitly); `drug_names.compact` drops non-ASCII letters;
+    the stale handoff entries, corrected in this delivery (§6, §7).
+
+**D-119 (2026-11-18, owner) D-118 A APPROVED as proposed; the next session fixes D-118 B and
+is a sanitization and bug-fix session, before the live builds.** The owner: "I agree with
+everything but first i want to fix B since its in one batch when market is revisited ... a
+sanitization/bug fix session may be long overdue."
+- **Approved, unchanged:** A1 registration-only models for live trials; A2 endpoint met
+  graded when results post within 24 months of primary completion, otherwise 'no result';
+  A3 calibration served as is; A4 a fresh pull at the freeze, with its date and hashes, and
+  no refit; A5 the horizons.
+- **The order from here:**
+  1. sanitization and bug fixes across the repo (the opener's checklist,
+     `docs/Next_session_opener.md`);
+  2. D-118 B in one batch, then the UNII chain rerun and a new market attempt;
+  3. then the live mode and the forward-test freeze, by D-118 A.
+- **The next conversation starts from** `trial_pos_full_20261118.zip` (the complete codebase,
+  no data, as of `session_20261118_all_v14.zip`), this handoff, and
+  `docs/Next_session_opener.md`. Its deliveries are cumulative against that snapshot.
+  (Updated by D-120: the snapshot is as of `session_20261118_all_v15.zip`.)
+
+**D-120 (2026-11-18, owner) Raise the edge with new framings and new information, after
+D-118 B and before the live builds.** The owner asked whether a different type of model would
+work better, then: "I agree with your recommendations and i think we should include all of
+that new information as well."
+- **The assistant's reading.** Model type is probably not the limit: logistic is within
+  0.003 Brier of boosting for endpoint met, tuning gave nothing that survived (D-115), and
+  registration-only models nearly match the full ones. Trees are the strong default for
+  tabular data of this size (Grinsztajn et al., NeurIPS 2022). The limit is the information
+  and the framing.
+- **Planned, in `docs/Next_session_opener.md` Part 3, each run on the training side first:**
+  - model framings:
+    1. a survival model for market and advancement, keeping the trials whose window has
+       not closed as censored;
+    2. TabPFN v2;
+    3. hierarchical pooling across areas, sponsors and targets;
+  - new information, each as of registration:
+    4. genetic support for the target in the disease (Open Targets and DrugCentral
+       targets), counting only associations published before the registration date;
+    5. the drug's earlier trial results, submitted before registration;
+    6. sponsor track record and resources (SEC EDGAR financials dated by filing date,
+       through a sponsor-to-company map).
+- **Excluded:** a large language model as the predictor, because its training text already
+  reports past outcomes, so backtests are contaminated. It may turn text into features.
+- **The order becomes:** Part 1 sanitization; Part 2 D-118 B; Part 3 these; Part 4 the live
+  mode and the forward test, built on Part 3's best models.
+
 ---
 
 ## 3. Rev 10 claims, checked
@@ -2386,6 +2654,69 @@ Refuted or corrected:
 ---
 
 ## 4. Measured on the owner's machine
+
+The chained forecast, owner's run 2026-11-18 (`score_tuned_market_v4.txt`; gate 1259). P(met)
+from an endpoint-met model on endpoint met's training side with market's test trials
+removed (7,303 trials); training rates of trials with a result: approved after met 77.0%,
+after not met 47.7%. On market's 618 test trials (observed 0.448): current model BSS +0.0156,
+AUROC 0.670, mean 0.505; chain with model odds -0.2346 [-0.3252, -0.1513], AUROC 0.562, mean
+0.632; chain with training rates -0.2307 [-0.3090, -0.1575], AUROC 0.645, mean 0.691. Chain
+minus current, Brier: +0.0606 [+0.0397, +0.0815] (model odds), +0.0596 [+0.0369, +0.0806]
+(rates).
+
+The readout's value within trials with a result, owner's run 2026-11-18
+(`score_tuned_market_v3.txt`; gate 1259): train 408 (295 positive), test 248 (146 positive);
+reference the group's own training phase rate. Without the result BSS -0.1058 [-0.2163,
++0.0054], AUROC 0.565; with it +0.0480 [-0.0717, +0.1552], AUROC 0.656; with minus without,
+Brier -0.0385 [-0.0576, -0.0184]. Approved within 5 years: test trials that met 72.4% (185),
+did not meet 19.0% (63).
+
+After-result re-scored as of readout, owner's run 2026-11-18 (`score_tuned_market_v2.txt`;
+gate 1259). Results submitted within a year of readout: train 50 of 1,650 (408 known today),
+test 103 of 618 (248 today). Test BSS against the training phase rate: own result as of
+readout + 1 year +0.0047 [-0.0682, +0.0754], FAIL (Brier against current +0.0026 [-0.0001,
++0.0055]); today's snapshot +0.0884 [+0.0134, +0.1592], PASS. Today's version, result known
+(248): +0.1478 [+0.0108, +0.2680] against +0.0052 without it; result blank (370): +0.0483
+against +0.0226. As of, known (103): -0.1249; blank (515): +0.0308 against +0.0272.
+
+Tuned market scored, owner's run 2026-11-18 (`score_tuned_market.txt`; gate 1259): train
+1,650, test 618 (277 positive). Proper-order check (calibrator fitted on the early slice,
+applied to validation): raw -0.1551, calibrated -0.0247. Test side, BSS against the training
+side's phase rate: current settings +0.0156 [-0.0555, +0.0833], AUROC 0.670, ECE 0.0964;
+tuned and calibrated +0.0162 [-0.0512, +0.0810], AUROC 0.654 (Brier against current -0.0001
+[-0.0083, +0.0079]); tuned, calibrated and with the trial's own result (today's snapshot)
++0.1116 [+0.0408, +0.1782], PASS, AUROC 0.725 (Brier against current -0.0233 [-0.0343,
+-0.0121]). Where the result is known (248 test trials): +0.1448 [+0.0269, +0.2536], tuned
+without it -0.0004.
+
+Edge sweep, owner's run 2026-11-18 (`run_edge_sweep.ps1`, gate 1259; `edge_sweep_*.txt`),
+skill against the inner phase rate, current settings then winner:
+- Market (inner 1,138, validation 512, early 548): winner boosting depth 5, rate 0.05, 300
+  rounds, leaves 20, isotonic. Validation +0.0799 -> +0.1259 (Brier -0.0112 [-0.0210,
+  -0.0014]); early slice -0.1226 -> +0.0513 (Brier -0.0427 [-0.0609, -0.0238]). With the
+  trial's own result (known for 24.7% of training trials): validation +0.1743 (Brier -0.0118
+  [-0.0260, +0.0024] against the winner), early +0.1048.
+- Endpoint met (validation 1,636, early 1,567): winner depth 2, rate 0.1, Platt. Validation
+  +0.0759 -> +0.0828; early +0.0935 -> +0.0779 (worse, +0.0035 [+0.0014, +0.0054]).
+- Advancement (validation 3,341, early 3,366): winner depth 3, rate 0.03, 800 rounds, leaves
+  150, no calibration. Validation +0.0877 -> +0.1001; early +0.0595 -> +0.0451 (worse).
+
+Market attempt 2 and the D-102 screen, owner's run 2026-11-18 (`run_market_attempt2.ps1`; gate
+1254; `screen_orphan_market_20261001.txt`, `train_market_attempt2_20261001.txt`,
+`train_market_attempt2_sensitivity_20261001.txt`):
+- D-102 screen: designations 7,940, resolved 4,863 (names 3,405 of 6,313); drugs with a
+  designation 2,596. Designated before registration: train 14.8%, test 29.4% (label-free).
+  Base 98 features, shallow boosting; validation Brier 0.2295 with and without; difference
+  +0.0000 [+0.0000, +0.0000]; early +0.0000: NO PASS.
+- Attempt 2, W=5: train 1,650 (48.7% positive), test 618 (44.8%); bundle adopted on
+  validation (0.2253 against 0.2295), shallow boosting. Headline Brier 0.2363, BSS +0.0242
+  [-0.0455, +0.0930], BAR FAIL; AUROC 0.681 (reference 0.547); ECE 0.100. By phase: phase 3
+  (557) +0.0334, phase 2/3 (61) -0.1016. Variants: registration only +0.0064; with calendar
+  -0.0487 (Brier minus headline +0.0177 [+0.0099, +0.0252]); D-68 drops the outcome counts.
+  Rolling: 2015 -0.0493 [-0.1021, +0.0014]; 2019 +0.0909 [-0.0226, +0.2098]. Mixed-era
+  +0.0833 [+0.0605, +0.1046], mixed minus temporal +0.0591.
+- W=3 sensitivity: train 1,643 (36.8%), test 1,078 (32.9%); bundle not adopted; BSS -0.0317
+  [-0.0823, +0.0175], FAIL; AUROC 0.622.
 
 Second review score, owner's scorer run 2026-11-18 (`score_review_sample_20261118.txt`; gate
 1253; labels after D-108): wrong drug match by stratum, new UNII identity 6 of 134, 4.5% [2.1%,
@@ -3292,9 +3623,9 @@ Form redesign, delivered 2026-10-07 as `form_redesign.zip` (includes fix1):
   different sponsors run them, and every early trial of a drug that advanced shares the label
   1, so the gap can be drug recognition rather than era. Either way the temporal score is the
   one that predicts a new trial.
-- **(2026-11-12) Endpoint met's served shift is unverified (D-80).** It is twice the
-  headline's and rests on the 641 most recent outcomes; until D-80 is decided a served
-  endpoint-met probability may read low by a few points.
+- **(2026-11-12) Endpoint met's served shift (D-80): DECIDED and BUILT 2026-11-12** (the
+  matching shift, D-84). Kept as an entry because the shift rests on the 641 most recent
+  outcomes, a window whose own uncertainty is wide; the forward test (D-118) measures it.
 - **(2026-11-12) Endpoint met keeps the registered outcome counts (D-68 KEEP).** They can be
   revised at results posting; a team scoring a planned trial must enter its registration-time
   counts.
@@ -3349,9 +3680,9 @@ Form redesign, delivered 2026-10-07 as `form_redesign.zip` (includes fix1):
 - **(2026-11-16) Generic protein names reach new identities** (D-105): 'granulocyte
   colony-stimulating factor' reaches the natural protein, never approved, not the approved
   recombinant products. Two positives were lost (NCT00103610, NCT00103662).
-- **(2026-11-16) Rule-2 links through common names can be wrong** (jaktinib → momelotinib,
+- **(2026-11-16; fixed by L1', D-108, except jaktinib) Rule-2 links through common names can be wrong** (jaktinib → momelotinib,
   wrong 1s possible) until L1 is decided (D-105).
-- **(2026-11-16) The rebuilt market labels hold false UNII matches (D-104)** until guards are
+- **(2026-11-16; largely fixed by D-105 and D-108, residue in D-118 B) The rebuilt market labels hold false UNII matches (D-104)** until guards are
   chosen; market attempt 2 waits on them.
 - **(2026-11-16) D-24's floor:** a full trial with an unresolved tested agent can carry a 0,
   or be called 'every tested agent approved before readout'. Sized by D-104's probe.
@@ -3375,15 +3706,21 @@ Form redesign, delivered 2026-10-07 as `form_redesign.zip` (includes fix1):
 
 ## 7. Next, in order
 
-0. **(2026-11-18) MARKET DATA (D-96 to D-108), in order, each read before the next:**
-   1. done: the baseline review score (§4), the scored sheet in `audit\scored\`;
-   2. install `session_20261118_all_v3.zip`; the run's gate must print **1252**;
-   3. remove the unfilled copy the last run drew (`audit\review_sample_20261116.*`);
-   4. `scripts\run_market_diagnostics.ps1`: the gate, the UNII chain with D-108, the probes,
-      a new draw and the seed check;
-   5. read D-101, the brand-linked products and the L1' count; review and score the new
-      sample;
-   6. then features into `data\features_unii`, D-102's screen, market attempt 2 (D-103).
+0. **(2026-11-18) NOW, in order (D-119):**
+   1. sanitization and bug fixes (`docs/Next_session_opener.md` holds the checklist);
+   2. D-118 B in one batch; then the UNII chain rerun, the label probe and a new market
+      attempt;
+   3. new framings and new information (D-120): survival, TabPFN, hierarchical; genetic
+      support, the drug's earlier results, sponsor track record and resources; each run on
+      the training side first, a winner scored once;
+   4. build the LIVE MODE (D-118 A1): registration-only models of endpoint met and
+      advancement, checked against their served models, served for any trial that has not
+      read out;
+   5. build the FORWARD-TEST FREEZE (D-118 A2 to A5): pull the running trials with a primary
+      completion date in the next 6 to 18 months, score them with the live mode, write the
+      predictions with the pull date and file hashes; later, a grader as results arrive.
+   Done this session (history): the UNII market rebuild and reviews (D-96 to D-110), market
+   attempt 2 (D-111, D-112), the edge sweep and tuned scoring (D-113 to D-117).
 1. ~~Form redesign~~ built (§5).
 2. ~~Rerun and review~~ done (v6 is current).
 3. ~~Draw tranche 1~~ DEFERRED (D-25).

@@ -181,19 +181,39 @@ class Fitted(NamedTuple):
     encoder: Encoder
 
 
-def fit(family: str, specs: Sequence, rows: Sequence[dict], y: Sequence[int]) -> Fitted:
+# 2026-11-18 (D-113): the settings a fit may be given. None keeps the fixed defaults above, so
+# every existing caller fits exactly as before.
+PARAM_KEYS = {FAMILY_LOGISTIC: ("C",),
+              FAMILY_BOOSTING: ("max_depth", "learning_rate", "max_iter", "min_samples_leaf",
+                                "l2_regularization")}
+DEFAULT_PARAMS = {FAMILY_LOGISTIC: {"C": LOGISTIC_C},
+                  FAMILY_BOOSTING: {"max_depth": BOOST_MAX_DEPTH,
+                                    "learning_rate": BOOST_LEARNING_RATE,
+                                    "max_iter": BOOST_MAX_ITER,
+                                    "min_samples_leaf": BOOST_MIN_LEAF,
+                                    "l2_regularization": BOOST_L2}}
+
+
+def fit(family: str, specs: Sequence, rows: Sequence[dict], y: Sequence[int],
+        params: Optional[dict] = None) -> Fitted:
     enc = Encoder(specs).fit(rows)
     y = np.asarray(y, int)
+    if family not in DEFAULT_PARAMS:
+        raise ValueError(f"family {family!r} not in {FAMILIES}")
+    unknown = set(params or {}) - set(PARAM_KEYS[family])
+    if unknown:
+        raise ValueError(f"settings {sorted(unknown)} are not {family}'s {PARAM_KEYS[family]}")
+    p = {**DEFAULT_PARAMS[family], **(params or {})}
     if family == FAMILY_LOGISTIC:
-        m = LogisticRegression(C=LOGISTIC_C, max_iter=LOGISTIC_MAX_ITER)
+        m = LogisticRegression(C=p["C"], max_iter=LOGISTIC_MAX_ITER)
         m.fit(enc.linear(rows), y)
     elif family == FAMILY_BOOSTING:
         X, mask = enc.tree(rows)
         m = HistGradientBoostingClassifier(
-            max_depth=BOOST_MAX_DEPTH, learning_rate=BOOST_LEARNING_RATE,
-            max_iter=BOOST_MAX_ITER, min_samples_leaf=BOOST_MIN_LEAF,
-            l2_regularization=BOOST_L2, categorical_features=mask, early_stopping=False,
-            random_state=RANDOM_STATE)
+            max_depth=p["max_depth"], learning_rate=p["learning_rate"],
+            max_iter=p["max_iter"], min_samples_leaf=p["min_samples_leaf"],
+            l2_regularization=p["l2_regularization"], categorical_features=mask,
+            early_stopping=False, random_state=RANDOM_STATE)
         m.fit(X, y)
     else:
         raise ValueError(f"family {family!r} not in {FAMILIES}")

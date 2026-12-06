@@ -1,0 +1,59 @@
+﻿
+==============================================================================
+SETTINGS (D-102, fixed before the run)
+==============================================================================
+  target market, label market_w5_label; feature orphan_designation_before_registration
+  rule: PASS when the 95.00% paired interval of validation Brier WITH minus WITHOUT the feature lies below 0, AND the early slice's difference is below 0
+  validation: the training side's last 2y of outcomes; early slice: the 2y before it | bootstrap 2000
+  TEST SIDE: never fitted, never scored; only label-free coverage is read there
+
+==============================================================================
+1. DESIGNATIONS, resolved with the labels' own dictionary
+==============================================================================
+  UNII data\UNII_Data_20260804: records 171912, substances with names 168564, legacy 162, DrugCentral-linked 5222
+    drugcentral UNII rows                                              5235
+    legacy code still a current record: not mapped                        2
+    legacy rows                                                         164
+    names rows                                                      1049998
+    names: UNII in no record and no legacy row, names dropped            24
+    names: the display name itself                                   124705
+    names: type bn                                                    24859
+    names: type cd                                                    76937
+    names: type cn                                                   505912
+    names: type mn                                                        3
+    names: type of                                                    26266
+    names: type sys                                                  416021
+    records                                                          171912
+    records: DAILYMED-listed                                          15146
+    records: ingredient type INGREDIENT SUBSTANCE                    171162
+    records: ingredient type IONIC MOIETY                               646
+    records: ingredient type MOLECULAR FRAGMENT                           1
+    records: ingredient type SPECIFIED SUBSTANCE                         90
+    records: ingredient type UNSPECIFIED INGREDIENT                      13
+    UNIIs whose names were dropped (no record, no legacy row): 0Y8U0650U5, 3X48A86C8K, F89Y03724A, J3S6AF5L76, QAH7NRB2WB
+  Products.txt         rows    51866  malformed 0  utf-8
+  Applications.txt     rows    29380  malformed 0  utf-8
+  designations 7940; designations not resolved 3077; designations resolved 4863; names not resolved 2908; names resolved 3405
+  drugs with a designation 2596
+
+==============================================================================
+2. COVERAGE (label-free): train 1650, test 618
+==============================================================================
+  train  known  100.0%  designated before registration   14.8%
+  test   known  100.0%  designated before registration   29.4%
+
+==============================================================================
+3. THE SCREEN (training side only)
+==============================================================================
+  base: 98 features, shallow_boosting (not trained yet: served groups without the bundle, family on validation)
+    validation           n    512, positive 261
+    inner                n   1138, positive 543
+    early                n    548, positive 253
+    inner before early   n    590, positive 290
+  validation Brier: without 0.2295, with 0.2295; difference +0.0000 [+0.0000, +0.0000]
+  early slice difference: +0.0000
+
+==============================================================================
+VERDICT (D-102)
+==============================================================================
+  NO PASS: market attempt 2 runs without it
