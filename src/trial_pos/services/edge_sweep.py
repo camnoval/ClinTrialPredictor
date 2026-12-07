@@ -1,5 +1,11 @@
-"""D-113 (2026-11-18): the edge sweep. Pure pieces; `audit/edge_sweep.py` runs them on the
+"""D-113 (2026-11-18): the edge sweep. Pure pieces; `audit/edge_sweep.py` ran them on the
 TRAINING SIDE ONLY (validation slice, then the early slice as a second look).
+
+STATUS (D-121, 2026-12-06): the sweep is CLOSED. Tuning and calibration gave nothing that
+survived a proper-order test (D-115), and the after-result feature is ruled out (D-118). The
+scripts that ran it are in archive/retired/. This module stays because its comparison pieces
+(the phase reference, Brier, paired intervals) serve Part 3's harness (D-120); the grid and
+the calibrators are research-only: do not rerun them without a new reason.
 
 What is swept, per target:
   - model settings: a small fixed grid per family (`param_grid`), the current defaults among

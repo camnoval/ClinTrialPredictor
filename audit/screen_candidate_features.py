@@ -46,12 +46,12 @@ from trial_pos.services import candidate_features as C  # noqa: E402
 from trial_pos.services import modeling as M  # noqa: E402
 from trial_pos.services import trial_features as F  # noqa: E402
 from trial_pos.services import training_design as D  # noqa: E402
+from trial_pos.services import training_side as TS  # noqa: E402
 from trial_pos.services.aact_fields import output_name  # noqa: E402
 from trial_pos.services.aact_rows import file_name  # noqa: E402
 from trial_pos.services.advancement_label import name_keys  # noqa: E402
-from trial_pos.services.eligibility import normalize_phase, years_after  # noqa: E402
+from trial_pos.services.eligibility import normalize_phase  # noqa: E402
 from trial_pos.services.population import parse_date  # noqa: E402
-from trial_pos.services.temporal_split import SIDE_TEST, SIDE_TRAIN, outcome_known_on  # noqa: E402
 
 csv.field_size_limit(10 ** 9)
 
@@ -266,10 +266,9 @@ def main() -> int:
     summary = {}
     for target in F.TARGETS:
         lab = label[target]
-        side = {n: D.split_side_for(target, readout[n], *start.get(n, (None, None)))[0]
-                for n in lab if n in rows}
-        train = sorted(n for n, s_ in side.items() if s_ == SIDE_TRAIN)
-        test = sorted(n for n, s_ in side.items() if s_ == SIDE_TEST)
+        # D-121: the one derivation (services/training_side.py), as the served models'.
+        split = TS.split_sides(target, lab, readout, start, rows)
+        train, test = list(split.train), list(split.test)
         _rule(f"{target.upper()}: train {len(train)}, test {len(test)} (test: coverage only)")
         print("  coverage, non-missing share: train | test | difference")
         for s_ in cspecs:
@@ -277,14 +276,9 @@ def main() -> int:
             te = sum(cand[n][s_.name] != "" for n in test)
             print(f"    {s_.group:26s} {s_.name:40s} {_pct(tr, len(train))} | "
                   f"{_pct(te, len(test))} | {100 * (te / max(len(test), 1) - tr / max(len(train), 1)):+6.1f}")
-        lag = D.LABEL_LAG_YEARS[target]
-        known = {n: outcome_known_on(readout[n], lag, D.TRAIN_RULE) for n in train}
-        v_from = years_after(D.SPLIT_BOUNDARY, -M.VALIDATION_YEARS)
-        e_from = years_after(v_from, -M.VALIDATION_YEARS)
-        valid = [n for n in train if known[n] >= v_from]
-        inner = [n for n in train if known[n] < v_from]
-        early = [n for n in inner if known[n] >= e_from]
-        inner2 = [n for n in inner if known[n] < e_from]
+        sl = TS.training_slices(target, train, readout)
+        valid, inner = list(sl.valid), list(sl.inner)
+        early, inner2 = list(sl.early), list(sl.inner_before_early)
         used = set(valid) | set(inner) | set(early) | set(inner2)
         if used - set(train):
             raise SystemExit("!! a non-training trial entered the screen. Nothing concluded.")

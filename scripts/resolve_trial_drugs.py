@@ -36,6 +36,7 @@ ROOT = Path(__file__).resolve().parent.parent
 if str(ROOT / "src") not in sys.path:
     sys.path.insert(0, str(ROOT / "src"))
 
+from trial_pos.services import repo_files as RF  # noqa: E402  (D-121: file names)
 from trial_pos.services.aact_fields import MESH_LIST  # noqa: E402
 from trial_pos.services.aact_rows import MANIFEST_FILE as ROWS_MANIFEST, file_name  # noqa: E402
 from trial_pos.services.drug_dictionary import (  # noqa: E402
@@ -69,16 +70,16 @@ DEFAULT_FDA_DIR = Path("data") / "drugsatfda"
 DEFAULT_OUT_DIR = Path("data") / "labels"
 DEFAULT_SHOW = 25
 DEFAULT_SHOW_PER_ROUTE = 12
-LABELS_FILE = "trial_labels.csv"
-DC_MANIFEST = "drugcentral.manifest.json"
+LABELS_FILE = RF.TRIAL_LABELS
+DC_MANIFEST = RF.DRUGCENTRAL_MANIFEST
 FDA_PRODUCTS = "Products.txt"
 FDA_APPLICATIONS = "Applications.txt"
-OUT_AGENTS = "trial_drug_agents.csv"
-PURPLEBOOK_FILE = "Advanced_Search.csv"
-OUT_TRIALS = "trial_drug_resolution.csv"
+OUT_AGENTS = RF.DRUG_AGENTS
+PURPLEBOOK_FILE = RF.PURPLEBOOK_EXPORT
+OUT_TRIALS = RF.DRUG_RESOLUTION
 OUT_MANIFEST = RESOLUTION_MANIFEST                    # services/unii.py names it
-OUT_LEARNED = "learned_codes.csv"
-OUT_UNII = "unii_identities.csv"
+OUT_LEARNED = RF.LEARNED_CODES
+OUT_UNII = RF.UNII_IDENTITIES
 UNII_COLUMNS = ("unii", "display_name", "drugs", "kind", "listed", "name_class",
                 "substance_type", "link_name_types", "link_hows")  # D-105: what made a link
 DC_IDENTIFIER_NEED = ("identifier", "id_type", "struct_id")

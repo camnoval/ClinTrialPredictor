@@ -60,7 +60,7 @@ def main() -> int:
             print("    the band holds one class only: nothing to rank")
             continue
         print(f"    band: predictions {b.lower:.3f} to {b.upper:.3f}; n {b.n}, events {b.events}")
-        print(f"    AUROC in band {b.auroc:.3f} {_iv(b.auroc_interval, ".3f")} | phase-rate reference "
+        print(f"    AUROC in band {b.auroc:.3f} {_iv(b.auroc_interval, '.3f')} | phase-rate reference "
               f"{b.reference_auroc:.3f} on the same trials")
         print(f"    Brier skill vs reference in band {b.skill:+.4f} {_iv(b.skill_interval)}")
         print(f"    calibration in band: mean predicted {b.mean_predicted:.3f}, observed "

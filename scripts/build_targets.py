@@ -41,6 +41,7 @@ from match_form_approvals import OUT_APPROVALS, OUT_MANIFEST as APPROVALS_MANIFE
 from resolve_trial_drugs import (  # noqa: E402
     DC_MANIFEST, OUT_AGENTS, OUT_TRIALS, OUT_UNII, PARTIAL, PURPLEBOOK_FILE, sha256_of,
 )
+from trial_pos.services import repo_files as RF  # noqa: E402  (D-121: file names)
 from trial_pos.services.drug_dictionary import UNII_KIND_CREATED, parse_struct_id  # noqa: E402
 from trial_pos.services.unii import (  # noqa: E402
     FROZEN_LABELS_DIR, MANIFEST_UNII_KEY, refuse_frozen, resolution_unii,
@@ -79,10 +80,10 @@ PIVOTAL = "pivotal"
 SUBMISSIONS = "Submissions.txt"
 FDA_AGENCY = "FDA"                 # DrugCentral approval.type token
 D40_WINDOW = 5                     # D-36 headline
-OUT_TARGETS = "trial_targets.csv"
+OUT_TARGETS = RF.TARGETS
 CONDITIONS_FILE = "rows__browse_conditions.csv"
 MESH_LIST_TYPE, MESH_ANCESTOR_TYPE = "mesh-list", "mesh-ancestor"
-OUT_TARGETS_MANIFEST = "trial_targets.manifest.json"
+OUT_TARGETS_MANIFEST = RF.TARGETS_MANIFEST
 FOLLOW_UP_YEARS = (10, 5)          # D-10: H=10 headline, H=5 sensitivity
 LAG_WINDOWS = (D10_LOWER_YEARS, D10_UPPER_YEARS)
 # Readout-year bands for the censoring check: a positive rate that falls toward recent

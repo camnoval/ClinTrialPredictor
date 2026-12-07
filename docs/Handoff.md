@@ -41,6 +41,11 @@ rev 10 figure that §3 does not list as verified.
 
 ## 1. State
 
+- **2026-12-06 (`session_20261206_all_v1.zip`, cumulative against
+  `trial_pos_full_20261118.zip`):** Part 1, the sanitization session, items 1 to 4 and the
+  harness (D-121). Gate count in `docs/delivery.json`. Run first:
+  `scripts\check_runner.ps1` under PowerShell 5.1 AND 7, then `scripts\run_reproduction.ps1`
+  (must print IDENTICAL for both targets). Remove the files the stamp lists as removed.
 - **SESSION SUMMARY, 2026-11-18 (read this first in a new conversation).**
   - **Where things stand.** Endpoint met and advancement are served and pass D-55's bar
     (§4). Market attempt 2 FAILS and stays held (D-112). Tuning was tried for all three and
@@ -2625,6 +2630,68 @@ that new information as well."
 - **The order becomes:** Part 1 sanitization; Part 2 D-118 B; Part 3 these; Part 4 the live
   mode and the forward test, built on Part 3's best models.
 
+**D-121 (2026-12-06, owner) Part 1's decisions: the assistant's recommendations, checked
+against best practice; `train_target.py` moves to the shared harness.** The owner: "i agree
+with all recommendations, c should switch to the service so theres one source of truth this
+is good practice. make sure all decisions are best practices". Each decision, as built:
+- **(a) The gate is RED on a count mismatch.** `docs/delivery.json` names the delivery, its
+  base snapshot and the expected count; `scripts/run_checks.py` prints it with the
+  interpreter's path and turns RED when the stamp is missing, a test fails, or the passed
+  count differs. Added (best practice, the assistant's): the stamp lists the files a delivery
+  REMOVED, and the gate is RED while any is still present, printing the `Remove-Item` line,
+  because `Expand-Archive -Force` adds and overwrites but cannot delete.
+- **(b) One folder per run.** Runners write to `probe_results\<yyyyMMdd_HHmm>_<runner>\`,
+  refuse an existing folder, name files `<step>_aact20261001.txt`, and log each step's
+  command and exit code in `steps.txt`. A rerun can no longer overwrite an output the
+  handoff cites.
+- **(c) One source of truth for the split.** `services/training_side.py` (sides, the
+  validation, early and before-early slices) and `services/run_inputs.py` (fail-closed
+  readers, target folders, served-model load) replace the per-script derivations.
+  `train_target.py` uses them, and so do the two screens that stay. Proof, before anything
+  is trained with it: parity tests run the old code verbatim as reference on a population
+  built to hit every edge case (four bugs planted on purpose were all caught); then the
+  owner's `scripts\run_reproduction.ps1` retrains endpoint met and advancement into
+  `data\models_repro` and `audit\compare_model_runs.py` compares them with the served
+  files, with no tolerance. **Not good if** any prediction or metric differs.
+- **(d) Retired code goes to `archive/retired/`** at its original path, with a README naming
+  each closing decision. The list grew beyond the opener's: the after-result mode (D-91,
+  D-118) and the orphan screen (D-112). `services/edge_sweep.py` stays; its comparison
+  pieces serve Part 3.
+- **(e) The market window has no default.** `eligibility.DEFAULT_MARKET_WINDOW_YEARS` (3, the
+  pre-D-36 headline) is deleted; the three functions that used it take W as a required
+  argument, and the two scripts' flags default to `training_design.MARKET_HEADLINE_WINDOW_YEARS`.
+  The 62 eligibility tests pass with W=5 passed explicitly, so none depended on 3.
+- **(f) CHANGED from the recommendation:** not one transliteration. A versioned compact
+  function will give both INN ('alfa') and common ('alpha') spellings as candidate keys and
+  let the existing ambiguity guards choose; it is sized in Part 2 before adoption, on the
+  market path only. Advancement's frozen linking keeps today's function.
+- **(g) Zenodo:** a new bundle version holding the UNII files, the orphan table and the
+  Purple Book export is uploaded before market attempt 3 is scored; Part 3's sources go in
+  a later version.
+- **(h) The handoff split is approved; CHANGED:** `Next_session_opener.md` folds into the new
+  short `Handoff.md`, one file for the current state.
+- **Found while building:**
+  - three lines that are SyntaxErrors under Python 3.11 (`audit_text_sources.py`,
+    `falsify_endpoint_type.py`, `probe_middle_band.py`), now fixed with output unchanged;
+  - `train_target.py` printed trials missing from the FIELDS file as `no_features_row`
+    (caption only, now `no_fields_row`);
+  - the screens gave a side to trials with no fields row and the served models did not (a
+    latent difference; features are built from the fields file, so probably never hit);
+  - the scoring tool's sentence for endpoint met lacked the posting condition that §6
+    requires; it now says it.
+- **First run on the owner's machine (2026-12-06, v1):** `check_runner.ps1` PASSED all three
+  checks under PowerShell 5.1 (PowerShell 7 is not installed). The reproduction STOPPED at
+  the gate: 1284 passed, 1 failed (`test_repo_text_files_are_crlf`), RED as designed. Two
+  causes, both the assistant's: (1) the check walked the whole folder, so it read local files
+  that are not repo source; it now reads only the source folders and named root files, and
+  every repo-wide check names what it found; (2) the runners ran `python` from PATH, which
+  was conda base (3.13, no pytest), not the project's `.venv`; they now run
+  `.venv\Scripts\python.exe` and warn loudly when it is missing. v2 carries both.
+- **Moved to Part 2's first step:** the resolver, the matcher and first approvals each build
+  the drug dictionary the same way, and an audit copies that construction. Merging them
+  touches the code that writes market's labels, so it is done where the chain reruns and
+  D-101 can show the labels unchanged before any fix.
+
 ---
 
 ## 3. Rev 10 claims, checked
@@ -3662,8 +3729,13 @@ Form redesign, delivered 2026-10-07 as `form_redesign.zip` (includes fix1):
 - **(2026-10-19) `drug_names.compact` drops every non-ASCII letter.** 'tβ4' (thymosin
   beta-4) compacts to 't4' and resolves to levothyroxine, D-23's T4 case by another route.
   Market only; a handful of agents.
-- **(2026-10-19) `eligibility.DEFAULT_MARKET_WINDOW_YEARS` is still 3** against D-36's W=5.
-  `build_targets.py` passes W explicitly; training code must too, never the default.
+- **(2026-10-19; FIXED 2026-12-06, D-121) `eligibility.DEFAULT_MARKET_WINDOW_YEARS` was 3**
+  against D-36's W=5. Deleted: the market window is now a required argument.
+- **(2026-12-06) Scripts still import file names and helpers from other scripts** (about 40
+  imports, e.g. `read_csv` from `audit_posting_bias.py`). The file names now come from
+  `services/repo_files.py` under their old names and the readers delegate to
+  `services/run_inputs.py`, so nothing can drift; the imports themselves move to the
+  services when each script is next touched (D-121).
 
 - **(2026-11-18) Class-named biologics lack approval dates** (D-107): Purple Book names them
   by class and DrugCentral's approval table omits them, so their trials can carry 0s until
@@ -3827,6 +3899,22 @@ Form redesign, delivered 2026-10-07 as `form_redesign.zip` (includes fix1):
   now calls.
 - (2026-10-13) If a reply says questions follow, ask them in that reply. The owner was
   left not knowing two decisions existed.
+- (2026-12-06) A checker must be tested on what it claims to catch AND on what it must
+  leave alone. The assistant's first 3.12-syntax scan compared only the first quote
+  character: it would have flagged valid 3.11 code (`f"""{f"x"}"""`) and missed a real
+  case (`probe_middle_band.py`). Fixtures of both kinds now pin it.
+- (2026-12-06) `Path.read_text` translates CRLF to LF, so a CRLF pattern never matches and
+  `write_text` then saves the file LF. Edit repo files through a newline-exact helper. The
+  undefined-name check caught the result (a half-applied edit) at once.
+- (2026-12-06) A repo-wide check must define the repo explicitly. The sandbox holds only
+  repo files, so "every file under the root" passed there and failed on the owner's
+  checkout, which holds editor settings and caches too. And a failing test must say what
+  failed: the first one printed a bare AssertionError.
+- (2026-12-06) Never rely on the shell's `python`. The gate's new interpreter line showed
+  the run used conda base, not the project's `.venv`; the runners now name the interpreter.
+- (2026-12-06) `Expand-Archive -Force` cannot delete. A delivery that moves or removes a
+  file must say so, and the gate must refuse while the old file is still there; otherwise
+  the owner's machine runs code the sandbox no longer has.
 
 
 ---

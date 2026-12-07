@@ -279,7 +279,8 @@ def build(trials: dict, titles: dict, sponsor: dict) -> dict:
 def print_table(table: dict, label: str) -> None:
     print(f"\n{label}: n={table['total']:,}   decided by both sides="
           f"{decisive_total(table):,}")
-    print(f"  {'gate \\ sponsor':<20}" + "".join(f"{s:>24}" for s in SPONSOR_VERDICTS))
+    corner = "gate \\ sponsor"               # a local: 3.11 forbids a backslash in a field
+    print(f"  {corner:<20}" + "".join(f"{s:>24}" for s in SPONSOR_VERDICTS))
     for gate in GATE_VERDICTS:
         row = "".join(f"{table['grid'][(gate, s)]:>24,}" for s in SPONSOR_VERDICTS)
         print(f"  {gate:<20}{row}")

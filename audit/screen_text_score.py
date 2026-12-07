@@ -37,11 +37,10 @@ from trial_pos.services import modeling as M  # noqa: E402
 from trial_pos.services import text_score as T  # noqa: E402
 from trial_pos.services import trial_features as F  # noqa: E402
 from trial_pos.services import training_design as D  # noqa: E402
+from trial_pos.services import training_side as TS  # noqa: E402
 from trial_pos.services.aact_fields import output_name  # noqa: E402
 from trial_pos.services.aact_rows import file_name  # noqa: E402
-from trial_pos.services.eligibility import years_after  # noqa: E402
 from trial_pos.services.population import parse_date  # noqa: E402
-from trial_pos.services.temporal_split import SIDE_TRAIN, outcome_known_on  # noqa: E402
 
 csv.field_size_limit(10 ** 9)
 
@@ -140,17 +139,11 @@ def main() -> int:
     summary = {}
     for target in SCREENED:
         lab = label[target]
-        side = {n: D.split_side_for(target, readout[n], *start.get(n, (None, None)))[0]
-                for n in lab if n in rows}
-        train = sorted(n for n, s_ in side.items() if s_ == SIDE_TRAIN)
-        known = {n: outcome_known_on(readout[n], D.LABEL_LAG_YEARS[target], D.TRAIN_RULE)
-                 for n in train}
-        v_from = years_after(D.SPLIT_BOUNDARY, -M.VALIDATION_YEARS)
-        e_from = years_after(v_from, -M.VALIDATION_YEARS)
-        valid = [n for n in train if known[n] >= v_from]
-        inner = [n for n in train if known[n] < v_from]
-        early = [n for n in inner if known[n] >= e_from]
-        inner2 = [n for n in inner if known[n] < e_from]
+        # D-121: the one derivation (services/training_side.py), as the served models'.
+        train = list(TS.split_sides(target, lab, readout, start, rows).train)
+        sl = TS.training_slices(target, train, readout)
+        valid, inner = list(sl.valid), list(sl.inner)
+        early, inner2 = list(sl.early), list(sl.inner_before_early)
         if (set(valid) | set(inner)) - set(train):
             raise SystemExit("!! a non-training trial entered the screen. Nothing concluded.")
         with paths[target].open("rb") as f:

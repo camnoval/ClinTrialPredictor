@@ -10,7 +10,7 @@ from datetime import date, timedelta
 
 from trial_pos.services.eligibility import (
     ADVANCEMENT_WINDOW_YEARS_REPORTED, DEFAULT_ADVANCEMENT_WINDOW_YEARS,
-    DEFAULT_MARKET_WINDOW_YEARS, EARLY_PHASES, ELIGIBLE, ELIGIBILITY_DOC,
+    EARLY_PHASES, ELIGIBLE, ELIGIBILITY_DOC,
     ELIGIBILITY_VERDICTS, INELIGIBLE, INELIGIBILITY_REASONS, KNOWN_PHASES,
     MARKET_WINDOW_YEARS_REPORTED, PIVOTAL_PHASES, POST_APPROVAL_PHASES, REASON_DOC,
     REASON_NOT_DRUG_TRIAL, REASON_NOT_HEADLINE_TIER, REASON_NOT_PIVOTAL,
@@ -32,8 +32,13 @@ from trial_pos.services.endpoint_type import (
     TRAINING_NOT_EXCLUDED,
 )
 from trial_pos.services.population import NOT_APPLICABLE, UNKNOWN
+from trial_pos.services.training_design import (
+    MARKET_HEADLINE_WINDOW_YEARS, MARKET_SENSITIVITY_WINDOW_YEARS,
+)
 
 SNAPSHOT = date(2026, 9, 20)
+# D-121: the market window has no default; these tests pass D-36's headline explicitly.
+W = MARKET_HEADLINE_WINDOW_YEARS
 
 
 # Fixture defaults: a labelled trial read out this long ago, registered this long before.
@@ -127,7 +132,7 @@ def test_readout_requires_an_actual_date():
 
 
 def test_window_closes_exactly_at_the_boundary():
-    window = DEFAULT_MARKET_WINDOW_YEARS
+    window = W
     readout = SNAPSHOT.replace(year=SNAPSHOT.year - window)
     row = {"primary_completion_date": readout.isoformat(),
            "primary_completion_date_type": "Actual"}
@@ -139,8 +144,7 @@ def test_window_closes_exactly_at_the_boundary():
 
 def test_window_unknown_when_readout_unknown():
     # None, not False: "cannot tell" is not "has not closed"
-    assert window_closed(_row(years_ago=10, actual=False), SNAPSHOT,
-                         DEFAULT_MARKET_WINDOW_YEARS) is None
+    assert window_closed(_row(years_ago=10, actual=False), SNAPSHOT, W) is None
 
 
 def test_leap_day_readout_closes_no_later_than_its_term():
@@ -189,7 +193,7 @@ def test_market_excludes_post_approval_phases():
     # the drug is already marketed, so the label is 1 by construction and a model would
     # learn "is this phase 4" from the phase column
     for phase in POST_APPROVAL_PHASES:
-        out = eligible_for_market(_row(phase=phase, years_ago=10), SNAPSHOT)
+        out = eligible_for_market(_row(phase=phase, years_ago=10), SNAPSHOT, W)
         assert (out["verdict"], out["reason"]) == (INELIGIBLE, REASON_POST_APPROVAL)
 
 
@@ -204,7 +208,7 @@ def test_post_approval_is_excluded_from_exactly_two_of_three_targets():
     # structural statement of the decision: phase 4 poses a real question for endpoint-met
     # and a predetermined one for the other two
     row = _row(phase=sorted(POST_APPROVAL_PHASES)[0], years_ago=10)
-    verdicts = eligibility_for_row(row, SNAPSHOT)
+    verdicts = eligibility_for_row(row, SNAPSHOT, W)
     excluded = [t for t, v in verdicts.items()
                 if v["reason"] == REASON_POST_APPROVAL]
     assert sorted(excluded) == sorted([TARGET_ADVANCEMENT, TARGET_MARKET])
@@ -214,10 +218,10 @@ def test_post_approval_is_excluded_from_exactly_two_of_three_targets():
 # ---- market: the pivotal restriction --------------------------------------
 def test_market_admits_only_pivotal_phases():
     for phase in PIVOTAL_PHASES:
-        out = eligible_for_market(_row(phase=phase, years_ago=10), SNAPSHOT)
+        out = eligible_for_market(_row(phase=phase, years_ago=10), SNAPSHOT, W)
         assert out["verdict"] == ELIGIBLE, phase
     for phase in EARLY_PHASES:
-        out = eligible_for_market(_row(phase=phase, years_ago=10), SNAPSHOT)
+        out = eligible_for_market(_row(phase=phase, years_ago=10), SNAPSHOT, W)
         assert (out["verdict"], out["reason"]) == (INELIGIBLE, REASON_NOT_PIVOTAL), phase
 
 
@@ -227,24 +231,24 @@ def test_advancement_admits_early_phases_that_market_refuses():
     for phase in EARLY_PHASES:
         row = _row(phase=phase, years_ago=10)
         assert eligible_for_advancement(row, SNAPSHOT)["verdict"] == ELIGIBLE, phase
-        assert eligible_for_market(row, SNAPSHOT)["verdict"] == INELIGIBLE, phase
+        assert eligible_for_market(row, SNAPSHOT, W)["verdict"] == INELIGIBLE, phase
 
 
 def test_open_window_is_ineligible_and_never_a_zero_label():
     # the whole point of the exclusion: a trial that has not had its full term must not
     # enter training at all, rather than entering it as a failure
-    out = eligible_for_market(_row(years_ago=0), SNAPSHOT)
+    out = eligible_for_market(_row(years_ago=0), SNAPSHOT, W)
     assert (out["verdict"], out["reason"]) == (INELIGIBLE, REASON_WINDOW_OPEN)
 
 
 def test_planned_readout_is_undeterminable_not_ineligible():
     # counting it as out would shrink the population by the amount of missing data
-    out = eligible_for_market(_row(years_ago=10, actual=False), SNAPSHOT)
+    out = eligible_for_market(_row(years_ago=10, actual=False), SNAPSHOT, W)
     assert (out["verdict"], out["reason"]) == (UNDETERMINABLE, REASON_READOUT_NOT_ACTUAL)
 
 
 def test_unknown_phase_is_undeterminable_for_market():
-    out = eligible_for_market(_row(phase="NA", years_ago=10), SNAPSHOT)
+    out = eligible_for_market(_row(phase="NA", years_ago=10), SNAPSHOT, W)
     assert (out["verdict"], out["reason"]) == (UNDETERMINABLE, REASON_PHASE_UNKNOWN)
 
 
@@ -260,7 +264,7 @@ def test_a_wider_market_window_can_only_shrink_the_eligible_set():
 
 # ---- the record shape and the coverage tally ------------------------------
 def test_every_target_gets_a_verdict_every_time():
-    verdicts = eligibility_for_row(_row(years_ago=10), SNAPSHOT)
+    verdicts = eligibility_for_row(_row(years_ago=10), SNAPSHOT, W)
     assert set(verdicts) == set(TARGETS)
     for record in verdicts.values():
         assert record["verdict"] in ELIGIBILITY_VERDICTS
@@ -269,7 +273,7 @@ def test_every_target_gets_a_verdict_every_time():
 def test_eligible_rows_carry_no_reason_and_ineligible_ones_do():
     for row in (_row(years_ago=10), _row(phase="PHASE1", years_ago=10),
                 _row(years_ago=10, actual=False)):
-        for record in eligibility_for_row(row, SNAPSHOT).values():
+        for record in eligibility_for_row(row, SNAPSHOT, W).values():
             if record["verdict"] == ELIGIBLE:
                 assert record["reason"] == ""
             else:
@@ -290,7 +294,7 @@ def test_coverage_verdicts_sum_to_the_row_count_for_every_target():
     rows = [_row(years_ago=10), _row(phase="PHASE1", years_ago=10),
             _row(phase="PHASE4", years_ago=10), _row(years_ago=0),
             _row(years_ago=10, actual=False), _row(drug=False)]
-    out = eligibility_coverage(rows, SNAPSHOT)
+    out = eligibility_coverage(rows, SNAPSHOT, W)
     assert out["total"] == len(rows)
     for target in TARGETS:
         assert sum(out["targets"][target]["verdicts"].values()) == len(rows), target
@@ -301,7 +305,7 @@ def test_coverage_reasons_sum_to_the_non_eligible_count():
     # different facts, one permanent and one shrinking every year
     rows = [_row(years_ago=10), _row(phase="PHASE1", years_ago=10),
             _row(years_ago=0), _row(drug=False)]
-    out = eligibility_coverage(rows, SNAPSHOT)
+    out = eligibility_coverage(rows, SNAPSHOT, W)
     for target in TARGETS:
         bucket = out["targets"][target]
         non_eligible = sum(n for v, n in bucket["verdicts"].items() if v != ELIGIBLE)
@@ -316,9 +320,10 @@ def test_coverage_records_the_settings_it_used():
     assert out["advancement_window_years"] == 2
 
 
-def test_windows_reported_include_the_defaults():
+def test_windows_reported_include_the_decided_windows():
     # otherwise the headline window would not appear in its own sensitivity series
-    assert DEFAULT_MARKET_WINDOW_YEARS in MARKET_WINDOW_YEARS_REPORTED
+    assert MARKET_HEADLINE_WINDOW_YEARS in MARKET_WINDOW_YEARS_REPORTED
+    assert MARKET_SENSITIVITY_WINDOW_YEARS in MARKET_WINDOW_YEARS_REPORTED
     assert DEFAULT_ADVANCEMENT_WINDOW_YEARS in ADVANCEMENT_WINDOW_YEARS_REPORTED
 
 
@@ -365,8 +370,8 @@ def test_missing_tier_is_not_silently_admitted():
 
 def test_coverage_records_whether_it_required_a_headline_tier():
     row = _row()
-    assert eligibility_coverage([row], SNAPSHOT)["endpoint_headline_only"] is True
-    assert eligibility_coverage([row], SNAPSHOT,
+    assert eligibility_coverage([row], SNAPSHOT, W)["endpoint_headline_only"] is True
+    assert eligibility_coverage([row], SNAPSHOT, W,
                                headline_only=False)["endpoint_headline_only"] is False
 
 # ---- retrospective registration, DECIDED 2026-10-06 -----------------------
@@ -378,21 +383,21 @@ def _eligible_everywhere_but_for_registration(**kw):
 def test_the_fixture_default_is_eligible_for_every_target():
     # otherwise the tests below could pass because something else excluded the row
     for record in eligibility_for_row(_eligible_everywhere_but_for_registration(),
-                                      SNAPSHOT).values():
+                                      SNAPSHOT, W).values():
         assert record["verdict"] == ELIGIBLE, record
 
 
 def test_a_retrospectively_registered_trial_is_excluded_from_every_target():
     row = _eligible_everywhere_but_for_registration(registered_years_before=-1)
     assert registration_timing(row) is True
-    for target, record in eligibility_for_row(row, SNAPSHOT).items():
+    for target, record in eligibility_for_row(row, SNAPSHOT, W).items():
         assert (record["verdict"], record["reason"]) \
             == (INELIGIBLE, REASON_RETROSPECTIVE_REGISTRATION), target
 
 
 def test_unknown_registration_timing_is_undeterminable_not_admitted():
     row = _eligible_everywhere_but_for_registration(submitted="")
-    for target, record in eligibility_for_row(row, SNAPSHOT).items():
+    for target, record in eligibility_for_row(row, SNAPSHOT, W).items():
         assert (record["verdict"], record["reason"]) \
             == (UNDETERMINABLE, REASON_REGISTRATION_TIMING_UNKNOWN), target
 
@@ -401,7 +406,7 @@ def test_an_unmerged_row_raises_rather_than_passing_as_prospective():
     row = _eligible_everywhere_but_for_registration(submitted=_OMIT)
     for fn in (lambda r: eligible_for_endpoint_met(r),
                lambda r: eligible_for_advancement(r, SNAPSHOT),
-               lambda r: eligible_for_market(r, SNAPSHOT)):
+               lambda r: eligible_for_market(r, SNAPSHOT, W)):
         try:
             fn(row)
         except ValueError:
@@ -412,10 +417,10 @@ def test_an_unmerged_row_raises_rather_than_passing_as_prospective():
 def test_the_registration_check_runs_last_so_other_reasons_count_unchanged():
     # a non-drug trial registered late is counted as non-drug, not as retrospective
     row = _row(drug=False, registered_years_before=-1)
-    for record in eligibility_for_row(row, SNAPSHOT).values():
+    for record in eligibility_for_row(row, SNAPSHOT, W).values():
         assert record["reason"] == REASON_NOT_DRUG_TRIAL
     late_open = _row(years_ago=0, registered_years_before=-1)
-    assert eligible_for_market(late_open, SNAPSHOT)["reason"] == REASON_WINDOW_OPEN
+    assert eligible_for_market(late_open, SNAPSHOT, W)["reason"] == REASON_WINDOW_OPEN
 
 
 def test_merge_fills_from_the_fields_file_and_blanks_what_it_lacks():
@@ -429,7 +434,7 @@ def test_merge_fills_from_the_fields_file_and_blanks_what_it_lacks():
 # ---- the gate refusal, inside the one predicate ---------------------------
 def test_a_gate_refused_trial_is_excluded_from_endpoint_met_only():
     row = _eligible_everywhere_but_for_registration(gate=TRAINING_EXCLUDED_GATE_REFUSED)
-    verdicts = eligibility_for_row(row, SNAPSHOT)
+    verdicts = eligibility_for_row(row, SNAPSHOT, W)
     assert (verdicts[TARGET_ENDPOINT_MET]["verdict"],
             verdicts[TARGET_ENDPOINT_MET]["reason"]) == (INELIGIBLE, REASON_GATE_REFUSED)
     # the gate asks whether the endpoint had a threshold; the other targets do not
@@ -455,7 +460,7 @@ def test_endpoint_met_refuses_an_unmerged_or_unrecognised_gate_value():
 def test_advancement_and_market_do_not_need_the_gate_field():
     row = _row(gate=_OMIT)
     eligible_for_advancement(row, SNAPSHOT)
-    eligible_for_market(row, SNAPSHOT)
+    eligible_for_market(row, SNAPSHOT, W)
 
 
 def test_merge_gate_exclusion_uses_the_gate_itself():
@@ -547,7 +552,7 @@ def test_eligible_total_agrees_with_eligibility_coverage():
     rows = ([_row(strict="1"), _row(strict="0"), _row(drug=False), _row(strict="")]
             + list(_post_label_rows("0").values()))
     counts = endpoint_met_outcome_counts(rows)
-    coverage = eligibility_coverage(rows, SNAPSHOT)
+    coverage = eligibility_coverage(rows, SNAPSHOT, W)
     assert (sum(counts["dispositions"][ELIGIBLE].values())
             == coverage["targets"][TARGET_ENDPOINT_MET]["verdicts"][ELIGIBLE])
     for reason in POST_LABEL_REASONS:
@@ -589,3 +594,15 @@ def test_an_unreadable_label_on_a_counted_row_raises():
         except ValueError:
             continue
         raise AssertionError("an unreadable label was counted")
+
+
+def test_the_market_window_has_no_default():
+    # D-121: a verdict-producing setting is always passed; calling without it must fail
+    for call in (lambda: eligible_for_market(_row(years_ago=10), SNAPSHOT),
+                 lambda: eligibility_for_row(_row(years_ago=10), SNAPSHOT),
+                 lambda: eligibility_coverage([_row(years_ago=10)], SNAPSHOT)):
+        try:
+            call()
+        except TypeError:
+            continue
+        raise AssertionError("a market window default came back")

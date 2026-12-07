@@ -76,11 +76,8 @@ def _parse(x):
     return date.fromisoformat(x) if x else None
 
 
-def read_csv(path: Path) -> list:
-    if not path.exists():
-        raise SystemExit(f"!! {path} not found")
-    with path.open(newline="", encoding="utf-8") as f:
-        return list(csv.DictReader(f))
+# D-121: the shared fail-closed reader (services/run_inputs.py) under this script's old name.
+from trial_pos.services.run_inputs import MissingInput, read_all as read_csv  # noqa: E402,F401
 
 
 def build_unii_dictionary(dc_dir: Path, fda_dir: Path, purplebook: Path, unii_dir: Path):
@@ -290,4 +287,7 @@ def main() -> int:
 
 
 if __name__ == "__main__":
-    sys.exit(main())
+    try:
+        sys.exit(main())
+    except MissingInput as e:
+        sys.exit(f"!! {e}. Nothing concluded.")

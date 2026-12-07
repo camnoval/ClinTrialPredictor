@@ -39,6 +39,7 @@ for p in (ROOT / "src", ROOT / "scripts"):
 from audit_posting_bias import read_csv  # noqa: E402
 from build_targets import OUT_TARGETS, advancement_columns, market_columns  # noqa: E402
 from build_drug_first_approvals import OUT_FIRST, OUT_FIRST_MANIFEST  # noqa: E402
+from trial_pos.services import repo_files as RF  # noqa: E402  (D-121: file names)
 from trial_pos.services.unii import (  # noqa: E402
     FROZEN_FEATURES_DIR, MANIFEST_UNII_KEY, refuse_frozen, resolution_unii,
 )
@@ -58,9 +59,9 @@ from trial_pos.services.temporal_split import SIDE_TEST, SIDE_TRAIN  # noqa: E40
 
 csv.field_size_limit(10 ** 9)
 
-OUT_FEATURES = "trial_features.csv"
-OUT_MANIFEST = "trial_features.manifest.json"
-LABELS_FILE = "trial_labels.csv"          # pull_aact_results.py: only is_drug_trial is read
+OUT_FEATURES = RF.FEATURES
+OUT_MANIFEST = RF.FEATURES_MANIFEST
+LABELS_FILE = RF.TRIAL_LABELS          # pull_aact_results.py: only is_drug_trial is read
 LEAD = "lead"
 DEFAULT_SHOW = 25
 LABEL_COLUMN = {

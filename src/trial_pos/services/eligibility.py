@@ -37,6 +37,8 @@ is a real question with a real answer.
 
 THE PIVOTAL RESTRICTION FOR MARKET
 ==================================
+(History, D-121: written when W=3 was the headline. D-36 made W=5 the headline and W=3 the
+sensitivity; the argument for the pivotal restriction holds for both short windows.)
 Market is restricted to pivotal phases and a 3-year window, together rather than
 separately. The two are not independent choices: a short window is only interpretable
 BECAUSE the population is pivotal. Over all phases, 3 years from readout mostly measures
@@ -148,7 +150,7 @@ REASON_DOC = {
                            "construction and advancement has no next rung. A stratum whose "
                            "label an available feature determines teaches the model the "
                            "feature"),
-    REASON_NOT_PIVOTAL: ("market is restricted to pivotal phases, because a 3-year window "
+    REASON_NOT_PIVOTAL: ("market is restricted to pivotal phases, because a short window "
                          "is only interpretable for a trial that is itself the last rung "
                          "before filing"),
     REASON_NO_ANALYSIS_POSTED: ("endpoint-met is taken from the trial's own posted primary "
@@ -180,11 +182,12 @@ REASON_DOC = {
                                 "no event to start from. A clock cannot start from a plan"),
 }
 
-# Default market window, in years. A flag everywhere it is used: 3 versus 5 changes the
-# eligible sample, the positive rate and the claim made to the user, so it produces
-# verdicts. 3 is the headline and 5 the sensitivity check; they are comparable because they
-# run on the SAME pivotal population, which 3-versus-10 did not.
-DEFAULT_MARKET_WINDOW_YEARS = 3
+# The market window has NO default (D-121, 2026-12-06): it produces verdicts (the eligible
+# sample, the positive rate, the claim made to the user), so every caller passes it. The
+# decided values live in training_design: MARKET_HEADLINE_WINDOW_YEARS (5, D-36) and
+# MARKET_SENSITIVITY_WINDOW_YEARS (3). They are comparable because they run on the SAME
+# pivotal population. The former default here was 3, the pre-D-36 headline.
+# The series printed by audit_posting_bias.py's window report:
 MARKET_WINDOW_YEARS_REPORTED = (3, 5, 10)
 
 # Advancement windows. Separate constant because advancement asks a different question and
@@ -466,8 +469,7 @@ def eligible_for_advancement(row: dict, snapshot: date,
     return _after_target_rules(row)
 
 
-def eligible_for_market(row: dict, snapshot: date,
-                        window_years: int = DEFAULT_MARKET_WINDOW_YEARS) -> dict:
+def eligible_for_market(row: dict, snapshot: date, window_years: int) -> dict:
     """Drug trial, PIVOTAL phase, with a closed window measured from an ACTUAL readout.
 
     The phase restriction and the short window travel together and neither is defensible
@@ -491,8 +493,7 @@ def eligible_for_market(row: dict, snapshot: date,
     return _after_target_rules(row)
 
 
-def eligibility_for_row(row: dict, snapshot: date,
-                        market_window: int = DEFAULT_MARKET_WINDOW_YEARS,
+def eligibility_for_row(row: dict, snapshot: date, market_window: int,
                         advancement_window: int = DEFAULT_ADVANCEMENT_WINDOW_YEARS,
                         headline_only: bool = DEFAULT_ENDPOINT_HEADLINE_ONLY) -> dict:
     """One trial -> {target: verdict record}. Every target, every time."""
@@ -503,8 +504,7 @@ def eligibility_for_row(row: dict, snapshot: date,
     }
 
 
-def eligibility_coverage(rows, snapshot: date,
-                         market_window: int = DEFAULT_MARKET_WINDOW_YEARS,
+def eligibility_coverage(rows, snapshot: date, market_window: int,
                          advancement_window: int = DEFAULT_ADVANCEMENT_WINDOW_YEARS,
                          headline_only: bool = DEFAULT_ENDPOINT_HEADLINE_ONLY) -> dict:
     """Per-target verdict counts and ineligibility reasons over a row iterable.

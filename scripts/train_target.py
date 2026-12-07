@@ -71,13 +71,13 @@ from trial_pos.services import recalibration as RC  # noqa: E402
 from trial_pos.services import text_score as T  # noqa: E402
 from trial_pos.services import trial_features as F  # noqa: E402
 from trial_pos.services import training_design as D  # noqa: E402
+from trial_pos.services import run_inputs as I  # noqa: E402
+from trial_pos.services import training_side as TS  # noqa: E402
 from trial_pos.services.aact_fields import output_name  # noqa: E402
 from trial_pos.services.aact_rows import file_name  # noqa: E402
 from trial_pos.services.advancement_label import name_keys  # noqa: E402
-from trial_pos.services.eligibility import years_after  # noqa: E402
-from trial_pos.services.population import parse_date  # noqa: E402
 from trial_pos.services.temporal_split import (  # noqa: E402
-    SIDE_TEST, SIDE_TRAIN, outcome_known_on,
+    outcome_known_on,
 )
 
 csv.field_size_limit(10 ** 9)
@@ -270,38 +270,28 @@ def main() -> int:
         print(f"\n  {MARKET_CAVEAT_UNII if labels_unii is not None else MARKET_CAVEAT}")
 
     # ---- 2. labelled trials on the decided split -------------------------------------------
-    label, readout = {}, {}
-    for r in read_csv(paths["targets"]):
-        if r[label_col] != "":
-            label[r["nct_id"]] = int(r[label_col])
-            readout[r["nct_id"]] = parse_date(r["readout_date"])
+    # D-121: loading, the split and the validation slice come from services/run_inputs.py
+    # and services/training_side.py, the one derivation every script shares.
+    try:
+        data, _extras = I.load_labelled(paths["targets"], paths["fields"], paths["features"],
+                                        label_col)
+    except I.MissingInput as e:
+        raise SystemExit(f"!! {e}. Nothing written.")
+    label, readout, start, rows = data.label, data.readout, data.start, data.rows
     all_met = {}
     if target == F.TARGET_ENDPOINT_MET:
         for r in read_csv(paths["labels"]):
             v = (r.get(ALL_MET_COLUMN) or "").strip()
             if r["nct_id"] in label and v in ("0", "1"):
                 all_met[r["nct_id"]] = int(v)
-    start_col, type_col = output_name("studies", "start_date"), output_name("studies",
-                                                                            "start_date_type")
-    side, start = {}, {}
-    for r in read_csv(paths["fields"]):
-        n = r["nct_id"]
-        if n in label:
-            start[n] = (parse_date(r.get(start_col)), r.get(type_col))
-            side[n] = D.split_side_for(target, readout[n], *start[n])[0]
-    rows = {}
-    for r in read_csv(paths["features"]):
-        if r["nct_id"] in label:
-            rows[r["nct_id"]] = r
-    train = sorted(n for n in label if side.get(n) == SIDE_TRAIN and n in rows)
-    test = sorted(n for n in label if side.get(n) == SIDE_TEST and n in rows)
+    split = TS.split_sides(target, label, readout, start, rows)
+    side = split.side
+    train, test = list(split.train), list(split.test)
     if not train or not test:
         raise SystemExit(f"!! empty side: train {len(train)}, test {len(test)}")
-    valid_from = years_after(D.SPLIT_BOUNDARY, -M.VALIDATION_YEARS)
+    slices = TS.training_slices(target, train, readout)
+    valid_from, valid, inner = slices.valid_from, list(slices.valid), list(slices.inner)
     lag = D.LABEL_LAG_YEARS[target]
-    valid = [n for n in train
-             if outcome_known_on(readout[n], lag, D.TRAIN_RULE) >= valid_from]
-    inner = [n for n in train if n not in set(valid)]
     y = lambda ids: np.array([label[n] for n in ids])            # noqa: E731
     R_ = lambda ids: [rows[n] for n in ids]                       # noqa: E731
 
@@ -328,7 +318,9 @@ def main() -> int:
         return m_, (M.predict(m_, aug(score_ids)) if score_ids else np.array([]))
     sides = {}
     for n in label:
-        sides[side.get(n, "no_features_row")] = sides.get(side.get(n, "no_features_row"), 0) + 1
+        # D-121: a trial without a side is one missing from the FIELDS file (no start date);
+        # this read "no_features_row" until 2026-12-06. Only the caption changed.
+        sides[side.get(n, "no_fields_row")] = sides.get(side.get(n, "no_fields_row"), 0) + 1
     print(f"  sides {dict(sorted(sides.items()))}")
     print(f"  train {_events(y(train))}\n  test  {_events(y(test))}\n  validation (inside train, "
           f"outcome from {valid_from}) {_events(y(valid))}; inner train {_events(y(inner))}")
@@ -497,10 +489,8 @@ def main() -> int:
     _rule("6a. D-67 ROLLING CUT-OFF DATES: the headline's rules at other boundaries")
     rolling = {}
     for b in D.ROLLING_BOUNDARIES:
-        sd = {n: D.split_side_for(target, readout[n], *start[n], boundary=b)[0]
-              for n in label if n in start}
-        tr = sorted(n for n in label if sd.get(n) == SIDE_TRAIN and n in rows)
-        te = sorted(n for n in label if sd.get(n) == SIDE_TEST and n in rows)
+        sides_b = TS.split_sides(target, label, readout, start, rows, boundary=b)
+        tr, te = list(sides_b.train), list(sides_b.test)
         if not tr or not te or len(set(y(tr))) < 2:
             print(f"  {b}: train {len(tr)}, test {len(te)}: cannot be scored")
             continue

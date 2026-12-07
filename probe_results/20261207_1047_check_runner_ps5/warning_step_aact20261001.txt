@@ -1,0 +1,4 @@
+﻿tβ4
+done
+<string>:1: UserWarning: w1
+  import sys, warnings; print(chr(116)+chr(946)+chr(52)); warnings.warn(chr(119)+chr(49)); print(chr(100)+chr(111)+chr(110)+chr(101))

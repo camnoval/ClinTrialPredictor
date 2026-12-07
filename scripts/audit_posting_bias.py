@@ -47,8 +47,9 @@ from pathlib import Path
 # be green while a hand-run script fails on import (lesson 9).
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "src"))
 
+from trial_pos.services.training_design import MARKET_HEADLINE_WINDOW_YEARS  # noqa: E402  (D-36)
 from trial_pos.services.eligibility import (  # noqa: E402
-    DEFAULT_ADVANCEMENT_WINDOW_YEARS, DEFAULT_MARKET_WINDOW_YEARS, ELIGIBLE,
+    DEFAULT_ADVANCEMENT_WINDOW_YEARS, ELIGIBLE,
     ELIGIBILITY_DOC, ELIGIBILITY_VERDICTS, MARKET_WINDOW_YEARS_REPORTED, REASON_DOC,
     TARGETS, TARGET_ENDPOINT_MET, TARGET_MARKET, eligibility_coverage,
     eligibility_for_row, eligible_for_endpoint_met, merge_gate_exclusion,
@@ -56,6 +57,7 @@ from trial_pos.services.eligibility import (  # noqa: E402
     ENDPOINT_MET_OUTCOMES, POST_LABEL_REASONS, endpoint_met_outcome_counts,
 )
 from trial_pos.services.sampling import PHASE_GROUPS, phase_group  # noqa: E402
+from trial_pos.services.run_inputs import read_rows as _read_rows  # noqa: E402
 from trial_pos.services.aact_fields import output_name  # noqa: E402
 from trial_pos.services.eligibility import (  # noqa: E402
     GATE_EXCLUSION_FIELD, REGISTRATION_SUBMITTED_FIELD,
@@ -100,10 +102,11 @@ def read_csv(path: Path):
     pandas' default na_values contains "NA" and its empty cells become float NaN, which is
     truthy. Both have already produced silent disagreements between the live pull and the
     offline re-derive in this project (lessons 5 and 6).
+
+    D-121: delegates to services/run_inputs.read_rows, the shared fail-closed reader; this
+    name stays because many scripts import it from here.
     """
-    with path.open(newline="", encoding="utf-8") as handle:
-        for row in csv.DictReader(handle):
-            yield row
+    yield from _read_rows(path)
 
 
 def load_submitted_dates(path: Path) -> dict:
@@ -301,7 +304,7 @@ def main() -> int:
                              "read from the clock: the same trial's eligibility would "
                              "otherwise change with the day the script ran (lesson 15).")
     parser.add_argument("--market-window", type=int,
-                        default=DEFAULT_MARKET_WINDOW_YEARS,
+                        default=MARKET_HEADLINE_WINDOW_YEARS,
                         help="years from readout within which approval counts. Produces "
                              "verdicts, so it is a flag.")
     parser.add_argument("--advancement-window", type=int,

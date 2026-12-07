@@ -33,6 +33,7 @@ ROOT = Path(__file__).resolve().parent.parent
 if str(ROOT / "src") not in sys.path:
     sys.path.insert(0, str(ROOT / "src"))
 
+from trial_pos.services import repo_files as RF  # noqa: E402  (D-121: file names)
 from trial_pos.services.aact_aggregates import IDS_PARAM  # noqa: E402
 from trial_pos.services.aact_fields import (  # noqa: E402
     FILE_FIELDS, FILE_TEXT, PARENT_TABLE, chunk_sql, csv_value, output_columns,
@@ -49,10 +50,10 @@ DEFAULT_PROGRESS_EVERY = 20
 MS_PER_S = 1000
 POPULATIONS = ("interventional", "all")
 
-OUT_FIELDS = "trial_registration_fields.csv"
-OUT_TEXT = "trial_registration_text.csv"
-OUT_PROVENANCE = "trial_registration_fields.provenance.csv"
-OUT_MANIFEST = "trial_registration_fields.manifest.json"
+OUT_FIELDS = RF.REGISTRATION_FIELDS
+OUT_TEXT = RF.REGISTRATION_TEXT
+OUT_PROVENANCE = RF.REGISTRATION_PROVENANCE
+OUT_MANIFEST = RF.REGISTRATION_MANIFEST
 PARTIAL_SUFFIX = ".partial"
 # Inputs other scripts own. Section 0.3: never let a pull write one of these.
 PROTECTED = frozenset({"trial_labels.csv", "trial_entities.csv", "results_raw_studies.csv",

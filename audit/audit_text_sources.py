@@ -202,7 +202,8 @@ def main() -> int:
         grid[(reg, post)] += 1
         if reg != post:
             disagreements.append((nct, reg, post))
-    print(f"  {'registered \\ posted':<22}" + "".join(f"{g[:14]:>18}"
+    corner = "registered \\ posted"          # a local: 3.11 forbids a backslash in a field
+    print(f"  {corner:<22}" + "".join(f"{g[:14]:>18}"
                                                       for g in GATE_VERDICTS))
     for reg in GATE_VERDICTS:
         print(f"  {reg:<22}" + "".join(f"{grid[(reg, p)]:>18,}"

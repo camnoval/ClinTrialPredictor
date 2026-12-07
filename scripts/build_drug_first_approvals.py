@@ -35,6 +35,7 @@ from resolve_trial_drugs import (  # noqa: E402
     DC_MANIFEST, DC_NEED, FDA_APPLICATIONS, FDA_PRODUCTS, load_fda, load_unii_inputs,
     read_rows, sha256_of, unii_run_checks,
 )
+from trial_pos.services import repo_files as RF  # noqa: E402  (D-121: file names)
 from trial_pos.services.unii import FROZEN_LABELS_DIR, MANIFEST_UNII_KEY  # noqa: E402
 from trial_pos.services.drug_dictionary import build_dictionary  # noqa: E402
 from trial_pos.services.drugsatfda import decode, parse_tab, require_columns  # noqa: E402
@@ -46,8 +47,8 @@ from trial_pos.services.purplebook import read_purplebook  # noqa: E402
 
 csv.field_size_limit(10 ** 9)
 
-OUT_FIRST = "drug_first_approvals.csv"
-OUT_FIRST_MANIFEST = "drug_first_approvals.manifest.json"
+OUT_FIRST = RF.FIRST_APPROVALS
+OUT_FIRST_MANIFEST = RF.FIRST_APPROVALS_MANIFEST
 
 
 def main() -> int:

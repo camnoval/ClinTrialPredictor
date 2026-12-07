@@ -81,7 +81,9 @@ def _intro(models, profile) -> None:
     _say("What this does: from a trial's public record on ClinicalTrials.gov alone (its "
          "design, sponsor, sites, disease and the drug's history), it estimates two things:")
     _say("1. MEETS ITS MAIN GOAL: will the trial succeed on the main result it was designed "
-         "to measure (its 'primary endpoint')?", 4)
+         "to measure (its 'primary endpoint')? This assumes the trial reports that result "
+         "publicly: it learned only from trials that did, and a trial that never reports "
+         "is not counted as a failure (Handoff section 6, D-118).", 4)
     _say(f"2. DRUG MOVES ON (early-phase trials only): will a later-phase trial of the same "
          f"drug in the same disease start within {W} years of this trial ending?", 4)
     _say(f"How it learned: from past trials whose outcome is known: "

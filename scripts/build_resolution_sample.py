@@ -26,9 +26,10 @@ ROOT = Path(__file__).resolve().parent.parent
 if str(ROOT / "src") not in sys.path:
     sys.path.insert(0, str(ROOT / "src"))
 
+from trial_pos.services.training_design import MARKET_HEADLINE_WINDOW_YEARS  # noqa: E402  (D-36)
 from trial_pos.services.aact_fields import output_name  # noqa: E402
 from trial_pos.services.eligibility import (  # noqa: E402
-    DEFAULT_MARKET_WINDOW_YEARS, ELIGIBLE, REGISTRATION_SUBMITTED_FIELD,
+    ELIGIBLE, REGISTRATION_SUBMITTED_FIELD,
     eligible_for_market, merge_registration_timing,
 )
 from trial_pos.services.resolution_sample import (  # noqa: E402
@@ -104,7 +105,7 @@ def main() -> int:
     ap.add_argument("--fields", type=Path, default=DEFAULT_FIELDS)
     ap.add_argument("--snapshot", required=True,
                     help="ISO date fixing 'now' for the window; never read from the clock")
-    ap.add_argument("--market-window", type=int, default=DEFAULT_MARKET_WINDOW_YEARS)
+    ap.add_argument("--market-window", type=int, default=MARKET_HEADLINE_WINDOW_YEARS)
     ap.add_argument("--salt", default=DEFAULT_SALT)
     ap.add_argument("--tranche", type=int, default=1)
     ap.add_argument("--start", type=int, default=0, help="first rank in each stratum")

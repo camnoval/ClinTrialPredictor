@@ -1,0 +1,2 @@
+﻿run reproduction started 2026-12-07T10:48:30
+python C:\Users\camer\Documents\Coding\novartis\ClinTrialPredictor\.venv\Scripts\python.exe
