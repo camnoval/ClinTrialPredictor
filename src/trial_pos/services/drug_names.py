@@ -32,8 +32,50 @@ def key(raw) -> str:
 
 
 def compact(raw) -> str:
-    """Letters and digits only: 'MK-3475', 'mk 3475' and 'MK3475' share one compact key."""
+    """Letters and digits only: 'MK-3475', 'mk 3475' and 'MK3475' share one compact key.
+
+    Drops every non-ASCII letter ('tβ4' -> 't4', 'Protéine C' -> 'protinec'). Kept as it is:
+    advancement's frozen labels were linked with it (D-121 f). New code uses
+    compact_keys_v2 once Part 2 has sized it."""
     return _NON_ALNUM.sub("", key(raw))
+
+
+# ---- compact keys, version 2 (D-121 f, 2026-12-06; NOT WIRED until Part 2 sizes it) -------
+# Greek letters spelled out. Alpha is given both ways: 'alfa' is the INN spelling (interferon
+# alfa-2b) and 'alpha' the common one (alpha-tocopherol), and a registry may write either; the
+# resolver's ambiguity guards choose between candidates, never this function. Other letters
+# use their common English names.
+GREEK_SPELLINGS = {
+    "α": ("alfa", "alpha"), "β": ("beta",), "γ": ("gamma",), "δ": ("delta",),
+    "ε": ("epsilon",), "ζ": ("zeta",), "η": ("eta",), "θ": ("theta",), "ι": ("iota",),
+    "κ": ("kappa",), "λ": ("lambda",), "μ": ("mu",), "ν": ("nu",), "ξ": ("xi",),
+    "ο": ("omicron",), "π": ("pi",), "ρ": ("rho",), "σ": ("sigma",), "τ": ("tau",),
+    "υ": ("upsilon",), "φ": ("phi",), "χ": ("chi",), "ψ": ("psi",), "ω": ("omega",),
+}
+_COMBINING = unicodedata.combining
+
+
+def _strip_marks(s: str) -> str:
+    """'é' -> 'e': decompose, drop combining marks. Greek letters carry none after key()."""
+    return "".join(c for c in unicodedata.normalize("NFKD", s) if not _COMBINING(c))
+
+
+def compact_keys_v2(raw) -> tuple:
+    """-> the sorted, distinct compact keys of a name; never drops a letter.
+
+    key() first (NFKC, casefold: ligatures, the micro sign and capital Greek are already
+    folded); then accents stripped, Greek letters spelled out (alpha both ways, so a name
+    with alpha gives two keys), and every character that is not a letter or digit removed.
+    Letters of other scripts stay as they are, so 'tβ4' and 't4' no longer share a key.
+    One spelling per name (all 'alfa' or all 'alpha'): a registry writes a name one way, and
+    mixing would multiply keys by two per alpha. So at most two keys.
+    On ASCII input the result is exactly (compact(raw),)."""
+    s = _strip_marks(key(raw))
+    variants = set()
+    for pick in (0, -1):                 # the first spelling of each letter, then the last
+        variants.add("".join(GREEK_SPELLINGS[c][pick] if c in GREEK_SPELLINGS else c
+                             for c in s if c in GREEK_SPELLINGS or c.isalnum()))
+    return tuple(sorted(variants))
 
 
 # ---- combinations and placebo ---------------------------------------------------------------

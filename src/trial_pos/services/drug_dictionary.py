@@ -66,6 +66,7 @@ from trial_pos.services.drug_names import (
     drop_dose_and_form, drop_parentheticals, drop_salt, has_salt_word, is_abbreviation, key,
     variants,
 )
+from trial_pos.services import label_fixes
 from trial_pos.services.drugsatfda import INGREDIENT_SEPARATORS, norm_appl, norm_product
 from trial_pos.services.purplebook import (
     inn_spelling, purple_book_id, purple_book_identity_key,
@@ -225,6 +226,7 @@ class DrugDictionary:
         self.audit = Counter()
         self.salt_stripped = defaultdict(set)
         self.source_errors = []        # [(compiled pattern, wrong structure id, SourceError)]
+        self.label_fix_set = "none"     # D-124: set by the resolver's --label-fixes
         self.names_of = defaultdict(set)   # drug id -> every name key indexed for it (D-44)
         self.pb_word_sets = defaultdict(set)   # D-46: frozenset of words -> {Purple Book id}
         self.pb_names = {}                 # D-46: Purple Book id -> identity key
@@ -348,7 +350,15 @@ class DrugDictionary:
 
     def resolve(self, name, allow_short: bool = False, original: str = ""):
         """Every forward step, the dictionary-side salt step, then (D-46) the Purple Book
-        word-set step."""
+        word-set step. D-124: the label fixes first (services/label_fixes.py; off unless
+        the resolver is asked for them)."""
+        fixed = label_fixes.apply(name, self.label_fix_set)
+        if fixed.refused is not None:
+            self.audit[f"label fix (D-124): refused, {fixed.refused}"] += 1
+            return NO_HIT, None
+        if fixed.name is not name:
+            self.audit[f"label fix (D-124): looked up as '{fixed.name}'"] += 1
+            name = original = fixed.name
         hit, v = self.resolve_name(name, allow_short=allow_short, original=original)
         if hit.status != HIT_NONE:
             return hit, v

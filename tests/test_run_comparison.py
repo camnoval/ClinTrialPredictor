@@ -32,3 +32,11 @@ def test_prediction_rows_compare_in_order():
     swapped = [a[0], a[2], a[1]]
     assert [d[0] for d in C.prediction_differences(a, swapped)] == [2, 3]
     assert C.prediction_differences(a, a[:2]) == [(3, ["NCT2", "0.2"], None)]
+
+
+def test_largest_numeric_difference_ignores_non_numbers():
+    diffs = [("a", 0.1, 0.1000001), ("b", 1.0, 1.5), ("c", "x", "y"), ("d", True, False),
+             ("e", 2, "<absent>")]
+    path, gap = C.largest_numeric_difference(diffs)
+    assert path == "b" and abs(gap - 0.5) < 1e-12
+    assert C.largest_numeric_difference([("c", "x", "y")]) is None

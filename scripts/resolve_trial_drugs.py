@@ -37,6 +37,7 @@ if str(ROOT / "src") not in sys.path:
     sys.path.insert(0, str(ROOT / "src"))
 
 from trial_pos.services import repo_files as RF  # noqa: E402  (D-121: file names)
+from trial_pos.services import label_fixes as LF  # noqa: E402  (D-124)
 from trial_pos.services.aact_fields import MESH_LIST  # noqa: E402
 from trial_pos.services.aact_rows import MANIFEST_FILE as ROWS_MANIFEST, file_name  # noqa: E402
 from trial_pos.services.drug_dictionary import (  # noqa: E402
@@ -209,6 +210,8 @@ def main() -> int:
                     help="the Purple Book Advanced Search export (D-46)")
     ap.add_argument("--unii-dir", type=Path, default=None,
                     help="FDA's UNII records, names and legacy files (D-98); off by default")
+    ap.add_argument("--label-fixes", default="none", choices=LF.FIX_SETS,
+                    help="D-124: market's label fixes (UNII run only); off by default")
     ap.add_argument("--show", type=int, default=DEFAULT_SHOW)
     ap.add_argument("--show-per-route", type=int, default=DEFAULT_SHOW_PER_ROUTE,
                     help="name -> drug pairs printed for every route but plain exact")
@@ -297,6 +300,11 @@ def main() -> int:
     d = build_dictionary(dc["synonyms"], dc["structures"], dc["struct2parent"],
                          dc["ob_product"], dc["struct2obprod"], fda_products,
                          fda_applications, pb_rows, unii=unii)
+    if args.label_fixes != "none" and unii is None:
+        raise SystemExit("!! --label-fixes is for the UNII run (D-124); pass --unii-dir. "
+                         "Nothing written.")
+    d.label_fix_set = args.label_fixes
+    print(f"  label fixes: {args.label_fixes}")
     for k, v in sorted(d.audit.items()):
         print(f"  {k:60s} {v:8d}")
     if unii is not None:
@@ -359,6 +367,14 @@ def main() -> int:
               + "".join(f"{by[o][c]:14d}" for c in classes))
     print(f"  placebo-type interventions dropped from candidates: "
           f"{sum(len(t.selection.dropped_placebo) for t in results)}")
+
+    if args.label_fixes != "none":                    # D-124: counted during resolution
+        _rule(f"LABEL FIXES ({args.label_fixes}): LOOKUPS each fix decided (an agent can be "
+              "looked up more than once: its components, its other names)")
+        fired = sorted((k, v) for k, v in d.audit.items() if k.startswith("label fix"))
+        for k, v in fired:
+            print(f"  {v:8d}  {k}")
+        print(f"  total {sum(v for _k, v in fired)}")
 
     _rule("AGENT STATUS (tested agents)")
     n_agents = sum(counts["statuses"].values())
@@ -494,6 +510,7 @@ def main() -> int:
         manifest = {
             "script": "resolve_trial_drugs.py", "started_utc": started,
             "finished_utc": datetime.now(timezone.utc).isoformat(timespec="seconds"),
+            "label_fixes": args.label_fixes,                              # D-124
             "inputs_sha256": inputs, "drug_trials": len(results),
             "selection": dict(counts["outcomes"]), "agent_status": dict(counts["statuses"]),
             "matched": {str(k): v for k, v in counts["matched"].items()},

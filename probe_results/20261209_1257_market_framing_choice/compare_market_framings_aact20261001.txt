@@ -1,0 +1,33 @@
+﻿data\labels_unii: labelled W=5 4,064, W=3 4,528; training side (W=5) 1,639; may train under survival 3,466
+
+==============================================================================
+family logistic_l2
+==============================================================================
+  valid      survival          rows: interval 1 1,123 (trials beyond today's pool 1), interval 2 691
+  valid      scored 513 trials, observed rate 0.511
+    today             Brier 0.2776  mean predicted 0.472
+    survival          Brier 0.2733  mean predicted 0.476  minus today -0.0042 [-0.0118, +0.0032]
+  early      survival          rows: interval 1 585 (trials beyond today's pool 1), interval 2 348
+  early      scored 541 trials, observed rate 0.473
+    today             Brier 0.2759  mean predicted 0.637
+    survival          Brier 0.2836  mean predicted 0.624  minus today +0.0078 [-0.0039, +0.0201]
+
+==============================================================================
+family shallow_boosting
+==============================================================================
+  valid      survival          rows: interval 1 1,123 (trials beyond today's pool 1), interval 2 691
+  valid      scored 513 trials, observed rate 0.511
+    today             Brier 0.2302  mean predicted 0.531
+    survival          Brier 0.2403  mean predicted 0.498  minus today +0.0100 [+0.0002, +0.0190]
+  early      survival          rows: interval 1 585 (trials beyond today's pool 1), interval 2 348
+  early      scored 541 trials, observed rate 0.473
+    today             Brier 0.2843  mean predicted 0.631
+    survival          Brier 0.2691  mean predicted 0.567  minus today -0.0152 [-0.0300, -0.0008]
+
+==============================================================================
+THE RULE (D-125, fixed before the run): survival adopted only if it is no worse on both looks in BOTH families
+==============================================================================
+  logistic_l2        survival no worse on both looks: False
+  shallow_boosting   survival no worse on both looks: False
+
+VERDICT: attempt 3 uses the TODAY framing

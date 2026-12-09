@@ -1,4 +1,0 @@
-﻿run check_runner_ps5 started 2026-12-06T23:47:18
-python C:\Users\camer\miniconda3\python.exe
-23:47:19 exit 0  warning on stderr  python -c import sys, warnings; print(chr(116)+chr(946)+chr(52)); warnings.warn(chr(119)+chr(49)); print(chr(100)+chr(111)+chr(110)+chr(101))  -> probe_results\20261206_2347_check_runner_ps5\warning_step_aact20261001.txt
-23:47:19 exit 1  failing step  python -c import sys; print(chr(111)+chr(117)+chr(116)); raise SystemExit(chr(98)+chr(111)+chr(111)+chr(109))  -> probe_results\20261206_2347_check_runner_ps5\failing_step_aact20261001.txt

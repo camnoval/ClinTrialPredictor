@@ -1,0 +1,235 @@
+﻿
+==============================================================================
+0. INPUTS
+==============================================================================
+  frozen data\labels | rebuilt data\labels_unii
+  UNII files: {"legacy": {"file": "Legacy UNIIs.txt", "sha256": "7d98ce74b63d0e2bbd50ee6bfbbadd38747ef92194608a757ac475b3b24a5423"}, "names": {"file": "UNII_Names_4Aug2026.txt", "sha256": "8269172c761da300aa26f3a0e4718d961771058dc9fe880ee0c92b317e62fb59"}, "records": {"file": "UNII_Records_4Aug2026.txt", "sha256": "e391e7478cc012890931ae5f65f126f9c83ce61e09f348179578b326cc2af56f"}}
+  trials: frozen 461824, rebuilt 461824; agents 283556 / 283556; UNII identities 171123 (new 153383)
+
+==============================================================================
+1. ENDPOINT MET: must be identical (it never reads drug resolution)
+==============================================================================
+  columns ['endpoint_met_verdict', 'endpoint_met_reason', 'endpoint_met_label']: trials differing 0
+
+==============================================================================
+2. ADVANCEMENT: differences, and whether the agent's name_used moved (expected)
+==============================================================================
+  W=2 exact  : trials differing    329; of them with a moved name_used    214
+  W=2 family : trials differing    387; of them with a moved name_used    261
+  W=3 exact  : trials differing    323; of them with a moved name_used    207
+  W=3 family : trials differing    379; of them with a moved name_used    254
+  W=5 exact  : trials differing    294; of them with a moved name_used    189
+  W=5 family : trials differing    347; of them with a moved name_used    233
+  The UNII folder's advancement columns are never trained on (D-99, D-103).
+
+==============================================================================
+3. MARKET W=5 (HEADLINE): labelled, positive rate, transitions
+==============================================================================
+  frozen   labelled   2787  positive   1815  rate 65.1%
+  rebuilt  labelled   4064  positive   1951  rate 48.0%
+
+  old state -> new state (trials):
+      1117  unlabelled: no_tested_agent_resolved         -> 0
+       294  unlabelled: no_tested_agent_resolved         -> unlabelled: every_tested_agent_approved_befo
+       131  unlabelled: no_tested_agent_resolved         -> unlabelled: a_tested_agent_prior_approval_un
+       112  unlabelled: no_tested_agent_resolved         -> 1
+        89  unlabelled: every_tested_agent_approved_befo -> 0
+        84  unlabelled: no_tested_agent_resolved         -> unlabelled: tested_agents_only_partly_resolv
+        55  0                                            -> unlabelled: a_tested_agent_not_resolved
+        39  unlabelled: no_tested_agent_resolved         -> unlabelled: a_tested_agent_not_resolved
+        30  unlabelled: tested_agents_only_partly_resolv -> 0
+        21  1                                            -> unlabelled: every_tested_agent_approved_befo
+        20  0                                            -> 1
+        17  unlabelled: every_tested_agent_approved_befo -> unlabelled: a_tested_agent_prior_approval_un
+        15  unlabelled: tested_agents_only_partly_resolv -> 1
+        13  unlabelled: tested_agents_only_partly_resolv -> unlabelled: a_tested_agent_prior_approval_un
+        10  0                                            -> unlabelled: every_tested_agent_approved_befo
+        10  unlabelled: tested_agents_only_partly_resolv -> unlabelled: every_tested_agent_approved_befo
+         9  unlabelled: every_tested_agent_approved_befo -> unlabelled: a_tested_agent_not_resolved
+         8  unlabelled: every_tested_agent_approved_befo -> 1
+         8  unlabelled: every_tested_agent_approved_befo -> unlabelled: no_tested_agent_resolved
+         7  unlabelled: tested_agents_only_partly_resolv -> unlabelled: tested_agents_approved_or_a_loos
+         5  0                                            -> unlabelled: no_tested_agent_resolved
+         4  0                                            -> unlabelled: a_tested_agent_prior_approval_un
+         3  unlabelled: tested_agents_only_partly_resolv -> unlabelled: a_tested_agent_not_resolved
+         2  unlabelled: a_tested_agent_prior_approval_un -> 1
+         1  0                                            -> unlabelled: approval_within_window_undetermi
+         1  0                                            -> unlabelled: tested_agents_only_partly_resolv
+         1  unlabelled: a_tested_agent_prior_approval_un -> unlabelled: every_tested_agent_approved_befo
+         1  unlabelled: a_tested_agent_prior_approval_un -> unlabelled: no_tested_agent_resolved
+         1  unlabelled: tested_agents_approved_or_a_loos -> 0
+         1  unlabelled: tested_agents_approved_or_a_loos -> unlabelled: a_tested_agent_prior_approval_un
+    unchanged 459715
+
+==============================================================================
+3. MARKET W=3 (sensitivity): labelled, positive rate, transitions
+==============================================================================
+  frozen   labelled   3008  positive   1567  rate 52.1%
+  rebuilt  labelled   4528  positive   1690  rate 37.3%
+
+  old state -> new state (trials):
+      1381  unlabelled: no_tested_agent_resolved         -> 0
+       327  unlabelled: no_tested_agent_resolved         -> unlabelled: every_tested_agent_approved_befo
+       153  unlabelled: no_tested_agent_resolved         -> unlabelled: a_tested_agent_prior_approval_un
+       108  unlabelled: every_tested_agent_approved_befo -> 0
+        97  unlabelled: no_tested_agent_resolved         -> unlabelled: tested_agents_only_partly_resolv
+        96  unlabelled: no_tested_agent_resolved         -> 1
+        79  0                                            -> unlabelled: a_tested_agent_not_resolved
+        54  unlabelled: no_tested_agent_resolved         -> unlabelled: a_tested_agent_not_resolved
+        37  unlabelled: tested_agents_only_partly_resolv -> 0
+        21  0                                            -> 1
+        18  0                                            -> unlabelled: every_tested_agent_approved_befo
+        18  unlabelled: every_tested_agent_approved_befo -> unlabelled: a_tested_agent_prior_approval_un
+        16  1                                            -> unlabelled: every_tested_agent_approved_befo
+        15  unlabelled: tested_agents_only_partly_resolv -> 1
+        14  unlabelled: tested_agents_only_partly_resolv -> unlabelled: every_tested_agent_approved_befo
+        13  unlabelled: tested_agents_only_partly_resolv -> unlabelled: a_tested_agent_prior_approval_un
+        12  unlabelled: every_tested_agent_approved_befo -> unlabelled: a_tested_agent_not_resolved
+        11  unlabelled: every_tested_agent_approved_befo -> unlabelled: no_tested_agent_resolved
+        10  unlabelled: tested_agents_only_partly_resolv -> unlabelled: tested_agents_approved_or_a_loos
+         6  unlabelled: every_tested_agent_approved_befo -> 1
+         5  0                                            -> unlabelled: a_tested_agent_prior_approval_un
+         5  0                                            -> unlabelled: no_tested_agent_resolved
+         3  unlabelled: tested_agents_only_partly_resolv -> unlabelled: a_tested_agent_not_resolved
+         1  0                                            -> unlabelled: approval_within_window_undetermi
+         1  0                                            -> unlabelled: tested_agents_only_partly_resolv
+         1  unlabelled: a_tested_agent_prior_approval_un -> 1
+         1  unlabelled: a_tested_agent_prior_approval_un -> unlabelled: every_tested_agent_approved_befo
+         1  unlabelled: a_tested_agent_prior_approval_un -> unlabelled: no_tested_agent_resolved
+         1  unlabelled: every_tested_agent_approved_befo -> unlabelled: tested_agents_only_partly_resolv
+         1  unlabelled: tested_agents_approved_or_a_loos -> 0
+         1  unlabelled: tested_agents_approved_or_a_loos -> unlabelled: a_tested_agent_prior_approval_un
+    unchanged 459317
+
+==============================================================================
+4. MARKET W=5: positive rate by readout band (3-year bands)
+==============================================================================
+  1998-2000  frozen      4 at     75.0%  rebuilt      3 at    100.0%
+  2001-2003  frozen     32 at     46.9%  rebuilt     44 at     40.9%
+  2004-2006  frozen    248 at     64.9%  rebuilt    311 at     54.0%
+  2007-2009  frozen    578 at     61.8%  rebuilt    768 at     47.3%
+  2010-2012  frozen    583 at     64.7%  rebuilt    757 at     53.0%
+  2013-2015  frozen    495 at     68.5%  rebuilt    769 at     49.5%
+  2016-2018  frozen    467 at     63.6%  rebuilt    741 at     45.6%
+  2019-2021  frozen    380 at     70.0%  rebuilt    671 at     41.6%
+
+==============================================================================
+5. MARKET W=5: rebuilt labels by how their drugs were found (D-98)
+==============================================================================
+
+  all rebuilt labels: 4064
+    a new UNII identity                          1188  positive 1.3%
+    an existing drug, through a UNII name         354  positive 70.6%
+    existing sources only                        2522  positive 66.8%
+
+  newly labelled: 1374
+    a new UNII identity                          1177  positive 0.8%
+    an existing drug, through a UNII name         181  positive 64.6%
+    existing sources only                          16  positive 68.8%
+
+  newly labelled with a new UNII identity, by its least official name class:
+    official      976  positive 0.8%
+    code           96  positive 0.0%
+    other         105  positive 1.0%
+
+==============================================================================
+6. MARKET W=5: top 25 names among newly labelled trials
+==============================================================================
+
+  newly labelled 1: 137 trials (agents | name | drugs)
+        7  nonacog beta pegol                                 -187724654273991
+        6  ac2993                                             exenatide
+        6  gw685698x                                          fluticasone furoate
+        6  herpes zoster vaccine gsk1437173a                  -265995892837440
+        5  iron isomaltoside/ferric derisomaltose             ferric derisomaltose
+        5  pegylated recombinant factor viii                  -74008556820731
+        4  am-101                                             esketamine
+        3  apd421                                             amisulpride
+        3  azilsartan medoxomil and olmesartan                azilsartan medoxomil + olmesartan medoxo
+        3  drm04                                              glycopyrronium bromide
+        3  gsk573719                                          umeclidinium
+        3  human-cl rhfviii                                   simoctocog alfa
+        3  isavuconazole                                      isavuconazonium
+        3  npsp558                                            parathyroid hormone
+        2  antihemophilic factor (recombinant) - plasma/album -115890390103526
+        2  cd07805/47 gel                                     brimonidine
+        2  ceftaroline                                        ceftaroline fosamil
+        2  cvt-301                                            levodopa
+        2  gp mdi (pt001)                                     glycopyrronium bromide
+        2  herpes zoster vaccine (gsk 1437173a)               -265995892837440
+        2  human coagulation factor viii / von willebrand fac -12334124601959 + vonicog alfa
+        2  idp-108                                            efinaconazole
+        2  idp-123                                            tazarotene
+        2  iron isomaltoside 1000                             ferric derisomaltose
+        2  iron isomaltoside 1000 (monofer®)                  ferric derisomaltose
+
+  newly labelled 0: 1237 trials (agents | name | drugs)
+       21  tanezumab                                          tanezumab [UNII]
+       15  masitinib                                          masitinib [UNII]
+       15  tak-875                                            fasiglifam hemihydrate [UNII]
+       15  taspoglutide                                       taspoglutide [UNII]
+       11  bifeprunox                                         bifeprunox mesylate [UNII]
+       11  pd 0332334                                         imagabalin hydrochloride [UNII]
+       11  vilaprisan (bay1002670)                            vilaprisan [UNII]
+        9  dasotraline                                        dasotraline hydrochloride [UNII]
+        9  dimebon                                            latrepirdine dihydrochloride [UNII]
+        9  rapastinel                                         rapastinel [UNII]
+        9  sr58611a                                           amibegron hydrochloride [UNII]
+        8  human insulin inhalation powder                    insulin human
+        8  ly2127399                                          tabalumab [UNII]
+        7  anacetrapib                                        anacetrapib [UNII]
+        7  epratuzumab                                        epratuzumab [UNII]
+        7  gsk1605786a                                        vercirnon sodium [UNII]
+        7  ly2605541                                          insulin peglispro [UNII]
+        7  sirukumab                                          sirukumab [UNII]
+        7  ym150                                              darexaban maleate [UNII]
+        6  aleglitazar                                        aleglitazar [UNII]
+        6  asoprisnil                                         asoprisnil [UNII]
+        6  epacadostat                                        epacadostat [UNII]
+        6  esmirtazapine                                      esmirtazapine [UNII]
+        6  ontamalimab                                        ontamalimab [UNII]
+        6  pardoprunox                                        pardoprunox [UNII]
+
+==============================================================================
+7. KNOWN CODES: resolution before and after, and the rebuilt labels
+==============================================================================
+  An intervention counts when EITHER file used the code as its name, so a frozen
+  agent resolved through a partner's other name (D-50) shows under that name.
+
+  lcz696  (expected: sacubitril + valsartan (Entresto))
+    frozen   4 x resolved as 'lcz 696' -> sacubitril + valsartan; 37 x resolved as 'lcz696' -> sacubitril + valsartan
+    rebuilt  4 x resolved as 'lcz 696' -> sacubitril + valsartan; 36 x resolved as 'lcz696' -> sacubitril + valsartan; 1 x resolved as 'neprilysin' -> neprilysin [UNII]
+    rebuilt W=5 states of its trials: {'1': 7, 'unlabelled: every_tested_agent_approved_before_readout': 5, 'unlabelled: not_a_pivotal_phase': 18, 'unlabelled: post_approval_phase': 5, 'unlabelled: readout_date_is_planned_or_absent': 1, 'unlabelled: window_has_not_closed': 2}
+
+  qva149  (expected: indacaterol + glycopyrronium (Utibron))
+    frozen   21 x resolved as 'qva149' -> glycopyrronium bromide + indacaterol
+    rebuilt  21 x resolved as 'qva149' -> glycopyrronium bromide + indacaterol
+    rebuilt W=5 states of its trials: {'0': 1, '1': 12, 'unlabelled: every_tested_agent_approved_before_readout': 1, 'unlabelled: post_approval_phase': 4, 'unlabelled: readout_date_is_planned_or_absent': 2}
+
+  ac2993  (expected: exenatide)
+    frozen   1 x resolved as 'exenatide' -> exenatide; 7 x unresolved as 'ac2993' -> -
+    rebuilt  8 x resolved as 'ac2993' -> exenatide
+    rebuilt W=5 states of its trials: {'1': 3, 'unlabelled: every_tested_agent_approved_before_readout': 1, 'unlabelled: registered_after_primary_completion': 1}
+
+  shr-1210  (expected: camrelizumab, never apatinib (D-50))
+    frozen   53 x resolved as 'shr-1210' -> apatinib; 6 x resolved as 'shr1210' -> apatinib; 1 x unresolved as 'b2: trop2 adc with camrelizuma' -> -; 1 x unresolved as 'biological: camrelizumab' -> -; 1 x unresolved as 'camrelizumab, pd-1 monoclonal ' -> -; 1 x unresolved as 'camrelizumab,an engineered ant' -> -; 1 x unresolved as 'carelizumab' -> -
+    rebuilt  58 x resolved as 'shr-1210' -> camrelizumab [UNII]; 6 x resolved as 'shr1210' -> camrelizumab [UNII]
+    rebuilt W=5 states of its trials: {'0': 3, 'unlabelled: not_a_pivotal_phase': 52, 'unlabelled: phase_absent_or_unrecognised': 4, 'unlabelled: readout_date_is_planned_or_absent': 1, 'unlabelled: window_has_not_closed': 3}
+
+  mk-8507  (expected: ulonivirine, never clofedanol (D-50))
+    frozen   6 x resolved as 'mk-8507' -> clofedanol
+    rebuilt  1 x resolved as 'mk-8507' -> ulonivirine [UNII]; 5 x resolved as 'ulonivirine' -> ulonivirine [UNII]
+    rebuilt W=5 states of its trials: {'unlabelled: not_a_pivotal_phase': 6}
+
+==============================================================================
+8. MARKET W=5: still no tested agent resolved, among market-eligible trials
+==============================================================================
+  (trials labelled or unresolved in the frozen file; share unresolved)
+  1998-2000       5  frozen     20.0%  rebuilt      0.0%
+  2001-2003      56  frozen     42.9%  rebuilt     28.6%
+  2004-2006     430  frozen     42.3%  rebuilt     24.0%
+  2007-2009    1380  frozen     58.1%  rebuilt     37.8%
+  2010-2012    1375  frozen     57.6%  rebuilt     36.7%
+  2013-2015    1466  frozen     66.2%  rebuilt     40.5%
+  2016-2018    1440  frozen     67.6%  rebuilt     42.5%
+  2019-2021    1292  frozen     70.6%  rebuilt     41.3%

@@ -62,6 +62,20 @@ def verdict(rc: int, counts: dict, expected: int) -> list:
     return why
 
 
+def environment_check() -> tuple:
+    """D-122: the project .venv against requirements-lock.txt (services/env_lock.py)."""
+    sys.path.insert(0, str(ROOT / "src"))
+    from trial_pos.services import env_lock as E
+    venv, lock = ROOT / ".venv", ROOT / E.LOCK_FILE
+    in_venv = venv.exists() and os.path.samefile(sys.prefix, venv)
+    try:
+        return E.gate_findings(venv.exists(), in_venv,
+                               lock.read_text(encoding="utf-8") if lock.exists() else None,
+                               E.python_version(), E.installed() if in_venv else {})
+    except E.LockError as e:
+        return "environment lock: unreadable", [f"{E.LOCK_FILE}: {e}"]
+
+
 def _run(cmd: list) -> tuple:
     """Run cmd, echoing its output; -> (exit code, output lines)."""
     proc = subprocess.Popen(cmd, env=ENV, stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
@@ -76,6 +90,15 @@ def _run(cmd: list) -> tuple:
 def main():
     sys.stdout.reconfigure(errors="backslashreplace")
     print(f"python {sys.version.split()[0]} at {sys.executable}")
+    sys.path.insert(0, str(ROOT / "src"))
+    from trial_pos.services import gate_cache as GC
+    fp = GC.fingerprint(ROOT, sys.executable, sys.version.split()[0])
+    if "--skip-if-unchanged" in sys.argv[1:]:          # D-125: runners only
+        last = GC.last_green(ROOT)
+        if last and last.get("fingerprint") == fp:
+            print(f"{last['passed']} passed at {last['when']}; nothing has changed since")
+            print("GATE: GREEN (unchanged: skipped)")
+            return 0
     try:
         stamp = read_stamp()
     except ValueError as e:
@@ -84,6 +107,8 @@ def main():
         return 1
     print(f"delivery {stamp['delivery']} (base {stamp.get('base_snapshot', '?')}), "
           f"expected gate {stamp['expected_gate']}")
+    env_note, env_red = environment_check()
+    print(env_note)
     ok = subprocess.run(
         [sys.executable, "-c", "import trial_pos; print('import OK', trial_pos.__version__)"],
         env=ENV,
@@ -99,6 +124,7 @@ def main():
         why = [str(e)]
     if not ok:
         why.insert(0, "import trial_pos failed")
+    why.extend(env_red)
     left = leftovers(ROOT, stamp.get("removed", []))
     if left:
         why.append(f"{len(left)} file(s) this delivery removed are still present; from the "
@@ -106,6 +132,10 @@ def main():
     for w in why:
         print(f"!! {w}")
     print("GATE:", "GREEN" if not why else "RED")
+    if not why:
+        from datetime import datetime
+        GC.record_green(ROOT, fp, summary_counts(lines)["passed"],
+                        datetime.now().isoformat(timespec="seconds"))
     return 0 if not why else 1
 
 

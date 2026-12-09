@@ -46,6 +46,16 @@ function New-RunFolder([string]$Runner) {
     "run $Runner started $(Get-Date -Format s)" | Out-File -FilePath $script:StepLog -Encoding utf8
     $exe = & $Python -c 'import sys; print(sys.executable)'
     "python $exe" | Out-File -FilePath $script:StepLog -Encoding utf8 -Append
+    # D-121 (2026-12-07): every run records its full environment. numpy moved from 2.3.0 to
+    # 2.5.2 between the served training run and the first reproduction, unrecorded.
+    $prev = $ErrorActionPreference
+    $ErrorActionPreference = 'Continue'
+    try {
+        & $Python -m pip freeze 2>&1 | ForEach-Object { "$_" } |
+            Out-File -FilePath (Join-Path $dir 'environment.txt') -Encoding utf8
+    } finally {
+        $ErrorActionPreference = $prev
+    }
     Write-Host "Run folder: $dir   (python: $exe)" -ForegroundColor Cyan
     return $dir
 }

@@ -4,7 +4,15 @@ Used to show that a refactor reproduces the served models exactly: the switched
 train_target.py is rerun into a separate folder and compared with the served one. Not good
 if ANY prediction or ANY metric differs; no tolerance, because the run is deterministic
 (fixed seeds) and a tolerance would hide a changed split. The recorded library versions are
-reported apart: if they differ, a numeric difference may be theirs, not the code's."""
+reported apart: if they differ, a numeric difference may be theirs, not the code's.
+
+D-121 addendum (2026-12-07): the first reproduction ran under numpy 2.5.2 against models
+trained under 2.3.0. All 3,950 test predictions matched, but 34 metrics differed (most in the
+16th digit, the logistic comparison model's near the 7th). A no-tolerance comparison across
+library versions cannot separate the code from the libraries, so a model comparison is a
+code check only when the versions match; across versions it is reported, largest difference
+first. A code check must train nothing: D-121's was the split compared ID by ID
+(archive/retired/audit/compare_splits.py, IDENTICAL on 2026-12-07)."""
 from __future__ import annotations
 
 from typing import Iterable
@@ -54,3 +62,16 @@ def prediction_differences(a_rows: list, b_rows: list) -> list:
         if x != y:
             out.append((i + 1, x, y))
     return out
+
+
+def largest_numeric_difference(diffs: list):
+    """-> (path, |a - b|) of the largest difference between two numbers in ``diffs`` (from
+    metric_differences), or None when no differing pair is numeric on both sides."""
+    best = None
+    for path, a, b in diffs:
+        if isinstance(a, (int, float)) and isinstance(b, (int, float)) \
+                and not isinstance(a, bool) and not isinstance(b, bool):
+            gap = abs(a - b)
+            if best is None or gap > best[1]:
+                best = (path, gap)
+    return best

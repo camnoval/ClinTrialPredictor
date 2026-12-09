@@ -1,9 +1,9 @@
-"""D-121 (2026-12-06): services/training_side.py replaces the per-script derivations.
+"""D-121: services/training_side.py is the one derivation of the split and the slices.
 
-The two reference functions below are the derivations as they stood in the 2026-11-18
-snapshot, copied verbatim apart from their inputs: scripts/train_target.py (sides and the
-validation slice, which the served models were trained with) and audit/edge_sweep.py (the
-early slice, D-113). The service must reproduce both on a population built to hit every
+Its move off the per-script copies was proven on the owner's real files on 2026-12-07
+(audit/compare_splits.py: IDENTICAL for all three targets and their sensitivity labels; the
+frozen copy of the old code was then deleted, as its docstring required). These tests pin
+the DEFINITION, stated in the service's docstring, on synthetic trials built to hit every
 edge: no readout, no fields row, no features row, straddlers, advancement's left cut, the
 exact slice boundaries and 29 February."""
 from __future__ import annotations
@@ -21,35 +21,6 @@ from trial_pos.services.trial_features import TARGETS
 SEEDS = (1, 2, 3)
 TRIALS = 600
 START_TYPES = ("ACTUAL", "ANTICIPATED", "")
-
-
-def _reference_train_target(target, label, readout, start, rows, boundary=D.SPLIT_BOUNDARY):
-    # scripts/train_target.py, 2026-11-18, section 2 (and 6a with ``boundary``)
-    side = {}
-    for n in label:
-        if n in start:
-            side[n] = D.split_side_for(target, readout[n], *start[n], boundary=boundary)[0]
-    train = sorted(n for n in label if side.get(n) == SIDE_TRAIN and n in rows)
-    test = sorted(n for n in label if side.get(n) == SIDE_TEST and n in rows)
-    valid_from = years_after(D.SPLIT_BOUNDARY, -VALIDATION_YEARS)
-    lag = D.LABEL_LAG_YEARS[target]
-    valid = [n for n in train
-             if outcome_known_on(readout[n], lag, D.TRAIN_RULE) >= valid_from]
-    inner = [n for n in train if n not in set(valid)]
-    return side, train, test, valid_from, valid, inner
-
-
-def _reference_edge_sweep(target, train, readout):
-    # audit/edge_sweep.py, 2026-11-18
-    lag = D.LABEL_LAG_YEARS[target]
-    known = {n: outcome_known_on(readout[n], lag, D.TRAIN_RULE) for n in train}
-    v_from = years_after(D.SPLIT_BOUNDARY, -VALIDATION_YEARS)
-    e_from = years_after(v_from, -VALIDATION_YEARS)
-    valid = [n for n in train if known[n] >= v_from]
-    inner = [n for n in train if known[n] < v_from]
-    early = [n for n in inner if known[n] >= e_from]
-    inner2 = [n for n in inner if known[n] < e_from]
-    return v_from, e_from, valid, inner, early, inner2
 
 
 def _population(seed: int):
@@ -86,41 +57,49 @@ def _population(seed: int):
     return {k: label[k] for k in keys}, readout, start, rows
 
 
-def test_split_and_validation_slice_reproduce_train_target_for_every_target():
+def test_sides_follow_split_side_for_and_need_a_fields_row_and_a_features_row():
     for seed in SEEDS:
         label, readout, start, rows = _population(seed)
         for target in TARGETS:
-            side, train, test, v_from, valid, inner = _reference_train_target(
-                target, label, readout, start, rows)
             got = TS.split_sides(target, label, readout, start, rows)
-            assert dict(got.side) == side, (seed, target)
-            assert list(got.train) == train and list(got.test) == test, (seed, target)
-            sl = TS.training_slices(target, got.train, readout)
-            assert (sl.valid_from, list(sl.valid), list(sl.inner)) == (v_from, valid, inner)
-            assert train and test and valid and inner, (seed, target)   # the fixture bites
+            for n in label:
+                if n not in start:
+                    assert n not in got.side
+                    continue
+                expected = D.split_side_for(target, readout[n], *start[n])[0]
+                assert got.side[n] == expected
+                assert (n in got.train) == (expected == SIDE_TRAIN and n in rows)
+                assert (n in got.test) == (expected == SIDE_TEST and n in rows)
+            assert list(got.train) == sorted(got.train) and list(got.test) == sorted(got.test)
+            assert got.train and got.test, (seed, target)          # the fixture bites
 
 
-def test_early_slice_reproduces_the_edge_sweep():
+def test_slices_follow_their_definition_at_the_exact_boundaries():
     for seed in SEEDS:
         label, readout, start, rows = _population(seed)
         for target in TARGETS:
             train = TS.split_sides(target, label, readout, start, rows).train
-            v_from, e_from, valid, inner, early, inner2 = _reference_edge_sweep(
-                target, list(train), readout)
             sl = TS.training_slices(target, train, readout)
-            assert (sl.valid_from, sl.early_from) == (v_from, e_from)
-            assert (list(sl.valid), list(sl.inner), list(sl.early),
-                    list(sl.inner_before_early)) == (valid, inner, early, inner2)
+            assert sl.valid_from == years_after(D.SPLIT_BOUNDARY, -VALIDATION_YEARS)
+            assert sl.early_from == years_after(sl.valid_from, -VALIDATION_YEARS)
+            lag = D.LABEL_LAG_YEARS[target]
+            on_a_boundary = 0
+            for n in train:
+                known = outcome_known_on(readout[n], lag, D.TRAIN_RULE)
+                assert (n in sl.valid) == (known >= sl.valid_from)
+                assert (n in sl.early) == (sl.early_from <= known < sl.valid_from)
+                on_a_boundary += known in (sl.valid_from, sl.early_from)
+            assert sl.valid and sl.inner and sl.early and sl.inner_before_early
+            assert on_a_boundary, (seed, target)     # the exact-boundary case is exercised
 
 
-def test_rolling_boundaries_reproduce_train_target():
+def test_a_moved_boundary_moves_the_split_as_split_side_for_says():
     label, readout, start, rows = _population(SEEDS[0])
     for target in TARGETS:
         for b in D.ROLLING_BOUNDARIES:
-            _side, train, test, *_ = _reference_train_target(target, label, readout, start,
-                                                             rows, boundary=b)
             got = TS.split_sides(target, label, readout, start, rows, boundary=b)
-            assert (list(got.train), list(got.test)) == (train, test), (target, b)
+            for n in got.train:
+                assert D.split_side_for(target, readout[n], *start[n], boundary=b)[0] == SIDE_TRAIN
 
 
 def test_slices_partition_the_training_side_in_order():
@@ -133,6 +112,14 @@ def test_slices_partition_the_training_side_in_order():
         assert not set(sl.valid) & set(sl.inner)
         for part in (sl.valid, sl.inner, sl.early, sl.inner_before_early):
             assert list(part) == [n for n in train if n in set(part)]
+
+
+def test_a_training_trial_without_a_known_date_is_refused():
+    try:
+        TS.training_slices(TARGETS[0], ["NCT1"], {"NCT1": None})
+    except ValueError:
+        return
+    raise AssertionError("a trial with no readout cannot be sliced")
 
 
 def test_a_training_trial_without_a_known_date_is_refused():

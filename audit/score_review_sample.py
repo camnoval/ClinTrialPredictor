@@ -35,8 +35,8 @@ csv.field_size_limit(10 ** 9)
 LABEL_WRONG_MARK = "x"
 
 
-def _rule(t: str) -> None:
-    print("\n" + "=" * 78 + f"\n{t}\n" + "=" * 78)
+# D-121 item 7: the shared helper (services/report_format.py) under its old name.
+from trial_pos.services.report_format import rule as _rule  # noqa: E402,F401
 
 
 def _pct(x: float) -> str:

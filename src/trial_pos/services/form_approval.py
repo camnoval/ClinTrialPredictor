@@ -1015,3 +1015,46 @@ def fda_approved_structures(approval_rows: Iterable[dict], agency: str) -> froze
             if sid is not None:
                 out.add(sid)
     return frozenset(out)
+
+
+# ---- D-124 (2026-12-07, owner): the combination rule ---------------------------------------
+# An agent mixing moieties approved before its readout (the background) with new ones (what
+# the trial tests) is judged on its NEW moieties: approved when a product containing all of
+# them is ('ixabepilone + capecitabine' is approved with Ixempra). The matcher's section 5
+# sized it: 25 pivotal agents flip at W=5. ALL_MOIETIES keeps the earlier rule (D-32's
+# contained set over every moiety), the default, so the frozen pipeline cannot change.
+COMBINATION_ALL_MOIETIES = "all-moieties"
+COMBINATION_NEW_MOIETIES = "new-moieties"
+COMBINATION_RULES = (COMBINATION_ALL_MOIETIES, COMBINATION_NEW_MOIETIES)
+
+
+def new_moieties_approval(index: ProductIndex, q: Query, readout, set_rule: str):
+    """-> the approvals of a product containing all of the agent's NEW moieties, when the
+    agent has two or more moieties, at least one approved on its own before the readout and
+    at least one not; None otherwise (the agent keeps its approvals). The caller applies it
+    only to an agent not approved before the readout under the current rule."""
+    if readout is None or len(q.moieties) < 2:
+        return None
+    old = {m for m in q.moieties if approved_before(
+        approvals(index, Query(frozenset({m})), SET_CONTAINED, BRAND_MOIETY), readout) is True}
+    new = q.moieties - old
+    if not old or not new:
+        return None
+    return approvals(index, Query(frozenset(new), q.salts, q.words), set_rule, BRAND_MOIETY)
+
+
+def apply_combination_rule(index: ProductIndex, agents: list, results: list, set_rule: str,
+                           pivotal: set) -> Counter:
+    """D-124: replace in place the approvals of every agent the rule covers -> counts of
+    changed agents, 'pivotal' and 'other'. `agents`: (row, Query, phase, readout) as the
+    matcher builds them. An agent with no readout is skipped (nothing is 'before' it; the
+    matcher's first run of the rule stopped on one, 2026-12-09)."""
+    changed = Counter()
+    for i, (_r, q, _ph, ro) in enumerate(agents):
+        if ro is None or before_status(results[i], ro) != STATUS_NOT:
+            continue
+        alt = new_moieties_approval(index, q, ro, set_rule)
+        if alt is not None:
+            results[i] = alt
+            changed["pivotal" if i in pivotal else "other"] += 1
+    return changed

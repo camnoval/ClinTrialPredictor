@@ -1,10 +1,13 @@
 # Local environment. The run tier needs only the package; the AACT pulls also need psycopg2
 # and AACT credentials, and the DrugCentral extraction needs pg_restore (postgresql>=16).
+# D-122 (2026-12-07): the AUTHORITY is requirements-lock.txt (the project .venv, pinned, and
+# checked by the gate). This file only names the interpreter the .venv was made from: the
+# served models were trained under Python 3.13.0 (was "3.12" here, never true of them).
 name: trial-pos
 channels:
   - conda-forge
 dependencies:
-  - python=3.12
+  - python=3.13.0
   - pip
   - pip:
       - -e .

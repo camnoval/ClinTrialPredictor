@@ -69,6 +69,7 @@ from trial_pos.services.form_approval import (  # noqa: E402
     approved_before, approved_within, original_dates,
     STATUS_DC_EARLIER, STATUS_DC_UNDATED, STATUS_GAP, STATUS_NOT, STATUS_UNDATED,
     ProductIndex, Query, approval_row, approvals,
+    COMBINATION_ALL_MOIETIES, COMBINATION_RULES, COMBINATION_NEW_MOIETIES, apply_combination_rule,
     before_status as status, build_products, fda_approval_dates, fda_approved_structures,
     value_states,
 )
@@ -112,6 +113,9 @@ def split_list(raw) -> tuple:
 def main() -> int:
     sys.stdout.reconfigure(errors="backslashreplace")
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    ap.add_argument("--combination-rule", default=COMBINATION_ALL_MOIETIES,
+                    choices=COMBINATION_RULES,
+                    help="D-124: new-moieties for the UNII run; the default keeps the earlier rule")
     ap.add_argument("--set-rule", default=SET_CONTAINED, choices=SET_RULES,
                     help="D-32 (owner, 2026-10-13): contained")
     ap.add_argument("--brand-rule", default=BRAND_PIN, choices=BRAND_RULES,
@@ -422,6 +426,14 @@ def main() -> int:
     for (nm, nw), n in sorted(examples.items(), key=lambda kv: (-kv[1], kv[0]))[:args.show]:
         print(f"    {n:4d}  {nm:44s} {nw}")
 
+    if args.combination_rule == COMBINATION_NEW_MOIETIES:          # D-124, after section 5
+        if unii is None:
+            raise SystemExit("!! --combination-rule new-moieties is for the UNII run (D-124); "
+                             "pass --unii-dir. Nothing written.")
+        changed = apply_combination_rule(index, agents, results, args.set_rule, set(piv))
+        _rule("D-124 COMBINATION RULE APPLIED: mixed agents judged on their NEW moieties")
+        print(f"  agents whose approvals now come from their new moieties: pivotal "
+              f"{changed['pivotal']}, other {changed['other']}")
     args.out_dir.mkdir(parents=True, exist_ok=True)
     partial = {k: p.with_name(p.name + PARTIAL) for k, p in outs.items()}
     try:
@@ -439,6 +451,7 @@ def main() -> int:
             "script": "match_form_approvals.py", "started_utc": started,
             "finished_utc": datetime.now(timezone.utc).isoformat(timespec="seconds"),
             "settings": {"set_rule": args.set_rule, "brand_rule": args.brand_rule,
+                         "combination_rule": args.combination_rule,
                          "fda_agency": FDA_AGENCY},
             "inputs_sha256": inputs, "agents": len(agents), "products": len(products),
             "pivotal_status": {s: by["all"][s] for s in STATUSES},

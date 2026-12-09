@@ -1,0 +1,31 @@
+﻿target advancement
+  versions a {'numpy': '2.3.0', 'python': '3.13.0', 'sklearn': '1.9.0'}
+  versions b {'numpy': '2.5.2', 'python': '3.13.0', 'sklearn': '1.9.0'}
+  !! library versions differ: a numeric difference below may be theirs, not the code's
+  metrics: 24 differing values; predictions: 0 differing rows (of 8149 and 8149)
+    results.other_family_logistic_l2.auroc: 0.6707400890063997 -> 0.6707397168230829
+    results.other_family_logistic_l2.brier: 0.11720389783264236 -> 0.11720389962967566
+    results.other_family_logistic_l2.brier_minus_headline: 0.0010472230932396381 -> 0.001047224890272938
+    results.other_family_logistic_l2.brier_minus_headline_ci.0: -0.00013986286241407127 -> -0.00013986538829152535
+    results.other_family_logistic_l2.brier_minus_headline_ci.1: 0.0021719050828798974 -> 0.002171903148999611
+    results.other_family_logistic_l2.brier_skill: 0.03668328395687881 -> 0.03668326918678799
+    results.other_family_logistic_l2.brier_skill_ci.0: 0.021836090192120617 -> 0.021836003740733193
+    results.other_family_logistic_l2.brier_skill_ci.1: 0.05237937753594156 -> 0.05237937225231202
+    results.other_family_logistic_l2.brier_skill_vs_test_phase_rate: 0.033041438363955455 -> 0.03304142353802586
+    results.other_family_logistic_l2.brier_skill_vs_test_phase_rate_ci.0: 0.01751341507157135 -> 0.017513436724289393
+    results.other_family_logistic_l2.brier_skill_vs_test_phase_rate_ci.1: 0.049394269123509346 -> 0.049394244161107395
+    results.other_family_logistic_l2.ece: 0.027434142837467732 -> 0.027434125817323407
+    results.other_family_logistic_l2.log_loss: 0.3891160926630636 -> 0.3891160936833613
+    results.registration_only.brier_minus_headline_ci.0: -0.0011003290758679627 -> -0.0011003290758679763
+    results.registration_only.ece: 0.017056055246356342 -> 0.01705605524635633
+    results.with_calendar.brier_skill_vs_test_phase_rate_ci.1: 0.03423358377812957 -> 0.034233583778129795
+    results.with_entity_experience.brier_minus_headline_ci.0: -0.0004367613589194806 -> -0.00043676135891949414
+    results.with_entity_experience.brier_minus_headline_ci.1: 0.0008436735402801331 -> 0.0008436735402801334
+    results.with_entity_experience.brier_skill_ci.1: 0.059064740819357656 -> 0.05906474081935766
+    results.with_post_2017_fields.brier_skill_ci.1: 0.058239532197585986 -> 0.058239532197585875
+    results.without_registered_outcome_counts.brier_minus_headline_ci.1: 0.00011183117009623464 -> 0.00011183117009623498
+    results.without_registered_outcome_counts.brier_skill_ci.1: 0.06163062481364834 -> 0.06163062481364833
+    validation_brier.with_bundle|logistic_l2: 0.12161305473178792 -> 0.12161305473161932
+    validation_brier.without_bundle|logistic_l2: 0.12173498142229862 -> 0.12173498142090404
+  largest metric difference: 3.72e-07 at results.other_family_logistic_l2.auroc
+VERDICT: VERSIONS DIFFER (reported for the record; the code check is audit/compare_splits.py)

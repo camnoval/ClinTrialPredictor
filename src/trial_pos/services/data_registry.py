@@ -29,13 +29,27 @@ DATA_ROOT = "data"
 
 TIER_RUN = "run"
 TIER_REBUILD = "rebuild"
-TIERS = (TIER_RUN, TIER_REBUILD)
+# D-122 (2026-12-07): the outputs D-53 froze (labels, features, served and held models). Hashed
+# so that an accidental rewrite is caught; listed file by file, so a new file in a frozen
+# folder shows up as undeclared.
+TIER_FROZEN = "frozen"
+TIERS = (TIER_RUN, TIER_REBUILD, TIER_FROZEN)
+# D-122: the registry is a LOCAL integrity manifest until the owner publishes at the end; a
+# manifest built without a Zenodo record holds None for the record and the DOI, and the
+# upload and download scripts refuse it.
+NOT_PUBLISHED = None
 
 SOURCE_AACT = "aact"
 SOURCE_DRUGCENTRAL = "drugcentral"
 SOURCE_DRUGSATFDA = "drugsatfda"
 SOURCE_ONTOLOGY = "ontology"
 SOURCE_HAND_LABELS = "hand_labels"
+# D-121 (2026-12-07): the market chain's inputs that were missing from the bundle (D-96 to
+# D-110 read them; opener item 9).
+SOURCE_UNII = "unii"
+SOURCE_ORPHAN = "orphan"
+SOURCE_PURPLEBOOK = "purplebook"
+SOURCE_FROZEN = "frozen_outputs"
 
 # `license_checked` is False until someone has read the source's terms and confirmed the
 # bundle may redistribute it. `build_registry` reports every unchecked source.
@@ -59,6 +73,24 @@ SOURCES = {
                                         "keys they are scored against",
                          "license": "project's own",
                          "license_checked": False},
+    SOURCE_UNII: {"description": "FDA's UNII lists (records, names, legacy UNIIs), release of "
+                                 "4 August 2026, as downloaded",
+                  "license": "US Government work, public domain (to be confirmed)",
+                  "license_checked": False},
+    SOURCE_ORPHAN: {"description": "FDA OOPD orphan designations search results, converted "
+                                   "from the saved page by scripts/convert_orphan_html.py",
+                    "license": "US Government work, public domain (to be confirmed)",
+                    "license_checked": False},
+    SOURCE_PURPLEBOOK: {"description": "FDA Purple Book exports (advanced search; the "
+                                       "September data download)",
+                        "license": "US Government work, public domain (to be confirmed)",
+                        "license_checked": False},
+    SOURCE_FROZEN: {"description": "this project's frozen outputs (D-53): labels, features "
+                                   "and the served and held models built from the sources "
+                                   "above",
+                    "license": "project's own; derived from the sources above, whose terms "
+                               "apply",
+                    "license_checked": False},
 }
 
 
@@ -95,12 +127,36 @@ BUNDLE = (
     + _files(SOURCE_DRUGSATFDA, TIER_RUN,
              tuple(f"data/drugsatfda/{t}.txt" for t in _DRUGSATFDA_TABLES))
     + _files(SOURCE_ONTOLOGY, TIER_RUN, ("data/ontology/mondo_xref.csv",))
+    # D-121: names as the handoff and unii.py record them. A case mismatch on the owner's disk
+    # shows up as an undeclared file in build_data_registry.py --check, never silently.
+    + _files(SOURCE_UNII, TIER_RUN, tuple(f"data/UNII_Data_20260804/{n}" for n in (
+        "UNII_Records_4Aug2026.txt", "UNII_Names_4Aug2026.txt", "Legacy UNIIs.txt",
+        "READ ME UNII Lists.txt")))
+    + _files(SOURCE_ORPHAN, TIER_RUN, ("data/orphan_designations.csv",))
+    + _files(SOURCE_PURPLEBOOK, TIER_RUN, ("data/purplebook/Advanced_Search.csv",
+                                           "data/purplebook/purplebook-search-September-data-"
+                                           "download.csv"))
     + _files(SOURCE_HAND_LABELS, TIER_RUN, (
         "data/labels/scheme_sheet.csv", "data/labels/scheme_key.csv",
         "data/labels/scheme_instructions.txt",
         "data/labels/confirm_sheet.csv", "data/labels/confirm_key.csv",
         "data/labels/confirm_instructions.txt",
+        "data/labels/resolution_sample_t1.csv", "data/labels/resolution_sample_t1.key.csv",
+        "data/labels/resolution_sample_instructions.md",
     ))
+    # D-122: D-53's frozen outputs, as the owner's check listed them on 2026-12-07.
+    + _files(SOURCE_FROZEN, TIER_FROZEN, (
+        "data/features/trial_features.csv", "data/features/trial_features.manifest.json")
+        + tuple(f"data/labels/{n}" for n in (
+            "drug_first_approvals.csv", "drug_first_approvals.manifest.json",
+            "learned_codes.csv", "trial_drug_agents.csv", "trial_drug_form_approvals.csv",
+            "trial_drug_form_approvals.manifest.json", "trial_drug_resolution.csv",
+            "trial_drug_resolution.manifest.json", "trial_targets.csv",
+            "trial_targets.manifest.json"))
+        + tuple(f"data/models/{m}/{n}"
+                for m in ("advancement", "advancement__sensitivity", "endpoint_met", "market",
+                          "market__sensitivity")
+                for n in ("final_model.pkl", "metrics.json", "predictions.csv")))
 )
 
 # Files under data/ deliberately left OUT, each with its reason, so that "not in the bundle"
@@ -124,6 +180,21 @@ EXCLUDED = (
      "earlier-generation ontology artefact; no current script reads it"),
     ("data/ontology/mondo_edges.csv",
      "earlier-generation ontology artefact; no current script reads it"),
+    # D-122 (2026-12-07), from the owner's first check:
+    ("data/labels/after_result_advancement.csv",
+     "the retired after-result mode's labels (D-91, D-118; code in archive/retired/)"),
+    ("data/models/advancement_after_result/",
+     "the retired after-result mode's model (D-91, D-118; code in archive/retired/)"),
+    ("data/models/scoring_log.csv",
+     "the scoring tool's usage log; score_trial.py appends to it by design"),
+    ("data/models_before_attempt3/",
+     "endpoint met's and advancement's models before attempt 3, kept locally; superseded"),
+    ("data/models_repro/", "D-121's reproduction reruns; scratch"),
+    ("data/labels_unii/", "the UNII run's working outputs (D-99), rebuilt by "
+                          "scripts/run_market_diagnostics.ps1; Part 2 reruns them, and each "
+                          "build writes its own manifest"),
+    ("data/features_unii/", "the UNII run's working features (D-99); rebuilt with the labels"),
+    ("data/models_unii/", "market's held UNII models (D-112); retrained by each attempt"),
 )
 
 
@@ -195,6 +266,9 @@ def validate_registry(registry: dict) -> dict:
     """Return the registry unchanged, or raise on anything malformed."""
     if set(registry) != set(REGISTRY_KEYS):
         raise RegistryError(f"registry keys {sorted(registry)} != {sorted(REGISTRY_KEYS)}")
+    for k in ("zenodo_record", "doi"):
+        if registry[k] is not NOT_PUBLISHED and not isinstance(registry[k], str):
+            raise RegistryError(f"{k} {registry[k]!r} is neither a string nor not-published")
     if registry["schema_version"] != SCHEMA_VERSION:
         raise RegistryError(f"schema_version {registry['schema_version']!r} is not "
                             f"{SCHEMA_VERSION}")
@@ -275,7 +349,20 @@ def excluded_files(root: Path, excluded: Iterable[tuple] = EXCLUDED) -> list:
     return out
 
 
-def build_registry(root: Path, record: str, doi: str,
+def exclusion_summary(pairs: Iterable[tuple], excluded: Iterable[tuple] = EXCLUDED) -> list:
+    """[(pattern, reason, file count)] for each exclusion rule that covers a local file, in
+    EXCLUDED's order (D-122: the owner's first check printed thousands of database files)."""
+    counts = {}
+    for path, _reason in pairs:
+        for pattern, _r in excluded:
+            hit = path.startswith(pattern) if pattern.endswith("/") else path == pattern
+            if hit:
+                counts[pattern] = counts.get(pattern, 0) + 1
+                break
+    return [(p, r, counts[p]) for p, r in excluded if p in counts]
+
+
+def build_registry(root: Path, record, doi,
                    bundle: Iterable[BundleFile] = BUNDLE, hasher=sha256_file) -> dict:
     """Hash every declared local file into a registry. Raises listing EVERY missing file,
     not the first, so one run tells the publisher everything that is absent."""
@@ -290,6 +377,7 @@ def build_registry(root: Path, record: str, doi: str,
                       "bytes": local.stat().st_size, "sha256": hasher(local),
                       "tier": f.tier, "source": f.source})
     used = {f.source for f in bundle}
-    return validate_registry({"schema_version": SCHEMA_VERSION, "zenodo_record": str(record),
+    record = NOT_PUBLISHED if record is NOT_PUBLISHED else str(record)
+    return validate_registry({"schema_version": SCHEMA_VERSION, "zenodo_record": record,
                               "doi": doi, "sources": {s: SOURCES[s] for s in sorted(used)},
                               "files": files})

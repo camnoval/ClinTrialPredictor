@@ -1,0 +1,102 @@
+﻿
+==============================================================================
+SETTINGS
+==============================================================================
+  features 111 (served 98, registration-only served 86) | disease codes 26 | lookback 3y | split 2017-01-01 label_known any_recorded_start | advancement left cut 2007-01-01
+  leakage registry: no violation for endpoint_met, advancement, market
+  trials 461824; drug trials 222329; with name keys 179183; with mesh-list terms 363547; lead sponsors 461824; with sites 419823
+  D-77: drugs with a first FDA approval 2703; trials with a dated tested drug 96892; D-69: dated public outcomes 13487 of 13487
+
+==============================================================================
+COVERAGE BY SPLIT SIDE (labelled trials; non-missing share train | test | difference), largest differences first
+==============================================================================
+
+  endpoint_met: sides {'straddler': 2232, 'test': 3950, 'train': 7303, 'undeterminable': 2}
+    is_fda_regulated_device                     7.3% |   99.4% |  +92.1
+    is_fda_regulated_drug                       7.5% |   99.4% |  +91.9
+    plan_to_share_ipd                          23.0% |   79.8% |  +56.8
+    sponsor_track_record                       32.9% |   68.9% |  +36.1
+    is_us_export                                1.3% |   24.1% |  +22.8
+    site_prior_max                             80.2% |   99.9% |  +19.6
+    site_prior_median                          80.2% |   99.9% |  +19.6
+    drug_track_record                           9.7% |   26.8% |  +17.1
+    n_keywords                                 68.6% |   56.4% |  -12.2
+    multi_country                              91.0% |   99.9% |   +8.9
+    n_site_countries                           91.0% |   99.9% |   +8.9
+    n_sites                                    91.0% |   99.9% |   +8.9
+    n_us_sites                                 91.0% |   99.9% |   +8.9
+    us_site_share                              91.0% |   99.9% |   +8.9
+    responsible_party_type                     93.6% |  100.0% |   +6.4
+    caregiver_masked                           70.1% |   76.2% |   +6.1
+    investigator_masked                        70.1% |   76.2% |   +6.1
+    outcomes_assessor_masked                   70.1% |   76.2% |   +6.1
+    subject_masked                             70.1% |   76.2% |   +6.1
+    disease_C01                                92.1% |   86.6% |   -5.5
+    disease_C02                                92.1% |   86.6% |   -5.5
+    disease_C03                                92.1% |   86.6% |   -5.5
+    disease_C04                                92.1% |   86.6% |   -5.5
+    disease_C05                                92.1% |   86.6% |   -5.5
+    disease_C06                                92.1% |   86.6% |   -5.5
+    features present on every trial of both sides: 30 of 111
+
+  advancement: sides {'before_left_cut': 1793, 'straddler': 9337, 'test': 8141, 'train': 10583, 'undeterminable': 12}
+    is_fda_regulated_drug                       3.6% |   99.3% |  +95.7
+    is_fda_regulated_device                     3.6% |   99.3% |  +95.7
+    plan_to_share_ipd                          10.4% |   70.9% |  +60.5
+    sponsor_track_record                       15.0% |   41.0% |  +26.0
+    n_keywords                                 74.3% |   54.9% |  -19.4
+    is_us_export                                0.6% |   18.8% |  +18.2
+    responsible_party_type                     83.4% |  100.0% |  +16.6
+    site_prior_max                             86.2% |   99.0% |  +12.8
+    site_prior_median                          86.2% |   99.0% |  +12.8
+    drug_track_record                           1.4% |   13.0% |  +11.6
+    active_comparator_arm                      89.9% |   99.9% |   +9.9
+    arms_active_comparator                     89.9% |   99.9% |   +9.9
+    arms_experimental                          89.9% |   99.9% |   +9.9
+    arms_no_intervention                       89.9% |   99.9% |   +9.9
+    arms_other                                 89.9% |   99.9% |   +9.9
+    arms_placebo_comparator                    89.9% |   99.9% |   +9.9
+    arms_sham_comparator                       89.9% |   99.9% |   +9.9
+    no_intervention_arm                        89.9% |   99.9% |   +9.9
+    number_of_arms                             89.9% |   99.9% |   +9.9
+    placebo_arm                                89.9% |   99.9% |   +9.9
+    sham_arm                                   89.9% |   99.9% |   +9.9
+    maximum_age_years                          50.3% |   57.9% |   +7.6
+    has_dmc                                    78.9% |   86.1% |   +7.2
+    caregiver_masked                           38.8% |   44.7% |   +5.8
+    investigator_masked                        38.8% |   44.7% |   +5.8
+    features present on every trial of both sides: 60 of 111
+
+  market: sides {'straddler': 1792, 'test': 621, 'train': 1639, 'undeterminable': 12}
+    is_fda_regulated_device                     1.2% |   98.9% |  +97.7
+    is_fda_regulated_drug                       1.5% |   98.9% |  +97.4
+    plan_to_share_ipd                           9.2% |   66.5% |  +57.4
+    sponsor_track_record                        7.1% |   47.5% |  +40.4
+    site_prior_max                             70.9% |   99.0% |  +28.1
+    site_prior_median                          70.9% |   99.0% |  +28.1
+    responsible_party_type                     74.9% |  100.0% |  +25.1
+    has_dmc                                    63.3% |   86.8% |  +23.5
+    n_keywords                                 72.8% |   52.2% |  -20.7
+    n_other_names                              41.0% |   60.9% |  +19.9
+    active_comparator_arm                      80.2% |  100.0% |  +19.8
+    arms_active_comparator                     80.2% |  100.0% |  +19.8
+    arms_experimental                          80.2% |  100.0% |  +19.8
+    arms_no_intervention                       80.2% |  100.0% |  +19.8
+    arms_other                                 80.2% |  100.0% |  +19.8
+    arms_placebo_comparator                    80.2% |  100.0% |  +19.8
+    arms_sham_comparator                       80.2% |  100.0% |  +19.8
+    no_intervention_arm                        80.2% |  100.0% |  +19.8
+    number_of_arms                             80.2% |  100.0% |  +19.8
+    placebo_arm                                80.2% |  100.0% |  +19.8
+    sham_arm                                   80.2% |  100.0% |  +19.8
+    drug_track_record                           0.5% |   15.1% |  +14.6
+    multi_country                              87.6% |   99.5% |  +12.0
+    n_site_countries                           87.6% |   99.5% |  +12.0
+    n_sites                                    87.6% |   99.5% |  +12.0
+    features present on every trial of both sides: 31 of 111
+
+==============================================================================
+WRITTEN
+==============================================================================
+  data\features_unii\trial_features.csv (222329 rows, 111 features)
+  data\features_unii\trial_features.manifest.json

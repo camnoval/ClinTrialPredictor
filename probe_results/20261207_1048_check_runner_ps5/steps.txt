@@ -1,4 +1,0 @@
-﻿run check_runner_ps5 started 2026-12-07T10:48:28
-python C:\Users\camer\Documents\Coding\novartis\ClinTrialPredictor\.venv\Scripts\python.exe
-10:48:28 exit 0  warning on stderr  C:\Users\camer\Documents\Coding\novartis\ClinTrialPredictor\.venv\Scripts\python.exe -c import sys, warnings; print(chr(116)+chr(946)+chr(52)); warnings.warn(chr(119)+chr(49)); print(chr(100)+chr(111)+chr(110)+chr(101))  -> probe_results\20261207_1048_check_runner_ps5\warning_step_aact20261001.txt
-10:48:29 exit 1  failing step  C:\Users\camer\Documents\Coding\novartis\ClinTrialPredictor\.venv\Scripts\python.exe -c import sys; print(chr(111)+chr(117)+chr(116)); raise SystemExit(chr(98)+chr(111)+chr(111)+chr(109))  -> probe_results\20261207_1048_check_runner_ps5\failing_step_aact20261001.txt

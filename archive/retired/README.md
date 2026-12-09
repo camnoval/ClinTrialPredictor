@@ -17,5 +17,7 @@ Imports inside these files point at their old locations and will not resolve fro
 | `scripts/build_after_result_labels.py`, `scripts/train_after_result.py`, `src/trial_pos/services/after_result.py`, `tests/test_after_result.py` | the after-result advancement mode | D-91 (not viable: 14 test events), D-118 (no use of the trial's own result) |
 | `audit/fill_review_prescreen.py` | wrote the assistant's pre-screen of the 400-row review sheet (hard-coded rows) | D-107/D-110: the review is complete; its rows are the record of the pre-screen and feed D-118 B |
 
+| `src/trial_pos/services/training_side_legacy.py`, `audit/compare_splits.py`, `scripts/run_reproduction.ps1` | D-121's one-off proof that `train_target.py` on `services/training_side.py` keeps the served split: the frozen old derivation, the ID-by-ID comparison and its runner | D-121: IDENTICAL on the owner's real files, 2026-12-07 (all three targets, headline and sensitivity labels) |
+
 `src/trial_pos/services/edge_sweep.py` was NOT moved: its comparison pieces serve Part 3's
 harness (D-120); its docstring marks the grid and calibrators research-only.

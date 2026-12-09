@@ -210,3 +210,40 @@ def test_dose_units_match_key_normalised_text_including_the_micro_sign():
     for sign in ("\u00b5", "\u03bc"):              # micro sign and Greek mu
         assert drop_dose_and_form(key(f"indacaterol 150 {sign}g")) == "indacaterol", sign
         assert drop_dose_and_form(key(f"clonidine 1 {sign}g/kg")) == "clonidine", sign
+
+
+# ---- D-121 (f): compact_keys_v2, built for Part 2's sizing, not yet wired -----------------
+def test_compact_keys_v2_equals_compact_on_ascii_input():
+    import random
+    import string
+    from trial_pos.services.drug_names import compact, compact_keys_v2
+    rnd = random.Random(20261207)
+    alphabet = string.ascii_letters + string.digits + " -_.,;:/+()'*"
+    for _ in range(3000):
+        s = "".join(rnd.choice(alphabet) for _ in range(rnd.randint(0, 24)))
+        assert compact_keys_v2(s) == (compact(s),), s
+
+
+def test_compact_keys_v2_keeps_letters_compact_drops():
+    from trial_pos.services.drug_names import compact, compact_keys_v2
+    cases = {"tβ4": ("tbeta4",), "Protéine C": ("proteinec",), "µ-opioid": ("muopioid",),
+             "Ω-3": ("omega3",), "Interferon Α-2b": ("interferonalfa2b", "interferonalpha2b")}
+    for raw, keys in cases.items():
+        assert compact_keys_v2(raw) == keys, raw
+    assert compact("tβ4") == compact("t4")            # the bug: two drugs, one key
+    assert compact_keys_v2("tβ4") != compact_keys_v2("t4")
+
+
+def test_compact_keys_v2_reaches_both_registry_spellings_of_alpha():
+    from trial_pos.services.drug_names import compact_keys_v2
+    both = set(compact_keys_v2("interferon α-2b"))
+    assert set(compact_keys_v2("interferon alfa-2b")) <= both
+    assert set(compact_keys_v2("α-tocopherol")) >= set(compact_keys_v2("alpha-tocopherol"))
+    assert len(compact_keys_v2("α-1 antitrypsin, α-galactosidase α")) == 2   # never 2**k
+
+
+def test_compact_keys_v2_is_deterministic_and_sorted():
+    from trial_pos.services.drug_names import compact_keys_v2
+    for raw in ("interferon α-2b", "中药 A", "", None):
+        got = compact_keys_v2(raw)
+        assert got == tuple(sorted(set(got))) == compact_keys_v2(raw)

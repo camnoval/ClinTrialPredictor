@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
-  "zenodo_record": "23197696",
-  "doi": "10.5281/zenodo.23197696",
+  "zenodo_record": null,
+  "doi": null,
   "sources": {
     "drugcentral": {
       "description": "DrugCentral release archive and the tables extracted from it",
@@ -13,6 +13,11 @@
       "license": "US Government work, public domain",
       "license_checked": false
     },
+    "frozen_outputs": {
+      "description": "this project's frozen outputs (D-53): labels, features and the served and held models built from the sources above",
+      "license": "project's own; derived from the sources above, whose terms apply",
+      "license_checked": false
+    },
     "hand_labels": {
       "description": "the project owner's blind hand labels and the keys they are scored against",
       "license": "project's own",
@@ -21,6 +26,21 @@
     "ontology": {
       "description": "MONDO cross-references built by the archived build_mondo_edges.py",
       "license": "MONDO: CC BY 4.0 (to be confirmed)",
+      "license_checked": false
+    },
+    "orphan": {
+      "description": "FDA OOPD orphan designations search results, converted from the saved page by scripts/convert_orphan_html.py",
+      "license": "US Government work, public domain (to be confirmed)",
+      "license_checked": false
+    },
+    "purplebook": {
+      "description": "FDA Purple Book exports (advanced search; the September data download)",
+      "license": "US Government work, public domain (to be confirmed)",
+      "license_checked": false
+    },
+    "unii": {
+      "description": "FDA's UNII lists (records, names, legacy UNIIs), release of 4 August 2026, as downloaded",
+      "license": "US Government work, public domain (to be confirmed)",
       "license_checked": false
     }
   },
@@ -242,6 +262,62 @@
       "source": "ontology"
     },
     {
+      "path": "data/UNII_Data_20260804/UNII_Records_4Aug2026.txt",
+      "zenodo_name": "data__UNII_Data_20260804__UNII_Records_4Aug2026.txt",
+      "bytes": 38047851,
+      "sha256": "e391e7478cc012890931ae5f65f126f9c83ce61e09f348179578b326cc2af56f",
+      "tier": "run",
+      "source": "unii"
+    },
+    {
+      "path": "data/UNII_Data_20260804/UNII_Names_4Aug2026.txt",
+      "zenodo_name": "data__UNII_Data_20260804__UNII_Names_4Aug2026.txt",
+      "bytes": 83140887,
+      "sha256": "8269172c761da300aa26f3a0e4718d961771058dc9fe880ee0c92b317e62fb59",
+      "tier": "run",
+      "source": "unii"
+    },
+    {
+      "path": "data/UNII_Data_20260804/Legacy UNIIs.txt",
+      "zenodo_name": "data__UNII_Data_20260804__Legacy UNIIs.txt",
+      "bytes": 7922,
+      "sha256": "7d98ce74b63d0e2bbd50ee6bfbbadd38747ef92194608a757ac475b3b24a5423",
+      "tier": "run",
+      "source": "unii"
+    },
+    {
+      "path": "data/UNII_Data_20260804/READ ME UNII Lists.txt",
+      "zenodo_name": "data__UNII_Data_20260804__READ ME UNII Lists.txt",
+      "bytes": 4415,
+      "sha256": "396be4bc9a49b8d27120b5665e985160427f84e87ad05ceecfc69b4211432911",
+      "tier": "run",
+      "source": "unii"
+    },
+    {
+      "path": "data/orphan_designations.csv",
+      "zenodo_name": "data__orphan_designations.csv",
+      "bytes": 1067040,
+      "sha256": "02ad881d4aa66ae30213d04348b6f47c4c5a68d9fb605ef3ab4f9d375956eecb",
+      "tier": "run",
+      "source": "orphan"
+    },
+    {
+      "path": "data/purplebook/Advanced_Search.csv",
+      "zenodo_name": "data__purplebook__Advanced_Search.csv",
+      "bytes": 595413,
+      "sha256": "b97e6e81789d55cd6b8f955ff380ba21ad2b65dcd13ea5fe41ffadcc4633d60f",
+      "tier": "run",
+      "source": "purplebook"
+    },
+    {
+      "path": "data/purplebook/purplebook-search-September-data-download.csv",
+      "zenodo_name": "data__purplebook__purplebook-search-September-data-download.csv",
+      "bytes": 487303,
+      "sha256": "b9d04a8b1ea9c6605fdeff01127f0de32cb092534a40441b036e39c9665974e6",
+      "tier": "run",
+      "source": "purplebook"
+    },
+    {
       "path": "data/labels/scheme_sheet.csv",
       "zenodo_name": "data__labels__scheme_sheet.csv",
       "bytes": 4127,
@@ -288,6 +364,246 @@
       "sha256": "c0953d7db19df8963fd712ef4383f4c31994bbe8c037974fcbc517a75c378060",
       "tier": "run",
       "source": "hand_labels"
+    },
+    {
+      "path": "data/labels/resolution_sample_t1.csv",
+      "zenodo_name": "data__labels__resolution_sample_t1.csv",
+      "bytes": 17287,
+      "sha256": "5561ef2a9304221fc23aecdc51cf4c5199479f21868b61aebc835eeed7a7c6c8",
+      "tier": "run",
+      "source": "hand_labels"
+    },
+    {
+      "path": "data/labels/resolution_sample_t1.key.csv",
+      "zenodo_name": "data__labels__resolution_sample_t1.key.csv",
+      "bytes": 18230,
+      "sha256": "ff8fd85baeb909c6512d3337c8bb10da249af5c2607e272964602e4964d98cee",
+      "tier": "run",
+      "source": "hand_labels"
+    },
+    {
+      "path": "data/labels/resolution_sample_instructions.md",
+      "zenodo_name": "data__labels__resolution_sample_instructions.md",
+      "bytes": 1928,
+      "sha256": "f390bd20f1f70b1ad4784bb6b787ead6242cd57a2b93b602776303024aa0c728",
+      "tier": "run",
+      "source": "hand_labels"
+    },
+    {
+      "path": "data/features/trial_features.csv",
+      "zenodo_name": "data__features__trial_features.csv",
+      "bytes": 65551460,
+      "sha256": "c1c17994b26178535ad04561fd2984a3f41482931f012bed6ea04f176c2405fa",
+      "tier": "frozen",
+      "source": "frozen_outputs"
+    },
+    {
+      "path": "data/features/trial_features.manifest.json",
+      "zenodo_name": "data__features__trial_features.manifest.json",
+      "bytes": 49951,
+      "sha256": "c60dbde4aa2e07a70800e86268d8ee0881e027b495944f5fac7cd142935409ca",
+      "tier": "frozen",
+      "source": "frozen_outputs"
+    },
+    {
+      "path": "data/labels/drug_first_approvals.csv",
+      "zenodo_name": "data__labels__drug_first_approvals.csv",
+      "bytes": 98973,
+      "sha256": "862b3757c7f0bde7b499a31458d8712877df74fae3f57071a4817bfe1dbe631a",
+      "tier": "frozen",
+      "source": "frozen_outputs"
+    },
+    {
+      "path": "data/labels/drug_first_approvals.manifest.json",
+      "zenodo_name": "data__labels__drug_first_approvals.manifest.json",
+      "bytes": 823,
+      "sha256": "d028259b1f3b1332d1f69adbf5495fa082c2eb26bb8eacf1300d1d5cad5396de",
+      "tier": "frozen",
+      "source": "frozen_outputs"
+    },
+    {
+      "path": "data/labels/learned_codes.csv",
+      "zenodo_name": "data__labels__learned_codes.csv",
+      "bytes": 11044,
+      "sha256": "b23cc4863925fab9c478a15eaf1d8dcca84582419ae981a415b4fd6835df2169",
+      "tier": "frozen",
+      "source": "frozen_outputs"
+    },
+    {
+      "path": "data/labels/trial_drug_agents.csv",
+      "zenodo_name": "data__labels__trial_drug_agents.csv",
+      "bytes": 37961622,
+      "sha256": "ee14011df4a946d0d634ed26801ca02ff53c531e9a95aaedaaedeb1b2521b6c3",
+      "tier": "frozen",
+      "source": "frozen_outputs"
+    },
+    {
+      "path": "data/labels/trial_drug_form_approvals.csv",
+      "zenodo_name": "data__labels__trial_drug_form_approvals.csv",
+      "bytes": 30365629,
+      "sha256": "d81b93958e47f108c1b7d9c5444621001c1c208de7754b0639ce17db34e79747",
+      "tier": "frozen",
+      "source": "frozen_outputs"
+    },
+    {
+      "path": "data/labels/trial_drug_form_approvals.manifest.json",
+      "zenodo_name": "data__labels__trial_drug_form_approvals.manifest.json",
+      "bytes": 1579,
+      "sha256": "6b87a6e2290055dce18130e2d3f1fb8d7e8a8b00699e9c1e2bd004458b321b1c",
+      "tier": "frozen",
+      "source": "frozen_outputs"
+    },
+    {
+      "path": "data/labels/trial_drug_resolution.csv",
+      "zenodo_name": "data__labels__trial_drug_resolution.csv",
+      "bytes": 15065170,
+      "sha256": "bf952290f82e7a4a1c27e88776f0baa4b2f4d52847a1a61874dfae4fd4d53c18",
+      "tier": "frozen",
+      "source": "frozen_outputs"
+    },
+    {
+      "path": "data/labels/trial_drug_resolution.manifest.json",
+      "zenodo_name": "data__labels__trial_drug_resolution.manifest.json",
+      "bytes": 2182,
+      "sha256": "de6a1a10586b63c368394d8d3ea888f2657d46cae97210e4fdc6b2b442c4b0e2",
+      "tier": "frozen",
+      "source": "frozen_outputs"
+    },
+    {
+      "path": "data/labels/trial_targets.csv",
+      "zenodo_name": "data__labels__trial_targets.csv",
+      "bytes": 166742821,
+      "sha256": "5fd79e1fb04c9fa8f2a0d6b9534c70318be98e0f206eed57f00b6c3d3ccdc315",
+      "tier": "frozen",
+      "source": "frozen_outputs"
+    },
+    {
+      "path": "data/labels/trial_targets.manifest.json",
+      "zenodo_name": "data__labels__trial_targets.manifest.json",
+      "bytes": 2306,
+      "sha256": "3bb0038dc7a265e6642a7e5d3742d5697e0cf236e0cc84388398487654256678",
+      "tier": "frozen",
+      "source": "frozen_outputs"
+    },
+    {
+      "path": "data/models/advancement/final_model.pkl",
+      "zenodo_name": "data__models__advancement__final_model.pkl",
+      "bytes": 318094,
+      "sha256": "8a2bd5f55d6a9abd2de7a73be88d5e10252713aae3bd6851cfe524861679f863",
+      "tier": "frozen",
+      "source": "frozen_outputs"
+    },
+    {
+      "path": "data/models/advancement/metrics.json",
+      "zenodo_name": "data__models__advancement__metrics.json",
+      "bytes": 9252,
+      "sha256": "bc3496043bec8b436db73b56039b78fb5548a4c607546f026d22ecfffa3c2648",
+      "tier": "frozen",
+      "source": "frozen_outputs"
+    },
+    {
+      "path": "data/models/advancement/predictions.csv",
+      "zenodo_name": "data__models__advancement__predictions.csv",
+      "bytes": 342298,
+      "sha256": "5e8b0c35a12bdb8646f95c3fc5f23d884dbfae512b2fe4234aca427ce1550616",
+      "tier": "frozen",
+      "source": "frozen_outputs"
+    },
+    {
+      "path": "data/models/advancement__sensitivity/final_model.pkl",
+      "zenodo_name": "data__models__advancement__sensitivity__final_model.pkl",
+      "bytes": 319289,
+      "sha256": "efdd2fbaf79a1a5e4ee82fa840ddf07d1bbd49431060edf3fc478296feb5fa66",
+      "tier": "frozen",
+      "source": "frozen_outputs"
+    },
+    {
+      "path": "data/models/advancement__sensitivity/metrics.json",
+      "zenodo_name": "data__models__advancement__sensitivity__metrics.json",
+      "bytes": 9228,
+      "sha256": "36f786199aa670ef7ddbdf19fe2e8af0a1cd8dbfdf346a94c7efe63b3d79fefa",
+      "tier": "frozen",
+      "source": "frozen_outputs"
+    },
+    {
+      "path": "data/models/advancement__sensitivity/predictions.csv",
+      "zenodo_name": "data__models__advancement__sensitivity__predictions.csv",
+      "bytes": 314032,
+      "sha256": "0ee0932274ed99aa60d7cb2cb273ae3ffd0a1dcb6f1e681b28e39d96d6ca1f71",
+      "tier": "frozen",
+      "source": "frozen_outputs"
+    },
+    {
+      "path": "data/models/endpoint_met/final_model.pkl",
+      "zenodo_name": "data__models__endpoint_met__final_model.pkl",
+      "bytes": 327300,
+      "sha256": "f7b0f3f3e1fc9f2ab7c3dde1e94256a9704908a2fc4277314f11ae94c81e3efb",
+      "tier": "frozen",
+      "source": "frozen_outputs"
+    },
+    {
+      "path": "data/models/endpoint_met/metrics.json",
+      "zenodo_name": "data__models__endpoint_met__metrics.json",
+      "bytes": 10747,
+      "sha256": "5ab651608fba080eef544907686741044f5d588457254299a664d99da7a03015",
+      "tier": "frozen",
+      "source": "frozen_outputs"
+    },
+    {
+      "path": "data/models/endpoint_met/predictions.csv",
+      "zenodo_name": "data__models__endpoint_met__predictions.csv",
+      "bytes": 165940,
+      "sha256": "9be3e7250529d394d28ba7cd24dbab62ee18fe49d95c2071956ed7aea7951b36",
+      "tier": "frozen",
+      "source": "frozen_outputs"
+    },
+    {
+      "path": "data/models/market/final_model.pkl",
+      "zenodo_name": "data__models__market__final_model.pkl",
+      "bytes": 287964,
+      "sha256": "f75bff39f4c5f97a21230ee1f44dd2d0ca8d8db5da0468516539c4728f954f1d",
+      "tier": "frozen",
+      "source": "frozen_outputs"
+    },
+    {
+      "path": "data/models/market/metrics.json",
+      "zenodo_name": "data__models__market__metrics.json",
+      "bytes": 9188,
+      "sha256": "2209babb2cb8f4037bac018c41d16d02170f5b5fe61759b772be20cf0be2fcf7",
+      "tier": "frozen",
+      "source": "frozen_outputs"
+    },
+    {
+      "path": "data/models/market/predictions.csv",
+      "zenodo_name": "data__models__market__predictions.csv",
+      "bytes": 15412,
+      "sha256": "feb30563c2a17eaa3cb22e1db5ba732aa338fa65e2df5e0e88cc2c3c26c55633",
+      "tier": "frozen",
+      "source": "frozen_outputs"
+    },
+    {
+      "path": "data/models/market__sensitivity/final_model.pkl",
+      "zenodo_name": "data__models__market__sensitivity__final_model.pkl",
+      "bytes": 290617,
+      "sha256": "7af828c5d8d7b5cbe4bba1a9a239eccc002e93b2ea2a62303dbc86b20f06e1c5",
+      "tier": "frozen",
+      "source": "frozen_outputs"
+    },
+    {
+      "path": "data/models/market__sensitivity/metrics.json",
+      "zenodo_name": "data__models__market__sensitivity__metrics.json",
+      "bytes": 9192,
+      "sha256": "e87da827fe0505151ad21270367972554e1c0afb4cba6f0f5bf23dc55ad4d9a0",
+      "tier": "frozen",
+      "source": "frozen_outputs"
+    },
+    {
+      "path": "data/models/market__sensitivity/predictions.csv",
+      "zenodo_name": "data__models__market__sensitivity__predictions.csv",
+      "bytes": 24232,
+      "sha256": "cd54fa048e5f4eb0c4d4e0caf9511d48477b3093a03148131f7550922f2408d9",
+      "tier": "frozen",
+      "source": "frozen_outputs"
     }
   ]
 }

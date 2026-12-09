@@ -1,2 +1,0 @@
-﻿run reproduction started 2026-12-07T10:47:45
-python C:\Users\camer\miniconda3\python.exe

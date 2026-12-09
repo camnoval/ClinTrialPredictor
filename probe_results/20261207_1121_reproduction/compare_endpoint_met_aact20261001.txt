@@ -1,0 +1,41 @@
+﻿target endpoint_met
+  versions a {'numpy': '2.3.0', 'python': '3.13.0', 'sklearn': '1.9.0'}
+  versions b {'numpy': '2.5.2', 'python': '3.13.0', 'sklearn': '1.9.0'}
+  !! library versions differ: a numeric difference below may be theirs, not the code's
+  metrics: 34 differing values; predictions: 0 differing rows (of 3950 and 3950)
+    mixed_era.brier_skill_ci.1: 0.10731383038780751 -> 0.10731383038780772
+    recalibration.validation_brier: 0.21573792374726455 -> 0.21573792374726453
+    results.headline.ece: 0.035349980305816674 -> 0.03534998030581665
+    results.headline_minus_other_attempt.brier: 0.0001920063937166927 -> 0.00019200639371672046
+    results.headline_recalibrated.brier: 0.2101502583014814 -> 0.21015025830148137
+    results.headline_recalibrated.brier_skill: 0.09625050090714138 -> 0.09625050090714149
+    results.headline_recalibrated.brier_skill_vs_test_phase_rate: 0.08432189743130658 -> 0.08432189743130669
+    results.headline_recalibrated.brier_skill_vs_test_phase_rate_ci.0: 0.0666806373884757 -> 0.06668063738847559
+    results.headline_recalibrated.ece: 0.019713675985377117 -> 0.019713675985377127
+    results.other_family_logistic_l2.auroc: 0.702948621649607 -> 0.7029491521108113
+    results.other_family_logistic_l2.brier: 0.2142446601233518 -> 0.214244667249115
+    results.other_family_logistic_l2.brier_minus_headline: 0.002942086409281397 -> 0.0029420935350445987
+    results.other_family_logistic_l2.brier_minus_headline_ci.0: 0.00020526142533552148 -> 0.00020526835395396018
+    results.other_family_logistic_l2.brier_minus_headline_ci.1: 0.005691989104588998 -> 0.0056919943870403006
+    results.other_family_logistic_l2.brier_skill: 0.07864255873515602 -> 0.07864252809086858
+    results.other_family_logistic_l2.brier_skill_ci.0: 0.05986085345005614 -> 0.05986082917923292
+    results.other_family_logistic_l2.brier_skill_ci.1: 0.09594343248058056 -> 0.0959433805662445
+    results.other_family_logistic_l2.brier_skill_vs_test_phase_rate: 0.06648154776099802 -> 0.06648151671223623
+    results.other_family_logistic_l2.brier_skill_vs_test_phase_rate_ci.0: 0.046723168721864584 -> 0.046723048092425314
+    results.other_family_logistic_l2.brier_skill_vs_test_phase_rate_ci.1: 0.08626141115932139 -> 0.08626136421175988
+    results.other_family_logistic_l2.ece: 0.03708852921782001 -> 0.03708852658165722
+    results.other_family_logistic_l2.log_loss: 0.6197753264412491 -> 0.6197753527163431
+    results.with_bundle.brier: 0.21111056732035371 -> 0.2111105673203537
+    results.with_bundle.brier_skill: 0.09212069967922587 -> 0.09212069967922598
+    results.with_bundle.brier_skill_vs_test_phase_rate: 0.0801375868937525 -> 0.08013758689375261
+    results.with_calendar.brier_skill_ci.0: 0.07476344270128842 -> 0.0747634427012883
+    results.with_calendar.brier_skill_vs_test_phase_rate_ci.1: 0.0972942936668755 -> 0.09729429366687539
+    results.with_entity_experience.brier_minus_headline_ci.0: -0.0026402417462370927 -> -0.002640241746237066
+    results.without_registered_outcome_counts.brier_skill_ci.0: 0.06661397754375449 -> 0.0666139775437544
+    results.without_registered_outcome_counts.ece: 0.03568936240056114 -> 0.035689362400561135
+    rolling.2019-01-01.brier_skill: 0.09423861245185194 -> 0.09423861245185172
+    validation_brier.with_bundle|logistic_l2: 0.21880919497247525 -> 0.21880967789406328
+    validation_brier.without_bundle|logistic_l2: 0.21910430704930325 -> 0.21910437504974464
+    validation_brier.without_bundle|shallow_boosting: 0.21573792374726455 -> 0.21573792374726453
+  largest metric difference: 5.3e-07 at results.other_family_logistic_l2.auroc
+VERDICT: VERSIONS DIFFER (reported for the record; the code check is audit/compare_splits.py)

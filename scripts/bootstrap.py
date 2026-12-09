@@ -80,6 +80,9 @@ def main() -> int:
         raise SystemExit(f"!! {args.registry} not found: no data bundle has been published "
                          "for this checkout yet.")
     registry = validate_registry(json.loads(args.registry.read_text(encoding="utf-8")))
+    if registry["zenodo_record"] is None:                  # D-122: a local manifest
+        raise SystemExit("!! this registry is a local manifest (no Zenodo record): there is "
+                         "nothing to download. Nothing fetched.")
     print(f"registry {args.registry.name} | record {registry['zenodo_record']} | doi "
           f"{registry['doi']} | tiers {args.tier} | dry run {args.dry_run} | "
           f"replace mismatched {args.replace_mismatched}")

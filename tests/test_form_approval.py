@@ -574,3 +574,46 @@ def test_a_purple_book_proper_name_is_read_in_inn_spelling():
     pb, _a2 = read_purplebook([_pb(bla="103951", proper="darbepoetin alpha", brand="Aranesp")])
     prods, audit = build_products(d, [], [], [], [], [], purplebook=pb)
     assert len(prods) == 1 and prods[0].link == frozenset({5})
+
+
+# ---- D-124: the combination rule (ALL new moieties) ---------------------------------------
+def test_a_new_plus_old_combination_is_judged_on_its_new_moieties():
+    from datetime import date
+    from trial_pos.services.form_approval import approved_within, new_moieties_approval
+    from trial_pos.services.eligibility import years_after
+    index, _audit, _p = _fixture()
+    readout = date(2012, 1, 1)                     # metoprolol 1978 (old), Entyvio 2014 (new)
+    end = years_after(readout, 5)
+    q = _q({METO, VEDO})
+    now = approvals(index, q, SET_CONTAINED, BRAND_MOIETY)
+    assert approved_within(now, readout, end) is not True      # no product holds both
+    alt = new_moieties_approval(index, q, readout, SET_CONTAINED)
+    assert alt is not None and approved_within(alt, readout, end) is True
+
+
+def test_the_combination_rule_leaves_other_agents_alone():
+    from datetime import date
+    from trial_pos.services.form_approval import new_moieties_approval
+    index, _audit, _p = _fixture()
+    readout = date(2012, 1, 1)
+    assert new_moieties_approval(index, _q({METO, DOX}), readout, SET_CONTAINED) is None  # all old
+    assert new_moieties_approval(index, _q({VEDO, NEW}), readout, SET_CONTAINED) is None  # all new
+    assert new_moieties_approval(index, _q({VEDO}), readout, SET_CONTAINED) is None       # single
+    assert new_moieties_approval(index, _q({METO, VEDO}), None, SET_CONTAINED) is None    # no readout
+
+
+def test_the_matcher_loop_skips_agents_without_a_readout_and_counts_what_changed():
+    # 2026-12-09: the matcher's first run of the rule stopped on an agent with no readout
+    from datetime import date
+    from trial_pos.services.form_approval import apply_combination_rule
+    index, _audit, _p = _fixture()
+    agents = [({}, _q({METO, VEDO}), "3", date(2012, 1, 1)),    # changes (pivotal)
+              ({}, _q({METO}), "2", None),     # dated approvals and no readout: skipped
+              ({}, _q({METO, VEDO}), "2", date(2012, 1, 1)),    # changes (other)
+              ({}, _q({METO}), "3", date(2012, 1, 1))]          # single moiety: kept
+    results = [approvals(index, q, SET_CONTAINED, BRAND_MOIETY) for _r, q, _p2, _o in agents]
+    before = list(results)
+    changed = apply_combination_rule(index, agents, results, SET_CONTAINED, {0})
+    assert changed == {"pivotal": 1, "other": 1}
+    assert results[1] is before[1] and results[3] is before[3]
+    assert results[0] is not before[0] and results[2] is not before[2]

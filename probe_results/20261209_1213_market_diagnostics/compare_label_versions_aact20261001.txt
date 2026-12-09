@@ -1,0 +1,14 @@
+﻿
+market_w5_label: 49 trials changed label; only in old 0, only in new 0
+    none -> 1         6
+       0 -> none     25
+       0 -> 1        18
+    labelled 1: 1,927 -> 1,951
+    labelled 0: 2,156 -> 2,113
+
+market_w3_label: 46 trials changed label; only in old 0, only in new 0
+    none -> 1         5
+       0 -> none     27
+       0 -> 1        14
+    labelled 1: 1,671 -> 1,690
+    labelled 0: 2,879 -> 2,838

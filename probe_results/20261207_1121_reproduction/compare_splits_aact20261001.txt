@@ -1,0 +1,11 @@
+﻿endpoint_met  headline    (endpoint_met_label; data\labels): IDENTICAL
+    train 7,303, test 3,950, valid 1,636, inner 5,667, early 1,567, before early 4,100
+advancement   headline    (advancement_w3_exact_label; data\labels): IDENTICAL
+    train 10,587, test 8,149, valid 3,341, inner 7,246, early 3,366, before early 3,880
+advancement   sensitivity (advancement_w3_family_label; data\labels): IDENTICAL
+    train 9,792, test 7,476, valid 3,080, inner 6,712, early 3,097, before early 3,615
+market        headline    (market_w5_label; data\labels_unii): IDENTICAL
+    train 1,650, test 618, valid 512, inner 1,138, early 548, before early 590
+market        sensitivity (market_w3_label; data\labels_unii): IDENTICAL
+    train 1,643, test 1,078, valid 508, inner 1,135, early 546, before early 589
+VERDICT: IDENTICAL

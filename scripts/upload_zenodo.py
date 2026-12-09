@@ -122,6 +122,9 @@ def main() -> int:
                          "python scripts\\build_data_registry.py --record <id> --doi <doi>")
     registry = validate_registry(json.loads(args.registry.read_text(encoding="utf-8")))
     record = registry["zenodo_record"]
+    if record is None or registry["doi"] is None:          # D-122: a local manifest
+        raise SystemExit("!! this registry is a local manifest (no Zenodo record); rebuild "
+                         "it with --record and --doi before uploading. Nothing uploaded.")
     if record_from_doi(registry["doi"]) != record:
         raise SystemExit(f"!! registry record {record} does not match DOI {registry['doi']}")
     print(f"record {record} | doi {registry['doi']} | tiers {args.tier} | dry run "

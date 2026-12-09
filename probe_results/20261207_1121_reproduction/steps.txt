@@ -1,0 +1,8 @@
+﻿run reproduction started 2026-12-07T11:21:39
+python C:\Users\camer\Documents\Coding\novartis\ClinTrialPredictor\.venv\Scripts\python.exe
+11:24:18 exit 0  gate  C:\Users\camer\Documents\Coding\novartis\ClinTrialPredictor\.venv\Scripts\python.exe scripts\run_checks.py  -> probe_results\20261207_1121_reproduction\run_checks_aact20261001.txt
+11:26:32 exit 0  split check  C:\Users\camer\Documents\Coding\novartis\ClinTrialPredictor\.venv\Scripts\python.exe audit\compare_splits.py  -> probe_results\20261207_1121_reproduction\compare_splits_aact20261001.txt
+11:28:54 exit 0  train endpoint_met (rerun)  C:\Users\camer\Documents\Coding\novartis\ClinTrialPredictor\.venv\Scripts\python.exe scripts\train_target.py --target endpoint_met --out-dir data\models_repro  -> probe_results\20261207_1121_reproduction\train_endpoint_met_repro_aact20261001.txt
+11:28:54 exit 3  compare endpoint_met  C:\Users\camer\Documents\Coding\novartis\ClinTrialPredictor\.venv\Scripts\python.exe audit\compare_model_runs.py --target endpoint_met --a data\models --b data\models_repro  -> probe_results\20261207_1121_reproduction\compare_endpoint_met_aact20261001.txt
+11:32:01 exit 0  train advancement (rerun)  C:\Users\camer\Documents\Coding\novartis\ClinTrialPredictor\.venv\Scripts\python.exe scripts\train_target.py --target advancement --out-dir data\models_repro  -> probe_results\20261207_1121_reproduction\train_advancement_repro_aact20261001.txt
+11:32:02 exit 3  compare advancement  C:\Users\camer\Documents\Coding\novartis\ClinTrialPredictor\.venv\Scripts\python.exe audit\compare_model_runs.py --target advancement --a data\models --b data\models_repro  -> probe_results\20261207_1121_reproduction\compare_advancement_aact20261001.txt

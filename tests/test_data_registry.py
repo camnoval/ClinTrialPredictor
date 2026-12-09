@@ -198,3 +198,39 @@ def test_no_aact_file_is_redistributed():
     from trial_pos.services.data_registry import SOURCE_AACT
     assert not [f for f in BUNDLE if f.source == SOURCE_AACT or f.path.startswith("data/aact/")]
     assert exclusion_reason("data/aact/trial_labels.csv") is not None
+
+
+# ---- D-122 (2026-12-07): a local manifest, the frozen tier, exclusions summarised ------------
+def test_a_local_manifest_has_no_record_and_validates():
+    from trial_pos.services.data_registry import NOT_PUBLISHED, TIER_FROZEN, TIERS
+    root = _tree({"data/x/a.csv": _A, "data/x/b.bin": _B})
+    reg = build_registry(root, NOT_PUBLISHED, NOT_PUBLISHED, bundle=_SMALL)
+    assert reg["zenodo_record"] is None and reg["doi"] is None
+    assert validate_registry(reg) is reg
+    assert TIER_FROZEN in TIERS
+
+
+def test_a_record_must_be_a_string_or_not_published():
+    root = _tree({"data/x/a.csv": _A, "data/x/b.bin": _B})
+    reg = build_registry(root, "123", "10.5281/zenodo.123", bundle=_SMALL)
+    for bad in (123, 1.5, ["x"]):
+        try:
+            validate_registry({**reg, "zenodo_record": bad})
+        except RegistryError:
+            continue
+        raise AssertionError(bad)
+
+
+def test_exclusion_summary_counts_each_rule_once_in_rule_order():
+    from trial_pos.services.data_registry import exclusion_summary
+    rules = (("data/pg/", "database"), ("data/log.txt", "a log"), ("data/none/", "absent"))
+    pairs = [("data/pg/a", "database"), ("data/pg/b/c", "database"), ("data/log.txt", "a log")]
+    assert exclusion_summary(pairs, rules) == [("data/pg/", "database", 2),
+                                               ("data/log.txt", "a log", 1)]
+
+
+def test_the_real_bundle_and_exclusions_never_overlap():
+    from trial_pos.services.data_registry import BUNDLE, EXCLUDED, exclusion_reason
+    declared = [f.path for f in BUNDLE]
+    assert len(declared) == len(set(declared))
+    assert [p for p in declared if exclusion_reason(p, EXCLUDED) is not None] == []

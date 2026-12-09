@@ -1,0 +1,5 @@
+﻿run market_framing_choice started 2026-12-09T12:57:53
+python C:\Users\camer\Documents\Coding\novartis\ClinTrialPredictor\.venv\Scripts\python.exe
+13:01:00 exit 0  gate  C:\Users\camer\Documents\Coding\novartis\ClinTrialPredictor\.venv\Scripts\python.exe scripts\run_checks.py --skip-if-unchanged  -> probe_results\20261209_1257_market_framing_choice\run_checks_aact20261001.txt
+13:10:21 exit 0  features (UNII labels, D-124)  C:\Users\camer\Documents\Coding\novartis\ClinTrialPredictor\.venv\Scripts\python.exe scripts\build_features.py --labels-dir data\labels_unii --out-dir data\features_unii  -> probe_results\20261209_1257_market_framing_choice\build_features_unii_aact20261001.txt
+13:12:38 exit 0  framing choice  C:\Users\camer\Documents\Coding\novartis\ClinTrialPredictor\.venv\Scripts\python.exe audit\compare_market_framings.py  -> probe_results\20261209_1257_market_framing_choice\compare_market_framings_aact20261001.txt

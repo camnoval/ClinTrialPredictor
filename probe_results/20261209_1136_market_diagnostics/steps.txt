@@ -1,0 +1,5 @@
+﻿run market_diagnostics started 2026-12-09T11:36:51
+python C:\Users\camer\Documents\Coding\novartis\ClinTrialPredictor\.venv\Scripts\python.exe
+11:41:12 exit 0  gate  C:\Users\camer\Documents\Coding\novartis\ClinTrialPredictor\.venv\Scripts\python.exe scripts\run_checks.py  -> probe_results\20261209_1136_market_diagnostics\run_checks_aact20261001.txt
+11:51:08 exit 0  resolver  C:\Users\camer\Documents\Coding\novartis\ClinTrialPredictor\.venv\Scripts\python.exe scripts\resolve_trial_drugs.py --unii-dir data\UNII_Data_20260804 --out-dir data\labels_unii --overwrite --label-fixes d124  -> probe_results\20261209_1136_market_diagnostics\resolve_trial_drugs_unii_aact20261001.txt
+11:55:59 exit 1  matcher  C:\Users\camer\Documents\Coding\novartis\ClinTrialPredictor\.venv\Scripts\python.exe scripts\match_form_approvals.py --unii-dir data\UNII_Data_20260804 --labels-dir data\labels_unii --out-dir data\labels_unii --overwrite --combination-rule new-moieties  -> probe_results\20261209_1136_market_diagnostics\match_form_approvals_unii_aact20261001.txt

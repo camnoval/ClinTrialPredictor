@@ -23,7 +23,6 @@ import csv
 import json
 import sys
 from collections import Counter, defaultdict
-from datetime import date
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -66,17 +65,10 @@ KNOWN_CODES = (("lcz696", "sacubitril + valsartan (Entresto)"),
                ("mk-8507", "ulonivirine, never clofedanol (D-50)"))
 
 
-def _rule(t: str) -> None:
-    print("\n" + "=" * 78 + f"\n{t}\n" + "=" * 78)
-
-
-def _pct(n, d) -> str:
-    return "undefined" if not d else f"{100.0 * n / d:.1f}%"
-
-
-def _parse(x):
-    x = (x or "").strip()
-    return date.fromisoformat(x) if x else None
+# D-121 item 7: the shared helpers (services/report_format.py) under their old names.
+from trial_pos.services.report_format import (  # noqa: E402,F401
+    parse_iso_date as _parse, pct as _pct, rule as _rule,
+)
 
 
 # D-121: the shared fail-closed reader (services/run_inputs.py) under this script's old name.
