@@ -97,6 +97,9 @@ D-72, D-78) and DEFERRED (D-87): not built. The live mode and the forward test a
   harness, retirements, no market-window default, compact_keys_v2 built unwired, the
   handoff split; (g) Zenodo WITHDRAWN). D-122 the registry is a LOCAL integrity manifest,
   publishing parked until the owner uploads everything at the end; the `.venv` is locked.
+- **Genetic support (2026-12-10/11):** D-138 manual mechanisms only, market has none; D-140
+  GWAS credible sets never an input while their genes come from L2G, rule (a) on
+  submission-dated sources, broad disease nodes do not pass support down.
 
 ## 5. Open limitations (dated; full text in the archive's §6)
 
@@ -124,8 +127,15 @@ serving-time skew in editable fields (D-68); track-record features are mostly mi
 results posting (about 2008), and history windows are truncated for trials registered before
 late 2008; advancement keeps a residual registry-start artefact.
 
-**Genetic support (D-138):** market has none: no mechanism source passes D-134's rules
+**Genetic support (D-138, D-140):** market has none: no mechanism source passes D-134's rules
 for it without LLM-inferred mechanisms. Endpoint met's is built on ChEMBL-curated ones.
+Open Targets 26.12's GWAS evidence assigns loci to genes by an L2G model retrained on approved
+and clinical-stage drug targets, so it follows the outcome: a diagnostic only, never an
+input (D-140). ClinVar fails as-of dating in the data (D-140 RESULT: 21,335 rows dated
+before 2012, back to 1915) and is out. Curated panels are dated by the paper but kept by
+today's curators. Endpoint met's as-of support passes every rule but is THIN: 226 training
+trials (3.1%), 218 of them through UniProt's literature evidence; its in-sample gain beyond
+candidacy is about 0.0002 Brier (D-140 RESULT).
 
 **Target annotations (D-134 RESULT):** DrugCentral's mechanism targets follow the outcome
 (market's training side: 81.4% of label-1 trials, 41.8% of label-0; advancement 53.6% /
@@ -175,15 +185,37 @@ step 0 RAN (D-134 RESULT): endpoint met passes; market fails on outcome-followin
 drugs; advancement fails the ceiling and drops out. Step 1a PASSED (D-135 RESULT); step 1b
 built (D-137) and RAN: Open Targets 26.12 pinned (541.0 MB). By D-138, features use manual
 mechanisms only; on them **endpoint met passes and market fails** (gap 10.5 points).
-**NEXT SESSION STARTS HERE: step 2 for endpoint met, the as-of genetic-support feature**
-(D-138 in archive 3; the owner's go, D-139). A trial is SUPPORTED when a tested drug's
-MANUAL mechanism target (`open_targets.ALLOWED_CURATIONS`) has germline evidence (the nine
-sources pinned in `data\open_targets\26.12\`) for the trial's disease (D-134's MONDO match
-and Open Targets' descendants) with an `evidenceDate` before registration. Not good if: a
-source's earliest date predates the source (ClinVar before 2012, GWAS before 2005); fewer
-than about 100 supported training trials; the supported share swings 0.30 or more across
-eras; the training-side gain comes with a shift in mean predictions. Today's-knowledge
-support is a printed diagnostic only.
+**Genetic support: CLOSED for the trained models (D-141).** Step 2 passed every rule and is
+too thin to measure (D-140 RESULT); step 3 not run; 2d dropped; two covariates go into the
+forward-test freeze (Part 4). The rules step 2 ran under (`scripts\run_genetic_support.ps1`): A trial is SUPPORTED when a tested drug's MANUAL
+mechanism target has evidence from a HEADLINE source (the eight germline sources; GWAS
+credible sets a diagnostic only, D-140) for a disease in its set (D-134's MONDO match, then
+Open Targets' ids and their descendants; therapeutic areas and anything above them count only
+for evidence on themselves), dated strictly before `study_first_submitted_date`. Rules fixed
+before the run: 2a, a submission-dated source is DROPPED if its earliest `evidenceDate` is
+before it existed (ClinVar 2012, ClinGen 2013, GWAS 2005) or if over 1% of its rows with both
+dates have the evidence date first; paper-dated sources have no floor. 2b, the bridge must
+carry 90% of 1b's training candidates to an Open Targets disease, or 2c waits. 2c, (b) at
+least 100 supported training trials, (c) a swing under 0.30 across readout eras. Then step 3
+(D-125/D-127's pattern), not good if: (d) the gain comes with a shift in mean predictions; a
+candidate-only flag gains as much (coverage, not genetics); the variants with and without
+ClinVar disagree in direction. Left open: a disease-level genetic flag for market (Mendelian,
+from the dated curated sources), its own plan if ever.
+
+**Sponsor resources (D-120 item 6), NEXT: step 0 PROPOSED (D-141), not built.** A coverage
+probe on one small pinned file (SEC's cumulative CIK-to-name list, about 13 MB) and the
+sponsors already on disk; downloads nothing else; writes nothing under `data\`. For each
+target: training trials with an INDUSTRY lead sponsor; of them, matched by normalised name to
+an SEC filer (a name naming more than one CIK refused); a hand-checked sample of matches; by
+label and by era. Not good if: wrong matches over 5% in the sample; matched trials under a
+third of the training side (D-134's ceiling); the matched share differs by more than 10
+points between labels (outcome-following); it swings 0.30 or more across eras, OR its highest
+era is more than twice its lowest (relative, after D-140 RESULT). The marginal gain of
+"matched" beyond the served `lead_agency_class` is worked out from the printed figures before
+anything else is pinned. Later steps, each planned after the one before: first filing dates
+and form types from the filing indexes (1994Q3 on: public before registration); XBRL
+financials (mid-2011 on for small sponsors, so likely live-mode and trading only); the
+current ticker map for the trading use.
 
 **Part 3 (D-120): framings and information, training side first; each states beforehand what
 would make it not good; each new source pinned (version, hash), dated as of registration,
@@ -198,7 +230,8 @@ features exist.
 **Part 4 (D-118 A):** the live mode (registration-only endpoint met and advancement, checked
 against the served models) and the forward-test freeze (trials with a primary completion
 date 6 to 18 months out, scored and frozen with the pull date and file hashes; a grader as
-results arrive), on Part 3's best models.
+results arrive), on Part 3's best models. The freeze also records the two genetic
+covariates of D-141, with their caveats.
 
 ## 7. How we work
 
@@ -253,6 +286,19 @@ results arrive), on Part 3's best models.
 
 ## 8. Lessons (the newest; older ones in the archive: §8 and the per-revision lists)
 
+- Before building a comparison, work out the gain it could show from figures already printed,
+  with its interval, and call it marginal, not a bound: endpoint met's genetic support passed
+  every rule and its gain beyond candidacy was 0.0002 [0.00002, 0.0006] (D-140 RESULT).
+- Recheck a claim against the decision itself before repeating it: the assistant wrote that
+  D-134 ruled candidacy out for endpoint met; D-134 passed it there (D-141).
+- A forum post about how a field is made is a hypothesis: ClinVar's "first submission, never
+  early" date reached back to 1915 in the data. Read the method paper (for Open Targets'
+  dates, Falaguera et al. 2026), then check it in the data.
+- Read a source's release notes for HOW it builds a field, not only which fields it has:
+  26.12's GWAS evidence looked dated and germline, and its gene assignment had been retrained
+  on approved drug targets (found in the release post, not the schema). Likewise a probe
+  that prints years from one date column says nothing about the sources dated by another
+  (1b printed `publicationDate` years; ClinVar and ClinGen date only by `evidenceDate`).
 - A check of "is this named in code" must not read the code that LISTS every file: the
   data probe's first run found every exclusion rule "named", by the registry's own list
   (and the Gen-1 inventory's). Test a signal on a case where the answer is known to be no.
@@ -364,3 +410,159 @@ which opens the next session.
 - The base snapshot keeps the name `trial_pos_full_<yyyymmdd>.zip`; this session's own base
   of the same date is renamed `trial_pos_full_20261210_start.zip` first (the snapshot script
   refuses to overwrite).
+
+**The 2026-12-11 session** (D-140 on; base snapshot `trial_pos_full_20261210.zip`; gate 1400
+GREEN in the sandbox at the start; `date` gave 2026-12-11 01:24 UTC, the evening of 10 December
+on the owner's clock).
+- **D-140** Step 2's plan and rules, fixed before the run: GWAS credible sets out of the
+  headline (L2G retrained on drug targets); rule (a) on submission-dated sources only; broad
+  disease nodes do not pass support down; built and smoke-run on a fabricated release.
+  RESULT: passes (226 supported training trials, swing 0.053); ClinVar dropped by rule (a);
+  the gain it could show is about 0.0002 Brier beyond candidacy [0.00002, 0.0006].
+- **D-141** Genetic support CLOSED for the trained models without step 3; 2d dropped; two
+  covariates for the forward-test freeze; sponsor resources next, step 0 proposed. The
+  assistant's claims rechecked against primary sources; four corrected.
+
+**D-140 (2026-12-11, owner; rules fixed before the run) Genetic support, step 2 for endpoint
+met: the plan, three decisions, and the build.** The owner, asked for recommendations: "the
+GWAS would probably be very useful but i think that it might not be useable as an input
+(though they can probably check yes/no that it has a genetic component in their editing and
+it would really help with market indications)"; then "i agree, carry forward with this plan".
+- **Found before the plan (the code, the 1b output, the source):** (1) Open Targets' 26.12
+  release post says L2G was retrained on a gold standard rebuilt each release from approved
+  and clinical-stage drug targets, high-confidence rare-variant evidence and curated effector
+  genes: which gene a GWAS locus points to follows the outcome and is dated 2026 whatever the
+  study's date; none of D-138's checks (a)-(d) could catch it. (2) 1b's section 3 printed
+  years from `publicationDate` only; ClinVar and ClinGen date by `evidenceDate` alone (100%
+  filled), so rule (a) for them was unseen ("1915-2026" for eva is the 1% with a paper date).
+  (3) ClinVar's date is the first submission, its classification today's. (4) `mondo_xref`
+  writes `MONDO:`, Open Targets `MONDO_`; MONDO's root carries the synonyms "disease",
+  "disorder", "condition". (5) Rule (c) cannot fail while the supported share stays under
+  0.30 in every era; the era risk then rests on (d).
+- **Decided (the assistant's recommendations, the owner's go):** (i) GWAS credible sets are
+  a diagnostic, never the headline; the headline is the eight other germline sources. GWAS
+  returns as step 2d with genes assigned by DISTANCE (nearest gene to the lead variant), which
+  a benchmark against drug outcomes for 445 diseases found no worse than L2G or eQTL
+  colocalisation; it needs `credible_set` pinned (the pinned evidence holds only genes past
+  an L2G threshold). (ii) Rule (a) applies to submission-dated sources (ClinVar 2012, ClinGen
+  2013, GWAS 2005); a paper's date is an as-of date; a failing source is dropped, not the
+  step. (iii) Therapeutic areas and the nodes above them count only for evidence on
+  themselves.
+- **On the owner's yes/no idea:** a user-ticked "genetic component" is never a model input
+  (today's knowledge, self-reported by a party with a reason to tick yes: serving would differ
+  from training). Today's full Open Targets data, L2G included, exists before a LIVE trial's
+  readout, so D-118 allows it at serving; it cannot be trained or backtested. It goes into
+  the forward-test freeze as a recorded covariate (Part 4), measured only there. For market,
+  GWAS does not lift the blocker (the drug half, D-138); a DISEASE-level flag needs no drug
+  target and is the one genetic route open to it: planned after step 2.
+- **Step 3's added rules, fixed now:** not good if a candidate-only flag gains as much (the
+  gain would be coverage: endpoint met's 6.2-point label gap, D-137 RESULT); not adopted if
+  the variants with and without ClinVar disagree in direction.
+- **Built:** `services/genetic_support.py` (22 tests: each rule triggered and left alone, the
+  id forms, partial dates to the END of their period, the hash seed), `services/ot_inputs.py`
+  (4 tests; the readers 1b keeps copies of, moved when 1b is next touched),
+  `audit/probe_genetic_support.py`, `scripts/run_genetic_support.ps1`. Evidence, disease and
+  drug datasets are read through allow-lists. Smoke-run end to end in the sandbox on a
+  fabricated release through a stand-in Parquet reader (no pyarrow there; no figures): the
+  pass path, a ClinVar date before 2012 (dropped), a bridge failure (2c waits), a tampered
+  file (refused); output identical across three hash seeds.
+- Seen in the snapshot: `.github/modernize/.runtime/` (a VS Code extension's agent hooks
+  with telemetry senders) is picked up by `make_snapshot.py`'s blocklist; not repo code, not
+  shipped.
+
+**D-140 RESULT (2026-12-11, owner's run `20261210_2122_genetic_support`, v1; gate 1426 GREEN
+by hand in the `.venv`, then skipped as unchanged): step 2 PASSES every rule fixed before the
+run.** Release verified (16 files, 567,240,344 bytes). Disease index 46,288 ids, 27 broad.
+Endpoint met: 13,487 labelled, every one with a registration date; 283,069 evidence rows kept
+for their targets and diseases.
+- **2a:** ClinGen passes (2016-05-06 to 2026-11-10; it never dates a training trial). ClinVar
+  (`eva`) is DROPPED: 21,335 rows before 2012, the earliest 1915-12-01, and evidenceDate before
+  publicationDate on 406 of 35,010 rows with both (1.2%). GWAS fails too (93,246 of 4,064,990,
+  2.3%; a diagnostic anyway). Paper-dated sources pass (gene2phenotype, genomics_england
+  from 1949; orphanet 1975; UniProt 1957). Headline: seven sources.
+  [CORRECTS D-138: its reading that ClinVar's evidenceDate is the first submission and
+  "never early" came from a forum post; the data refute "never early" for 21,335 rows (0.6%).
+  REFINED by D-141: Open Targets' dating method (Falaguera et al., Nat Commun 2026) dates
+  curated sources by the curation SUBMISSION and falls back to the primary publication when
+  there is none, which fits: most ClinVar rows may be submission-dated, a minority paper-dated.
+  The rule fixed before the run drops the source either way.]
+- **2b passes:** 2,496 of 2,550 training candidates bridged (97.9%); 2,550 is 1b's count, so
+  the drug and disease halves reproduce. 120 MONDO ids reach no Open Targets id (the MONDO
+  root among them). The broad rule touches 6 trials (4 only broad).
+- **2c passes:** supported train 226 (3.1%), test 96 (2.4%), straddler 71 (3.2%); unknown
+  65.8% of train (no manual mechanism target 7,083 trials, no Open Targets disease 2,138, every
+  side). Readout-era share 0.0% (up to 2004) to 5.3% (2005-07), 2.7% from 2014: swing
+  0.053. As-of over today's knowledge on the training side: 226 / 320 (70.6%). Sources:
+  uniprot_literature 218 (the only one for 92), uniprot_variants 115, genomics_england 95,
+  orphanet 66, gene2phenotype 62, ClinGen and gene_burden 0 (their dates begin in 2016 and
+  2019). 144 through a matched id itself, 82 only through descendants.
+- **Training side by label (read, not the measure):** supported 3.7% of label 1 and 2.1% of
+  label 0; candidates 36.6% and 30.0%. Success: supported 75.2%, candidates not supported
+  66.9%, unknown 60.9%.
+- **What step 3 could find (the assistant's arithmetic from these figures, in sample, the
+  feature on its own):** support's between-group Brier gain is 0.00046; candidacy alone
+  0.00103; support BEYOND candidacy 0.00019. D-81's looks resolve about 0.001. Candidacy is
+  the coverage D-134 ruled out as a feature, so step 3's control rule would see a control
+  five times stronger than the feature. [CORRECTED by D-141: (1) these are MARGINAL in-sample
+  gains, not a bound: adjusting for the served features could make the conditional effect
+  larger or smaller. With its 95% interval the within-candidate success gap is 8.3 points
+  [2.4, 14.3], a gain of 0.0002 [0.00002, 0.0006]; 0.001 would need 18.8 points. (2) D-81
+  RESULT's own reading: about a thousandth AT BEST, its intervals +/-0.002 to 0.003 for
+  endpoint met. (3) D-134 did NOT rule candidacy out for endpoint met: its mechanism-target
+  gap (6.2 points) passed the 10-point rule; it failed for market and advancement. Candidacy is
+  a coverage signal (drug annotated and disease mapped), not a ruled-out one.]
+- **The GWAS diagnostic (L2G; never an input):** as of registration it supports 0.6% of
+  training trials and 4.8% of test trials, against 11.5% and 9.5% today. Most GWAS support
+  was published after the trials registered, so DATING, not the gene assignment, limits a
+  GWAS feature on the training side. [QUALIFIED by D-141: today's 11.5% is itself partly
+  L2G's drug-target training, so the gap overstates what was published later; Open Targets'
+  GWAS includes GWAS Catalog studies without summary statistics (PICS credible sets, NAR
+  2026), so older loci are present. The as-of count (42 training trials) is measured with L2G
+  genes; nearest-gene assignment usually names fewer genes per locus, so it would likely be
+  tens of trials too: under rule (b)'s 100 alone, and small beside the 226.] Its readout-era swing is 0.037 for an eightfold rise
+  between the sides: rule (c) cannot see a relative drift at shares this small, as found
+  before the run (D-140 finding 5).
+- **Moot:** step 3's rule on the variants with and without ClinVar (ClinVar is out).
+- **Composition:** ClinGen and gene burden never fire on the training side but can at
+  serving (their dates begin in 2016 and 2019), so the feature's make-up would differ
+  between training and live use.
+- **Dating of the source carrying the feature (found by D-141):** Open Targets' schema
+  describes `publicationDate` as the date of the EARLIEST publication supporting the
+  evidence (as mirrored for 26.06; Open Targets' own page not yet read). UniProt's rows carry
+  evidenceDate = publicationDate (1957-2024), so the 218 UniProt-supported trials are dated by
+  the earliest cited paper, while today's curators chose which papers to cite. D-140's
+  "paper-dated sources" label was the assistant's assumption; the method paper (above) says
+  curated sources are curation-dated where a date exists, so the pre-database rows (gene2phenotype
+  and Genomics England from 1949) are the fallback to the paper.
+
+**D-141 (2026-12-11, owner) Genetic support is closed for the trained models; step 3 is not
+run; 2d is dropped; sponsor resources come next.** The owner: "dont do step 3, lets keep going
+with the other recommendations, double check your logic and assumptions with all this though
+especially based after the forum post fiasco".
+- **Closed, not refuted:** endpoint met's as-of support passed every rule of step 2 and is too
+  thin to measure (D-140 RESULT). The code stays (`services/genetic_support.py`, the probe)
+  for the live mode. Revisit only with a source that dates more support before registration.
+- **2d dropped** (GWAS by distance): its training-side support would be tens of trials.
+- **For the forward-test freeze (Part 4), recorded beside every frozen prediction, never in a
+  trained model:** the seven-source support and today's GWAS (L2G) support, both from the
+  release pinned at the freeze. Caveats fixed now: L2G is trained on approved AND
+  clinical-stage targets, so for a live trial it partly measures that its target is in
+  development; manual mechanisms are thin for new drugs, so most live trials will be unknown;
+  whether LLM-extracted (electronic) mechanisms may be used for LIVE trials is Part 4's
+  decision (section 1 allows an LLM to turn text into features; D-138 refused them for
+  history, where they carry later information).
+- **Rechecked (the owner's request), against primary sources rather than summaries:**
+  D-81 RESULT's resolution (confirmed, and coarser than the assistant said); D-134's verdict for
+  endpoint met (the assistant was WRONG: candidacy passed there); Open Targets' dating method
+  (Falaguera et al., Nat Commun 2026: curation date first, paper as fallback); the meaning of
+  `publicationDate` (earliest supporting paper, from a schema mirror); GWAS coverage (NAR 2026:
+  GWAS Catalog studies without summary statistics are included); the arithmetic (marginal, with
+  its interval, not a bound). Each correction is marked in D-140 RESULT.
+- **Sponsor resources (D-120 item 6), facts checked before any plan:** structured (XBRL)
+  financials began for fiscal periods ending on or after 15 June 2009 for the largest filers
+  and 15 June 2011 for all others, smaller reporting companies included (SEC's 2009 rule), so
+  a small sponsor has no structured financials before mid-2011: an era trap for the training
+  side. SEC's list of every CIK with its names is historically cumulative and keeps entities
+  that no longer file; `company_tickers.json` maps CURRENT tickers only, so matching history
+  through it would keep the survivors (outcome-following). Filing indexes run from 1994Q3.
+  Step 0 is PROPOSED in §6, not built.

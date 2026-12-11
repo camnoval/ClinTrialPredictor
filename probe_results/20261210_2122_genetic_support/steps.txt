@@ -1,0 +1,4 @@
+﻿run genetic_support started 2026-12-10T21:22:38
+python C:\Users\camer\Documents\Coding\novartis\ClinTrialPredictor\.venv\Scripts\python.exe
+21:22:40 exit 0  gate  C:\Users\camer\Documents\Coding\novartis\ClinTrialPredictor\.venv\Scripts\python.exe scripts\run_checks.py --skip-if-unchanged  -> probe_results\20261210_2122_genetic_support\run_checks_aact20261001.txt
+21:23:35 exit 0  genetic support, step 2  C:\Users\camer\Documents\Coding\novartis\ClinTrialPredictor\.venv\Scripts\python.exe audit\probe_genetic_support.py  -> probe_results\20261210_2122_genetic_support\probe_genetic_support_aact20261001.txt

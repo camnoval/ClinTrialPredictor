@@ -1,0 +1,129 @@
+﻿
+==============================================================================
+0. INPUTS
+==============================================================================
+  release 26.12: 16 files verified (567,240,344 bytes), downloaded 2026-12-10T20:31:42+00:00
+  drug_molecule: 19,411 rows; read ['canonicalSmiles', 'childChemblIds', 'crossReferences', 'drugType', 'id', 'inchiKey', 'name', 'parentId', 'synonyms', 'tradeNames']; REFUSED (never read): ['description', 'maximumClinicalStage', 'molblock']
+  drug_mechanism_of_action: 8,526 rows; read ['actionType', 'chemblIds', 'curation', 'mechanismOfAction', 'targetName', 'targetType', 'targets']; REFUSED (never read): ['references']
+  disease: 46,288 rows; read ['descendants', 'id', 'name', 'therapeuticAreas']; REFUSED (never read): ['ancestors', 'broadSynonyms', 'children', 'code', 'dbXRefs', 'description', 'exactSynonyms', 'narrowSynonyms', 'obsoleteTerms', 'obsoleteXRefs', 'ontology', 'parents', 'relatedSynonyms', 'synonyms']
+  curations used ('manual',); parents with mechanism targets 4,180
+  diseases 46,288; broad (therapeutic areas and above) 27
+  MONDO name keys 90,373; MONDO ids with an EFO cross-reference 2,387
+  endpoint_met: 13,487 labelled (data\labels); registration dates 13,487
+  evidence rows kept for these trials' targets and diseases: 283,069
+    clingen              REFUSED (never read): ['allelicRequirements', 'confidence', 'datatypeId', 'diseaseFromSource', 'diseaseFromSourceId', 'diseaseFromSourceMappedId', 'id', 'qualityControls', 'releaseDate', 'score', 'studyId', 'targetFromSourceId', 'urls']
+    eva                  REFUSED (never read): ['alleleOrigins', 'allelicRequirements', 'clinicalSignificances', 'cohortPhenotypes', 'confidence', 'datatypeId', 'directionOnTarget', 'directionOnTrait', 'diseaseFromSource', 'diseaseFromSourceId', 'diseaseFromSourceMappedId', 'id', 'literature', 'qualityControls', 'releaseDate', 'score', 'studyId', 'targetFromSourceId', 'variantFromSourceId', 'variantFunctionalConsequenceId', 'variantHgvsId', 'variantId', 'variantRsId']
+    gene2phenotype       REFUSED (never read): ['allelicRequirements', 'confidence', 'datatypeId', 'directionOnTarget', 'directionOnTrait', 'diseaseFromSource', 'diseaseFromSourceId', 'diseaseFromSourceMappedId', 'id', 'literature', 'qualityControls', 'score', 'studyId', 'targetFromSourceId', 'variantFunctionalConsequenceId']
+    gene_burden          REFUSED (never read): ['allelicRequirements', 'ancestry', 'ancestryId', 'beta', 'betaConfidenceIntervalLower', 'betaConfidenceIntervalUpper', 'cohortId', 'datatypeId', 'directionOnTarget', 'directionOnTrait', 'diseaseFromSource', 'diseaseFromSourceId', 'diseaseFromSourceMappedId', 'id', 'literature', 'oddsRatio', 'oddsRatioConfidenceIntervalLower', 'oddsRatioConfidenceIntervalUpper', 'pValueExponent', 'pValueMantissa', 'projectId', 'qualityControls', 'releaseVersion', 'resourceScore', 'score', 'sex', 'statisticalMethod', 'statisticalMethodOverview', 'studyCases', 'studyCasesWithQualifyingVariants', 'studySampleSize', 'targetFromSourceId', 'urls']
+    genomics_england     REFUSED (never read): ['allelicRequirements', 'cohortPhenotypes', 'confidence', 'datatypeId', 'diseaseFromSource', 'diseaseFromSourceId', 'diseaseFromSourceMappedId', 'id', 'literature', 'qualityControls', 'score', 'studyId', 'studyOverview', 'targetFromSourceId']
+    gwas_credible_sets   REFUSED (never read): ['curationDate', 'datatypeId', 'diseaseFromSourceMappedId', 'id', 'literature', 'qualityControls', 'resourceScore', 'score', 'studyLocusId', 'targetFromSourceId']
+    orphanet             REFUSED (never read): ['alleleOrigins', 'confidence', 'datatypeId', 'directionOnTarget', 'directionOnTrait', 'diseaseFromSource', 'diseaseFromSourceId', 'diseaseFromSourceMappedId', 'id', 'literature', 'qualityControls', 'score', 'targetFromSource', 'targetFromSourceId', 'variantFunctionalConsequenceId']
+    uniprot_literature   REFUSED (never read): ['confidence', 'datatypeId', 'diseaseFromSource', 'diseaseFromSourceId', 'diseaseFromSourceMappedId', 'id', 'literature', 'qualityControls', 'score', 'targetFromSourceId', 'targetModulation']
+    uniprot_variants     REFUSED (never read): ['confidence', 'datatypeId', 'diseaseFromSource', 'diseaseFromSourceId', 'diseaseFromSourceMappedId', 'id', 'literature', 'qualityControls', 'score', 'targetFromSourceId', 'targetModulation', 'variantId', 'variantRsId']
+
+==============================================================================
+1. STEP 2a: THE DATING AUDIT (evidenceDate per source; rule (a), fixed by D-140)
+==============================================================================
+  source                     rows   dated   earliest     latest      floor   <floor         ev<pub
+  clingen                   4,106  100.0% 2016-05-06 2026-11-10 2013-01-01        0      0 undefined
+      years: <=2004 0.0%; 2005-2007 0.0%; 2008-2010 0.0%; 2011-2013 0.0%; 2014-2016 0.6%; 2017+ 99.4%   precision {'day': 4106}; unparseable 0 []
+  eva                   3,670,754  100.0% 1915-12-01 2026-06-27 2012-01-01   21,335    406    1.2%
+      years: <=2004 0.4%; 2005-2007 0.1%; 2008-2010 0.1%; 2011-2013 0.5%; 2014-2016 4.4%; 2017+ 94.5%   precision {'day': 3670754}; unparseable 0 []
+  gene2phenotype            4,905   97.1% 1949-06-01 2026-07-06      paper        0      0    0.0%
+      years: <=2004 34.2%; 2005-2007 7.2%; 2008-2010 7.8%; 2011-2013 14.1%; 2014-2016 13.1%; 2017+ 23.6%   precision {'day': 4761}; unparseable 0 []
+  gene_burden              55,959   99.9% 2019-05-13 2026-05-24      paper        0      0    0.0%
+      years: <=2004 0.0%; 2005-2007 0.0%; 2008-2010 0.0%; 2011-2013 0.0%; 2014-2016 0.0%; 2017+ 100.0%   precision {'day': 55886}; unparseable 0 []
+  genomics_england         43,053   71.6% 1949-06-01 2026-07-28      paper        0      0    0.0%
+      years: <=2004 26.8%; 2005-2007 8.3%; 2008-2010 9.7%; 2011-2013 14.9%; 2014-2016 21.4%; 2017+ 18.9%   precision {'day': 30809}; unparseable 0 []
+  gwas_credible_sets    4,071,498  100.0% 2006-04-30 2026-09-30 2005-01-01        0 93,246    2.3%
+      years: <=2004 0.0%; 2005-2007 0.0%; 2008-2010 0.1%; 2011-2013 0.3%; 2014-2016 1.4%; 2017+ 98.2%   precision {'day': 4071498}; unparseable 0 []
+  orphanet                  6,784   91.8% 1975-01-01 2026-07-28      paper        0      0    0.0%
+      years: <=2004 12.5%; 2005-2007 7.0%; 2008-2010 10.8%; 2011-2013 23.9%; 2014-2016 16.5%; 2017+ 29.3%   precision {'day': 6228}; unparseable 0 []
+  uniprot_literature        6,396   99.0% 1957-08-01 2024-07-01      paper        0      0    0.0%
+      years: <=2004 37.3%; 2005-2007 8.6%; 2008-2010 9.6%; 2011-2013 13.5%; 2014-2016 13.6%; 2017+ 17.4%   precision {'day': 6334}; unparseable 0 []
+  uniprot_variants         34,765   97.4% 1957-08-01 2024-03-28      paper        0      0    0.0%
+      years: <=2004 45.7%; 2005-2007 10.5%; 2008-2010 10.4%; 2011-2013 11.7%; 2014-2016 10.2%; 2017+ 11.6%   precision {'day': 33850}; unparseable 0 []
+  clingen              headline   passes
+  eva                  headline   DROPPED
+      - earliest evidenceDate 1915-12-01 is before the source existed (2012-01-01): 21,335 rows
+      - evidenceDate before publicationDate on 406 of 35,010 rows with both (over 1%)
+  gene2phenotype       headline   passes
+  gene_burden          headline   passes
+  genomics_england     headline   passes
+  gwas_credible_sets   diagnostic DROPPED
+      - evidenceDate before publicationDate on 93,246 of 4,064,990 rows with both (over 1%)
+  orphanet             headline   passes
+  uniprot_literature   headline   passes
+  uniprot_variants     headline   passes
+  headline sources after 2a: ['clingen', 'gene2phenotype', 'gene_burden', 'genomics_england', 'orphanet', 'uniprot_literature', 'uniprot_variants']
+
+==============================================================================
+2. STEP 2b: THE DISEASE BRIDGE (MONDO -> Open Targets -> descendants)
+==============================================================================
+  training candidates (a manual mechanism target and a MONDO match, as in 1b): 2,550; reaching an Open Targets disease 2,496 97.9%
+    train     MONDO-matched   4,861; bridged   4,725   97.2%
+    test      MONDO-matched   2,526; bridged   2,446   96.8%
+    straddler MONDO-matched   1,448; bridged   1,414   97.7%
+    other     MONDO-matched       0; bridged       0 undefined
+  MONDO ids reaching no Open Targets id: 120; first ['MONDO:0000001', 'MONDO:0000022', 'MONDO:0000409', 'MONDO:0000495', 'MONDO:0000948', 'MONDO:0001068', 'MONDO:0001071', 'MONDO:0001075']
+  matched Open Targets ids 893 by descendants brought in: 0 336; 1-10 368; 11-100 158; 101-1000 30; over 1000 0; broad 1
+  trials with a broad matched id: 6; only broad ids: 4
+  step 2b: passes
+
+==============================================================================
+3. STEP 2c: THE AS-OF SUPPORT (evidenceDate strictly before registration)
+==============================================================================
+  headline sources ['clingen', 'gene2phenotype', 'gene_burden', 'genomics_england', 'orphanet', 'uniprot_literature', 'uniprot_variants']
+    side            n        supported    not supported          unknown
+  headline:
+    train       7,303      226    3.1%    2,270   31.1%    4,807   65.8%
+    test        3,950       96    2.4%      977   24.7%    2,877   72.8%
+    straddler   2,232       71    3.2%      626   28.0%    1,535   68.8%
+    other           2        0    0.0%        0    0.0%        2  100.0%
+  headline, without ClinVar:
+    train       7,303      226    3.1%    2,270   31.1%    4,807   65.8%
+    test        3,950       96    2.4%      977   24.7%    2,877   72.8%
+    straddler   2,232       71    3.2%      626   28.0%    1,535   68.8%
+    other           2        0    0.0%        0    0.0%        2  100.0%
+  GWAS L2G: DIAGNOSTIC:
+    train       7,303       42    0.6%    2,454   33.6%    4,807   65.8%
+    test        3,950      189    4.8%      884   22.4%    2,877   72.8%
+    straddler   2,232       42    1.9%      655   29.3%    1,535   68.8%
+    other           2        0    0.0%        0    0.0%        2  100.0%
+  headline, TODAY: diagnostic:
+    train       7,303      320    4.4%    2,176   29.8%    4,807   65.8%
+    test        3,950      120    3.0%      953   24.1%    2,877   72.8%
+    straddler   2,232       87    3.9%      610   27.3%    1,535   68.8%
+    other           2        0    0.0%        0    0.0%        2  100.0%
+  GWAS L2G, TODAY: diagnostic:
+    train       7,303      839   11.5%    1,657   22.7%    4,807   65.8%
+    test        3,950      375    9.5%      698   17.7%    2,877   72.8%
+    straddler   2,232      205    9.2%      492   22.0%    1,535   68.8%
+    other           2        0    0.0%        0    0.0%        2  100.0%
+  UNKNOWN by reason (headline, every side): no manual mechanism target 7,083; no Open Targets disease 2,138; no registration date 0
+  supported share by readout era, headline: <=2004 0.0%; 2005-2007 5.3%; 2008-2010 3.3%; 2011-2013 3.0%; 2014-2016 2.7%; 2017+ 2.7%   swing 0.053
+  supported share by readout era, headline, without ClinVar: <=2004 0.0%; 2005-2007 5.3%; 2008-2010 3.3%; 2011-2013 3.0%; 2014-2016 2.7%; 2017+ 2.7%   swing 0.053
+  supported share by readout era, GWAS L2G: DIAGNOSTIC: <=2004 0.0%; 2005-2007 0.0%; 2008-2010 0.1%; 2011-2013 0.4%; 2014-2016 1.3%; 2017+ 3.7%   swing 0.037
+  supported share by readout era, headline, TODAY: diagnostic: <=2004 0.0%; 2005-2007 7.3%; 2008-2010 4.3%; 2011-2013 4.8%; 2014-2016 3.7%; 2017+ 3.3%   swing 0.073
+  supported share by readout era, GWAS L2G, TODAY: diagnostic: <=2004 13.6%; 2005-2007 13.2%; 2008-2010 11.2%; 2011-2013 12.0%; 2014-2016 11.0%; 2017+ 9.4%   swing 0.043
+  supported share by REGISTRATION era, headline: <=2004 1.2%; 2005-2007 3.9%; 2008-2010 2.9%; 2011-2013 3.0%; 2014-2016 3.0%; 2017+ 2.4%
+  training side: supported as of registration 226; today 320 (as-of / today 70.6%)
+  of the supported (training), through a matched id itself: 144; only through descendants: 82
+    clingen              supports      0 training trials; the only source for      0
+    gene2phenotype       supports     62 training trials; the only source for      0
+    gene_burden          supports      0 training trials; the only source for      0
+    genomics_england     supports     95 training trials; the only source for      7
+    orphanet             supports     66 training trials; the only source for      0
+    uniprot_literature   supports    218 training trials; the only source for     92
+    uniprot_variants     supports    115 training trials; the only source for      0
+  training side by label (the measure is step 3; test-side labels not read):
+    supported                label 1:    170 of  4,617    3.7%   label 0:     56 of  2,686    2.1%
+    candidate (not unknown)  label 1:  1,689 of  4,617   36.6%   label 0:    807 of  2,686   30.0%
+
+==============================================================================
+4. STEP 2's RULES, fixed before this run (D-138, D-140)
+==============================================================================
+  2a: 2 source(s) dropped ['eva', 'gwas_credible_sets']; headline ['clingen', 'gene2phenotype', 'gene_burden', 'genomics_england', 'orphanet', 'uniprot_literature', 'uniprot_variants']
+  2b: passes
+  2c (headline): passes
+  The GWAS and TODAY variants are diagnostics: no rule reads them.
