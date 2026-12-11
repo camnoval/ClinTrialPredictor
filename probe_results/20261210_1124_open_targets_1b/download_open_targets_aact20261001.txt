@@ -1,0 +1,9 @@
+﻿    retry 1/4 in 2s: https://ftp.ebi.ac.uk/pub/databases/opentargets/platform/26.12/output/target/: ('Connection aborted.', RemoteDisconnected('Remote end closed connection without response'))
+release 26.12: 14 datasets, 16 parts -> C:\Users\camer\Documents\Coding\novartis\ClinTrialPredictor\data\open_targets\26.12
+  [1/16] drug_mechanism_of_action/00000000.parquet: 423.1 KB downloaded
+  [2/16] drug_molecule/00000000.parquet: 6.7 MB downloaded
+  [3/16] disease/00000000.parquet: 6.4 MB downloaded
+  [4/16] target/00000000.parquet: 20.5 MB downloaded
+  [5/16] study/00000000.parquet: 84.7 MB downloaded
+  [6/16] study/00000001.parquet: 21.9 MB downloaded
+  [7/16] evidence_clingen/00000000.parquet: 331.4 KB downloaded

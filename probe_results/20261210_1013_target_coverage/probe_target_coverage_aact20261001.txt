@@ -1,0 +1,1 @@
+﻿!! pg_restore not found (not on PATH): pass --pg-restore with its full path (PostgreSQL's bin folder; the one that converted this release for extract_drugcentral.py). Nothing concluded.

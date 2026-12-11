@@ -124,6 +124,16 @@ serving-time skew in editable fields (D-68); track-record features are mostly mi
 results posting (about 2008), and history windows are truncated for trials registered before
 late 2008; advancement keeps a residual registry-start artefact.
 
+**Genetic support (D-138):** market has none: no mechanism source passes D-134's rules
+for it without LLM-inferred mechanisms. Endpoint met's is built on ChEMBL-curated ones.
+
+**Target annotations (D-134 RESULT):** DrugCentral's mechanism targets follow the outcome
+(market's training side: 81.4% of label-1 trials, 41.8% of label-0; advancement 53.6% /
+29.6%): it curates approved drugs; neither the annotation nor its absence may be a feature.
+
+**Record history (D-131):** used under the Hugging Face dataset's conditions for academic
+hypothesis testing only; trading use needs its author's licence.
+
 **Code and process:** about 40 scripts still import names from other scripts (the names now
 come from `services/repo_files.py`, the readers from `services/run_inputs.py`; the imports
 move when each script is next touched); the drug dictionary is built in three pipeline steps
@@ -151,9 +161,29 @@ sections and `config.yaml` describe the parked publishing setup and Gen-1, and a
    redraw the review sample (`audit\carry_review_answers.py` carries the answers).
 3. ~~A new market attempt~~ HELD (D-126). The survival framing was compared and not
    adopted (D-125); the era probe ran (D-126 RESULT: fix 1 dropped). Next: fix 2
-   (`compare_market_feature_sets.py`, D-127); fix 3 (recency weighting) only if a gap
-   remains; then attempt 3, scored once, reported by start-to-readout duration.
+   (`compare_market_feature_sets.py`, D-127): V1 ADOPTED (D-127 RESULT), in the code;
+   fix 3 (recency weighting) not taken: the deployment-like look is calibrated. Attempt 3
+   stays HELD (D-128) for Part 3's planned duration; reported by start-to-readout duration
+   when it runs.
 4. Before it is scored: `build_data_registry.py --check` and `--verify` (D-122).
+
+**Part 3, where it stands (D-132):** the record history is PARKED (hypothesis B, slippage,
+moves to Part 4 on AACT's monthly archive); item 5 (the drug's earlier results) was already
+built (D-69) and is nearly blank on the training sides. **Genetic support (item 4), D-134:**
+step 0 RAN (D-134 RESULT): endpoint met passes; market fails on outcome-following coverage
+(DrugCentral's targets), so by the rule its targets must come from a source covering failed
+drugs; advancement fails the ceiling and drops out. Step 1a PASSED (D-135 RESULT); step 1b
+built (D-137) and RAN: Open Targets 26.12 pinned (541.0 MB). By D-138, features use manual
+mechanisms only; on them **endpoint met passes and market fails** (gap 10.5 points).
+**NEXT SESSION STARTS HERE: step 2 for endpoint met, the as-of genetic-support feature**
+(D-138 in archive 3; the owner's go, D-139). A trial is SUPPORTED when a tested drug's
+MANUAL mechanism target (`open_targets.ALLOWED_CURATIONS`) has germline evidence (the nine
+sources pinned in `data\open_targets\26.12\`) for the trial's disease (D-134's MONDO match
+and Open Targets' descendants) with an `evidenceDate` before registration. Not good if: a
+source's earliest date predates the source (ClinVar before 2012, GWAS before 2005); fewer
+than about 100 supported training trials; the supported share swings 0.30 or more across
+eras; the training-side gain comes with a shift in mean predictions. Today's-knowledge
+support is a printed diagnostic only.
 
 **Part 3 (D-120): framings and information, training side first; each states beforehand what
 would make it not good; each new source pinned (version, hash), dated as of registration,
@@ -194,6 +224,13 @@ results arrive), on Part 3's best models.
   present, or (in the `.venv`) any drift from `requirements-lock.txt`. It includes the
   hygiene checks (undefined names, 3.12-only syntax, CRLF) over the source folders. Check the
   count of EVERY run the owner sends.
+- **PostgreSQL programs** (pg_restore 18.6, initdb, pg_ctl): the `pgtools` conda
+  environment, `$HOME\miniconda3\envs\pgtools\Library\bin`; not on PATH. Pass the
+  folder or the program explicitly (`-PgRestore`, `--pg-bin`); never activate it for a run.
+- **The AACT database `data\pg\` was deleted (D-136).** The pulls in `data\aact\` are
+  what the pipeline reads. To pull a NEW AACT field, rebuild it from the pinned archive
+  first: `.venv\Scripts\python.exe scripts\restore_aact_snapshot.py --pg-bin <pgtools bin>`
+  (about 23 minutes; it verifies `data\aact_snapshots\`'s zip against the pin).
 - **Environment (D-122):** changing the `.venv` is a decision: rewrite the lock with
   `scripts\lock_env.py --write --note "..."` and log it the same day.
 - **Data (D-122):** `data_sources.json` pins every file under `data\` by size and SHA-256
@@ -216,6 +253,16 @@ results arrive), on Part 3's best models.
 
 ## 8. Lessons (the newest; older ones in the archive: §8 and the per-revision lists)
 
+- A check of "is this named in code" must not read the code that LISTS every file: the
+  data probe's first run found every exclusion rule "named", by the registry's own list
+  (and the Gen-1 inventory's). Test a signal on a case where the answer is known to be no.
+- Before sending a run that needs an outside program, find where the repo used it last:
+  `restore_aact_snapshot.py`'s usage line named the `pgtools` folder, and two of the owner's
+  runs went to finding it.
+- Smoke-run a new reader on real-shaped files, not only synthetic ones: the repo's copy of
+  `mondo_xref.csv` starts with a byte-order mark, which the fail-closed header check caught
+  in the sandbox; the owner's run would otherwise have stopped there. "Appended" means
+  after the last entry: D-134 was first inserted ahead of D-133 (moved before delivery).
 - A checker is tested on fixtures of both kinds: the first 3.12-syntax scan would have
   flagged valid 3.11 code and missed a real case.
 - `Path.read_text` translates CRLF to LF; a CRLF pattern never matches and `write_text` then
@@ -238,6 +285,9 @@ results arrive), on Part 3's best models.
   63%" from a model's mean, built fix 1 on it, and the probe found 50.5%. Read the rate.
 - Check which features are SERVED before calling a feature a risk: the worst late-schema
   fields were already out of the served set (D-60).
+- An anchor-based edit that replaces its anchor must put it back. Inserting D-125 ahead of
+  D-124 ate D-124's heading for four deliveries; a test now checks every summarised
+  decision has its heading in an archive.
 - Older and still binding: pytest collects every `test*` callable, imported ones included;
   Excel rewrites ISO dates and reviewers can edit any cell, so scorers read only the answer
   columns and the row order; pandas reads "NA" as missing, so the pipeline reads CSVs with
@@ -245,187 +295,72 @@ results arrive), on Part 3's best models.
 
 ## 9. Decision log, from D-123
 
-**D-123 (2026-12-07, owner) Less infrastructure, more progress.** The owner: "we arent
-making meaningful progress right now youre caught in the weeds". Part 2 keeps only what
-changes market's labels: the dictionary-construction merge is dropped (a limitation, §5);
-one sizing run (`audit\size_label_fixes.py`, read-only, seconds) covers the name-specific
-fixes; the combination rule is decided on principle with its size known (25 agents), its
-label moves measured by D-101 after the rebuild; then one rebuild and market attempt 3.
+**The 2026-12-06 to 2026-12-09 session** (D-121 to D-133). Full entries, with every figure and
+quote: D-121 and D-122 in `docs/Handoff_archive.md` §2; D-123 to D-132 verbatim in
+`docs/Handoff_archive_2.md`. Archive 2 SHA-256: bd9130161ae74b1c0d96919d80d2f3ab5be85a312ba4edb8623381b3b722fdaa
+- **D-121** Part 1 (sanitization) done: the gate (hygiene checks, delivery stamp, removed
+  files), runners on `_runner.ps1`, the shared harness (`training_side`, `run_inputs`),
+  retirements to `archive/retired/`, no market-window default, the handoff split. The
+  split reproduced ID by ID on the owner's data; the reruns matched every test prediction.
+- **D-122** `data_sources.json` is a LOCAL integrity manifest (70 files, a frozen tier);
+  publishing parked; the `.venv` locked (`requirements-lock.txt`, 59 distributions,
+  Python 3.13.0; the gate is RED on drift).
+- **D-123** Less infrastructure, more progress (the owner).
+- **D-124** Market's label fixes: the combination rule on ALL NEW moieties and six name
+  fixes (fail-closed refusals; iron isomaltoside -> ferric derisomaltose). 49 labels moved
+  at W=5; 4,064 labelled, 48.0% positive; endpoint met unchanged.
+- **D-125** The survival framing: no consistent effect on the training side (the sign flips
+  between looks); NOT adopted as a headline; kept for the live mode's earlier grading.
+  Models trained on older readouts overshoot newer ones by about 16 points.
+- **D-126** Era artefacts sized (`probe_market_eras.py`): approval rates FLAT across eras
+  (48-52%); late registration predicts failure (already a feature); served fields fill in
+  over time; long start-to-readout trials rarely lead to approval (55.5% under 2 years,
+  13.4% over 6); the test side is mostly short trials. Two of the assistant's claims were
+  refuted and are marked corrected in archive 2.
+- **D-127** Fix 2 ADOPTED: market drops 22 era-dependent served features
+  (`training_design.ERA_DEPENDENT_FEATURES`, in the code). Logistic gained a lot, boosting
+  little; the overshoot fell about 36%, not halved, so drift is only part of it.
+- **D-128 to D-132** Market attempt 3 HELD (boosting's training-side gain from V1 is within
+  noise). The record history: cthist refused (403), the Hugging Face reconstruction set
+  aside, PARKED; hypothesis B (slippage, the trading signal) moves to Part 4 on AACT's
+  monthly archive. Part 3 item 5 (the drug's earlier results) was already built (D-69),
+  and its results part is nearly blank on every training side.
+- **D-133** The session closes: this summary, archive 2, `scripts/make_snapshot.py` for the
+  next session's base snapshot (made on the owner's machine, holding the lock and the
+  manifest).
 
-**D-125 (2026-12-09, assistant; fixed before any real result) The survival comparison tests
-the framing only; survival is adopted if it is no worse; shorter runs.**
-- **Why the rule changed:** the sandbox smoke run showed survival's extra trials (3-year
-  outcome known before a look's cutoff, 5-year not) are, by construction, exactly the
-  trials that look scores (VALIDATION_YEARS = 2 = 5 - 3), which the leakage guard rightly
-  excludes. So the training side can test the FRAMING (two interval hazards against one
-  classifier), never its extra data, which reaches the model only at the real boundary
-  (2012-14 readouts that started before 2017). D-124's "strictly better on both looks" is
-  replaced, before the owner's run, by: survival is ADOPTED only if, in BOTH families, it is
-  NO WORSE than today on both looks; else attempt 3 keeps today's framing.
-- **Not good if** (at attempt 3, if survival is adopted): its test-side gain over today's
-  framing comes with mean predictions far above the test side's observed rate (the extra
-  rows only moving the base rate); reported beside it.
-- **Shorter runs (the owner: "these are taking long"):** runners skip the gate when no source
-  file, the lock, the stamp or the interpreter changed since the last GREEN run on this
-  machine (`services/gate_cache.py`; a hand-run gate is always full); the review-sample
-  draw is opt-in (`-Draw`); the UNII chain is not rerun for attempt 3.
+**The 2026-12-10 session** (D-134 to D-139; base snapshot `trial_pos_full_20261210.zip`). Full
+entries, with every figure, quote and correction: D-133 to D-138 verbatim in
+`docs/Handoff_archive_3.md`. Archive 3 SHA-256: 1d49a50d200207589db8397eaf849faa7d85c013894c6393f781d5cf48b3bc4d
+- **D-134** Genetic support, step 0, on DrugCentral's targets: endpoint met passes; market
+  fails on outcome-following (mechanism targets on 81.4% of label-1 training trials, 41.8%
+  of label-0: DrugCentral curates approved drugs); advancement fails the ceiling too. The
+  disease half (a MONDO name match) maps 64-75% of trials in every era.
+- **D-135** Step 1a approved and the Open Targets licence accepted (the owner); a probe of
+  `data\` (30.73 GB; every file declared or excluded); 26.12's evidence is one dataset per
+  source; datasets from the trials or after approval are never used; step 1a passed (every
+  genetic source dated; mechanisms marked by curation). Two corrections of the assistant's:
+  negative drug ids include Purple Book identities; a "named in code" check had read the
+  registry's own list.
+- **D-136** `data\pg\` deleted (21.47 GB, the owner); rebuilt from the pinned archive when a
+  new AACT field is needed (§7).
+- **D-137** Step 1b: Open Targets 26.12 pinned (541.0 MB, a manifest of every file's SHA-256);
+  drug datasets read through allow-lists only (a blocklist had missed
+  `maximumClinicalStage`); the join through ChEMBL ids, InChIKeys and names, ambiguity
+  refused. On manual mechanisms market's gap fell from 39.6 to 10.5 points, still over the
+  limit; endpoint met passes.
+- **D-138** Electronic mechanisms are never used: an LLM (Claude Opus 5.5) inferred them from
+  registrations and publications of November 2026 (D-118, §1). So market has no genetic
+  support; endpoint met goes to step 2 on manual mechanisms, with the plan in §6.
+- **D-139** The session closes: this summary, archive 3, a fresh base snapshot.
 
-**D-125 RESULT (2026-12-09, owner's run `20261209_1257_market_framing_choice`, v11; gate 1338
-GREEN): the survival framing is NOT adopted; attempt 3 would use today's framing.** Features
-rebuilt from the D-124 labels (`data\features_unii`, 222,329 rows, 111 features; market sides
-train 1,639, test 621, straddler 1,792). Training side (W=5) 1,639; may train under survival
-3,466; extra trials per look 1 (as D-125 predicted: none by construction).
-
-| family | look (n, observed) | today: Brier, mean predicted | survival - today [95%] |
-|---|---|---|---|
-| logistic | validation (513, 0.511) | 0.2776, 0.472 | -0.0042 [-0.0118, +0.0032] |
-| logistic | early (541, 0.473) | 0.2759, 0.637 | +0.0078 [-0.0039, +0.0201] |
-| boosting | validation (513, 0.511) | 0.2302, 0.531 | +0.0100 [+0.0002, +0.0190] |
-| boosting | early (541, 0.473) | 0.2843, 0.631 | -0.0152 [-0.0300, -0.0008] |
-
-The sign flips between the looks in both families: no framing effect. **What the run shows
-instead:** in the early look both families predict a mean of 0.63-0.64 against 0.473
-observed, a 16-point overshoot by models trained on older readouts; boosting's early Brier
-(0.2843) is worse than always predicting the observed rate (0.473 x 0.527 = 0.249). In the
-validation look the mean is close (boosting 0.531 against 0.511). Market's limit is a base
-rate that differs between eras, not label noise (about 1.5%, D-124) or the framing.
-- **Kept for the live mode (not as a headline):** the survival framing gives the probability
-  of approval within 3 and 5 years (and, extended, 1 and 2), so the forward test can grade a
-  market prediction before its 5-year window closes; a 5-year-only model cannot be graded
-  for 5 years.
-
-**D-126 (2026-12-09, owner) Market attempt 3 is HELD; the era artefacts are sized, then
-fixed at their sources, before any attempt.** The owner, on the drift: "we know long term
-that market approval should increase overtime", then "how can we account best for this setup
-and the data artefacts", then "yes build that probe, account for everything and record all
-of this information as well as prior in the handoff".
-- **The owner's prior, and the evidence.** Partly supported, not as a steady rise. Wong, Siah
-  and Lo (Biostatistics 2019; about 186,000 trials, 2000-2015): approval rates fell between
-  2005 and 2013 and have trended upward since; oncology fell to 1.7% in 2012, then 2.5%
-  (2014) and 8.3% (2015). TD Cowen (Phase III success 2005-2020): rates fluctuate over time;
-  its regression projects Phase III to approval for 2021-2023 readouts at 56%, 51% and 47%
-  (a projection, not a measurement).
-- **Our labels** (pivotal, a new drug approved within 5 years of readout): readouts before
-  about 2008, about 63% (the mean the models trained on them predict; D-125) [CORRECTED by
-  D-126 RESULT: that was a model's mean prediction, not a label rate; the labels' rate before
-  2008 is 50.5-51.3%]; 2008-10, 47.3%
-  (early slice); 2010-12, 51.1% (validation slice); attempt 2's test side (started 2017+,
-  read out by October 2021), 44.8% (D-112). The 2008-12 dip and partial recovery match the
-  literature; the pre-2008 level and the test side are where the artefacts sit.
-- **The four artefacts, the fix for each, and the order:**
-  1. [REFUTED by D-126 RESULT] *The early registry era is inflated:* before mandatory registration (ICMJE 2005, FDAAA
-     2007) the pivotal trials registered were a selected group. Trials registered after
-     their primary completion are already excluded from every label (rev 9 §12.20); the
-     rest of the registration-timing gradient is not. Fix: train market on trials
-     registered prospectively; a left cut near 2007 (as advancement's D-57) is the
-     fallback. Note: `start_minus_registration_days` is already a feature.
-  2. *Fields that did not exist yet:* in market's training trials `is_fda_regulated_drug`
-     is filled for 1.5% against 98.9% on the test side, `plan_to_share_ipd` 9.2% against
-     66.5%, `sponsor_track_record` 7.1% against 47.5%, `drug_track_record` 0.5% against
-     15.1% (`build_features_unii_aact20261001.txt`, 2026-12-09); endpoint met shows the same
-     (`is_fda_regulated_drug` 7.5% against 99.4%). A tree can read "missing" as "old era".
-     Fix: an era-invariant feature set (drop such fields, or encode them so absent and
-     present mean the same in every era); to be checked for the served models too.
-  3. *Real base-rate drift* (the dip, the mix of oncology and small sponsors, expedited
-     pathways): only if 1 and 2 leave a gap, recency weighting, logged with the measured gap
-     as its new reason (close to the calibration D-113 to D-115 ruled out).
-  4. *The test side favours fast readouts:* a trial started in 2017 or later has a closed
-     5-year window only if it read out by October 2021, which favours short and stopped
-     trials [CORRECTED by D-126 RESULT: short trials have the HIGHER approval rate]. Fix: report test results by start-to-readout duration; the forward test is the
-     true measure.
-  Order: 1 and 2 remove FALSE signal first; 3 corrects real drift only after; 4 is reporting.
-  Attempt 2's calendar-time variant scored worse (-0.0487, D-112), most likely because it
-  learned the slope from the inflated early era.
-- **The probe** (`audit\probe_market_eras.py`, `services/era_probe.py`; read-only):
-  approval rate by readout era (bins at the registration milestones) and registration
-  timing (by start + 21 days, the FDAAA grace; 22 days to 1 year late; over 1 year late),
-  training-side and straddler trials only; the test side's timing and durations as counts
-  (its labels are never read); the features whose coverage swings most across eras; the
-  rate by start-to-readout duration. **Not good if** (for fix 1): the early era's excess is
-  NOT concentrated in late-registered trials; then the left cut, not the timing filter, is
-  the candidate.
-
-**D-126 RESULT (2026-12-09, owner's run of `audit\probe_market_eras.py`, v12; gate 1343
-GREEN).** W=5 labelled 4,064: not the test side 3,443 (labels read), test side 621 (not).
-- **Approval rate by readout era is flat** (n, rate): <=2004 76, 51.3%; 2005-07 509, 50.5%;
-  2008-10 810, 48.0%; 2011-13 755, 52.3%; 2014-16 764, 48.3%; 2017+ (straddlers: long trials
-  started before 2017) 529, 41.8%. The early era is NOT inflated: the assistant's "about
-  63%" was the early look's mean PREDICTION (D-125), not a rate.
-- **Late registration predicts FAILURE**, in every era (registered by start + 21 days / 22
-  days to 1 year late / over 1 year late): 2005-07 60.1% / 43.2% / 38.6%; 2008-10 49.2% /
-  48.1% / 25.8%; 2011-13 55.3% / 32.8% / 22.2%; 2014-16 51.9% / 15.3% / 0.0% (n 692 / 59 / 9);
-  2017+ 45.1% / 20.9% / 6.7%. The share registered on time rose from 43% (2005-07) to 88%
-  (2017+). Fix 1 (train on prospective registrations) and the left cut lose their premise
-  (the rule fixed before the run): DROPPED. The signal is real and already a feature
-  (`start_minus_registration_days`). Test side: on time 575, 22 days to 1 year 45, later 1.
-- **Coverage drift is large** (share filled, <=2004 -> 2017+): arm fields 0.43 -> 1.00
-  (0.97 from 2008-10); `has_dmc` 0.41 -> 0.90; outcome counts 0.54 -> 1.00 (0.93 from
-  2005-07); `responsible_party_type` 0.59 -> 1.00; `sponsor_track_record` 0.00 -> 0.47;
-  `plan_to_share_ipd` 0.03 -> 0.57; `is_fda_regulated_*` 0.04 -> 0.72. With flat rates, the
-  likely mechanism of the 16-point overshoot: the model learns "complete record ->
-  approval" where complete records were the minority, then every record is complete. NOTE:
-  the late-fields group (`is_fda_regulated_*`, `plan_to_share_ipd`, `is_us_export`,
-  `ipd_url_present`) and calendar time are never served (D-60); the SERVED era-dependent
-  fields are the arms, outcome counts, `has_dmc`, `responsible_party_type`, track records.
-- **Duration from start to readout is a strong signal** (not the test side): 0-2 years
-  2,033 at 55.5%; 2-4 years 1,070 at 42.9%; 4-6 years 237 at 26.2%; 6+ years 82 at 13.4%. The
-  test side is 70.4% 0-2 years (437) and 29.6% 2-4 years (184), against 59.0% and 31.1%: it
-  favours the HIGHER-rate short trials. The actual duration is post-readout; the PLANNED
-  duration at registration is not in the snapshot (AACT keeps only the current completion
-  date, which becomes the actual one), so it needs ClinicalTrials.gov's record history: a
-  Part 3 candidate with a measured gradient.
-
-**D-127 (2026-12-09, assistant; rules fixed before the run) Fix 2: an era-invariant feature
-set for market, on the training side** (`audit\compare_market_feature_sets.py`).
-Era-dependent = SERVED features whose filled share differs by 0.30 or more between readout
-eras (coverage only, never labels; `era_probe.ERA_SWING_MAX`). V0 today's specs (attempt 2's,
-with the bundle); V1 without the era-dependent features. Same two looks and both families as
-D-125. **Adopted only if** V1 beats V0 on BOTH looks in BOTH families. **Not good if** the
-early look's overshoot (+0.16) does not shrink by at least half: then coverage drift is not
-the mechanism. Cost: the track records are dropped (era-dependent by construction: results
-posting began in 2008), so Part 3's "drug's earlier results" needs an era-aware design. (2026-12-07, owner) Market's label fixes: the combination rule on ALL NEW moieties;
-the combination rule and six small fixes in one rebuild; attempt 3 chooses its framing on the
-training side.** The sizing run (owner's machine, 2026-12-07, `size_label_fixes.py`, 4,083
-W=5 labels): the name-specific fixes touch at most 36 labelled trials, all now 0 (generic
-protein names 14, renamed 7, ReFacto/Xyntha 5, withdrawn 5, UNII quirks 4, SOC 1); jaktinib
-and Gralise touch none; the short-name pattern is almost all correct abbreviations (5-FU, RBV,
-BCG, SOF, TAF), so only 'SOC' is refused; non-ASCII names touch 32 labelled (26 already 1);
-the combination rule flips 25 pivotal agents (matcher section 5). Item 10's reason
-(`a_tested_agent_not_resolved`) is about 0% in every year 2016-21, so the 41% is another
-measure, not chased. Together these touch about 1.5% of the labels, too little to explain
-market's failure; era drift and a small test side (D-112) are what the survival framing
-addresses.
-- **Built:** the matcher's `--combination-rule new-moieties` (`form_approval.
-  new_moieties_approval`: an agent not approved before readout, mixing moieties approved
-  before it with new ones, takes the approvals of a product holding all its NEW moieties);
-  the resolver's `--label-fixes d124` (`services/label_fixes.py`): exact whole names known
-  to resolve wrongly are REFUSED (fail closed: no label rather than a wrong one; an agent
-  with a correct other name still resolves), and 'iron isomaltoside (1000)' is looked up as
-  'ferric derisomaltose'. Both are off by default; `run_market_diagnostics.ps1` passes them,
-  keeps the targets file from before the rebuild and prints the label moves
-  (`compare_label_versions.py`).
-- **Not good if:** the rebuild moves far more labels than the sizing's bound (about 60),
-  or D-101's endpoint-met comparison shows any difference.
-- **Skipped (a limitation):** jaktinib, Gralise, `compact_keys_v2` wiring, a general
-  short-name rule. Refusing Exubera, Streptase, ReFacto/Xyntha and Asceniv drops trials
-  that may truly be 1s; dating them from a sourced table would keep them (a later fix).
-- **First rebuild (2026-12-09, v9) STOPPED at the matcher:** gate 1327 GREEN; the resolver
-  ran with `d124`; the matcher raised a TypeError applying the rule to an agent with dated
-  approvals and NO readout (section 5 only ever sees pivotal agents, which all have one;
-  the assistant's loop covered every agent). Nothing was written past the resolver; the
-  targets file is still the pre-fix one. Fixed in v10: the loop is
-  `form_approval.apply_combination_rule`, which skips agents without a readout, with a
-  test that reproduces the owner's exact error when the guard is removed. The resolver
-  also now prints how many lookups each fix decided (it printed the dictionary's audit
-  before resolution, so the counts never showed).
-- **Second rebuild (2026-12-09, v10): DONE and within bounds.** Gate 1328 GREEN. Fix lookups:
-  generic protein names 5,772, SOC 254, Exubera 64 + 140, Streptase 16 + 78, ReFacto/Xyntha
-  10 + 12 + 28, LX201 8, RI-002 5, Neoton 20; 'iron isomaltoside' as 'ferric derisomaltose'
-  160. The combination rule replaced the approvals of 300 pivotal agents (1,072 others); 25
-  pivotal agents flip within 5 years, as section 5 sized. Label moves at W=5: 49 trials (0
-  -> 1 18, none -> 1 6, 0 -> none 25); labelled 4,083 -> 4,064, positives 1,927 -> 1,951,
-  rate 47.2% -> 48.0%. W=3: 46 trials (0 -> 1 14, none -> 1 5, 0 -> none 27). D-101:
-  endpoint met differs in 0 trials. The review-sample draw refused to overwrite the filled
-  sheet (its guard); not needed before attempt 3, now opt-in.
-- **Next:** attempt 3 compares, on the training side, today's framing on the fixed labels
-  with a survival framing (Part 3 item 1), and scores the winner once.
+**D-139 (2026-12-10, owner) The session closes; the next one starts at step 2 from a snapshot
+made on the owner's machine.** The owner, asked whether to close here and whether to start
+step 2: "yes do the archive and yeah lets start a new session". Read as the go for step 2,
+which opens the next session.
+- This session's log (D-133's full entry and D-134 to D-138) moved verbatim to
+  `docs/Handoff_archive_3.md`, frozen and hashed like the others (`tests/test_handoff.py`);
+  the summary above replaces it here.
+- The base snapshot keeps the name `trial_pos_full_<yyyymmdd>.zip`; this session's own base
+  of the same date is renamed `trial_pos_full_20261210_start.zip` first (the snapshot script
+  refuses to overwrite).

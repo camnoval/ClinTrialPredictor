@@ -48,6 +48,26 @@ MARKET_SENSITIVITY_WINDOW_YEARS = 3
 # D-103: market's attempt 2 runs on the labels rebuilt with UNII names (D-98 to D-100). Its
 # test side overlaps attempt 1's: trials labelled under both resolutions were seen once.
 TEST_SIDE_ATTEMPT = {TARGET_ENDPOINT_MET: 3, TARGET_ADVANCEMENT: 4, TARGET_MARKET: 2}
+# D-127 RESULT (2026-12-09): market's served features drop these 22, whose filled share
+# differs by 0.30 or more between readout eras (audit/compare_market_feature_sets.py; V1
+# beat V0 on both training-side looks in both families). A FIXED list, so market's next
+# attempt uses exactly what was chosen on the training side. Endpoint met and advancement
+# are unchanged (their served models; a candidate for their own attempts).
+ERA_DEPENDENT_FEATURES = {TARGET_MARKET: frozenset({
+    "active_comparator_arm", "arms_active_comparator", "arms_experimental",
+    "arms_no_intervention", "arms_other", "arms_placebo_comparator", "arms_sham_comparator",
+    "caregiver_masked", "has_dmc", "investigator_masked", "n_other_names", "n_other_outcomes",
+    "n_primary_outcomes", "n_secondary_outcomes", "no_intervention_arm", "number_of_arms",
+    "outcomes_assessor_masked", "placebo_arm", "responsible_party_type", "sham_arm",
+    "sponsor_track_record", "subject_masked",
+})}
+
+
+def without_era_dependent(target: str, specs) -> tuple:
+    """`specs` without the target's era-dependent features (D-127); unchanged for a target
+    with none."""
+    drop = ERA_DEPENDENT_FEATURES.get(target, frozenset())
+    return tuple(s for s in specs if s.name not in drop)
 # D-89 served the registration-text score for advancement (attempt 4). D-92 (owner, on the
 # test results across split dates) switched it off: no target reads it. The machinery stays
 # for D-82's revisit. Advancement has spent 4 attempts; its served configuration is attempt 3's.

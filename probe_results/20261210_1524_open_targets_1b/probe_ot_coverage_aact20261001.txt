@@ -1,0 +1,122 @@
+﻿
+==============================================================================
+0. INPUTS
+==============================================================================
+  C:\Users\camer\Documents\Coding\novartis\ClinTrialPredictor\data\open_targets\26.12\download.manifest.json: release 26.12, 16 files verified (567,240,344 bytes), downloaded 2026-12-10T20:31:42+00:00
+  drug_molecule: 19,411 rows; read ['canonicalSmiles', 'childChemblIds', 'crossReferences', 'drugType', 'id', 'inchiKey', 'name', 'parentId', 'synonyms', 'tradeNames']; REFUSED (never read): ['description', 'maximumClinicalStage', 'molblock']
+  drug_mechanism_of_action: 8,526 rows; read ['actionType', 'chemblIds', 'curation', 'mechanismOfAction', 'targetName', 'targetType', 'targets']; REFUSED (never read): ['references']
+  molecules 19,411; parents with mechanism targets: manual 4,180; manual + electronic 6,204
+  DrugCentral structures with a ChEMBL id 4,933; UNII InChIKeys 129,398; MONDO name keys 90,373
+
+==============================================================================
+1. MARKET: HOW THE TRAINING SIDE'S TESTED DRUGS JOINED (data\labels_unii)
+==============================================================================
+    chembl id                                                        1,549 drugs    78.6%
+    inchikey                                                           214 drugs    10.9%
+    not found                                                          106 drugs     5.4%
+    name                                                                93 drugs     4.7%
+    refused: the key names molecules of more than one parent             8 drugs     0.4%
+
+==============================================================================
+2. MARKET, mechanisms: manual
+==============================================================================
+  drug half: [0] no tested drug resolved; [1] not joined to Open Targets; [2] joined, no mechanism; [3] a mechanism target
+    side            n      [0]      [1]      [2]      [3]
+    train       1,639     0.0%     6.2%    17.3%    76.5%
+    test          621     0.0%     9.3%    22.5%    68.1%
+    straddler   1,792     0.0%     7.5%    21.7%    70.8%
+    other          12     0.0%    25.0%     8.3%    66.7%
+  candidates (a mechanism target AND a mapped disease):
+    train       1,639      938    57.2%
+    test          621      304    49.0%
+    straddler   1,792      917    51.2%
+    other          12        4    33.3%
+  training side by label (test-side labels not read):
+    mechanism target  label 1:    666 of    814   81.8%   label 0:    588 of    825   71.3%
+    candidate         label 1:    495 of    814   60.8%   label 0:    443 of    825   53.7%
+  candidate share by readout era (every side): <=2004 52.6%; 2005-2007 58.5%; 2008-2010 56.3%; 2011-2013 58.4%; 2014-2016 49.6%; 2017+ 47.7%
+
+==============================================================================
+2. MARKET, mechanisms: manual + electronic
+==============================================================================
+  drug half: [0] no tested drug resolved; [1] not joined to Open Targets; [2] joined, no mechanism; [3] a mechanism target
+    side            n      [0]      [1]      [2]      [3]
+    train       1,639     0.0%     6.2%    15.3%    78.6%
+    test          621     0.0%     9.3%    19.5%    71.2%
+    straddler   1,792     0.0%     7.5%    19.1%    73.4%
+    other          12     0.0%    25.0%     8.3%    66.7%
+  candidates (a mechanism target AND a mapped disease):
+    train       1,639      968    59.1%
+    test          621      320    51.5%
+    straddler   1,792      952    53.1%
+    other          12        4    33.3%
+  training side by label (test-side labels not read):
+    mechanism target  label 1:    674 of    814   82.8%   label 0:    614 of    825   74.4%
+    candidate         label 1:    503 of    814   61.8%   label 0:    465 of    825   56.4%
+  candidate share by readout era (every side): <=2004 56.6%; 2005-2007 59.9%; 2008-2010 58.4%; 2011-2013 60.0%; 2014-2016 51.0%; 2017+ 50.4%
+
+==============================================================================
+1. ENDPOINT_MET: HOW THE TRAINING SIDE'S TESTED DRUGS JOINED (data\labels)
+==============================================================================
+    chembl id                                                        5,268 drugs    98.3%
+    not found                                                           90 drugs     1.7%
+
+==============================================================================
+2. ENDPOINT_MET, mechanisms: manual
+==============================================================================
+  drug half: [0] no tested drug resolved; [1] not joined to Open Targets; [2] joined, no mechanism; [3] a mechanism target
+    side            n      [0]      [1]      [2]      [3]
+    train       7,303    42.4%     1.1%     6.1%    50.5%
+    test        3,950    51.2%     0.8%     6.4%    41.6%
+    straddler   2,232    45.3%     1.0%     5.7%    48.0%
+    other           2    50.0%     0.0%     0.0%    50.0%
+  candidates (a mechanism target AND a mapped disease):
+    train       7,303    2,550    34.9%
+    test        3,950    1,098    27.8%
+    straddler   2,232      714    32.0%
+    other           2        0     0.0%
+  training side by label (test-side labels not read):
+    mechanism target  label 1:  2,436 of  4,617   52.8%   label 0:  1,252 of  2,686   46.6%
+    candidate         label 1:  1,729 of  4,617   37.4%   label 0:    821 of  2,686   30.6%
+  candidate share by readout era (every side): <=2004 36.4%; 2005-2007 44.7%; 2008-2010 34.6%; 2011-2013 35.4%; 2014-2016 33.4%; 2017+ 29.3%
+
+==============================================================================
+2. ENDPOINT_MET, mechanisms: manual + electronic
+==============================================================================
+  drug half: [0] no tested drug resolved; [1] not joined to Open Targets; [2] joined, no mechanism; [3] a mechanism target
+    side            n      [0]      [1]      [2]      [3]
+    train       7,303    42.4%     1.1%     5.8%    50.8%
+    test        3,950    51.2%     0.8%     6.4%    41.7%
+    straddler   2,232    45.3%     1.0%     5.5%    48.3%
+    other           2    50.0%     0.0%     0.0%    50.0%
+  candidates (a mechanism target AND a mapped disease):
+    train       7,303    2,568    35.2%
+    test        3,950    1,098    27.8%
+    straddler   2,232      718    32.2%
+    other           2        0     0.0%
+  training side by label (test-side labels not read):
+    mechanism target  label 1:  2,452 of  4,617   53.1%   label 0:  1,255 of  2,686   46.7%
+    candidate         label 1:  1,744 of  4,617   37.8%   label 0:    824 of  2,686   30.7%
+  candidate share by readout era (every side): <=2004 36.4%; 2005-2007 44.9%; 2008-2010 34.8%; 2011-2013 35.6%; 2014-2016 33.7%; 2017+ 29.4%
+
+==============================================================================
+3. GENETIC EVIDENCE: date fill and publication years (for step 2)
+==============================================================================
+  clingen                   4,106 rows  publicationDate 0.0%  evidenceDate 100.0%  publication years none
+  eva                   3,670,754 rows  publicationDate 1.0%  evidenceDate 100.0%  publication years 1915-2026
+  gene2phenotype            4,905 rows  publicationDate 97.1%  evidenceDate 97.1%  publication years 1949-2026
+  gene_burden              55,959 rows  publicationDate 99.9%  evidenceDate 99.9%  publication years 2019-2026
+  genomics_england         43,053 rows  publicationDate 71.6%  evidenceDate 71.6%  publication years 1949-2026
+  gwas_credible_sets    4,071,498 rows  publicationDate 99.8%  evidenceDate 100.0%  publication years 2006-2026
+  orphanet                  6,784 rows  publicationDate 91.8%  evidenceDate 91.8%  publication years 1975-2026
+  uniprot_literature        6,396 rows  publicationDate 99.0%  evidenceDate 99.0%  publication years 1957-2024
+  uniprot_variants         34,765 rows  publicationDate 97.4%  evidenceDate 97.4%  publication years 1957-2024
+
+==============================================================================
+4. D-134's RULES ON OPEN TARGETS' MECHANISMS, fixed before this run (D-135)
+==============================================================================
+  market        manual                 FAILS
+      - outcome-following: mechanism targets on 81.8% of label-1 trials, 71.3% of label-0 (gap over 10%)
+  market        manual + electronic    passes
+  endpoint_met  manual                 passes
+  endpoint_met  manual + electronic    passes

@@ -1,0 +1,11 @@
+﻿
+==============================================================================
+0. RELEASES
+==============================================================================
+  https://ftp.ebi.ac.uk/pub/databases/opentargets/platform/: 50 releases; newest: 25.12, 26.03, 26.06, 26.09, 26.12
+  probing 26.12: https://ftp.ebi.ac.uk/pub/databases/opentargets/platform/26.12/output/
+
+==============================================================================
+1. DATASETS IN THE RELEASE
+==============================================================================
+!! https://ftp.ebi.ac.uk/pub/databases/opentargets/platform/26.12/output/: ('Connection aborted.', RemoteDisconnected('Remote end closed connection without response')). Nothing concluded.

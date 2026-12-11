@@ -1,0 +1,12 @@
+﻿
+==============================================================================
+0. RELEASES
+==============================================================================
+  https://ftp.ebi.ac.uk/pub/databases/opentargets/platform/: 50 releases; newest: 25.12, 26.03, 26.06, 26.09, 26.12
+  probing 26.12: https://ftp.ebi.ac.uk/pub/databases/opentargets/platform/26.12/output/
+
+==============================================================================
+1. DATASETS IN THE RELEASE
+==============================================================================
+  64: association_by_datasource_direct, association_by_datasource_indirect, association_by_datatype_direct, association_by_datatype_indirect, association_overall_direct, association_overall_indirect, baseline_expression, biosample, chembl_bioactivity, chemical_probe, clinical_indication, clinical_report, clinical_target, colocalisation, credible_set, credible_set_variant, disease, disease_hpo, disease_phenotype, drug_mechanism_of_action, drug_molecule, drug_warning, enhancer_to_gene, evidence_cancer_biomarkers, evidence_cancer_gene_census, evidence_clingen, evidence_clinical_precedence, evidence_crispr, evidence_crispr_screen, evidence_europepmc, evidence_eva, evidence_eva_somatic, evidence_expression_atlas, evidence_gene2phenotype, evidence_gene_burden, evidence_genomics_england, evidence_gwas_credible_sets, evidence_impc, evidence_intogen, evidence_orphanet, evidence_reactome, evidence_uniprot_literature, evidence_uniprot_variants, gene_sets, go, homology, interaction, interaction_evidence, l2g_prediction, literature_entity_lut, literature_vector, mouse_phenotype, pharmacogenomics, pharmacovigilance, reactome, so, study, target, target_essentiality, target_prioritisation, target_safety_event, target_tractability, transcript, variant
+!! 26.12 lacks ['evidence']. Nothing concluded.

@@ -7,6 +7,12 @@ from pathlib import Path
 
 DOCS = Path(__file__).resolve().parent.parent / "docs"
 CURRENT, ARCHIVE = DOCS / "Handoff.md", DOCS / "Handoff_archive.md"
+ARCHIVE_2 = DOCS / "Handoff_archive_2.md"            # D-133: the 2026-12-06/09 session's log
+ARCHIVE_3 = DOCS / "Handoff_archive_3.md"            # D-139: the 2026-12-10 session's log
+_SHA_2 = re.compile(r"Archive 2 SHA-256: ([0-9a-f]{64})")
+_SHA_3 = re.compile(r"Archive 3 SHA-256: ([0-9a-f]{64})")
+_HEADING = re.compile(r"^\*\*(D-\d+) ", re.MULTILINE)
+_SUMMARY_ID = re.compile(r"^- \*\*(D-\d+)\*\*", re.MULTILINE)
 # The current file must stay readable whole by a new session; the old one reached 7,600 lines
 # and could not be (the opener told each session to read it selectively).
 MAX_CURRENT_LINES = 600
@@ -24,3 +30,28 @@ def test_the_current_handoff_stays_short_and_keeps_its_decision_log():
     text = CURRENT.read_text(encoding="utf-8")
     assert len(text.splitlines()) <= MAX_CURRENT_LINES, len(text.splitlines())
     assert "## 9. Decision log, from D-123" in text
+
+
+def test_archive_2_is_unchanged_since_it_was_made():
+    m = _SHA_2.search(CURRENT.read_text(encoding="utf-8"))
+    assert m, "Handoff.md must record archive 2's SHA-256"
+    assert hashlib.sha256(ARCHIVE_2.read_bytes()).hexdigest() == m.group(1), (
+        "docs/Handoff_archive_2.md changed; it is frozen")
+
+
+def test_every_decision_the_summary_names_has_its_heading_in_an_archive():
+    # 2026-12-09: an edit had eaten D-124's heading for four deliveries without notice
+    headed = set(_HEADING.findall(ARCHIVE.read_text(encoding="utf-8")))
+    headed |= set(_HEADING.findall(ARCHIVE_2.read_text(encoding="utf-8")))
+    headed |= set(_HEADING.findall(ARCHIVE_3.read_text(encoding="utf-8")))
+    headed |= set(_HEADING.findall(CURRENT.read_text(encoding="utf-8")))
+    named = set(_SUMMARY_ID.findall(CURRENT.read_text(encoding="utf-8")))
+    assert named, "the summary names no decision"
+    assert named <= headed, sorted(named - headed)
+
+
+def test_archive_3_is_unchanged_since_it_was_made():
+    m = _SHA_3.search(CURRENT.read_text(encoding="utf-8"))
+    assert m, "Handoff.md must record archive 3's SHA-256"
+    assert hashlib.sha256(ARCHIVE_3.read_bytes()).hexdigest() == m.group(1), (
+        "docs/Handoff_archive_3.md changed; it is frozen")

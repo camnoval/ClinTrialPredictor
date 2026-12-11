@@ -1,0 +1,130 @@
+﻿
+==============================================================================
+0. RELEASES
+==============================================================================
+  https://ftp.ebi.ac.uk/pub/databases/opentargets/platform/: 50 releases; newest: 25.12, 26.03, 26.06, 26.09, 26.12
+  probing 26.12: https://ftp.ebi.ac.uk/pub/databases/opentargets/platform/26.12/output/
+
+==============================================================================
+1. DATASETS IN THE RELEASE
+==============================================================================
+  64: association_by_datasource_direct, association_by_datasource_indirect, association_by_datatype_direct, association_by_datatype_indirect, association_overall_direct, association_overall_indirect, baseline_expression, biosample, chembl_bioactivity, chemical_probe, clinical_indication, clinical_report, clinical_target, colocalisation, credible_set, credible_set_variant, disease, disease_hpo, disease_phenotype, drug_mechanism_of_action, drug_molecule, drug_warning, enhancer_to_gene, evidence_cancer_biomarkers, evidence_cancer_gene_census, evidence_clingen, evidence_clinical_precedence, evidence_crispr, evidence_crispr_screen, evidence_europepmc, evidence_eva, evidence_eva_somatic, evidence_expression_atlas, evidence_gene2phenotype, evidence_gene_burden, evidence_genomics_england, evidence_gwas_credible_sets, evidence_impc, evidence_intogen, evidence_orphanet, evidence_reactome, evidence_uniprot_literature, evidence_uniprot_variants, gene_sets, go, homology, interaction, interaction_evidence, l2g_prediction, literature_entity_lut, literature_vector, mouse_phenotype, pharmacogenomics, pharmacovigilance, reactome, so, study, target, target_essentiality, target_prioritisation, target_safety_event, target_tractability, transcript, variant
+  NEVER used for a feature (from the trials, or after approval): clinical_indication, clinical_report, clinical_target, drug_warning, evidence_clinical_precedence, pharmacovigilance
+
+==============================================================================
+2. WHAT STEP 1b WOULD PIN: parts and approximate size (the index rounds)
+==============================================================================
+  drug_mechanism_of_action               1 parts  ~  423.0 KB
+  drug_molecule                          1 parts  ~    6.7 MB
+  disease                                1 parts  ~    6.4 MB
+  target                                 1 parts  ~   20.0 MB
+  credible_set                           1 parts  ~  338.0 MB
+  credible_set_variant                  20 parts  ~    4.0 GB
+  study                                  2 parts  ~  107.0 MB
+
+  evidence sources (20; layout: one dataset per source):
+    cancer_biomarkers              other                    1 parts ~   83.0 KB
+    cancer_gene_census             other                    1 parts ~    2.8 MB
+    clingen                        genetic                  1 parts ~  331.0 KB
+    clinical_precedence            from trials: NEVER       1 parts ~   18.0 MB
+    crispr                         other                    1 parts ~   45.0 KB
+    crispr_screen                  other                    1 parts ~  846.0 KB
+    europepmc                      other                   21 parts ~    5.4 GB
+    eva                            genetic                  2 parts ~  208.0 MB
+    eva_somatic                    other                    1 parts ~  483.0 KB
+    expression_atlas               other                    1 parts ~    8.5 MB
+    gene2phenotype                 genetic                  1 parts ~  350.0 KB
+    gene_burden                    genetic                  1 parts ~    3.3 MB
+    genomics_england               genetic                  1 parts ~    2.4 MB
+    gwas_credible_sets             genetic                  1 parts ~  183.0 MB
+    impc                           other                    1 parts ~  150.0 MB
+    intogen                        other                    1 parts ~  231.0 KB
+    orphanet                       genetic                  1 parts ~  426.0 KB
+    reactome                       other                    1 parts ~  424.0 KB
+    uniprot_literature             genetic                  1 parts ~  459.0 KB
+    uniprot_variants               genetic                  1 parts ~    1.7 MB
+  genetic sources: ~399.9 MB in all; expected but absent: none
+
+==============================================================================
+3. SCHEMAS, from one footer each
+==============================================================================
+  drug_mechanism_of_action: 1 parts; first part 8,526 rows; 11 fields
+      date fields: none; citation fields (datable via PubMed): none
+      fields: mechanismOfAction, actionType, chemblIds, references, references[].source, references[].ids, references[].urls, targetName, targetType, targets, curation
+      outcome fields, NEVER used: none
+      curation-type fields: ['curation']
+      curation over all 1 parts (8,526 rows): manual 6,092, electronic 2,434
+  drug_molecule: 1 parts; first part 19,411 rows; 19 fields
+      date fields: none; citation fields (datable via PubMed): none
+      fields: id, canonicalSmiles, inchiKey, molblock, drugType, name, parentId, synonyms, synonyms[].label, synonyms[].source, tradeNames, tradeNames[].label, tradeNames[].source, crossReferences, crossReferences[].source, crossReferences[].ids, childChemblIds, maximumClinicalStage, description
+      outcome fields, NEVER used: none
+  disease: 1 parts; first part 46,288 rows; 27 fields
+      date fields: none; citation fields (datable via PubMed): none
+      fields: id, code, name, description, dbXRefs, parents, exactSynonyms, relatedSynonyms, narrowSynonyms, broadSynonyms, obsoleteTerms, obsoleteXRefs, children, ancestors, therapeuticAreas, descendants, ontology, ontology.isTherapeuticArea, ontology.leaf, ontology.sources, ontology.sources.url, ontology.sources.name, synonyms, synonyms.hasExactSynonym, synonyms.hasRelatedSynonym, synonyms.hasNarrowSynonym, synonyms.hasBroadSynonym
+    retry 1/4 in 2s: https://ftp.ebi.ac.uk/pub/databases/opentargets/platform/26.12/output/target/00000000.parquet: ('Connection aborted.', RemoteDisconnected('Remote end closed connection without response'))
+  target: 1 parts; first part 78,733 rows; 74 fields
+      date fields: none; citation fields (datable via PubMed): ['hallmarks.attributes[].pmid', 'hallmarks.cancerHallmarks[].pmid']
+      fields: id, approvedSymbol, biotype, genomicLocation, genomicLocation.chromosome, genomicLocation.start, genomicLocation.end, genomicLocation.strand, approvedName, go, go[].id, go[].source, go[].evidence, go[].aspect, go[].geneProduct, go[].ecoId, hallmarks, hallmarks.attributes, hallmarks.attributes[].pmid, hallmarks.attributes[].description, hallmarks.attributes[].name, hallmarks.cancerHallmarks, hallmarks.cancerHallmarks[].pmid, hallmarks.cancerHallmarks[].description, hallmarks.cancerHallmarks[].impact, hallmarks.cancerHallmarks[].label, synonyms, synonyms[].label, synonyms[].source, symbolSynonyms, symbolSynonyms[].label, symbolSynonyms[].source, nameSynonyms, nameSynonyms[].label, nameSynonyms[].source, functionDescriptions, subcellularLocations, subcellularLocations[].location, subcellularLocations[].source, subcellularLocations[].termSL, subcellularLocations[].labelSL, subcellularLocations[].targetModifier, targetClass, targetClass[].id, targetClass[].label, targetClass[].level, obsoleteSymbols, obsoleteSymbols[].label, obsoleteSymbols[].source, obsoleteNames, obsoleteNames[].label, obsoleteNames[].source, constraint, constraint[].constraintType, constraint[].score, constraint[].exp, constraint[].obs, constraint[].oe, constraint[].oeLower, constraint[].oeUpper, constraint[].upperRank, constraint[].upperBin, constraint[].upperBin6, proteinIds, proteinIds[].id, proteinIds[].source, dbXrefs, dbXrefs[].id, dbXrefs[].source, pathways, pathways[].pathwayId, pathways[].pathway, pathways[].topLevelTerm, tss
+  credible_set: 1 parts; first part 5,985,854 rows; 13 fields
+      date fields: none; citation fields (datable via PubMed): none
+      fields: id, chromosome, locusStart, locusEnd, studyId, studyType, leadVariantId, fineMappingMethod, logBayesFactor, confidence, purityMeanR2, purityMinR2, qualityControls
+  credible_set_variant: 20 parts; first part 5,676,474 rows; 17 fields
+      date fields: none; citation fields (datable via PubMed): none
+      fields: credibleSetId, variantId, pValueMantissa, pValueExponent, effectAlleleFrequency, sampleSize, reportedBeta, reportedStandardError, posteriorProbability, logBayesFactor, r2Overall, conditionalBeta, conditionalStandardError, rescaledAbsBeta, rescaledStandardError, rescaledDirection, qualityControls
+  study: 2 parts; first part 3,114,340 rows; 38 fields
+      date fields: ['publicationDate']; citation fields (datable via PubMed): ['pubmedId']
+      fields: studyId, projectId, studyType, traitFromSource, traitFromSourceMappedIds, diseaseIds, geneId, biosampleFromSourceId, biosampleId, pubmedId, publicationTitle, publicationFirstAuthor, publicationDate, publicationJournal, backgroundTraitFromSourceMappedIds, backgroundDiseaseIds, initialSampleSize, nCases, nControls, nSamples, cohorts, ldPopulationStructure, ldPopulationStructure[].ldPopulation, ldPopulationStructure[].relativeSampleSize, discoverySamples, discoverySamples[].sampleSize, discoverySamples[].ancestry, replicationSamples, replicationSamples[].sampleSize, replicationSamples[].ancestry, qualityControls, analysisFlags, summarystatsLocation, hasSumstats, condition, sumstatQCValues, sumstatQCValues[].QCCheckName, sumstatQCValues[].QCCheckValue
+  evidence clingen: 1 parts; first part 4,106 rows; 19 fields
+      date fields: ['evidenceDate', 'releaseDate']; citation fields (datable via PubMed): none
+      fields: targetFromSourceId, diseaseFromSourceMappedId, datasourceId, datatypeId, diseaseFromSource, diseaseFromSourceId, allelicRequirements, urls, urls[].niceName, urls[].url, confidence, releaseDate, studyId, qualityControls, diseaseId, targetId, id, evidenceDate, score
+  evidence eva: 2 parts; first part 2,756,194 rows; 28 fields
+      date fields: ['evidenceDate', 'publicationDate', 'releaseDate']; citation fields (datable via PubMed): ['literature']
+      fields: targetId, id, targetFromSourceId, diseaseFromSourceMappedId, alleleOrigins, datasourceId, datatypeId, allelicRequirements, clinicalSignificances, confidence, studyId, releaseDate, variantFunctionalConsequenceId, variantId, variantRsId, variantFromSourceId, cohortPhenotypes, diseaseFromSource, diseaseFromSourceId, variantHgvsId, literature, qualityControls, diseaseId, publicationDate, evidenceDate, score, directionOnTrait, directionOnTarget
+  evidence gene2phenotype: 1 parts; first part 4,905 rows; 20 fields
+      date fields: ['evidenceDate', 'publicationDate']; citation fields (datable via PubMed): ['literature']
+      fields: targetId, id, targetFromSourceId, diseaseFromSourceMappedId, literature, studyId, confidence, allelicRequirements, diseaseFromSourceId, diseaseFromSource, variantFunctionalConsequenceId, datasourceId, datatypeId, qualityControls, diseaseId, publicationDate, evidenceDate, score, directionOnTrait, directionOnTarget
+  evidence gene_burden: 1 parts; first part 55,959 rows; 40 fields
+      date fields: ['evidenceDate', 'publicationDate']; citation fields (datable via PubMed): ['literature']
+      fields: targetId, id, targetFromSourceId, diseaseFromSourceMappedId, datasourceId, datatypeId, allelicRequirements, diseaseFromSource, pValueMantissa, pValueExponent, beta, betaConfidenceIntervalLower, betaConfidenceIntervalUpper, oddsRatio, oddsRatioConfidenceIntervalLower, oddsRatioConfidenceIntervalUpper, resourceScore, ancestry, ancestryId, literature, projectId, cohortId, releaseVersion, studySampleSize, studyCases, studyCasesWithQualifyingVariants, statisticalMethod, statisticalMethodOverview, urls, urls[].niceName, urls[].url, sex, diseaseFromSourceId, qualityControls, diseaseId, publicationDate, evidenceDate, score, directionOnTrait, directionOnTarget
+  evidence genomics_england: 1 parts; first part 43,053 rows; 19 fields
+      date fields: ['evidenceDate', 'publicationDate']; citation fields (datable via PubMed): ['literature']
+      fields: id, targetFromSourceId, diseaseFromSourceMappedId, studyId, studyOverview, confidence, cohortPhenotypes, diseaseFromSource, diseaseFromSourceId, literature, allelicRequirements, datasourceId, datatypeId, qualityControls, diseaseId, targetId, publicationDate, evidenceDate, score
+  evidence gwas_credible_sets: 1 parts; first part 4,071,498 rows; 15 fields
+      date fields: ['curationDate', 'evidenceDate', 'publicationDate']; citation fields (datable via PubMed): ['literature']
+      fields: id, targetFromSourceId, diseaseFromSourceMappedId, datatypeId, datasourceId, resourceScore, curationDate, studyLocusId, literature, qualityControls, diseaseId, targetId, publicationDate, evidenceDate, score
+  evidence orphanet: 1 parts; first part 6,784 rows; 20 fields
+      date fields: ['evidenceDate', 'publicationDate']; citation fields (datable via PubMed): ['literature']
+      fields: targetId, id, targetFromSourceId, diseaseFromSourceMappedId, datasourceId, datatypeId, alleleOrigins, confidence, diseaseFromSource, diseaseFromSourceId, literature, targetFromSource, variantFunctionalConsequenceId, qualityControls, diseaseId, publicationDate, evidenceDate, score, directionOnTrait, directionOnTarget
+  evidence uniprot_literature: 1 parts; first part 6,396 rows; 16 fields
+      date fields: ['evidenceDate', 'publicationDate']; citation fields (datable via PubMed): ['literature']
+      fields: id, targetFromSourceId, diseaseFromSourceMappedId, confidence, datasourceId, datatypeId, diseaseFromSource, diseaseFromSourceId, literature, targetModulation, qualityControls, diseaseId, targetId, publicationDate, evidenceDate, score
+  evidence uniprot_variants: 1 parts; first part 34,765 rows; 18 fields
+      date fields: ['evidenceDate', 'publicationDate']; citation fields (datable via PubMed): ['literature']
+      fields: id, targetFromSourceId, diseaseFromSourceMappedId, confidence, datasourceId, datatypeId, diseaseFromSource, diseaseFromSourceId, literature, targetModulation, variantId, variantRsId, qualityControls, diseaseId, targetId, publicationDate, evidenceDate, score
+
+==============================================================================
+4. ON DISK: how the training-side tested drugs could join Open Targets
+==============================================================================
+  data\drugcentral\dc_identifier.csv: 87,135 rows; id types: MMSL 8,518, SNOMEDCT_US 7,714, ChEMBL_ID 6,854, NDDF 5,731, UMLSCUI 5,372, CHEBI 5,262, UNII 5,235, PUBCHEM_CID 5,051, DRUGBANK_ID 4,447, INN_ID 4,351, KEGG_DRUG 4,171, VANDF 3,898, RXNORM 3,661, MESH_SUPPLEMENTAL_RECORD_UI 3,044, SECONDARY_CAS_RN 2,329, IUPHAR_LIGAND_ID 2,314, NUI 2,044, MESH_DESCRIPTOR_UI 2,032, INXIGHT DRUGS 1,897, VUID 1,790, PDB_CHEM_ID 1,420
+  ChEMBL id types: ['ChEMBL_ID']
+  UNII_Records_4Aug2026.txt: 171,912 records, 129,398 with an InChIKey
+
+  market (data\labels_unii), training side 1,639; UNII identities read
+    a DrugCentral structure with a ChEMBL id       1,266    77.2%
+    a UNII identity with an InChIKey                 253    15.4%
+    by name only (no ChEMBL id or InChIKey)          120     7.3%
+    no tested drug resolved                            0     0.0%
+
+  endpoint_met (data\labels), training side 7,303; UNII identities absent (negative ids are Purple Book)
+    a DrugCentral structure with a ChEMBL id       4,130    56.6%
+    a UNII identity with an InChIKey                   0     0.0%
+    by name only (no ChEMBL id or InChIKey)           79     1.1%
+    no tested drug resolved                        3,094    42.4%
+
+==============================================================================
+5. D-135's RULES FOR STEP 1a, fixed before this run
+==============================================================================
+  dated: ['study', 'clingen', 'eva', 'gene2phenotype', 'gene_burden', 'genomics_england', 'gwas_credible_sets', 'orphanet', 'uniprot_literature', 'uniprot_variants']; curation-type: ['curation']
+  step 1a passes: step 1b may pin and download
+
+  fetched from the server in all: 1.4 MB

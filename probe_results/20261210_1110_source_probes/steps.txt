@@ -1,0 +1,5 @@
+﻿run source_probes started 2026-12-10T11:10:57
+python C:\Users\camer\Documents\Coding\novartis\ClinTrialPredictor\.venv\Scripts\python.exe
+11:10:58 exit 0  gate  C:\Users\camer\Documents\Coding\novartis\ClinTrialPredictor\.venv\Scripts\python.exe scripts\run_checks.py --skip-if-unchanged  -> probe_results\20261210_1110_source_probes\run_checks_aact20261001.txt
+11:11:00 exit 0  data usage  C:\Users\camer\Documents\Coding\novartis\ClinTrialPredictor\.venv\Scripts\python.exe audit\probe_data_usage.py  -> probe_results\20261210_1110_source_probes\probe_data_usage_aact20261001.txt
+11:12:10 exit 0  open targets  C:\Users\camer\Documents\Coding\novartis\ClinTrialPredictor\.venv\Scripts\python.exe audit\probe_open_targets.py  -> probe_results\20261210_1110_source_probes\probe_open_targets_aact20261001.txt

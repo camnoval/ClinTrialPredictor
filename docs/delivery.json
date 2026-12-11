@@ -1,22 +1,7 @@
 {
-  "delivery": "session_20261209_all_v13.zip",
-  "base_snapshot": "trial_pos_full_20261118.zip",
-  "date": "2026-12-09",
-  "expected_gate": 1345,
-  "removed": [
-    "audit/compare_splits.py",
-    "audit/edge_sweep.py",
-    "audit/fill_review_prescreen.py",
-    "audit/score_tuned.py",
-    "audit/screen_orphan_market.py",
-    "docs/Next_session_opener.md",
-    "scripts/build_after_result_labels.py",
-    "scripts/run_edge_sweep.ps1",
-    "scripts/run_market_attempt2.ps1",
-    "scripts/run_reproduction.ps1",
-    "scripts/train_after_result.py",
-    "src/trial_pos/services/after_result.py",
-    "src/trial_pos/services/training_side_legacy.py",
-    "tests/test_after_result.py"
-  ]
+  "delivery": "session_20261210_all_v9.zip",
+  "base_snapshot": "trial_pos_full_20261210.zip",
+  "date": "2026-12-10",
+  "expected_gate": 1400,
+  "removed": []
 }

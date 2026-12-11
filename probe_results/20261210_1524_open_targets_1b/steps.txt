@@ -1,0 +1,5 @@
+﻿run open_targets_1b started 2026-12-10T15:24:49
+python C:\Users\camer\Documents\Coding\novartis\ClinTrialPredictor\.venv\Scripts\python.exe
+15:24:53 exit 0  gate  C:\Users\camer\Documents\Coding\novartis\ClinTrialPredictor\.venv\Scripts\python.exe scripts\run_checks.py --skip-if-unchanged  -> probe_results\20261210_1524_open_targets_1b\run_checks_aact20261001.txt
+15:31:42 exit 0  download (pin)  C:\Users\camer\Documents\Coding\novartis\ClinTrialPredictor\.venv\Scripts\python.exe scripts\download_open_targets.py  -> probe_results\20261210_1524_open_targets_1b\download_open_targets_aact20261001.txt
+15:33:59 exit 0  coverage on Open Targets  C:\Users\camer\Documents\Coding\novartis\ClinTrialPredictor\.venv\Scripts\python.exe audit\probe_ot_coverage.py  -> probe_results\20261210_1524_open_targets_1b\probe_ot_coverage_aact20261001.txt

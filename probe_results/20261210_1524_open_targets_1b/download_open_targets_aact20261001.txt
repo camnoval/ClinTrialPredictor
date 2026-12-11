@@ -1,0 +1,42 @@
+﻿    retry 1/4 in 2s: https://ftp.ebi.ac.uk/pub/databases/opentargets/platform/26.12/output/: ('Connection aborted.', RemoteDisconnected('Remote end closed connection without response'))
+release 26.12: 14 datasets, 16 parts -> C:\Users\camer\Documents\Coding\novartis\ClinTrialPredictor\data\open_targets\26.12
+  [1/16] drug_mechanism_of_action/00000000.parquet: 423.1 KB kept (already complete)
+  [2/16] drug_molecule/00000000.parquet: 6.7 MB kept (already complete)
+  [3/16] disease/00000000.parquet: 6.4 MB kept (already complete)
+  [4/16] target/00000000.parquet: 20.5 MB kept (already complete)
+  [5/16] study/00000000.parquet: 84.7 MB kept (already complete)
+  [6/16] study/00000001.parquet: 21.9 MB kept (already complete)
+  [7/16] evidence_clingen/00000000.parquet: 331.4 KB kept (already complete)
+      ... 16.0 MB of 154.3 MB, 1.1 MB/s
+      ... 32.0 MB of 154.3 MB, 953.6 KB/s
+      ... 48.0 MB of 154.3 MB, 845.1 KB/s
+      ... 64.0 MB of 154.3 MB, 755.8 KB/s
+      ... 80.0 MB of 154.3 MB, 796.0 KB/s
+      ... 96.0 MB of 154.3 MB, 777.4 KB/s
+      ... 112.0 MB of 154.3 MB, 774.6 KB/s
+      ... 128.0 MB of 154.3 MB, 816.8 KB/s
+      ... 144.0 MB of 154.3 MB, 842.5 KB/s
+  [8/16] evidence_eva/00000000.parquet: 154.3 MB downloaded
+      ... 16.0 MB of 53.7 MB, 1.2 MB/s
+      ... 32.0 MB of 53.7 MB, 1.2 MB/s
+      ... 48.0 MB of 53.7 MB, 1.1 MB/s
+  [9/16] evidence_eva/00000001.parquet: 53.7 MB downloaded
+  [10/16] evidence_gene2phenotype/00000000.parquet: 350.4 KB downloaded
+  [11/16] evidence_gene_burden/00000000.parquet: 3.3 MB downloaded
+  [12/16] evidence_genomics_england/00000000.parquet: 2.4 MB downloaded
+      ... 16.0 MB of 183.5 MB, 1.1 MB/s
+      ... 32.0 MB of 183.5 MB, 1.1 MB/s
+      ... 48.0 MB of 183.5 MB, 1.2 MB/s
+      ... 64.0 MB of 183.5 MB, 1.3 MB/s
+      ... 80.0 MB of 183.5 MB, 1.2 MB/s
+      ... 96.0 MB of 183.5 MB, 1.1 MB/s
+      ... 112.0 MB of 183.5 MB, 1.0 MB/s
+      ... 128.0 MB of 183.5 MB, 1.1 MB/s
+      ... 144.0 MB of 183.5 MB, 1.1 MB/s
+      ... 160.0 MB of 183.5 MB, 1.1 MB/s
+      ... 176.0 MB of 183.5 MB, 1.1 MB/s
+  [13/16] evidence_gwas_credible_sets/00000000.parquet: 183.5 MB downloaded
+  [14/16] evidence_orphanet/00000000.parquet: 426.3 KB downloaded
+  [15/16] evidence_uniprot_literature/00000000.parquet: 459.0 KB downloaded
+  [16/16] evidence_uniprot_variants/00000000.parquet: 1.7 MB downloaded
+pinned 26.12: 16 files, 541.0 MB; manifest C:\Users\camer\Documents\Coding\novartis\ClinTrialPredictor\data\open_targets\26.12\download.manifest.json

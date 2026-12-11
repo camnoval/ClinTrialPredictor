@@ -1,0 +1,112 @@
+﻿C:\Users\camer\Documents\Coding\novartis\ClinTrialPredictor\data: 147 files, 9.27 GB; manifest declares 70
+
+==============================================================================
+1. TOTALS BY CLASS (the D-122 manifest)
+==============================================================================
+  declared           70 files      1.76 GB    19.0%
+  excluded           77 files      7.50 GB    81.0%
+  undeclared          0 files          0 B     0.0%
+    declared, tier frozen      27 files    303.56 MB
+    declared, tier rebuild      1 files      1.28 GB
+    declared, tier run         42 files    185.11 MB
+
+==============================================================================
+2. EXCLUSION RULES: files, size, newest change, named in live code, reason
+==============================================================================
+  data/aact/
+      36 files, 4.62 GB, newest 2026-10-07; named in live code
+      reason: rebuilt from the pinned AACT archive by scripts/rebuild_aact.py; never...
+  data/aact_snapshots/
+      1 files, 2.37 GB, newest 2026-10-06; named in live code
+      reason: the pinned AACT archive: fetched from AACT by its URL and checked agai...
+  data/labels_unii/
+      11 files, 260.74 MB, newest 2026-12-09; named in live code
+      reason: the UNII run's working outputs (D-99), rebuilt by scripts/run_market_d...
+  data/drugcentral/Drugcentral_2026-09-25.tables.sql
+      1 files, 191.23 MB, newest 2026-10-06; not named (may be read under a built name)
+      reason: intermediate: regenerated from the archive by the pg_restore command e...
+  data/features_unii/
+      2 files, 62.56 MB, newest 2026-12-09; named in live code
+      reason: the UNII run's working features (D-99); rebuilt with the labels
+  data/labels/after_result_advancement.csv
+      1 files, 1.83 MB, newest 2026-11-11; named only in archive/
+      reason: the retired after-result mode's labels (D-91, D-118; code in archive/r...
+  data/ontology/mondo_edges.csv
+      1 files, 1.28 MB, newest 2026-08-30; named only in archive/
+      reason: earlier-generation ontology artefact; no current script reads it
+  data/models_repro/
+      6 files, 1.12 MB, newest 2026-12-07; named only in archive/
+      reason: D-121's reproduction reruns; scratch
+  data/models_before_attempt3/
+      6 files, 1.02 MB, newest 2026-11-05; not named (may be read under a built name)
+      reason: endpoint met's and advancement's models before attempt 3, kept locally...
+  data/models_unii/
+      6 files, 647.90 KB, newest 2026-11-26; named in live code
+      reason: market's held UNII models (D-112); retrained by each attempt
+  data/models/advancement_after_result/
+      3 files, 276.17 KB, newest 2026-11-11; named only in archive/
+      reason: the retired after-result mode's model (D-91, D-118; code in archive/re...
+  data/ontology/disease_type_anchors.csv
+      1 files, 10.06 KB, newest 2026-08-30; named only in archive/
+      reason: earlier-generation ontology artefact; no current script reads it
+  data/models/scoring_log.csv
+      1 files, 5.76 KB, newest 2026-11-12; named in live code
+      reason: the scoring tool's usage log; score_trial.py appends to it by design
+  data/.gitkeep
+      1 files, 0 B, newest 2026-08-26; not named (may be read under a built name)
+      reason: placeholder that keeps an empty data/ in git
+  rules matching nothing on disk: data/aact_live_20261005/, data/pg/, data/aact_rebuild/, data/record_history/
+
+==============================================================================
+3. UNDECLARED FILES (neither declared nor excluded: D-122 gaps)
+==============================================================================
+  none
+
+==============================================================================
+4. DECLARED FILES: those not named in live code; those absent from disk
+==============================================================================
+      79.29 MB  run      data/UNII_Data_20260804/UNII_Names_4Aug2026.txt
+      36.29 MB  run      data/UNII_Data_20260804/UNII_Records_4Aug2026.txt
+      10.61 MB  run      data/drugsatfda/ApplicationDocs.txt
+       8.88 MB  run      data/drugsatfda/SubmissionPropertyType.txt
+       8.51 MB  run      data/drugcentral/dc_ob_product.csv
+       4.08 MB  run      data/drugcentral/dc_omop_relationship.csv
+       3.07 MB  run      data/drugcentral/dc_struct2obprod.csv
+       1.16 MB  run      data/drugcentral/dc_doid_xref.csv
+     997.28 KB  run      data/drugcentral/dc_synonyms.csv
+     862.72 KB  run      data/drugcentral/dc_doid.csv
+     717.44 KB  run      data/drugsatfda/MarketingStatus.txt
+     475.88 KB  run      data/purplebook/purplebook-search-September-data-download.csv
+     445.68 KB  run      data/drugsatfda/TE.txt
+     318.52 KB  run      data/drugcentral/dc_structures.csv
+     161.40 KB  run      data/drugcentral/dc_approval.csv
+      17.80 KB  run      data/labels/resolution_sample_t1.key.csv
+      16.88 KB  run      data/labels/resolution_sample_t1.csv
+       7.74 KB  run      data/UNII_Data_20260804/Legacy UNIIs.txt
+       4.31 KB  run      data/UNII_Data_20260804/READ ME UNII Lists.txt
+       3.25 KB  run      data/drugcentral/dc_struct2parent.csv
+       1.75 KB  run      data/drugsatfda/ApplicationsDocsType_Lookup.txt
+       1.27 KB  run      data/drugsatfda/SubmissionClass_Lookup.txt
+         291 B  run      data/drugcentral/dc_approval_type.csv
+         160 B  run      data/drugsatfda/MarketingStatus_Lookup.txt
+          43 B  run      data/drugcentral/dc_dbversion.csv
+  25 of 70 declared files not named by base name (most are read under a built name; check before acting)
+
+==============================================================================
+5. THE 15 LARGEST FILES
+==============================================================================
+       2.37 GB  2026-10-06  excluded   data/aact_snapshots/20261001_clinical_trials_ctgov.zip
+       1.28 GB  2026-10-06  declared   data/drugcentral/Drugcentral_2026-09-25.pgdump
+       1.20 GB  2026-10-06  excluded   data/aact/trial_registration_text.csv
+     609.13 MB  2026-10-07  excluded   data/aact/rows__detailed_descriptions.csv
+     324.98 MB  2026-10-07  excluded   data/aact/rows__facilities.csv
+     296.85 MB  2026-10-06  excluded   data/aact/trial_registration_fields.csv
+     293.82 MB  2026-10-06  excluded   data/aact/trial_design_outcomes.csv
+     275.09 MB  2026-10-07  excluded   data/aact/rows__study_references.csv
+     259.09 MB  2026-10-07  excluded   data/aact/rows__browse_conditions.csv
+     200.94 MB  2026-10-07  excluded   data/aact/rows__design_groups.csv
+     191.23 MB  2026-10-06  excluded   data/drugcentral/Drugcentral_2026-09-25.tables.sql
+     187.27 MB  2026-10-07  excluded   data/aact/rows__interventions.csv
+     170.89 MB  2026-10-06  excluded   data/aact/trial_labels.csv
+     164.48 MB  2026-10-06  excluded   data/aact/trial_entities.csv
+     164.10 MB  2026-10-07  excluded   data/aact/rows__browse_interventions.csv

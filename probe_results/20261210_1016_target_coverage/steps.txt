@@ -1,0 +1,4 @@
+﻿run target_coverage started 2026-12-10T10:16:39
+python C:\Users\camer\Documents\Coding\novartis\ClinTrialPredictor\.venv\Scripts\python.exe
+10:16:41 exit 0  gate  C:\Users\camer\Documents\Coding\novartis\ClinTrialPredictor\.venv\Scripts\python.exe scripts\run_checks.py --skip-if-unchanged  -> probe_results\20261210_1016_target_coverage\run_checks_aact20261001.txt
+10:17:38 exit 0  coverage probe  C:\Users\camer\Documents\Coding\novartis\ClinTrialPredictor\.venv\Scripts\python.exe audit\probe_target_coverage.py --pg-restore C:\Users\camer\miniconda3\envs\pgtools\Library\bin\pg_restore.exe  -> probe_results\20261210_1016_target_coverage\probe_target_coverage_aact20261001.txt

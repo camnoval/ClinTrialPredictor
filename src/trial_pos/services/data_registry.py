@@ -195,6 +195,14 @@ EXCLUDED = (
                           "build writes its own manifest"),
     ("data/features_unii/", "the UNII run's working features (D-99); rebuilt with the labels"),
     ("data/models_unii/", "market's held UNII models (D-112); retrained by each attempt"),
+    # D-131 (2026-12-09): pinned by the dataset's commit hash in the folder name and in the
+    # pull's own manifest; declared in the bundle if a feature built on it is adopted.
+    ("data/record_history/", "ClinicalTrials.gov record history (Hugging Face, gated; "
+                             "pinned by revision): hypothesis testing, D-131"),
+    # D-137 (2026-12-10): pinned by the release folder and download.manifest.json (URL, size
+    # and SHA-256 per file); declared in the bundle if a feature built on it is adopted.
+    ("data/open_targets/", "Open Targets Platform release, pinned by its download manifest: "
+                           "genetic support (D-137)"),
 )
 
 

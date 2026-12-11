@@ -244,8 +244,10 @@ def main() -> int:
                                   TEXT_SOURCES + (F.AS_OF_OUTCOMES,),
                                   "cross-fitted registration-text score (D-88, D-89)")
     text_extra = (text_spec,) if text_spec is not None else ()
-    attempts = (("without_bundle", F.served(specs) + text_extra),
-                ("with_bundle", F.served(specs, True) + text_extra))
+    # D-127: market's era-dependent features leave its served set (a fixed list).
+    attempts = (("without_bundle", D.without_era_dependent(target, F.served(specs)) + text_extra),
+                ("with_bundle", D.without_era_dependent(target, F.served(specs, True))
+                 + text_extra))
     attempt_no = D.TEST_SIDE_ATTEMPT[target]
     recalibrate = target in D.RECALIBRATED_TARGETS and not sensitivity
     run_kind = (f"SENSITIVITY (D-73), label {label_col}: never served, and not an attempt on "

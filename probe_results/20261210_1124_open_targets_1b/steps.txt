@@ -1,0 +1,3 @@
+﻿run open_targets_1b started 2026-12-10T11:24:35
+python C:\Users\camer\Documents\Coding\novartis\ClinTrialPredictor\.venv\Scripts\python.exe
+11:24:38 exit 0  gate  C:\Users\camer\Documents\Coding\novartis\ClinTrialPredictor\.venv\Scripts\python.exe scripts\run_checks.py --skip-if-unchanged  -> probe_results\20261210_1124_open_targets_1b\run_checks_aact20261001.txt
