@@ -1,0 +1,6 @@
+﻿run genetic_retest started 2026-12-14T14:38:07
+python C:\Users\camer\Documents\Coding\novartis\ClinTrialPredictor\.venv\Scripts\python.exe
+14:38:09 exit 0  gate  C:\Users\camer\Documents\Coding\novartis\ClinTrialPredictor\.venv\Scripts\python.exe scripts\run_checks.py --skip-if-unchanged  -> probe_results\20261214_1438_genetic_retest\run_checks_aact20261001.txt
+14:40:40 exit 0  step 2: as-of support  C:\Users\camer\Documents\Coding\novartis\ClinTrialPredictor\.venv\Scripts\python.exe audit\probe_genetic_support.py  -> probe_results\20261214_1438_genetic_retest\probe_genetic_support_aact20261001.txt
+14:43:19 exit 0  step 3: the feature  C:\Users\camer\Documents\Coding\novartis\ClinTrialPredictor\.venv\Scripts\python.exe audit\compare_genetic_support.py  -> probe_results\20261214_1438_genetic_retest\compare_genetic_support_aact20261001.txt
+14:48:01 exit 0  step 3b: the adjustment  C:\Users\camer\Documents\Coding\novartis\ClinTrialPredictor\.venv\Scripts\python.exe audit\compare_genetic_adjustment.py  -> probe_results\20261214_1438_genetic_retest\compare_genetic_adjustment_aact20261001.txt

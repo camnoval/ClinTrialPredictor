@@ -69,7 +69,12 @@ TOGGLE_GROUPS = (GROUP_CALENDAR, GROUP_ENTITY, GROUP_LATE_FIELDS)
 GROUP_PRIOR_APPROVAL = "prior_approval"    # a tested drug FDA-approved before registration
 GROUP_TRACK_RECORD = "track_record"        # earlier public endpoint outcomes, drug and sponsor
 BUNDLE_GROUPS = (GROUP_PRIOR_APPROVAL, GROUP_TRACK_RECORD)
-GROUPS = SERVED_GROUPS + TOGGLE_GROUPS + BUNDLE_GROUPS
+# D-143: genetic support's step 3 (a comparison on the training side). Never served and never in
+# the features file: the comparison adds the column itself. Its as-of source is allowed in this
+# group only, as D-69's are in the bundle's.
+GROUP_GENETIC = "genetic_support"
+RESEARCH_GROUPS = (GROUP_GENETIC,)
+GROUPS = SERVED_GROUPS + TOGGLE_GROUPS + BUNDLE_GROUPS + RESEARCH_GROUPS
 
 # AS-OF SOURCES (D-69): the only sources outside AACT a feature may name, and only a
 # BUNDLE_GROUPS feature. Each is used solely through a date strictly before the trial's own
@@ -82,6 +87,9 @@ GROUPS = SERVED_GROUPS + TOGGLE_GROUPS + BUNDLE_GROUPS
 AS_OF_APPROVALS = ("drugs_at_fda_and_drugcentral", "fda_approval_date")
 AS_OF_OUTCOMES = ("other_trials", "endpoint_met_label_public_before_registration")
 AS_OF_SOURCES = (AS_OF_APPROVALS, AS_OF_OUTCOMES)
+#   germline genetic evidence (D-140, D-143): Open Targets' manual-mechanism target x disease
+#     evidence, each row dated by evidenceDate strictly before registration (D-140's rules).
+AS_OF_GENETIC = ("open_targets_germline_evidence", "evidence_date_before_registration")
 
 KIND_NUMERIC = "numeric"
 KIND_TRISTATE = "tristate"
@@ -360,6 +368,10 @@ def leakage_violations(specs: Iterable[FeatureSpec], target: str) -> list:
     for s in specs:
         if any(src in AS_OF_SOURCES for src in s.sources) and s.group not in BUNDLE_GROUPS:
             out.append(f"{s.name}: an as-of source outside D-69's bundle groups")
+        if AS_OF_GENETIC in s.sources and s.group != GROUP_GENETIC:
+            out.append(f"{s.name}: the genetic as-of source outside its group (D-143)")
+        if s.group == GROUP_GENETIC and any(src != AS_OF_GENETIC for src in s.sources):
+            out.append(f"{s.name}: the genetic group takes only its as-of source (D-143)")
         if s.group not in GROUPS or s.kind not in KINDS:
             out.append(f"{s.name}: unknown group {s.group!r} or kind {s.kind!r}")
         if not s.sources:
@@ -367,7 +379,7 @@ def leakage_violations(specs: Iterable[FeatureSpec], target: str) -> list:
         if s.name in gate_only:
             out.append(f"{s.name}: a gate-only field (rev 7 section 12.8)")
         for table, column in s.sources:
-            if (table, column) in AS_OF_SOURCES:
+            if (table, column) in AS_OF_SOURCES or (table, column) == AS_OF_GENETIC:
                 continue                      # dated before registration by construction
             if provenance_for(table, column) == PROVENANCE_POST_HOC:
                 out.append(f"{s.name}: {table}.{column} is post_hoc")
@@ -384,7 +396,7 @@ PROVENANCE_AS_OF = "as_of_registration"
 def source_provenance(table: str, column: str) -> str:
     """Any declared source's provenance: D-69's as-of sources by name, AACT ones through the
     registry (which raises on anything else)."""
-    if (table, column) in AS_OF_SOURCES:
+    if (table, column) in AS_OF_SOURCES or (table, column) == AS_OF_GENETIC:
         return PROVENANCE_AS_OF
     return provenance_for(table, column)
 
@@ -392,7 +404,8 @@ def source_provenance(table: str, column: str) -> str:
 def is_registration_only(spec: FeatureSpec) -> bool:
     """True when every source is `registration`: the D-56 sensitivity's features. A bundle
     feature is not (its as-of sources are not registration fields)."""
-    return all((t, c) not in AS_OF_SOURCES and provenance_for(t, c) == PROVENANCE_REGISTRATION
+    return all((t, c) not in AS_OF_SOURCES and (t, c) != AS_OF_GENETIC
+               and provenance_for(t, c) == PROVENANCE_REGISTRATION
                for t, c in spec.sources)
 
 

@@ -10,6 +10,7 @@ from pathlib import Path
 from trial_pos.services import genetic_support as G
 from trial_pos.services import open_targets as O
 from trial_pos.services import target_coverage as T
+from trial_pos.services import trial_features as F
 
 # A small ontology: root -> TA -> mid -> leaf; TA2 a second area; other a non-area branch.
 DISEASES = [
@@ -260,3 +261,111 @@ def test_results_do_not_depend_on_the_hash_seed():
         assert r.returncode == 0, r.stderr
         outs.add(r.stdout)
     assert len(outs) == 1, outs
+
+
+# ---- step 3 (D-143) ------------------------------------------------------------------------
+def _sup(status):
+    return G.Support(status, "", frozenset(), False)
+
+
+def test_the_feature_and_its_control_share_missingness_and_only_one_carries_support():
+    assert [G.feature_value(_sup(s)) for s in G.STATUSES] == ["1", "0", ""]
+    assert [G.control_value(_sup(s)) for s in G.STATUSES] == ["0", "0", ""]
+
+
+def _brier(v1_valid=0.200, v1_early=0.210, vc=(0.201, 0.211), v0=(0.202, 0.212)):
+    out = {}
+    for f in ("lr", "gb"):
+        out[(f, G.V0)] = {"valid": v0[0], "early": v0[1]}
+        out[(f, G.VC)] = {"valid": vc[0], "early": vc[1]}
+        out[(f, G.V1)] = {"valid": v1_valid, "early": v1_early}
+    return out
+
+
+def _means(shift=0.0):
+    return {(f, v, look): 0.6 + (shift if v == G.V1 else 0.0)
+            for f in ("lr", "gb") for v in G.VARIANTS for look in G.LOOKS}
+
+
+def test_step3_adopts_only_a_win_over_both_v0_and_the_control_everywhere():
+    ok, why = G.step3_verdict(_brier(), _means(), ("lr", "gb"))
+    assert ok and why == []
+
+
+def test_step3_refuses_a_gain_the_candidate_only_control_matches():
+    ok, why = G.step3_verdict(_brier(vc=(0.1995, 0.2095)), _means(), ("lr", "gb"))
+    assert not ok and all("candidate-only control" in w for w in why) and len(why) == 4
+
+
+def test_step3_refuses_a_loss_on_one_look_and_a_calibration_shift():
+    ok, why = G.step3_verdict(_brier(v1_early=0.213), _means(), ("lr", "gb"))
+    assert not ok and any("early" in w and "served features" in w for w in why)
+    ok, why = G.step3_verdict(_brier(), _means(shift=0.0101), ("lr", "gb"))
+    assert not ok and all("mean prediction" in w for w in why) and len(why) == 4
+    ok, _ = G.step3_verdict(_brier(), _means(shift=0.0099), ("lr", "gb"))
+    assert ok
+
+
+def _gspec(group=None, sources=None):
+    return F.FeatureSpec(G.FEATURE_NAME, group or F.GROUP_GENETIC, F.KIND_TRISTATE,
+                         sources or (F.AS_OF_GENETIC,), "")
+
+
+def test_the_leakage_registry_allows_the_genetic_source_only_in_its_own_group():
+    assert F.leakage_violations([_gspec()], F.TARGET_ENDPOINT_MET) == []
+    bad = F.leakage_violations([_gspec(group=F.GROUP_DESIGN)], F.TARGET_ENDPOINT_MET)
+    assert any("outside its group" in b for b in bad), bad
+    mixed = F.leakage_violations([_gspec(sources=(F.AS_OF_GENETIC, ("studies", "phase")))],
+                                 F.TARGET_ENDPOINT_MET)
+    assert any("takes only its as-of source" in b for b in mixed), mixed
+    assert F.source_provenance(*F.AS_OF_GENETIC) == F.PROVENANCE_AS_OF
+
+
+def test_the_genetic_group_is_never_served_nor_registration_only():
+    assert F.GROUP_GENETIC in F.GROUPS and F.GROUP_GENETIC not in F.SERVED_GROUPS
+    assert F.served([_gspec()]) == () and F.served([_gspec()], with_bundle=True) == ()
+    assert F.is_registration_only(_gspec()) is False
+
+
+# ---- step 3b: the targeted adjustment (D-145) -----------------------------------------------
+def test_the_shrunk_shift_is_never_larger_nor_of_the_other_sign():
+    assert G.shrunk_shift(0.30, 0.10, 0.50) < 0.30
+    assert G.shrunk_shift(0.30, 0.10, 0.50) > 0
+    assert G.shrunk_shift(0.05, -0.40, 0.50) == 0.0          # uncertainty swamps it: no shift
+    assert G.shrunk_shift(-0.30, -0.50, -0.10) < 0           # sign kept
+    assert G.shrunk_shift(0.0, -0.1, 0.1) == 0.0
+    assert G.shrunk_shift(float("nan"), 0.0, 1.0) == 0.0
+    se = (0.50 - 0.10) / (2 * G.Z95)
+    assert abs(G.shrunk_shift(0.30, 0.10, 0.50) - 0.30 * (1 - se * se / 0.09)) < 1e-12
+
+
+def test_the_adjustment_moves_only_supported_trials():
+    import numpy as np
+    p = np.array([0.2, 0.5, 0.8, 0.6])
+    q = G.adjust(p, [False, True, False, True], 0.4)
+    assert q[0] == 0.2 and q[2] == 0.8
+    assert q[1] > 0.5 and q[3] > 0.6
+    assert list(p) == [0.2, 0.5, 0.8, 0.6]                   # the input is not modified
+    assert list(G.adjust(p, [False] * 4, 0.4)) == list(p)
+
+
+def _look(name="valid", shift=0.2, observed=0.72, before=0.66, after=0.70, bb=0.200, ba=0.198):
+    return G.LookAdjustment(name, shift, 40, observed, before, after, bb, ba)
+
+
+def test_the_adjustment_is_adopted_only_when_every_part_of_its_rule_holds():
+    ok, why = G.adjustment_verdict((0.05, 0.60), [_look(), _look("early")])
+    assert ok and why == []
+
+
+def test_each_part_of_the_adjustment_rule_refuses_on_its_own():
+    cases = [(((-0.01, 0.60), [_look(), _look("early")]), "(a)"),
+             (((0.05, 0.60), [_look(), _look("early", shift=0.0)]), "(c)"),
+             (((0.05, 0.60), [_look(), _look("early", ba=0.200)]), "(b)"),
+             (((0.05, 0.60), [_look(), _look("early", after=0.721)]), "(d)")]
+    for (iv, looks), part in cases:
+        ok, why = G.adjustment_verdict(iv, looks)
+        assert not ok and len(why) == 1 and why[0].startswith(part), (part, why)
+    ok, why = G.adjustment_verdict((0.05, 0.60), [])
+    assert not ok and why == ["no look to judge"]
+

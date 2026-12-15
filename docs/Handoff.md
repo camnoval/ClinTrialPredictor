@@ -57,6 +57,68 @@ phase rate is given beside it where it was reported.
   match every test prediction, differing only below the fourth decimal (numpy 2.3.0 then,
   2.5.2 now).
 
+**In plain terms (assembled 2026-12-14 at the owner's request, from the served runs'
+outputs in `probe_results\`: `train_endpoint_met_20261001_attempt3_d80.txt`,
+`train_advancement_20261001_d92.txt`, `probe_middle_band_20261001_attempt3.txt`).** Brier skill
+alone "means nothing relatively" (the owner); these are the same test sides, scored once.
+- **Endpoint met** (3,950 test trials started 2017 on; 59.1% met): AUROC 0.713 against 0.616 for
+  the phase rate and 0.5 for a coin; log loss 0.608 against 0.657; Brier 0.210 against 0.233
+  (0.250 for a coin); calibration error 0.020 against 0.036. By quarter of the prediction: the
+  bottom quarter (988) met 35.2%, the middle half (1,974) 60.4%, the top quarter (988) 80.6%.
+  Reliability after the shift: predicted 0.3-0.4 observed 28.7% (401); 0.6-0.7 65.3% (856);
+  0.8-0.9 86.2% (426); 0.9-1.0 96.1% (51). Positive skill in every phase (phase 3 +0.081 over
+  1,607 trials; phase 2 +0.096 over 1,417). Inside the middle half AUROC is 0.610 [0.585,
+  0.636]: it says little about the typical trial.
+- **Advancement** (8,149 test trials; 14.1% advanced): AUROC 0.671 against 0.516 for the phase
+  rate; bottom quarter 5.8%, top quarter 24.8% (4.3 times); over-confident at the top
+  (predicted 0.5-0.6, observed 42.3%; 0.6-0.7, 52.6%); middle-band AUROC 0.563.
+- **Market:** AUROC 0.681 but skill +0.024 [-0.046, +0.093]: no demonstrated edge; held.
+- **Edge over BASE RATES, not over the MARKET.** Every figure here beats what an analyst
+  using historical phase-success tables would assume. Prices (stock, options) carry far more
+  (disclosures, interim data, analysts); no comparison with market-implied odds exists. The
+  test belongs in the forward test (Part 4): record market-implied odds beside each frozen
+  prediction (needs the current ticker map and a price source), then score both against what
+  happens. Published models with higher AUROCs mostly use the trial's own outcome, status and
+  duration (Lo et al. 2019, D-69), which D-114 to D-118 forbid: not comparable.
+
+**What the served models contain (inventory, 2026-12-14; `services/trial_features.py`).** About
+100 registration-time features each:
+- design: phase, allocation, intervention model, masking and who is masked, primary purpose,
+  sex, age limits and groups, healthy volunteers, data monitoring committee, arm count and
+  types (placebo, active comparator, sham, no intervention), intervention types;
+- sponsor: lead agency class (industry, NIH, other), responsible-party type, collaborator
+  count, industry or NIH collaborator;
+- counts and identifiers: conditions, keywords, condition MeSH terms, interventions, drug
+  interventions, other names, secondary ids, EU registration, acronym;
+- editable fields: sites, US sites and share, site countries, countries and removed ones, IPD
+  sharing, expanded access, start minus registration days; endpoint met also keeps the
+  registered outcome counts (D-68);
+- disease: one flag per MeSH C category and their number; eligibility text: length, item count,
+  biomarker selection;
+- the drug's history as of registration: prior trials, highest prior phase, prior trials in the
+  same disease, the disease's crowding;
+- advancement only: prior FDA approval and the drug and sponsor track records (adopted by a
+  0.0001 validation margin: noise, D-77 RESULT). Market's held model: 79 features, the 22
+  era-drifting ones removed (D-127).
+- **No per-feature importance has ever been measured**: boosting has no weights, and the log
+  holds group-level with/without comparisons only. A training-side permutation report per
+  feature and per group was proposed (2026-12-14) for a coming session.
+
+**Tried and kept:** the registration feature set itself (attempt 1: endpoint met +0.089,
+advancement +0.049: nearly all the skill); endpoint met's recalibration (+0.091 -> +0.096,
+calibration error 0.035 -> 0.020, D-77); endpoint met's registered outcome counts (+0.002,
+D-68); market's era-invariant set (D-127, training side). **Tried and not kept:** the
+intervention MeSH count (a look-ahead, removed although it carried about 0.007 for
+advancement, D-76/D-77); prior approval and track records for endpoint met (neutral, D-77);
+sponsor and site experience (inside noise); registration year (never served, D-60); post-2017
+fields (a leak: filled on 7.5% of training trials and 99.4% of test trials); D-81's seven
+groups; the registration-text score (D-88, D-89, D-92); orphan designation (D-112); tuning
+(D-113 to D-115); market's survival framing (D-125); the trial's own result, the after-result
+mode and the chained forecast (D-114 to D-118); DrugCentral targets (D-134); sponsor name
+matching (D-142 RESULT). Genetic support is REOPENED (D-143). Every addition since attempt 1
+moved the score by about 0.005 or less: the information at registration is the limit, not
+the model type (D-120).
+
 **What exists for users:** `scripts/score_trial.py` scores endpoint met and advancement for
 trials in the features file, logs every score (`data/models/scoring_log.csv`), and says
 IN-SAMPLE when a trial's outcome is already known. Design advice is pre-registered (D-70,
@@ -73,6 +135,9 @@ D-72, D-78) and DEFERRED (D-87): not built. The live mode and the forward test a
 - The orphan-designation feature (D-112: it changed no prediction).
 - The registration-text score (D-88, D-89, D-92: no forward gain).
 - D-81's seven candidate feature groups (none passed; revisit about 2028, D-82).
+- Sponsors matched to SEC filers by NAME alone, undated (D-142 RESULT): a match means "filed
+  something with SEC at some time" (subsidiaries, foreign companies, the 2021 Organon's CIK
+  on trials that read out before 2017), and big pharma matches by name format. The dated version is in D-144.
 - Code for all of these is in `archive/retired/` (README there) or marked research-only.
 
 ## 4. Decisions that bind (one line each; full text in the archive's §2)
@@ -100,6 +165,13 @@ D-72, D-78) and DEFERRED (D-87): not built. The live mode and the forward test a
 - **Genetic support (2026-12-10/11):** D-138 manual mechanisms only, market has none; D-140
   GWAS credible sets never an input while their genes come from L2G, rule (a) on
   submission-dated sources, broad disease nodes do not pass support down.
+- **Reopened (2026-12-14):** D-143 genetic support and sponsors get a fair test: step 3 on the
+  served split (built), then D-144's research split for newer trials (rules PROPOSED, the
+  owner signed it as written, D-146). The handoff's line cap is 1,000 (D-143).
+- **STANDING, at every data refresh (D-145):** run `scripts\run_genetic_retest.ps1` (genetic
+  support's steps 2, 3 and 3b) and log the result here with its run folder. If step 3's rule
+  passes, genetic support becomes a candidate FEATURE (via a logged test-side attempt) and the
+  targeted adjustment retires; otherwise step 3b decides whether the adjustment stands.
 
 ## 5. Open limitations (dated; full text in the archive's §6)
 
@@ -135,7 +207,16 @@ input (D-140). ClinVar fails as-of dating in the data (D-140 RESULT: 21,335 rows
 before 2012, back to 1915) and is out. Curated panels are dated by the paper but kept by
 today's curators. Endpoint met's as-of support passes every rule but is THIN: 226 training
 trials (3.1%), 218 of them through UniProt's literature evidence; its in-sample gain beyond
-candidacy is about 0.0002 Brier (D-140 RESULT).
+candidacy is about 0.0002 Brier (D-140 RESULT); the direct test (step 3) agrees: not adopted,
+every difference inside noise except boosting's small loss from any added column (D-143
+RESULT). REOPENED by D-143: a feature rare on the
+training side gets little weight however much it matters later, so its fair test is where it
+is common (D-144). The seven sources are NOT commoner in newer trials (3.1% train, 2.4% test,
+2.4% of trials registered from 2017); GWAS is (0.6% train, 4.8% test, as of registration).
+
+**Sponsor resources (D-142 RESULT):** an undated name match to SEC's CIK list says "filed
+something", not "public company"; structured financials begin mid-2011 for small companies
+(SEC's 2009 XBRL rule), so they are a newer-trial signal too (D-144).
 
 **Target annotations (D-134 RESULT):** DrugCentral's mechanism targets follow the outcome
 (market's training side: 81.4% of label-1 trials, 41.8% of label-0; advancement 53.6% /
@@ -185,11 +266,29 @@ step 0 RAN (D-134 RESULT): endpoint met passes; market fails on outcome-followin
 drugs; advancement fails the ceiling and drops out. Step 1a PASSED (D-135 RESULT); step 1b
 built (D-137) and RAN: Open Targets 26.12 pinned (541.0 MB). By D-138, features use manual
 mechanisms only; on them **endpoint met passes and market fails** (gap 10.5 points).
-**Genetic support: CLOSED for the trained models (D-141).** Step 2 passed every rule and is
-too thin to measure (D-140 RESULT); step 3 not run; 2d dropped; two covariates go into the
-forward-test freeze (Part 4). The rules step 2 ran under (`scripts\run_genetic_support.ps1`): A trial is SUPPORTED when a tested drug's MANUAL
-mechanism target has evidence from a HEADLINE source (the eight germline sources; GWAS
-credible sets a diagnostic only, D-140) for a disease in its set (D-134's MONDO match, then
+
+**NEXT SESSION STARTS HERE (D-143, D-144, D-145).** In order: (0) DONE 2026-12-14: the first
+re-test ran; the adjustment is NOT adopted, failing only part (a), narrowly (D-145 RESULT); (1) DONE 2026-12-14: genetic support's step 3 RAN, NOT adopted
+(D-143 RESULT: inside noise on the served split, as expected); (2) D-144 SIGNED as written
+(D-146): build its step 2a, the size and coverage probe (no labels read on the late test; stop
+if the late test holds under 1,000 labelled trials for a target), and plan 2b's pins; (3) the training-side importance report (proposed 2026-12-14);
+(4) Part 4. Market stays held.
+
+**At every data refresh (STANDING, D-145):** a new AACT snapshot, a new Open Targets release
+pinned, or relabelled targets triggers `scripts\run_genetic_retest.ps1`, logged here each time.
+Genetic support is a newer signal (the owner, D-145): as newer trials read out and join the
+training side it may earn its weight, and this run decides by rules fixed before any result.
+Beside it, D-82's re-screen of D-81's candidates at each refresh (planned, not built).
+
+**Genetic support: REOPENED (D-143; it was closed by D-141).** Step 2 passed every rule
+(D-140 RESULT); step 3, the direct with/without test D-141 skipped, is built: V0 the served
+features, V1 plus the feature, VC plus a candidate-only control (the same missingness, no
+genetic information), both looks, both families; ADOPTED only if V1 beats V0 and VC on both
+looks in both families and moves the mean prediction by at most 0.01. 2d (GWAS by distance) is
+revived inside D-144. The rules step 2 ran under (`scripts\run_genetic_support.ps1`): a trial
+is SUPPORTED when a tested drug's MANUAL mechanism target has evidence from a HEADLINE source
+(the eight germline sources, seven after 2a dropped ClinVar; GWAS credible sets a diagnostic
+only, D-140) for a disease in its set (D-134's MONDO match, then
 Open Targets' ids and their descendants; therapeutic areas and anything above them count only
 for evidence on themselves), dated strictly before `study_first_submitted_date`. Rules fixed
 before the run: 2a, a submission-dated source is DROPPED if its earliest `evidenceDate` is
@@ -202,20 +301,19 @@ candidate-only flag gains as much (coverage, not genetics); the variants with an
 ClinVar disagree in direction. Left open: a disease-level genetic flag for market (Mendelian,
 from the dated curated sources), its own plan if ever.
 
-**Sponsor resources (D-120 item 6), NEXT: step 0 PROPOSED (D-141), not built.** A coverage
-probe on one small pinned file (SEC's cumulative CIK-to-name list, about 13 MB) and the
-sponsors already on disk; downloads nothing else; writes nothing under `data\`. For each
-target: training trials with an INDUSTRY lead sponsor; of them, matched by normalised name to
-an SEC filer (a name naming more than one CIK refused); a hand-checked sample of matches; by
-label and by era. Not good if: wrong matches over 5% in the sample; matched trials under a
-third of the training side (D-134's ceiling); the matched share differs by more than 10
-points between labels (outcome-following); it swings 0.30 or more across eras, OR its highest
-era is more than twice its lowest (relative, after D-140 RESULT). The marginal gain of
-"matched" beyond the served `lead_agency_class` is worked out from the printed figures before
-anything else is pinned. Later steps, each planned after the one before: first filing dates
-and form types from the filing indexes (1994Q3 on: public before registration); XBRL
-financials (mid-2011 on for small sponsors, so likely live-mode and trading only); the
-current ticker map for the trading use.
+**Sponsor resources (D-120 item 6): step 0 RAN (D-142 RESULT: undated name matching fails as
+a meaning, not only as a number); REOPENED inside D-144 with a DATED public-company flag and
+financials.** Step 0 as built
+(`scripts\run_sponsor_coverage.ps1`). It pins SEC's cumulative CIK list (about 13 MB, data\sec\)
+and matches each labelled trial's INDUSTRY lead sponsor by name (tier A: legal forms dropped;
+tier B, a diagnostic: trailing industry words too; a name naming two CIKs refused). Rules fixed
+before the run, per target: matched under a third of the training side; a label gap over 10
+points; an era swing of 0.30 or more, or highest era over twice the lowest (eras of 50+
+trials); over 5% wrong matches in the hand-checked sample (25 largest sponsors plus 75 drawn,
+trial-weighted; scored with `--score-review`). Printed beside them: the marginal gain of
+"matched" within industry-led training trials, with its interval. Later steps, each planned
+after the one before: dating by the filing indexes (1994Q3 on); XBRL financials (mid-2011 on
+for small sponsors); the current ticker map for trading.
 
 **Part 3 (D-120): framings and information, training side first; each states beforehand what
 would make it not good; each new source pinned (version, hash), dated as of registration,
@@ -235,6 +333,10 @@ covariates of D-141, with their caveats.
 
 ## 7. How we work
 
+- **At every data refresh (D-145):** before anything is retrained on the refreshed data, run
+  `scripts\run_genetic_retest.ps1` and log its verdicts in §9 with the run folder; D-82's
+  re-screen belongs to the same moment once built. A refresh without these logged is not
+  finished.
 - **Start of a session:** unzip the snapshot into the sandbox, run `python
   scripts/run_checks.py`, and report the count against `docs/delivery.json` before anything
   else. Read this file whole; the archive only by decision number. Take the date from `date`
@@ -286,6 +388,12 @@ covariates of D-141, with their caveats.
 
 ## 8. Lessons (the newest; older ones in the archive: §8 and the per-revision lists)
 
+- A feature rare on the training side gets almost no weight however much it matters later:
+  closing it on training-side arithmetic alone was not a fair test (the owner, D-143). Test a
+  feature where it is common, and say which era a closing figure speaks for.
+- Decide what a match MEANS before designing its review: "is this the right company?" passes
+  Organon & Co. by name, yet its CIK belongs to the 2021 spin-off and 99 of the trials it
+  matched read out before 2017 (D-142 RESULT).
 - Before building a comparison, work out the gain it could show from figures already printed,
   with its interval, and call it marginal, not a bound: endpoint met's genetic support passed
   every rule and its gain beyond candidacy was 0.0002 [0.00002, 0.0006] (D-140 RESULT).
@@ -422,6 +530,25 @@ on the owner's clock).
 - **D-141** Genetic support CLOSED for the trained models without step 3; 2d dropped; two
   covariates for the forward-test freeze; sponsor resources next, step 0 proposed. The
   assistant's claims rechecked against primary sources; four corrected.
+- **D-142** Sponsor resources step 0 built as proposed (the owner's go); sandbox smoke only.
+  RESULT (owner's run 2026-12-14): endpoint met and market pass coverage, advancement fails;
+  the gain beyond agency class is under 0.001 except market's (0.001 [0.00006, 0.0031]); the
+  match means "filed something", so the review was not done.
+- **D-143** The owner reopens genetic support and sponsors for a fair test; step 3 built;
+  benchmarks and the variable inventory added to §2; the line cap raised to 1,000.
+- **D-143 RESULT** Step 3 ran: genetic support NOT adopted on the served split; the supported
+  trials are under-predicted by about 2 to 7 points and V1 corrects much of that, but 36 to 52
+  scored trials cannot move a slice's Brier. Newer trials remain D-144's question.
+- **D-145** A targeted adjustment for genetically supported trials (the served model untouched,
+  every other prediction identical), built with its rules; and the STANDING re-test of
+  genetic support at every data refresh (`scripts\run_genetic_retest.ps1`), noted in §4, §6, §7.
+- **D-145 RESULT** First re-test: steps 2 and 3 reproduce exactly; the adjustment fails only
+  (a): the out-of-fold under-prediction of supported trials is 4.4 points, shift +0.253
+  [-0.050, +0.594]; (b) to (d) pass on both looks. Not adopted; the next refresh re-tests it.
+- **D-146** The owner signs D-144 as written (cutoff 2020); the session closes; the next one
+  starts at D-144's step 2a from a new snapshot.
+- **D-144** SIGNED (D-146): a research split for newer trials (train on outcomes before 2020, test on
+  trials started from 2020), report-only, for the genetic and sponsor features.
 
 **D-140 (2026-12-11, owner; rules fixed before the run) Genetic support, step 2 for endpoint
 met: the plan, three decisions, and the build.** The owner, asked for recommendations: "the
@@ -540,7 +667,8 @@ run; 2d is dropped; sponsor resources come next.** The owner: "dont do step 3, l
 with the other recommendations, double check your logic and assumptions with all this though
 especially based after the forum post fiasco".
 - **Closed, not refuted:** endpoint met's as-of support passed every rule of step 2 and is too
-  thin to measure (D-140 RESULT). The code stays (`services/genetic_support.py`, the probe)
+  thin to measure (D-140 RESULT). [REOPENED by D-143: the owner judged it not given a fair
+  chance; step 3 runs and D-144 tests it where it is common.] The code stays (`services/genetic_support.py`, the probe)
   for the live mode. Revisit only with a source that dates more support before registration.
 - **2d dropped** (GWAS by distance): its training-side support would be tens of trials.
 - **For the forward-test freeze (Part 4), recorded beside every frozen prediction, never in a
@@ -566,3 +694,254 @@ especially based after the forum post fiasco".
   that no longer file; `company_tickers.json` maps CURRENT tickers only, so matching history
   through it would keep the survivors (outcome-following). Filing indexes run from 1994Q3.
   Step 0 is PROPOSED in §6, not built.
+
+**D-142 (2026-12-11, owner; rules fixed before the run) Sponsor resources, step 0, as D-141
+proposed.** The owner: "lets test this first and see the numbers have that be the powershell
+command".
+- **Built:** `services/sponsor_coverage.py` (16 tests; four planted breakages each caught),
+  `scripts/download_sec_cik_list.py`, `audit/probe_sponsor_coverage.py`,
+  `scripts/run_sponsor_coverage.ps1`; `data/sec/` excluded in the registry with its reason
+  until a feature on it is adopted (D-122). Only LEAD rows count, industry only; AACT's
+  collaborators never.
+- **SEC's contact rule:** automated requests must declare a contact email in the
+  User-Agent. The runner takes `-Contact`, else this repo's `git config user.email`; the email
+  goes to SEC only and is not written to the manifest. A list that does not parse (an error
+  page) is refused and nothing is pinned; once pinned, the list is only verified.
+- **Known limit, stated before the run:** AACT keeps each record's CURRENT lead sponsor, so a
+  biotech bought after a good readout may carry its buyer's name; the label-gap rule is the
+  check, the record history (D-131) the fix.
+- Smoke-run in the sandbox on fabricated inputs with a stand-in `requests` (no network; no
+  figures): an error page refused, a placeholder contact refused, the pin, the verify-only
+  rerun, the probe, the scorer reading answers by row order only; output identical across
+  three hash seeds.
+
+**D-142 RESULT (2026-12-14, owner's run `20261214_1254_sponsor_coverage`, v4; gate 1442 GREEN in
+the `.venv`).** SEC's list pinned: 40,638,389 bytes, 1,071,150 entries (4 without a name); tier
+A keys 1,037,023, 18,913 naming more than one CIK. Lead sponsors for 461,824 trials.
+- **Endpoint met:** training side matched 2,487 of 7,303 (34.1%; tier B 32.5%); by label
+  35.4% / 31.7%; era shares 31.3% to 45.5% (swing 0.187, ratio 1.45): coverage PASSES. Gain
+  within industry-led training trials (4,868): success matched 0.657, not 0.701; difference
+  -0.044 [-0.070, -0.017]; Brier gain 0.00032 [0.00005, 0.00081].
+- **Advancement:** 3,225 of 10,587 (30.5%): FAILS the ceiling and the relative era rule
+  (9.0% up to 2004 against 32.5% in 2008-10: ratio 3.60). Gain 0.00001 [0, 0.00009].
+- **Market:** 675 of 1,639 (41.2%); by label 40.2% / 42.2%; swing 0.149, ratio 1.42: PASSES.
+  Gain 0.00100 [0.00006, 0.00311] (success matched 0.484, not 0.550), against D-81 intervals
+  of about +/-0.009 for market.
+- **What a match is (the top of the sample, read by the assistant):** GSK, Pfizer, Lilly,
+  Sanofi, BMS, Amgen, Novo Nordisk, Gilead match their parents; Hoffmann La Roche Inc and Bayer
+  Corp are US arms of parents that are not US-listed; Otsuka and Chong Kun Dang have CIKs
+  without a US listing; Organon & Co.'s CIK (0001821825) is the 2021 spin-off's, yet it matched
+  131 labelled trials, 99 of them on endpoint met's training side (outcomes before 2017);
+  MedImmune Ltd's (0001790714) is recent too. Unmatched or
+  refused: AstraZeneca and Merck Sharp & Dohme (ambiguous), Novartis Pharmaceuticals,
+  Boehringer Ingelheim (private), Takeda, the Janssen and J&J subsidiaries, and names AACT
+  holds as sentences ("Pfizer's Upjohn has merged with Mylan to form Viatris Inc."). So within
+  industry "matched" sorts which big companies' names line up; the negative success gaps
+  likely reflect those companies, not resources.
+- **The review was not done (the owner asked whether it was needed; the assistant said no):**
+  its question ("is this the right company?") cannot see a wrong-era CIK or a non-public
+  filer, and the gains decided step 0 without it. The assistant's design error: dating was in
+  step 1, but step 0's rules could not pass without it.
+
+**D-143 (2026-12-14, owner) Genetic support and sponsors are reopened for a fair test; step 3 is
+built; the conversation's context goes into the handoff.** The owner, after the D-142 result
+and the inventory (§2): "i agree but what does this mean for our current stats in terms of
+predictive value. what is going into it variable wise, what variables have we tried and
+failed, what have we tried and added as weights successfully"; then: "genetic support and
+sponsor matching were each closed? does this mean they werent meaningfully changing the scores
+or just not explored in this converastion yet? and give me more of the benchmarks besides
+brier skill because +0.096 meaning 10% lower brier means nothing to me relatively, i want to
+see the edge it has on the market"; then: "i think that genetic support should be included
+because its more important in newer trials. same thing with sponsors. i dont think either was
+given a fair chance. lets do that first"; then: "build step 1 now and draft step 2's rules, add
+all of this extensively to the handoff, i dont card if it goes above the 600 line rule this is
+very important context, as well as the rest of this conversation."
+- **The assistant's answers, as given:** both were closed on an ESTIMATE (the marginal,
+  in-sample gain from the printed figures), not on a model test: genetic support was explored
+  to step 2 (feature built and run; step 3 skipped), sponsors to step 0 (coverage only; dated
+  public status and financials never built). The benchmarks are in §2 (plain terms); the
+  model's edge is over base rates, never yet measured against market-implied odds.
+- **On "more important in newer trials" (checked in the logged figures):** the seven curated
+  sources are not commoner on newer trials (3.1% train, 2.4% test, 2.4% registered from 2017);
+  GWAS is (0.6% train, 4.8% test, as of registration; L2G genes); sponsor financials exist only
+  from mid-2011 for small companies. The crux: a model learns a feature's weight from training
+  trials (outcomes before 2017), where these are rare, so adding them to the served model would
+  change almost nothing. The fair test is where they are common: D-144.
+- **Step 1 = genetic support's step 3, BUILT** (rules fixed before the run, in
+  `genetic_support.step3_verdict`): V0 the served features (names from
+  `data\models\endpoint_met\final_model.pkl`, checked against the features manifest and the
+  code); V1 V0 plus `genetic_support` ("1" supported, "0" a candidate without, "" unknown); VC V0
+  plus `genetic_candidate` ("0" for every candidate, "" unknown); fitted on the inner training
+  trials, scored on the validation slice (2015-16 readouts) and the early slice (2013-14), both
+  families. ADOPTED only if V1 beats V0 AND VC on both looks in both families and its mean
+  prediction moves by at most 0.01 (a 3%-prevalence feature with a 12-point effect moves it
+  by under 0.005). Adoption makes it a candidate for a separately logged test-side attempt
+  (endpoint met's fourth); nothing is served by this step. Expected beforehand (D-140 RESULT's
+  arithmetic): inside noise.
+- **Built with it:** `services/genetic_inputs.py` (step 2's assembly moved verbatim from the
+  probe, so the comparison computes exactly the probed feature; the probe's output is
+  byte-identical on the sandbox fixture); the leakage registry's genetic entry
+  (`trial_features.GROUP_GENETIC`, `AS_OF_GENETIC`: allowed in that group only, the group takes
+  nothing else, never served, never registration-only; tested); `audit/compare_genetic_support.py`,
+  `scripts/run_genetic_step3.ps1`; 6 tests. Smoke-run end to end on a fabricated release and
+  fabricated features (the stand-in Parquet reader); identical across two hash seeds.
+- **The handoff cap** (`tests/test_handoff.py`) is raised from 600 to 1,000 lines on the
+  owner's instruction; it stays a cap so a new session can still read the file whole.
+
+**D-144 (2026-12-14, assistant; proposed at the owner's request; SIGNED as written by D-146)
+A research split for newer trials: genetic support and sponsors where they exist.**
+- **Purpose:** test the genetic and sponsor features where they are common. REPORT-ONLY: the
+  served models, their test-side scores and their attempt counts are untouched; nothing here
+  chooses a served model.
+- **Targets:** endpoint met and advancement. Market is out: its 5-year window has not closed
+  for trials started from 2020.
+- **The split:** train = outcome known before 2020-01-01 (D-59's rule with the boundary moved,
+  as D-67's rolling diagnostic does: `training_side.split_sides(boundary=...)`); late test =
+  started on or after 2020-01-01. The late test trials are a subset of today's test side,
+  scored several times in aggregate but never fitted on: logged as a limitation, and why this
+  is a research report, not an attempt. The newest trials skew short (long ones have not read
+  out): printed by duration band.
+- **Features, each with a coverage-only control (the same missingness, no information):**
+  G7 the seven curated genetic sources as of registration (D-140's rules unchanged); GD GWAS
+  with genes by DISTANCE (nearest gene to the lead variant, from Open Targets' `credible_set`,
+  dated by the study's publication date; L2G never; a 2a-style dating check first); SP sponsor
+  PUBLIC before registration (its CIK filed a 10-K, 10-Q or 20-F before the trial registered,
+  from SEC's quarterly filing indexes, 1994Q3 on; parents through the name match); SF sponsor
+  financials as of the last filing before registration (cash and short-term investments; cash
+  runway in quarters from the operating cash flow), from SEC's Financial Statement Data Sets
+  (2009Q2 on), dated by the FILING date, never the period end.
+- **Steps, each logged before the next:** 2a sizes and coverage per side (no labels on the
+  late test); 2b the pins (OT `credible_set` and SEC's indexes and data sets, each sized by a
+  listing first); 2c the features; 2d selection on the late training side's own slices
+  (validation 2018-19, early 2016-17), D-143's rule per feature (beat V0 and its control on
+  both looks in both families; mean shift at most 0.01 per 5% of trials covered); 2e the late
+  test scored ONCE for V0 and each feature that 2d adopted.
+- **"Helps on newer trials" only if** 2e's paired interval of the Brier difference (feature
+  minus V0) lies wholly below 0, in the family 2d chose.
+- **Not good if:** the late test has fewer than 1,000 labelled trials for a target (printed
+  in 2a, before any model); a feature covers fewer than 100 late-training trials (D-138's b);
+  its coverage swings 0.30 or more, or more than twice, across readout eras WITHIN the late
+  training side (the era trap again); its control gains as much as it does (coverage, not
+  information); SP's or SF's hand-checked match sample (100, trial-weighted, the question now
+  "did this CIK, or the sponsor's parent, file a periodic report before the trial
+  registered?") is over 5% wrong; GD's dating check fails.
+- **Expected beforehand (the assistant's view, recorded so the result can be read against
+  it):** GD and SF are the likeliest to show something; G7 is not commoner on newer trials;
+  the late test's interval width, not the features, may decide the verdict.
+
+**D-143 RESULT (2026-12-14, owner's run `20261214_1406_genetic_step3`, v5; gate 1448 GREEN in
+the `.venv`, then skipped as unchanged): genetic support is NOT adopted on the served split, by
+the rule fixed before the run.** Inputs as step 2 read them (283,069 evidence rows kept; 2a
+drops ClinVar and GWAS; seven headline sources). V0 98 features, V1 and VC 99; training side
+7,303. Supported: 190 of the 5,667 fitted for the validation look (3.4%), 36 of the 1,636
+scored (2.2%); 138 of 4,100 and 52 of 1,567 for the early look.
+
+| family | look | V0 Brier | V1 - V0 [95%] | V1 - VC [95%] | VC - V0 [95%] |
+|---|---|---|---|---|---|
+| logistic | validation | 0.2191 | -0.00010 [-0.00070, +0.00049] | -0.00002 [-0.00029, +0.00026] | -0.00008 [-0.00063, +0.00047] |
+| logistic | early | 0.2094 | +0.00036 [-0.00061, +0.00130] | +0.00006 [-0.00042, +0.00052] | +0.00030 [-0.00052, +0.00112] |
+| boosting | validation | 0.2157 | +0.00099 [+0.00016, +0.00185] | +0.00022 [-0.00045, +0.00092] | +0.00078 [-0.00000, +0.00156] |
+| boosting | early | 0.2027 | +0.00112 [-0.00024, +0.00249] | +0.00067 [-0.00068, +0.00197] | +0.00045 [-0.00076, +0.00163] |
+
+- **The rule:** V1 fails to beat V0 on three of four looks and VC on four of four; the
+  mean-prediction limit was never approached (shifts of 0.001 at most).
+- **The one interval clear of zero is a LOSS, and it is the column, not genetics:** boosting on
+  validation, V1 worse than V0 by 0.00099 [+0.00016, +0.00185]; VC, with no genetic content,
+  is worse by nearly as much (0.00078), and V1 minus VC is inside noise. The shallow boosted
+  model spends splits on a sparse three-state column.
+- **What the feature does on the trials it covers (read, not ruled on):** the served features
+  UNDER-predict supported trials: observed 0.722 on validation's 36 against V0 0.671
+  (logistic) and 0.650 (boosting); 0.712 on early's 52 against 0.689 and 0.676. V1 moves them
+  up: 0.714 and 0.665 on validation, 0.750 and 0.752 on early (overshooting there). The
+  direction matches the literature; the size cannot show: even a perfect correction on 36 to 52
+  trials is worth under 0.0001 of a slice's Brier (the assistant's arithmetic from these
+  figures).
+- **As expected beforehand** (D-143: "inside noise"). This settles the SERVED split; it says
+  nothing about newer trials, where the feature is not commoner for the seven sources but
+  GWAS is: D-144 is the fair test the owner asked for. Nothing is served or changed.
+
+**D-145 (2026-12-14, owner; rules fixed before the run) A targeted adjustment for genetically
+supported trials, and a standing re-test of genetic support at every data refresh.** The owner,
+after D-143 RESULT: "is there a way to accommodate these findings and allow for the genetic
+support without serving as a detriment to the other trials? it is a relatively new datapoint.
+looks like it will be a signal longterm in the newer data but not the old which is a tough
+situation"; on the assistant's proposal: "i agree, make sure that the re-test at every data
+refresh is noted in the handoff".
+- **Why an adjustment, not a feature:** step 3 showed the served model UNDER-predicts supported
+  trials on every look (by 2 to 7 points) while a sparse added column costs the boosted model
+  splits for everyone (VC alone +0.00078 on validation). Correcting the subgroup outside the
+  model keeps every other trial's prediction identical, by construction.
+- **The design (`genetic_support.shrunk_shift`, `adjust`, `adjustment_verdict`;
+  `audit/compare_genetic_adjustment.py`):** the served features and family; the logit shift
+  that makes the OUT-OF-FOLD predictions of supported trials (D-80's sponsor-grouped folds,
+  `grouped_split.assign_folds`) average their observed rate (`recalibration.matching_shift`),
+  with a 2,000-replicate bootstrap interval (`shift_interval`); shrunk toward 0 by that
+  interval: raw x max(0, 1 - se^2/raw^2), so never larger than raw nor of the other sign.
+- **The rule, fixed before the run:** ADOPTED only if (a) over the whole training side the
+  shift's interval lies wholly above 0; and on EACH look (validation 2015-16, early 2013-14),
+  with the shift learned from that look's own fitting pool only, (b) the shrunk shift lowers
+  the supported scored trials' Brier, (c) it is positive, (d) they are not over-predicted after
+  it (mean shifted prediction at most the observed rate). The script asserts that every
+  unsupported trial's prediction is identical. Adoption makes it a candidate for a separately
+  logged test-side attempt (endpoint met's fourth), where the test side's supported trials are
+  REPORTED as observed against predicted, never used to tune it.
+- **Known before the run:** step 3's printed residuals (the direction) were seen before this
+  rule was written, so the training side is not a clean judge of the direction; the clean
+  checks are the test side's 96 supported trials and the forward test. The aggregate Brier
+  cannot move much (about 3% of trials): the benefit is per trial, for the trials a user scores
+  or trades.
+- **The STANDING re-test (the owner's instruction):** at EVERY data refresh (a new AACT
+  snapshot, a new Open Targets release pinned, or relabelled targets), before anything is
+  retrained on the refreshed data, run `scripts\run_genetic_retest.ps1`: step 2's probe (its
+  dating and bridge rules re-checked on the new data), step 3 (the feature; D-143's rule) and
+  step 3b (the adjustment; this rule). Then: if step 3 passes, genetic support becomes a
+  candidate FEATURE for a logged test-side attempt and the adjustment retires; if not, step 3b
+  decides whether the adjustment stands or is withdrawn. Every run is logged in §9 with its run
+  folder; the GWAS question stays with D-144. Noted in §4, §6 and §7. A runner, not yet wired
+  into `train_target.py`: the owner runs it at the refresh.
+- **Built:** the service functions (4 tests), `services/genetic_inputs.served_specs` (moved out
+  of step 3's script so neither script imports the other), `audit/compare_genetic_adjustment.py`,
+  `scripts/run_genetic_retest.ps1`. Smoke-run end to end on the fabricated release and
+  features: unsupported predictions identical (asserted), the verdict printed, identical across
+  two hash seeds; step 3's output byte-identical after the move.
+
+**D-145 RESULT (2026-12-14, owner's run `20261214_1438_genetic_retest`, v7; gate 1452 GREEN in
+the `.venv`, then skipped as unchanged): the first standing re-test. The adjustment is NOT
+adopted: it fails part (a) only, and narrowly.**
+- **Steps 2 and 3 reproduce exactly** (every figure of D-140 RESULT and D-143 RESULT), so the
+  re-test's tooling is stable across runs.
+- **(a) fails:** over the whole training side (sponsor folds, largest group 365), the 226
+  supported trials met their endpoint 75.2% of the time against 70.8% out of fold: an
+  under-prediction of 4.4 points, logit shift +0.253 [-0.050, +0.594], shrunk +0.146. The
+  interval crosses 0 by 0.05: the direction is consistent, the size not yet sure.
+- **(b) to (d) pass on both looks** (each shift from its own pool): validation shrunk +0.153,
+  the 36 supported scored trials 0.650 -> 0.678 predicted against 0.722 observed, their Brier
+  0.1968 -> 0.1924; early shrunk +0.181, the 52 trials 0.676 -> 0.709 against 0.712, Brier
+  0.1679 -> 0.1678. Not over-predicted on either. Every other trial's prediction identical
+  (asserted). Whole slices: -0.00010 [-0.00030, +0.00011] and -0.00000.
+- **Reading:** the closest a genetic result has come. (a) asks whether 226 trials are enough
+  to rule out chance, and they are not quite; each refresh adds supported trials, which is
+  what the standing re-test is for. Nothing is served or changed.
+
+**D-146 (2026-12-14, owner) D-144 is signed as written; the session closes; the next one starts
+at D-144's step 2a from a new snapshot.** The owner, after D-144 was explained plainly: "i like
+it, research is good especially if it improves the edge long term. should this be a new
+conversation".
+- **Signed as written:** the 2020-01-01 cutoff; endpoint met and advancement; G7, GD, SP, SF with
+  their coverage-only controls; report-only; its "not good if" list unchanged.
+- **Next session:** build step 2a (sizes per side and per target, coverage of each feature by
+  side and by readout era within the late training side; no label read on the late test), the
+  owner runs it, then 2b's pins are planned from listings (sizes first). The genetic re-test
+  (D-145) runs at every data refresh meanwhile.
+- **The snapshot:** after installing v9 the owner runs `scripts\make_snapshot.py`; it writes
+  `trial_pos_full_20261214.zip` in the repo's PARENT folder (it refuses to overwrite). That zip is
+  the next session's base. `.github/modernize/` (a VS Code extension's hooks, seen 2026-12-11) is
+  still picked up by its blocklist: harmless, not repo code.
+- **This session in one line (2026-12-10/11/14):** genetic support built, dated, tested directly
+  and as a targeted adjustment (not adopted; the adjustment narrowly, D-145 RESULT), with a
+  standing re-test at every refresh; sponsor name matching shown to mean "filed something"
+  (D-142 RESULT); benchmarks in plain terms and the variable inventory in §2; D-144's research
+  split signed. The served models are unchanged throughout: endpoint met +0.096, advancement
+  +0.045, market held. The handoff is about 930 lines of its 1,000; the next session should
+  archive this session's log entries (D-140 to D-146) into a fourth archive file at its close,
+  as D-139 did, if D-144's entries would pass the cap.

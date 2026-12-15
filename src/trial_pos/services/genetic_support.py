@@ -354,3 +354,111 @@ def verdict_2c(supported_training: int, era_swing: Optional[float], max_swing: f
         why.append(f"(c) the supported share swings {era_swing:.2f} across readout eras "
                    f"(limit {max_swing:.2f})")
     return why
+
+
+# ---- step 3: the direct test on the training side (D-143; rules fixed before the run) ---------
+# Three variants of endpoint met's served features, fitted on the same trials:
+#   V0  the served features;
+#   V1  V0 + genetic_support: "1" supported, "0" a candidate without support, "" unknown;
+#   VC  V0 + genetic_candidate: "0" for every candidate, "" unknown: the SAME missingness as V1
+#       with no genetic information, so V1 - VC is what genetics adds beyond coverage.
+FEATURE_NAME = "genetic_support"
+CONTROL_NAME = "genetic_candidate"
+V0, V1, VC = "V0 served", "V1 + genetic support", "VC + candidate only"
+VARIANTS = (V0, V1, VC)
+# (d) of D-138: a feature on 3% of trials moves the mean prediction by well under 0.005 even
+# with a 12-point effect; a larger shift means it is moving calibration (an era proxy).
+MAX_MEAN_SHIFT = 0.01
+LOOKS = ("valid", "early")
+
+
+def feature_value(s: Support) -> str:
+    return {SUPPORTED: "1", NOT_SUPPORTED: "0"}.get(s.status, "")
+
+
+def control_value(s: Support) -> str:
+    return "" if s.status == UNKNOWN else "0"
+
+
+def step3_verdict(brier: Mapping, mean_pred: Mapping, families: Iterable[str]) -> tuple:
+    """brier: {(family, variant): {look: Brier}}; mean_pred: {(family, variant, look): mean}.
+    -> (adopted: bool, reasons it is not). ADOPTED only if V1 beats V0 AND beats VC on BOTH
+    looks in BOTH families, and V1's mean prediction stays within MAX_MEAN_SHIFT of V0's on
+    every look and family. Adoption makes it a candidate for a later, separately logged
+    test-side attempt; nothing here is served."""
+    why = []
+    for f in families:
+        for other, what in ((V0, "the served features"), (VC, "the candidate-only control")):
+            for look in LOOKS:
+                b1, b0 = brier[(f, V1)][look], brier[(f, other)][look]
+                if not b1 < b0:
+                    why.append(f"{f}, {look}: V1 {b1:.4f} does not beat {what} {b0:.4f}")
+        for look in LOOKS:
+            d = mean_pred[(f, V1, look)] - mean_pred[(f, V0, look)]
+            if abs(d) > MAX_MEAN_SHIFT:
+                why.append(f"{f}, {look}: V1 moves the mean prediction by {d:+.4f} "
+                           f"(limit {MAX_MEAN_SHIFT})")
+    return (not why), why
+
+
+# ---- step 3b: the targeted adjustment (D-145; rules fixed before the run) ----------------------
+# The served model is untouched; only SUPPORTED trials' predictions move, by one logit shift
+# learned from out-of-fold predictions (D-80's sponsor-grouped folds) and shrunk toward 0 by
+# its own uncertainty. Every other trial's prediction is identical by construction.
+Z95 = 1.959964
+
+
+def shrunk_shift(raw: float, lo: float, hi: float) -> float:
+    """Positive-part shrinkage toward 0: raw * max(0, 1 - se^2 / raw^2), se from the 95%
+    interval. Never larger in size than raw, never of the other sign (the cap)."""
+    if raw == 0 or any(map(lambda x: x != x, (raw, lo, hi))):     # NaN-safe
+        return 0.0
+    se = (hi - lo) / (2 * Z95)
+    return raw * max(0.0, 1.0 - (se * se) / (raw * raw))
+
+
+def adjust(p, supported, shift: float):
+    """p with `shift` (logit) applied where supported is True; every other value unchanged."""
+    import numpy as np
+    from trial_pos.services.recalibration import apply_shift
+    p = np.asarray(p, float).copy()
+    m = np.asarray(supported, bool)
+    if m.any():
+        p[m] = apply_shift(p[m], shift)
+    return p
+
+
+class LookAdjustment(NamedTuple):
+    look: str
+    shift: float              # shrunk, from that look's own fitting pool
+    n: int                    # supported scored trials
+    observed: float
+    before: float             # mean prediction on them, unshifted
+    after: float              # shifted
+    brier_before: float
+    brier_after: float
+
+
+def adjustment_verdict(full_interval: tuple, looks: Iterable[LookAdjustment]) -> tuple:
+    """-> (adopted, reasons it is not). ADOPTED only if (a) the out-of-fold under-prediction of
+    supported training trials has a 95% interval wholly above 0; on EACH look (b) the shrunk
+    shift lowers the supported scored trials' Brier and (d) leaves them not over-predicted
+    (mean after <= observed); and (c) both looks' shifts are positive."""
+    why = []
+    lo, hi = full_interval
+    if not lo > 0:
+        why.append(f"(a) out-of-fold shift interval [{lo:+.3f}, {hi:+.3f}] is not wholly above 0")
+    looks = list(looks)
+    for a in looks:
+        if not a.shift > 0:
+            why.append(f"(c) {a.look}: shift {a.shift:+.3f} is not positive")
+        if not a.brier_after < a.brier_before:
+            why.append(f"(b) {a.look}: supported trials' Brier {a.brier_after:.4f} does not beat "
+                       f"{a.brier_before:.4f}")
+        if a.after > a.observed:
+            why.append(f"(d) {a.look}: supported trials over-predicted after the shift "
+                       f"({a.after:.3f} against {a.observed:.3f} observed)")
+    if not looks:
+        why.append("no look to judge")
+    return (not why), why
+

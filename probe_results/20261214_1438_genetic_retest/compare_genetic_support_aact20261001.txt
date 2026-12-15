@@ -1,0 +1,84 @@
+﻿
+==============================================================================
+0. INPUTS (as step 2 read them)
+==============================================================================
+  release 26.12: 16 files verified (567,240,344 bytes), downloaded 2026-12-10T20:31:42+00:00
+  drug_molecule: 19,411 rows; read ['canonicalSmiles', 'childChemblIds', 'crossReferences', 'drugType', 'id', 'inchiKey', 'name', 'parentId', 'synonyms', 'tradeNames']; REFUSED (never read): ['description', 'maximumClinicalStage', 'molblock']
+  drug_mechanism_of_action: 8,526 rows; read ['actionType', 'chemblIds', 'curation', 'mechanismOfAction', 'targetName', 'targetType', 'targets']; REFUSED (never read): ['references']
+  disease: 46,288 rows; read ['descendants', 'id', 'name', 'therapeuticAreas']; REFUSED (never read): ['ancestors', 'broadSynonyms', 'children', 'code', 'dbXRefs', 'description', 'exactSynonyms', 'narrowSynonyms', 'obsoleteTerms', 'obsoleteXRefs', 'ontology', 'parents', 'relatedSynonyms', 'synonyms']
+  curations used ('manual',); parents with mechanism targets 4,180
+  diseases 46,288; broad (therapeutic areas and above) 27
+  MONDO name keys 90,373; MONDO ids with an EFO cross-reference 2,387
+  endpoint_met: 13,487 labelled (data\labels); registration dates 13,487
+  evidence rows kept for these trials' targets and diseases: 283,069
+    clingen              REFUSED (never read): ['allelicRequirements', 'confidence', 'datatypeId', 'diseaseFromSource', 'diseaseFromSourceId', 'diseaseFromSourceMappedId', 'id', 'qualityControls', 'releaseDate', 'score', 'studyId', 'targetFromSourceId', 'urls']
+    eva                  REFUSED (never read): ['alleleOrigins', 'allelicRequirements', 'clinicalSignificances', 'cohortPhenotypes', 'confidence', 'datatypeId', 'directionOnTarget', 'directionOnTrait', 'diseaseFromSource', 'diseaseFromSourceId', 'diseaseFromSourceMappedId', 'id', 'literature', 'qualityControls', 'releaseDate', 'score', 'studyId', 'targetFromSourceId', 'variantFromSourceId', 'variantFunctionalConsequenceId', 'variantHgvsId', 'variantId', 'variantRsId']
+    gene2phenotype       REFUSED (never read): ['allelicRequirements', 'confidence', 'datatypeId', 'directionOnTarget', 'directionOnTrait', 'diseaseFromSource', 'diseaseFromSourceId', 'diseaseFromSourceMappedId', 'id', 'literature', 'qualityControls', 'score', 'studyId', 'targetFromSourceId', 'variantFunctionalConsequenceId']
+    gene_burden          REFUSED (never read): ['allelicRequirements', 'ancestry', 'ancestryId', 'beta', 'betaConfidenceIntervalLower', 'betaConfidenceIntervalUpper', 'cohortId', 'datatypeId', 'directionOnTarget', 'directionOnTrait', 'diseaseFromSource', 'diseaseFromSourceId', 'diseaseFromSourceMappedId', 'id', 'literature', 'oddsRatio', 'oddsRatioConfidenceIntervalLower', 'oddsRatioConfidenceIntervalUpper', 'pValueExponent', 'pValueMantissa', 'projectId', 'qualityControls', 'releaseVersion', 'resourceScore', 'score', 'sex', 'statisticalMethod', 'statisticalMethodOverview', 'studyCases', 'studyCasesWithQualifyingVariants', 'studySampleSize', 'targetFromSourceId', 'urls']
+    genomics_england     REFUSED (never read): ['allelicRequirements', 'cohortPhenotypes', 'confidence', 'datatypeId', 'diseaseFromSource', 'diseaseFromSourceId', 'diseaseFromSourceMappedId', 'id', 'literature', 'qualityControls', 'score', 'studyId', 'studyOverview', 'targetFromSourceId']
+    gwas_credible_sets   REFUSED (never read): ['curationDate', 'datatypeId', 'diseaseFromSourceMappedId', 'id', 'literature', 'qualityControls', 'resourceScore', 'score', 'studyLocusId', 'targetFromSourceId']
+    orphanet             REFUSED (never read): ['alleleOrigins', 'confidence', 'datatypeId', 'directionOnTarget', 'directionOnTrait', 'diseaseFromSource', 'diseaseFromSourceId', 'diseaseFromSourceMappedId', 'id', 'literature', 'qualityControls', 'score', 'targetFromSource', 'targetFromSourceId', 'variantFunctionalConsequenceId']
+    uniprot_literature   REFUSED (never read): ['confidence', 'datatypeId', 'diseaseFromSource', 'diseaseFromSourceId', 'diseaseFromSourceMappedId', 'id', 'literature', 'qualityControls', 'score', 'targetFromSourceId', 'targetModulation']
+    uniprot_variants     REFUSED (never read): ['confidence', 'datatypeId', 'diseaseFromSource', 'diseaseFromSourceId', 'diseaseFromSourceMappedId', 'id', 'literature', 'qualityControls', 'score', 'targetFromSourceId', 'targetModulation', 'variantId', 'variantRsId']
+  2a drops ['eva', 'gwas_credible_sets']; headline sources ['clingen', 'gene2phenotype', 'gene_burden', 'genomics_england', 'orphanet', 'uniprot_literature', 'uniprot_variants']
+  V0 served: 98 features
+  V1 + genetic support: 99 features
+  VC + candidate only: 99 features
+  served family shallow_boosting; both families are fitted (D-127's rule)
+  training side 7,303 (step 2 counted 7,303); validation from 2015-01-01, early from 2013-01-01
+    valid fitted on  5,667: supported 190 3.4%, candidates without 1,776, unknown 3,701
+    valid scored     1,636: supported 36 2.2%, candidates without 494, unknown 1,106
+    early fitted on  4,100: supported 138 3.4%, candidates without 1,302, unknown 2,660
+    early scored     1,567: supported 52 3.3%, candidates without 474, unknown 1,041
+
+==============================================================================
+1. FAMILY logistic_l2
+==============================================================================
+  valid: fit 5,667, scored 1,636, observed 0.606
+    V0 served              Brier 0.2191  mean predicted 0.616
+    V1 + genetic support   Brier 0.2190  mean predicted 0.615
+    VC + candidate only    Brier 0.2190  mean predicted 0.615
+    V1 + genetic support minus V0 served: -0.00010 [-0.00070, +0.00049]
+    V1 + genetic support minus VC + candidate only: -0.00002 [-0.00029, +0.00026]
+    VC + candidate only minus V0 served: -0.00008 [-0.00063, +0.00047]
+    the 36 supported scored trials: observed 0.722; mean predicted V0 0.671, V1 0.714
+  early: fit 4,100, scored 1,567, observed 0.627
+    V0 served              Brier 0.2094  mean predicted 0.616
+    V1 + genetic support   Brier 0.2097  mean predicted 0.615
+    VC + candidate only    Brier 0.2096  mean predicted 0.615
+    V1 + genetic support minus V0 served: +0.00036 [-0.00061, +0.00130]
+    V1 + genetic support minus VC + candidate only: +0.00006 [-0.00042, +0.00052]
+    VC + candidate only minus V0 served: +0.00030 [-0.00052, +0.00112]
+    the 52 supported scored trials: observed 0.712; mean predicted V0 0.689, V1 0.750
+
+==============================================================================
+1. FAMILY shallow_boosting
+==============================================================================
+  valid: fit 5,667, scored 1,636, observed 0.606
+    V0 served              Brier 0.2157  mean predicted 0.616
+    V1 + genetic support   Brier 0.2167  mean predicted 0.616
+    VC + candidate only    Brier 0.2165  mean predicted 0.616
+    V1 + genetic support minus V0 served: +0.00099 [+0.00016, +0.00185]
+    V1 + genetic support minus VC + candidate only: +0.00022 [-0.00045, +0.00092]
+    VC + candidate only minus V0 served: +0.00078 [-0.00000, +0.00156]
+    the 36 supported scored trials: observed 0.722; mean predicted V0 0.650, V1 0.665
+  early: fit 4,100, scored 1,567, observed 0.627
+    V0 served              Brier 0.2027  mean predicted 0.622
+    V1 + genetic support   Brier 0.2039  mean predicted 0.623
+    VC + candidate only    Brier 0.2032  mean predicted 0.621
+    V1 + genetic support minus V0 served: +0.00112 [-0.00024, +0.00249]
+    V1 + genetic support minus VC + candidate only: +0.00067 [-0.00068, +0.00197]
+    VC + candidate only minus V0 served: +0.00045 [-0.00076, +0.00163]
+    the 52 supported scored trials: observed 0.712; mean predicted V0 0.676, V1 0.752
+
+==============================================================================
+2. THE RULE (D-143, fixed before the run)
+==============================================================================
+  - logistic_l2, early: V1 0.2097 does not beat the served features 0.2094
+  - logistic_l2, early: V1 0.2097 does not beat the candidate-only control 0.2096
+  - shallow_boosting, valid: V1 0.2167 does not beat the served features 0.2157
+  - shallow_boosting, early: V1 0.2039 does not beat the served features 0.2027
+  - shallow_boosting, valid: V1 0.2167 does not beat the candidate-only control 0.2165
+  - shallow_boosting, early: V1 0.2039 does not beat the candidate-only control 0.2032
+
+VERDICT: keep V0 (V1 not adopted)

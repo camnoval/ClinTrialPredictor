@@ -1,0 +1,4 @@
+﻿run genetic_step3 started 2026-12-14T14:06:54
+python C:\Users\camer\Documents\Coding\novartis\ClinTrialPredictor\.venv\Scripts\python.exe
+14:06:56 exit 0  gate  C:\Users\camer\Documents\Coding\novartis\ClinTrialPredictor\.venv\Scripts\python.exe scripts\run_checks.py --skip-if-unchanged  -> probe_results\20261214_1406_genetic_step3\run_checks_aact20261001.txt
+14:10:04 exit 0  genetic support, step 3  C:\Users\camer\Documents\Coding\novartis\ClinTrialPredictor\.venv\Scripts\python.exe audit\compare_genetic_support.py  -> probe_results\20261214_1406_genetic_step3\compare_genetic_support_aact20261001.txt

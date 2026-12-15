@@ -21,7 +21,7 @@ from __future__ import annotations
 
 import argparse
 import sys
-from collections import Counter, defaultdict
+from collections import Counter
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -32,6 +32,7 @@ for p in (ROOT / "src", ROOT / "scripts"):
 from build_features import LABEL_COLUMN  # noqa: E402
 from build_targets import CONDITIONS_FILE, MESH_LIST_TYPE  # noqa: E402
 from trial_pos.services import era_probe as E  # noqa: E402
+from trial_pos.services import genetic_inputs as GI  # noqa: E402
 from trial_pos.services import genetic_support as G  # noqa: E402
 from trial_pos.services import open_targets as O  # noqa: E402
 from trial_pos.services import ot_coverage as C  # noqa: E402
@@ -40,22 +41,10 @@ from trial_pos.services import repo_files as RF  # noqa: E402
 from trial_pos.services import run_inputs as I  # noqa: E402
 from trial_pos.services import target_coverage as T  # noqa: E402
 from trial_pos.services import trial_features as F  # noqa: E402
-from trial_pos.services.aact_fields import output_name  # noqa: E402
-from trial_pos.services.population import parse_date  # noqa: E402
 from trial_pos.services.report_format import pct, rule  # noqa: E402
 
 TARGET = F.TARGET_ENDPOINT_MET
-FIELDS = Path("data") / "aact" / RF.REGISTRATION_FIELDS
 CONDITIONS = Path("data") / "aact" / CONDITIONS_FILE
-MONDO_XREF = Path("data") / "ontology" / "mondo_xref.csv"
-MONDO_ENCODING = "utf-8-sig"
-DC_IDENTIFIER = Path("data") / "drugcentral" / "dc_identifier.csv"
-UNII_DIR = Path("data") / "UNII_Data_20260804"
-SUBMITTED = output_name("studies", "study_first_submitted_date")
-JOIN_NEEDS = {O.MOLECULE_DATASET: ("id", "parentId", "inchiKey", "name", "synonyms",
-                                   "tradeNames"),
-              O.MECHANISM_DATASET: ("chemblIds", "targets", "curation")}
-BATCH_ROWS = 1 << 16
 # Matched Open Targets ids by how many descendants they bring in (printed in 2b).
 DESCENDANT_BUCKETS = ((0, 0, "0"), (1, 10, "1-10"), (11, 100, "11-100"), (101, 1000, "101-1000"),
                       (1001, None, "over 1000"))
@@ -87,101 +76,17 @@ def main() -> int:
     release = args.release or (pinned[0] if len(pinned) == 1 else None)
     if release is None:
         sys.exit(f"!! pinned releases {pinned}: pass --release. Nothing concluded.")
-    for p in (FIELDS, CONDITIONS, MONDO_XREF, DC_IDENTIFIER, UNII_DIR):
+    for p in GI.required_paths(CONDITIONS):
         if not p.exists():
             raise I.MissingInput(f"{p} not found")
 
     # ---- 0. inputs ---------------------------------------------------------------------------
     rule("0. INPUTS")
-    files, manifest = OI.verified_files(ROOT, release)
-    print(f"  release {manifest['release']}: {sum(len(v) for v in files.values())} files "
-          f"verified ({sum(f['bytes'] for f in manifest['files']):,} bytes), downloaded "
-          f"{manifest['finished_utc']}")
-    for ds in (O.MOLECULE_DATASET, O.MECHANISM_DATASET, "disease"):
-        if ds not in files:
-            raise I.MissingInput(f"the pinned release has no {ds}")
-    read = {}
-    for ds, allowed, need in ((O.MOLECULE_DATASET, O.MOLECULE_FIELDS, JOIN_NEEDS[O.MOLECULE_DATASET]),
-                              (O.MECHANISM_DATASET, O.MECHANISM_FIELDS,
-                               JOIN_NEEDS[O.MECHANISM_DATASET]),
-                              ("disease", G.DISEASE_FIELDS, G.DISEASE_NEEDS)):
-        rows, cols, refused = OI.read_allowed(pq, files[ds], ds, allowed, need)
-        read[ds] = rows
-        print(f"  {ds}: {len(rows):,} rows; read {cols}; REFUSED (never read): {refused}")
-    mol = C.molecule_index(read[O.MOLECULE_DATASET])
-    mech = C.mechanism_index(read[O.MECHANISM_DATASET], mol["parent"], O.ALLOWED_CURATIONS)
-    dis = G.disease_index(read["disease"])
-    print(f"  curations used {O.ALLOWED_CURATIONS}; parents with mechanism targets {len(mech):,}")
-    print(f"  diseases {len(dis.ids):,}; broad (therapeutic areas and above) {len(dis.broad):,}")
-    ident = list(I.read_rows(DC_IDENTIFIER, ("identifier", "id_type", "struct_id")))
-    by_struct = C.chembl_by_struct(ident, sorted({r["id_type"] for r in ident
-                                                  if "chembl" in r["id_type"].casefold()}))
-    unii_key = OI.unii_inchikeys(UNII_DIR)
-    xref = list(I.read_rows(MONDO_XREF, ("mondo_id", "name", "exact_synonyms", "efo"),
-                            encoding=MONDO_ENCODING))
-    exact, reordered = T.mondo_index(xref)
-    efo = G.efo_xrefs(xref)
-    print(f"  MONDO name keys {len(exact):,}; MONDO ids with an EFO cross-reference {len(efo):,}")
-
-    labels_dir, features_dir, _ = I.target_dirs(TARGET)
-    data, _ = I.load_labelled(labels_dir / RF.TARGETS, FIELDS, features_dir / RF.FEATURES,
-                              LABEL_COLUMN[TARGET])
-    ids = sorted(data.label)
-    drugs = {r["nct_id"]: T.drug_ids(r["drugs"])
-             for r in I.read_rows(labels_dir / RF.DRUG_RESOLUTION, ("nct_id", "drugs"))
-             if r["nct_id"] in data.label}
-    created, unii_name = OI.unii_inputs(labels_dir)
-    registered = {r["nct_id"]: parse_date(r[SUBMITTED])
-                  for r in I.read_rows(FIELDS, ("nct_id", SUBMITTED)) if r["nct_id"] in data.label}
-    terms = defaultdict(list)
-    for r in I.read_rows(CONDITIONS, ("nct_id", "mesh_type", "downcase_mesh_term")):
-        if r["mesh_type"] == MESH_LIST_TYPE and r["nct_id"] in data.label:
-            terms[r["nct_id"]].append(r["downcase_mesh_term"])
-    print(f"  {TARGET}: {len(ids):,} labelled ({labels_dir}); registration dates "
-          f"{sum(1 for n in ids if registered.get(n)):,}")
-
-    def resolve(d):
-        return C.resolve_drug(d, by_struct, created, unii_key, unii_name, mol)
-
-    side = {n: T.side_of(TARGET, data, n) for n in ids}
-    by_side = {s: [n for n in ids if side[n] == s] for s in T.SIDES_SHOWN}
-    train = by_side[T.SIDE_TRAIN]
-    tier, targets, mondo, ot_ids, missing, dset = {}, {}, {}, {}, {}, {}
-    for n in ids:
-        tier[n], targets[n], _ = C.trial_tier(drugs.get(n, ()), resolve, mech)
-        mondo[n] = G.trial_mondo_ids(terms.get(n, ()), exact, reordered)
-        ot_ids[n], missing[n] = G.bridge(mondo[n], efo, dis)
-        dset[n] = G.disease_set(ot_ids[n], dis)
-    wanted_targets = set().union(*targets.values()) if targets else set()
-    wanted_diseases = set().union(*dset.values()) if dset else set()
-
-    # ---- the evidence: one pass over every genetic source -------------------------------------
-    ev = G.EvidenceIndex(wanted_targets, wanted_diseases)
-    dating = {}
-    refused_by_source = {}
-    for s in O.GENETIC_SOURCES:
-        ds = O.EVIDENCE_PREFIX + s
-        if ds not in files:
-            raise I.MissingInput(f"the pinned release has no {ds}")
-        d = G.SourceDating(s)
-        for p in files[ds]:
-            cols, refused = OI.allowed_columns(pq.read_schema(p).names, G.EVIDENCE_FIELDS,
-                                               G.EVIDENCE_NEEDS, ds)
-            refused_by_source[s] = refused
-            at = {c: i for i, c in enumerate(cols)}
-            for batch in pq.ParquetFile(p).iter_batches(columns=cols, batch_size=BATCH_ROWS):
-                col = {c: batch.column(i).to_pylist() for c, i in at.items()}
-                src = col.get("datasourceId")
-                pub = col.get("publicationDate")
-                for k in range(batch.num_rows):
-                    if src is not None and src[k] != s:
-                        raise ValueError(f"{p}: datasourceId {src[k]!r} in {ds}")
-                    when = d.add(col["evidenceDate"][k], pub[k] if pub is not None else None)
-                    ev.add(s, col["targetId"][k], col["diseaseId"][k], when)
-        dating[s] = d
-    print(f"  evidence rows kept for these trials' targets and diseases: {ev.kept:,}")
-    for s in O.GENETIC_SOURCES:
-        print(f"    {s:20s} REFUSED (never read): {refused_by_source.get(s, [])}")
+    A = GI.assemble(ROOT, release, pq, TARGET, LABEL_COLUMN[TARGET], CONDITIONS, MESH_LIST_TYPE)
+    (dis, data, ids, by_side, train, tier, targets, mondo, ot_ids, missing, dset, registered, ev,
+     dating, labels_dir) = (A.dis, A.data, A.ids, A.by_side, A.train, A.tier, A.targets, A.mondo,
+                            A.ot_ids, A.missing, A.dset, A.registered, A.ev, A.dating,
+                            A.labels_dir)
 
     # ---- 1. step 2a -------------------------------------------------------------------------
     rule("1. STEP 2a: THE DATING AUDIT (evidenceDate per source; rule (a), fixed by D-140)")

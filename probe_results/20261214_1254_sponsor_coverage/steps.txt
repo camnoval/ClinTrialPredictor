@@ -1,0 +1,5 @@
+﻿run sponsor_coverage started 2026-12-14T12:54:16
+python C:\Users\camer\Documents\Coding\novartis\ClinTrialPredictor\.venv\Scripts\python.exe
+12:54:20 exit 0  gate  C:\Users\camer\Documents\Coding\novartis\ClinTrialPredictor\.venv\Scripts\python.exe scripts\run_checks.py --skip-if-unchanged  -> probe_results\20261214_1254_sponsor_coverage\run_checks_aact20261001.txt
+12:55:31 exit 0  SEC CIK list (pin)  C:\Users\camer\Documents\Coding\novartis\ClinTrialPredictor\.venv\Scripts\python.exe scripts\download_sec_cik_list.py --contact cameronnoval@gmail.com  -> probe_results\20261214_1254_sponsor_coverage\download_sec_cik_list_aact20261001.txt
+12:59:13 exit 0  sponsor coverage  C:\Users\camer\Documents\Coding\novartis\ClinTrialPredictor\.venv\Scripts\python.exe audit\probe_sponsor_coverage.py --sample-out probe_results\20261214_1254_sponsor_coverage  -> probe_results\20261214_1254_sponsor_coverage\probe_sponsor_coverage_aact20261001.txt

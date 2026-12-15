@@ -1,0 +1,79 @@
+﻿
+==============================================================================
+0. INPUTS
+==============================================================================
+  data/sec/cik-lookup-data.txt: 40,638,389 bytes (utf-8), downloaded 2026-12-14T17:55:31+00:00, verified; {'entries': 1071150, 'lines without a name': 4}
+  tier A: 1,037,023 name keys; naming more than one CIK 18,913
+  tier B: 1,026,248 name keys; naming more than one CIK 25,404
+  data\aact\rows__sponsors.csv: lead sponsors for 461,824 trials
+
+==============================================================================
+1. ENDPOINT_MET (data\labels): lead sponsors matched to SEC filers (tier A)
+==============================================================================
+    side            n      [0]      [1]      [2]      [3]      [4]      [5]
+    [0] matched; [1] refused: the name names more than one CIK; [2] refused: lead sponsors name different CIKs; [3] no SEC filer by that name; [4] lead sponsor not industry; [5] no lead sponsor row
+    train       7,303    34.1%     9.3%     0.0%    23.3%    33.3%     0.0%
+    test        3,950    38.0%     8.7%     0.0%    24.5%    28.8%     0.0%
+    straddler   2,232    28.9%     8.0%     0.0%    21.3%    41.8%     0.0%
+    other           2     0.0%     0.0%     0.0%     0.0%   100.0%     0.0%
+  training side matched: tier A 2,487 of 7,303 34.1%; tier B (diagnostic) 2,373 32.5%
+  training side by label (test-side labels not read): label 1 1,635 of 4,617 35.4%; label 0 852 of 2,686 31.7%
+  matched share by readout era (every side): <=2004 50.0% (n 22); 2005-2007 45.5% (n 356); 2008-2010 34.8% (n 2,236); 2011-2013 34.3% (n 2,251); 2014-2016 31.3% (n 2,438); 2017+ 34.7% (n 6,181)
+  swing 0.187; highest over lowest (eras of 50+ trials) 1.45
+  largest matched sponsors (training trials): GLAXOSMITHKLINE PLC [0001131399] 365; PFIZER INC [0000078003] 281; ELI LILLY & CO [0000059478] 259; HOFFMANN LA ROCHE INC [0001284393] 159; AMGEN INC [0000318154] 144; ORGANON & CO. [0001821825] 99; SHIRE LTD. [0000936402] 85; BAYER CORP [0001008007] 85; SANOFI [0001121404] 75; GILEAD SCIENCES INC [0000882095] 72; NOVO NORDISK A S [0000353278] 64; BRISTOL MYERS SQUIBB CO [0000014272] 60
+  largest UNMATCHED industry sponsors: Boehringer Ingelheim 205; Novartis Pharmaceuticals 140; Takeda 94; Pfizer's Upjohn has merged with Mylan to form Viatris Inc. 70; Teva Branded Pharmaceutical Products R&D, Inc. 47; Otsuka Pharmaceutical Development & Commercialization, Inc. 46; Janssen Research & Development, LLC 46; Johnson & Johnson Pharmaceutical Research & Development, L.L.C. 36; Merck KGaA, Darmstadt, Germany 34; AbbVie (prior sponsor, Abbott) 31; Abbott 30; LEO Pharma 29
+  largest REFUSED (ambiguous) names: Merck Sharp & Dohme LLC 251; AstraZeneca 209; Daiichi Sankyo 35; H. Lundbeck A/S 22; Biogen 20; Astellas Pharma Inc 18; Alkermes, Inc. 12; Warner Chilcott 11
+
+==============================================================================
+1. ADVANCEMENT (data\labels): lead sponsors matched to SEC filers (tier A)
+==============================================================================
+    side            n      [0]      [1]      [2]      [3]      [4]      [5]
+    [0] matched; [1] refused: the name names more than one CIK; [2] refused: lead sponsors name different CIKs; [3] no SEC filer by that name; [4] lead sponsor not industry; [5] no lead sponsor row
+    train      10,587    30.5%     8.0%     0.0%    20.5%    41.0%     0.0%
+    test        8,149    26.7%     4.7%     0.0%    28.0%    40.6%     0.0%
+    straddler   9,334    24.5%     4.4%     0.0%    19.6%    51.5%     0.0%
+    other       1,801    15.5%     5.9%     0.0%     9.1%    69.6%     0.0%
+  training side matched: tier A 3,225 of 10,587 30.5%; tier B (diagnostic) 2,977 28.1%
+  training side by label (test-side labels not read): label 1 558 of 1,650 33.8%; label 0 2,667 of 8,937 29.8%
+  matched share by readout era (every side): <=2004 9.0% (n 851); 2005-2007 26.5% (n 1,947); 2008-2010 32.5% (n 4,530); 2011-2013 28.4% (n 5,048); 2014-2016 27.5% (n 5,233); 2017+ 24.7% (n 12,262)
+  swing 0.235; highest over lowest (eras of 50+ trials) 3.60
+  largest matched sponsors (training trials): GLAXOSMITHKLINE PLC [0001131399] 488; PFIZER INC [0000078003] 336; ELI LILLY & CO [0000059478] 161; BRISTOL MYERS SQUIBB CO [0000014272] 122; SANOFI [0001121404] 120; HOFFMANN LA ROCHE INC [0001284393] 107; BAYER CORP [0001008007] 93; AMGEN INC [0000318154] 82; GILEAD SCIENCES INC [0000882095] 57; NOVO NORDISK A S [0000353278] 53; GENENTECH INC [0000318771] 52; MEDIMMUNE LTD [0001790714] 39
+  largest UNMATCHED industry sponsors: Novartis Pharmaceuticals 203; Boehringer Ingelheim 105; Eisai Inc. 48; Sanofi Pasteur, a Sanofi Company 42; Johnson & Johnson Pharmaceutical Research & Development, L.L.C. 41; Genzyme, a Sanofi Company 37; Wyeth is now a wholly owned subsidiary of Pfizer 33; AbbVie (prior sponsor, Abbott) 30; Janssen Research & Development, LLC 28; Alcon Research 27; Novartis Vaccines 25; Abbott 21
+  largest REFUSED (ambiguous) names: Merck Sharp & Dohme LLC 211; AstraZeneca 206; Novartis 64; Astellas Pharma Inc 49; Biogen 41; Allergan 38; Daiichi Sankyo 23; Sun Pharmaceutical Industries, Inc. 15
+
+==============================================================================
+1. MARKET (data\labels_unii): lead sponsors matched to SEC filers (tier A)
+==============================================================================
+    side            n      [0]      [1]      [2]      [3]      [4]      [5]
+    [0] matched; [1] refused: the name names more than one CIK; [2] refused: lead sponsors name different CIKs; [3] no SEC filer by that name; [4] lead sponsor not industry; [5] no lead sponsor row
+    train       1,639    41.2%    18.9%     0.0%    33.2%     6.7%     0.0%
+    test          621    45.6%    10.3%     0.0%    34.0%    10.1%     0.0%
+    straddler   1,792    45.4%    11.7%     0.0%    33.9%     9.0%     0.0%
+    other          12    66.7%     0.0%     0.0%    25.0%     8.3%     0.0%
+  training side matched: tier A 675 of 1,639 41.2%; tier B (diagnostic) 592 36.1%
+  training side by label (test-side labels not read): label 1 327 of 814 40.2%; label 0 348 of 825 42.2%
+  matched share by readout era (every side): <=2004 35.5% (n 76); 2005-2007 40.5% (n 509); 2008-2010 40.7% (n 810); 2011-2013 42.1% (n 755); 2014-2016 50.4% (n 764); 2017+ 44.6% (n 1,150)
+  swing 0.149; highest over lowest (eras of 50+ trials) 1.42
+  largest matched sponsors (training trials): SANOFI [0001121404] 111; GLAXOSMITHKLINE PLC [0001131399] 68; PFIZER INC [0000078003] 67; NOVO NORDISK A S [0000353278] 33; FOREST LABORATORIES INC [0000038074] 28; HOFFMANN LA ROCHE INC [0001284393] 26; ELI LILLY & CO [0000059478] 26; BAYER CORP [0001008007] 24; BRISTOL MYERS SQUIBB CO [0000014272] 21; ORGANON & CO. [0001821825] 20; SHIRE LTD. [0000936402] 18; AMGEN INC [0000318154] 17
+  largest UNMATCHED industry sponsors: Novartis Pharmaceuticals 67; Takeda 57; Boehringer Ingelheim 35; Wyeth is now a wholly owned subsidiary of Pfizer 28; UCB Pharma 20; Johnson & Johnson Pharmaceutical Research & Development, L.L.C. 19; Eisai Inc. 15; American Regent, Inc. 12; Solvay Pharmaceuticals 12; Genzyme, a Sanofi Company 10; Tanabe Pharma Corporation 10; The Medicines Company 8
+  largest REFUSED (ambiguous) names: Novartis 79; Merck Sharp & Dohme LLC 71; AstraZeneca 67; Astellas Pharma Inc 26; Bausch & Lomb Incorporated 9; H. Lundbeck A/S 9; Ono Pharmaceutical Co., Ltd. 7; Daiichi Sankyo 5
+
+==============================================================================
+2. WHAT 'MATCHED' COULD ADD BEYOND THE SERVED LEAD AGENCY CLASS (training side)
+==============================================================================
+  within industry-led training trials, matched against not; in sample, the split on its own: MARGINAL, not a bound
+  endpoint_met  industry-led 4,868: success matched 0.657, not 0.701; difference -0.044 [-0.070, -0.017]; Brier gain 0.00032 [0.00005, 0.00081]
+  advancement   industry-led 6,246: success matched 0.173, not 0.167; difference +0.006 [-0.013, +0.025]; Brier gain 0.00001 [0.00000, 0.00009]
+  market        industry-led 1,529: success matched 0.484, not 0.550; difference -0.066 [-0.116, -0.016]; Brier gain 0.00100 [0.00006, 0.00311]
+  for scale: D-81's looks resolved about 0.001 at best (intervals +/-0.002 to 0.003)
+
+==============================================================================
+3. STEP 0's RULES, fixed before this run (D-134, D-141, D-142)
+==============================================================================
+  endpoint_met  coverage passes; wrong matches pending the hand-checked sample
+  advancement   coverage FAILS; wrong matches pending the hand-checked sample
+      - ceiling: 30.5% of training trials matched, under 33.3%
+      - era: the highest era's share is 3.60 times the lowest (limit 2.0)
+  market        coverage passes; wrong matches pending the hand-checked sample
+
+  review sample: probe_results\20261214_1254_sponsor_coverage\sponsor_review_sample.csv (100 rows; 7,299 of 12,690 matched labelled trials in the top 25). Fill the 'correct' column with y or n.

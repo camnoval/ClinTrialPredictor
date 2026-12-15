@@ -203,6 +203,10 @@ EXCLUDED = (
     # and SHA-256 per file); declared in the bundle if a feature built on it is adopted.
     ("data/open_targets/", "Open Targets Platform release, pinned by its download manifest: "
                            "genetic support (D-137)"),
+    # D-142 (2026-12-11): SEC's cumulative CIK list, pinned by sec.manifest.json (URL, size and
+    # SHA-256); declared in the bundle if a feature built on it is adopted.
+    ("data/sec/", "SEC EDGAR reference files, pinned by their manifest: sponsor resources "
+                  "(D-142)"),
 )
 
 

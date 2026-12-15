@@ -1,0 +1,51 @@
+﻿
+==============================================================================
+0. INPUTS (as step 2 read them)
+==============================================================================
+  release 26.12: 16 files verified (567,240,344 bytes), downloaded 2026-12-10T20:31:42+00:00
+  drug_molecule: 19,411 rows; read ['canonicalSmiles', 'childChemblIds', 'crossReferences', 'drugType', 'id', 'inchiKey', 'name', 'parentId', 'synonyms', 'tradeNames']; REFUSED (never read): ['description', 'maximumClinicalStage', 'molblock']
+  drug_mechanism_of_action: 8,526 rows; read ['actionType', 'chemblIds', 'curation', 'mechanismOfAction', 'targetName', 'targetType', 'targets']; REFUSED (never read): ['references']
+  disease: 46,288 rows; read ['descendants', 'id', 'name', 'therapeuticAreas']; REFUSED (never read): ['ancestors', 'broadSynonyms', 'children', 'code', 'dbXRefs', 'description', 'exactSynonyms', 'narrowSynonyms', 'obsoleteTerms', 'obsoleteXRefs', 'ontology', 'parents', 'relatedSynonyms', 'synonyms']
+  curations used ('manual',); parents with mechanism targets 4,180
+  diseases 46,288; broad (therapeutic areas and above) 27
+  MONDO name keys 90,373; MONDO ids with an EFO cross-reference 2,387
+  endpoint_met: 13,487 labelled (data\labels); registration dates 13,487
+  evidence rows kept for these trials' targets and diseases: 283,069
+    clingen              REFUSED (never read): ['allelicRequirements', 'confidence', 'datatypeId', 'diseaseFromSource', 'diseaseFromSourceId', 'diseaseFromSourceMappedId', 'id', 'qualityControls', 'releaseDate', 'score', 'studyId', 'targetFromSourceId', 'urls']
+    eva                  REFUSED (never read): ['alleleOrigins', 'allelicRequirements', 'clinicalSignificances', 'cohortPhenotypes', 'confidence', 'datatypeId', 'directionOnTarget', 'directionOnTrait', 'diseaseFromSource', 'diseaseFromSourceId', 'diseaseFromSourceMappedId', 'id', 'literature', 'qualityControls', 'releaseDate', 'score', 'studyId', 'targetFromSourceId', 'variantFromSourceId', 'variantFunctionalConsequenceId', 'variantHgvsId', 'variantId', 'variantRsId']
+    gene2phenotype       REFUSED (never read): ['allelicRequirements', 'confidence', 'datatypeId', 'directionOnTarget', 'directionOnTrait', 'diseaseFromSource', 'diseaseFromSourceId', 'diseaseFromSourceMappedId', 'id', 'literature', 'qualityControls', 'score', 'studyId', 'targetFromSourceId', 'variantFunctionalConsequenceId']
+    gene_burden          REFUSED (never read): ['allelicRequirements', 'ancestry', 'ancestryId', 'beta', 'betaConfidenceIntervalLower', 'betaConfidenceIntervalUpper', 'cohortId', 'datatypeId', 'directionOnTarget', 'directionOnTrait', 'diseaseFromSource', 'diseaseFromSourceId', 'diseaseFromSourceMappedId', 'id', 'literature', 'oddsRatio', 'oddsRatioConfidenceIntervalLower', 'oddsRatioConfidenceIntervalUpper', 'pValueExponent', 'pValueMantissa', 'projectId', 'qualityControls', 'releaseVersion', 'resourceScore', 'score', 'sex', 'statisticalMethod', 'statisticalMethodOverview', 'studyCases', 'studyCasesWithQualifyingVariants', 'studySampleSize', 'targetFromSourceId', 'urls']
+    genomics_england     REFUSED (never read): ['allelicRequirements', 'cohortPhenotypes', 'confidence', 'datatypeId', 'diseaseFromSource', 'diseaseFromSourceId', 'diseaseFromSourceMappedId', 'id', 'literature', 'qualityControls', 'score', 'studyId', 'studyOverview', 'targetFromSourceId']
+    gwas_credible_sets   REFUSED (never read): ['curationDate', 'datatypeId', 'diseaseFromSourceMappedId', 'id', 'literature', 'qualityControls', 'resourceScore', 'score', 'studyLocusId', 'targetFromSourceId']
+    orphanet             REFUSED (never read): ['alleleOrigins', 'confidence', 'datatypeId', 'directionOnTarget', 'directionOnTrait', 'diseaseFromSource', 'diseaseFromSourceId', 'diseaseFromSourceMappedId', 'id', 'literature', 'qualityControls', 'score', 'targetFromSource', 'targetFromSourceId', 'variantFunctionalConsequenceId']
+    uniprot_literature   REFUSED (never read): ['confidence', 'datatypeId', 'diseaseFromSource', 'diseaseFromSourceId', 'diseaseFromSourceMappedId', 'id', 'literature', 'qualityControls', 'score', 'targetFromSourceId', 'targetModulation']
+    uniprot_variants     REFUSED (never read): ['confidence', 'datatypeId', 'diseaseFromSource', 'diseaseFromSourceId', 'diseaseFromSourceMappedId', 'id', 'literature', 'qualityControls', 'score', 'targetFromSourceId', 'targetModulation', 'variantId', 'variantRsId']
+  headline sources ['clingen', 'gene2phenotype', 'gene_burden', 'genomics_england', 'orphanet', 'uniprot_literature', 'uniprot_variants']; served features 98, family shallow_boosting (the served family only: this adjusts the served model)
+
+==============================================================================
+1. (a) THE WHOLE TRAINING SIDE, out of fold
+==============================================================================
+    pool 7,303 (sponsor folds, largest group 365); supported 226: observed 0.752, out-of-fold mean 0.708; shift +0.253 [-0.050, +0.594] -> shrunk +0.146
+
+==============================================================================
+2. LOOK valid: the shift from its own pool, applied to its scored slice
+==============================================================================
+    pool 5,667 (sponsor folds, largest group 306); supported 190: observed 0.758, out-of-fold mean 0.709; shift +0.284 [-0.081, +0.677] -> shrunk +0.153
+    scored 1,636; supported 36: observed 0.722, predicted 0.650 -> 0.678; their Brier 0.1968 -> 0.1924
+    the other 1,600 trials: predictions IDENTICAL (checked)
+    the whole slice: Brier 0.2157 -> 0.2156; difference -0.00010 [-0.00030, +0.00011]
+
+==============================================================================
+2. LOOK early: the shift from its own pool, applied to its scored slice
+==============================================================================
+    pool 4,100 (sponsor folds, largest group 232); supported 138: observed 0.775, out-of-fold mean 0.718; shift +0.337 [-0.075, +0.823] -> shrunk +0.181
+    scored 1,567; supported 52: observed 0.712, predicted 0.676 -> 0.709; their Brier 0.1679 -> 0.1678
+    the other 1,515 trials: predictions IDENTICAL (checked)
+    the whole slice: Brier 0.2027 -> 0.2027; difference -0.00000 [-0.00030, +0.00029]
+
+==============================================================================
+3. THE RULE (D-145, fixed before the run)
+==============================================================================
+  - (a) out-of-fold shift interval [-0.050, +0.594] is not wholly above 0
+
+VERDICT: not adopted: no adjustment

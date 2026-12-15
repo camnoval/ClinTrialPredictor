@@ -15,7 +15,10 @@ _HEADING = re.compile(r"^\*\*(D-\d+) ", re.MULTILINE)
 _SUMMARY_ID = re.compile(r"^- \*\*(D-\d+)\*\*", re.MULTILINE)
 # The current file must stay readable whole by a new session; the old one reached 7,600 lines
 # and could not be (the opener told each session to read it selectively).
-MAX_CURRENT_LINES = 600
+# D-143 (2026-12-14, owner): raised from 600 so this session's context stays in the current file
+# ("i dont card if it goes above the 600 line rule this is very important context"). Still a
+# cap: the file must stay readable whole.
+MAX_CURRENT_LINES = 1000
 _SHA = re.compile(r"Archive SHA-256: ([0-9a-f]{64})")
 
 
