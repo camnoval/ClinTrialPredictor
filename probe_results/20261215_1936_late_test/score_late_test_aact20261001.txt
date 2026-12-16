@@ -1,0 +1,35 @@
+﻿
+==============================================================================
+0. INPUTS (every pinned file verified first)
+==============================================================================
+  199 SEC files verified; advancement: late training 15,820, LATE TEST 3,381; served family shallow_boosting; Bonferroni level 0.950 for 1 candidate(s)
+  recent_financing on the late training: covered 1,386 8.8%, without 3,277, unknown 11,157
+  recent_financing on the late test: covered 375 11.1%, without 563, unknown 2,443
+
+==============================================================================
+1. FAMILY logistic_l2
+==============================================================================
+  V0: Brier 0.11824; mean 0.1354 (observed 0.1405)
+  V1: Brier 0.11849; mean 0.1339 (observed 0.1405)
+  VC: Brier 0.11821; mean 0.1356 (observed 0.1405)
+  V1 - V0: +0.00025 [-0.00004, +0.00053]
+  V1 - VC: +0.00028 [-0.00001, +0.00058]
+  VC - V0: -0.00004 [-0.00007, -0.00000]
+  its 375 covered late-test trials: observed 0.1973; V0 0.1851, V1 0.1603
+
+==============================================================================
+1. FAMILY shallow_boosting (SERVED: decides)
+==============================================================================
+  V0: Brier 0.11694; mean 0.1387 (observed 0.1405)
+  V1: Brier 0.11722; mean 0.1382 (observed 0.1405)
+  VC: Brier 0.11695; mean 0.1392 (observed 0.1405)
+  V1 - V0: +0.00029 [-0.00001, +0.00058]
+  V1 - VC: +0.00027 [-0.00005, +0.00057]
+  VC - V0: +0.00001 [-0.00015, +0.00018]
+  its 375 covered late-test trials: observed 0.1973; V0 0.1869, V1 0.1735
+
+==============================================================================
+2. THE RULE (D-150, fixed before the run)
+==============================================================================
+  recent financing on advancement: DOES NOT HELP on newer trials: D-144 is closed
+  The late test is now spent for this boundary; log this run.

@@ -1,0 +1,514 @@
+﻿
+==========================================================================
+AACT RESULTS PULL -> PER-TRIAL ENDPOINT-MET LABEL (full population)
+==========================================================================
+
+==========================================================================
+TIER LEGEND (the label is only as good as its tier)
+==========================================================================
+  A_superiority_p        [HEADLINE    ] superiority analysis, p-value present; met := p <= alpha
+  B_noninferiority_p     [HEADLINE    ] non-inferiority/equivalence analysis, p-value present; met := p <= alpha
+  C_interval_only        [not headline] no p-value; CI at matching coverage excludes null (0 for differences, 1 for ratios), superiority or unstated design only. NOT headline
+  E_ni_interval          [not headline] no p-value; non-inferiority or equivalence design, so the decision rule is the margin and not the null. Margin is not a structured AACT field, so NO verdict is produced. Counted separately, never pooled with tier C
+  D_no_analysis          [not headline] no decidable analysis (single-arm / descriptive-only); endpoint_met UNKNOWN
+  tier_min = weakest tier the trial's label rests on -> filter headline runs on it.
+
+==========================================================================
+CONFIGURATION (every value that changes the output)
+==========================================================================
+  population scope         : interventional
+  explicit --ids           : 206977
+  alpha (p-value rule)     : 0.05
+  broad includes safety    : False
+  era date fallback        : True (primary_completion_date -> completion_date)
+  max trials (0 = no cap)  : 0
+  chunk size (ids/query)   : 2000
+  resume                   : False
+  min trial date           : 1900-01-01 (date plausibility floor)
+  max future years         : 20 (= 7300 days ahead of as-of)
+  as-of date               : 2026-12-15
+  one-to-many aggregates pulled: True
+  entity file            : C:\Users\camer\Documents\Coding\novartis\ClinTrialPredictor\data\aact_202612\trial_entities.csv
+  ratio scale floor      : 10.0
+  coverage tolerance     : +/- 0.5 points (required coverage 95.0%)
+  schema                   : ctgov
+  output                   : C:\Users\camer\Documents\Coding\novartis\ClinTrialPredictor\data\aact_202612\trial_labels.csv
+  raw dumps                : C:\Users\camer\Documents\Coding\novartis\ClinTrialPredictor\data\aact_202612\results_raw_studies.csv, C:\Users\camer\Documents\Coding\novartis\ClinTrialPredictor\data\aact_202612\results_raw_outcomes.csv
+
+==========================================================================
+SCHEMA PROBE (schema 'ctgov')
+==========================================================================
+  studies: all 22 wanted columns present
+  calculated_values: all 5 wanted columns present
+  outcomes: all 6 wanted columns present
+  outcome_analyses: 14/15 wanted columns present; absent -> groups_desc
+  aggregates enabled: interventions, intervention_other_names, browse_interventions, browse_conditions, sponsors, responsible_parties
+  probe OK: every required column is present.
+
+==========================================================================
+FDAAA COMPONENT AVAILABILITY (no applicability verdict is computed)
+==========================================================================
+  [OK  ] is_fda_regulated_drug      studies.is_fda_regulated_drug (tribool)
+         sponsor's own declaration that a regulated drug is involved. Collected on the post-Final-Rule form, so expect it missing for older trials -- which is exactly why it is carried tri-state rather than defaulted.
+  [OK  ] is_fda_regulated_device    studies.is_fda_regulated_device (tribool)
+         device counterpart of the above; a trial can be either or both.
+  [OK  ] is_us_export               studies.is_us_export (tribool)
+         product exported from the US, one of the jurisdictional hooks.
+  [OK  ] has_us_facility            calculated_values.has_us_facility (tribool)
+         AACT-derived flag for a US study location. The other jurisdictional hook, and the one that exists for old trials, since it comes from facility records rather than a sponsor declaration.
+  [OK  ] has_expanded_access        studies.has_expanded_access (tribool)
+         expanded-access programmes are out of scope for an endpoint label; carried so they can be counted rather than assumed absent.
+  [OK  ] phase                      studies.phase (text)
+         phase-1-only drug trials fall outside the FDAAA results obligation, so phase is a component of applicability and not merely a feature.
+  [OK  ] primary_completion_date    studies.primary_completion_date (date)
+         the date the posting deadline runs from. Determines WHICH era's rule applies, so it matters more than completion_date for applicability.
+  [OK  ] were_results_reported      calculated_values.were_results_reported -- audit OUTCOME, never a feature
+  A MISS is a finding, not an error: it sizes how much of the population the
+  eventual applicability rule cannot reach. That is why this step defers the
+  rule instead of writing one now.
+
+==========================================================================
+POPULATION (explicit --ids; --population ignored)
+==========================================================================
+  ids given: 206977
+
+==========================================================================
+PULLING (derived and written per chunk to bound memory)
+==========================================================================
+    chunk 1/104: 2000 studies, 66 outcome rows -> 2000 labelled so far
+    chunk 2/104: 2000 studies, 147 outcome rows -> 4000 labelled so far
+    chunk 3/104: 2000 studies, 249 outcome rows -> 6000 labelled so far
+    chunk 4/104: 2000 studies, 560 outcome rows -> 8000 labelled so far
+    chunk 5/104: 2000 studies, 747 outcome rows -> 10000 labelled so far
+    chunk 6/104: 2000 studies, 593 outcome rows -> 12000 labelled so far
+    chunk 7/104: 2000 studies, 498 outcome rows -> 14000 labelled so far
+    chunk 8/104: 2000 studies, 632 outcome rows -> 16000 labelled so far
+    chunk 9/104: 2000 studies, 865 outcome rows -> 18000 labelled so far
+    chunk 10/104: 2000 studies, 935 outcome rows -> 20000 labelled so far
+    chunk 11/104: 2000 studies, 1141 outcome rows -> 22000 labelled so far
+    chunk 12/104: 2000 studies, 1254 outcome rows -> 24000 labelled so far
+    chunk 13/104: 2000 studies, 1158 outcome rows -> 26000 labelled so far
+    chunk 14/104: 2000 studies, 1083 outcome rows -> 28000 labelled so far
+    chunk 15/104: 2000 studies, 1509 outcome rows -> 30000 labelled so far
+    chunk 16/104: 2000 studies, 1177 outcome rows -> 32000 labelled so far
+    chunk 17/104: 2000 studies, 1227 outcome rows -> 34000 labelled so far
+    chunk 18/104: 2000 studies, 1381 outcome rows -> 36000 labelled so far
+    chunk 19/104: 2000 studies, 1189 outcome rows -> 38000 labelled so far
+    chunk 20/104: 2000 studies, 1436 outcome rows -> 40000 labelled so far
+    chunk 21/104: 2000 studies, 1328 outcome rows -> 42000 labelled so far
+    chunk 22/104: 2000 studies, 1754 outcome rows -> 44000 labelled so far
+    chunk 23/104: 2000 studies, 1339 outcome rows -> 46000 labelled so far
+    chunk 24/104: 2000 studies, 1334 outcome rows -> 48000 labelled so far
+    chunk 25/104: 2000 studies, 1281 outcome rows -> 50000 labelled so far
+    chunk 26/104: 2000 studies, 1498 outcome rows -> 52000 labelled so far
+    chunk 27/104: 2000 studies, 1464 outcome rows -> 54000 labelled so far
+    chunk 28/104: 2000 studies, 1427 outcome rows -> 56000 labelled so far
+    chunk 29/104: 2000 studies, 1259 outcome rows -> 58000 labelled so far
+    chunk 30/104: 2000 studies, 1230 outcome rows -> 60000 labelled so far
+    chunk 31/104: 2000 studies, 1080 outcome rows -> 62000 labelled so far
+    chunk 32/104: 2000 studies, 1351 outcome rows -> 64000 labelled so far
+    chunk 33/104: 2000 studies, 1319 outcome rows -> 66000 labelled so far
+    chunk 34/104: 2000 studies, 1406 outcome rows -> 68000 labelled so far
+    chunk 35/104: 2000 studies, 1444 outcome rows -> 70000 labelled so far
+    chunk 36/104: 2000 studies, 1304 outcome rows -> 72000 labelled so far
+    chunk 37/104: 2000 studies, 1232 outcome rows -> 74000 labelled so far
+    chunk 38/104: 2000 studies, 1414 outcome rows -> 76000 labelled so far
+    chunk 39/104: 2000 studies, 1335 outcome rows -> 78000 labelled so far
+    chunk 40/104: 2000 studies, 1222 outcome rows -> 80000 labelled so far
+    chunk 41/104: 2000 studies, 1181 outcome rows -> 82000 labelled so far
+    chunk 42/104: 2000 studies, 1407 outcome rows -> 84000 labelled so far
+    chunk 43/104: 2000 studies, 1276 outcome rows -> 86000 labelled so far
+    chunk 44/104: 2000 studies, 1540 outcome rows -> 88000 labelled so far
+    chunk 45/104: 2000 studies, 1526 outcome rows -> 90000 labelled so far
+    chunk 46/104: 2000 studies, 1683 outcome rows -> 92000 labelled so far
+    chunk 47/104: 2000 studies, 1390 outcome rows -> 94000 labelled so far
+    chunk 48/104: 2000 studies, 1438 outcome rows -> 96000 labelled so far
+    chunk 49/104: 2000 studies, 1342 outcome rows -> 98000 labelled so far
+    chunk 50/104: 2000 studies, 1178 outcome rows -> 100000 labelled so far
+    chunk 51/104: 2000 studies, 1424 outcome rows -> 102000 labelled so far
+    chunk 52/104: 2000 studies, 1542 outcome rows -> 104000 labelled so far
+    chunk 53/104: 2000 studies, 1270 outcome rows -> 106000 labelled so far
+    chunk 54/104: 2000 studies, 1218 outcome rows -> 108000 labelled so far
+    chunk 55/104: 2000 studies, 1482 outcome rows -> 110000 labelled so far
+    chunk 56/104: 2000 studies, 1598 outcome rows -> 112000 labelled so far
+    chunk 57/104: 2000 studies, 1437 outcome rows -> 114000 labelled so far
+    chunk 58/104: 2000 studies, 1398 outcome rows -> 116000 labelled so far
+    chunk 59/104: 2000 studies, 1435 outcome rows -> 118000 labelled so far
+    chunk 60/104: 2000 studies, 1318 outcome rows -> 120000 labelled so far
+    chunk 61/104: 2000 studies, 1127 outcome rows -> 122000 labelled so far
+    chunk 62/104: 2000 studies, 1390 outcome rows -> 124000 labelled so far
+    chunk 63/104: 2000 studies, 1240 outcome rows -> 126000 labelled so far
+    chunk 64/104: 2000 studies, 1277 outcome rows -> 128000 labelled so far
+    chunk 65/104: 1999 studies, 1006 outcome rows -> 129999 labelled so far
+    chunk 66/104: 2000 studies, 988 outcome rows -> 131999 labelled so far
+    chunk 67/104: 2000 studies, 857 outcome rows -> 133999 labelled so far
+    chunk 68/104: 2000 studies, 1333 outcome rows -> 135999 labelled so far
+    chunk 69/104: 2000 studies, 1228 outcome rows -> 137999 labelled so far
+    chunk 70/104: 2000 studies, 1372 outcome rows -> 139999 labelled so far
+    chunk 71/104: 1999 studies, 1053 outcome rows -> 141998 labelled so far
+    chunk 72/104: 2000 studies, 849 outcome rows -> 143998 labelled so far
+    chunk 73/104: 2000 studies, 877 outcome rows -> 145998 labelled so far
+    chunk 74/104: 2000 studies, 852 outcome rows -> 147998 labelled so far
+    chunk 75/104: 2000 studies, 833 outcome rows -> 149998 labelled so far
+    chunk 76/104: 2000 studies, 865 outcome rows -> 151998 labelled so far
+    chunk 77/104: 2000 studies, 662 outcome rows -> 153998 labelled so far
+    chunk 78/104: 2000 studies, 767 outcome rows -> 155998 labelled so far
+    chunk 79/104: 2000 studies, 714 outcome rows -> 157998 labelled so far
+    chunk 80/104: 2000 studies, 889 outcome rows -> 159998 labelled so far
+    chunk 81/104: 2000 studies, 712 outcome rows -> 161998 labelled so far
+    chunk 82/104: 2000 studies, 654 outcome rows -> 163998 labelled so far
+    chunk 83/104: 2000 studies, 456 outcome rows -> 165998 labelled so far
+    chunk 84/104: 2000 studies, 540 outcome rows -> 167998 labelled so far
+    chunk 85/104: 2000 studies, 527 outcome rows -> 169998 labelled so far
+    chunk 86/104: 2000 studies, 304 outcome rows -> 171998 labelled so far
+    chunk 87/104: 2000 studies, 463 outcome rows -> 173998 labelled so far
+    chunk 88/104: 2000 studies, 185 outcome rows -> 175998 labelled so far
+    chunk 89/104: 2000 studies, 234 outcome rows -> 177998 labelled so far
+    chunk 90/104: 2000 studies, 184 outcome rows -> 179998 labelled so far
+    chunk 91/104: 2000 studies, 122 outcome rows -> 181998 labelled so far
+    chunk 92/104: 2000 studies, 141 outcome rows -> 183998 labelled so far
+    chunk 93/104: 2000 studies, 62 outcome rows -> 185998 labelled so far
+    chunk 94/104: 1999 studies, 112 outcome rows -> 187997 labelled so far
+    chunk 95/104: 1999 studies, 49 outcome rows -> 189996 labelled so far
+    chunk 96/104: 2000 studies, 28 outcome rows -> 191996 labelled so far
+    chunk 97/104: 2000 studies, 64 outcome rows -> 193996 labelled so far
+    chunk 98/104: 2000 studies, 28 outcome rows -> 195996 labelled so far
+    chunk 99/104: 2000 studies, 4 outcome rows -> 197996 labelled so far
+    chunk 100/104: 1998 studies, 8 outcome rows -> 199994 labelled so far
+    chunk 101/104: 2000 studies, 10 outcome rows -> 201994 labelled so far
+    chunk 102/104: 2000 studies, 6 outcome rows -> 203994 labelled so far
+    chunk 103/104: 1998 studies, 2 outcome rows -> 205992 labelled so far
+    chunk 104/104: 975 studies, 0 outcome rows -> 206967 labelled so far
+
+  studies matched: 206967/206977 (100.0%)
+  raw dumps -> C:\Users\camer\Documents\Coding\novartis\ClinTrialPredictor\data\aact_202612\results_raw_studies.csv, C:\Users\camer\Documents\Coding\novartis\ClinTrialPredictor\data\aact_202612\results_raw_outcomes.csv
+  (re-derive labels offline with --from-raw, no second query needed)
+
+==========================================================================
+LABEL COVERAGE (the number that decides whether this project is real)
+==========================================================================
+  trials pulled                        : 206967
+  results posted (any)                 : 38551 (18.6%)
+  >=1 primary outcome row              : 38551 (18.6%)
+  >=1 primary ANALYSIS row             : 2698 (1.3%)
+  the gap between the last two lines is the coverage cliff: sponsors post
+  outcome measurements far more often than statistical analyses.
+  NOTE: widening the population makes this DENOMINATOR honest. It does not
+  make the label less selective -- that is the Step-6.3 audit's subject.
+
+==========================================================================
+NEGATIVE-CLASS RECOUNT (the model-class decision depends on this)
+==========================================================================
+  The additive-model-only decision rested on ~369 headline negatives against
+  ~40 features, i.e. ~9 events per variable, below the 10-20 rule of thumb.
+  That count came from the 5,128-trial cohort. Here it is again, unrestricted:
+    strict headline:     157 labelled | positives      88 | NEGATIVES      69
+    broad  headline:     157 labelled | positives      88 | NEGATIVES      69
+  Read the strict-headline NEGATIVES figure against ~40 features. At 10 events
+  per variable the floor is 400. Above that, the events-per-variable
+  argument that ruled out boosting no longer holds on its own terms and
+  must be re-made on other grounds or dropped. Below it, the argument
+  stands and the additive model remains forced rather than chosen.
+
+  strict: labelled 172/206967 (0.1%)  positives 93 (54.1% of labelled)
+          headline tiers only (A/B): 157 (0.1%)  positives 88 (56.1%)
+
+  broad : labelled 1930/206967 (0.9%)  positives 125 (6.5% of labelled)
+          headline tiers only (A/B): 157 (0.1%)  positives 88 (56.1%)
+          sources: {'futility_stop': 1726, 'efficacy_stop': 32, 'analysis': 172}
+
+==========================================================================
+TIER DISTRIBUTION (trial level, by tier_min)
+==========================================================================
+  A_superiority_p       :     153 (0.1%)  superiority analysis, p-value present; met := p <= alpha
+  B_noninferiority_p    :       4 (0.0%)  non-inferiority/equivalence analysis, p-value present; met := p <= alpha
+  C_interval_only       :      15 (0.0%)  no p-value; CI at matching coverage excludes null (0 for differences, 1 for ratios), superiority or unstated design only. NOT headline
+  E_ni_interval         :    1287 (0.6%)  no p-value; non-inferiority or equivalence design, so the decision rule is the margin and not the null. Margin is not a structured AACT field, so NO verdict is produced. Counted separately, never pooled with tier C
+  D_no_analysis         :  205508 (99.3%)  no decidable analysis (single-arm / descriptive-only); endpoint_met UNKNOWN
+
+==========================================================================
+MULTI-ENDPOINT STRUCTURE (all four readings are carried, none chosen yet)
+==========================================================================
+  primary outcomes per trial: 0:168416  1:24193  2:6421  3:2721  4:1417  5:735  6:730  7:416  8:341  9:240
+  trials where any_met == all_met      : 159/172 (92.4%)
+  trials where the two readings DIFFER : 13 <- the multi-endpoint ambiguity, quantified
+  mean frac_primary_met                : 0.496
+
+==========================================================================
+why_stopped CLASSIFICATION (broad-label input; never a feature)
+==========================================================================
+  none              :  182536 (88.2%)
+  operational       :    8790 (4.2%)
+  other             :    8053 (3.9%)
+  business          :    4417 (2.1%)
+  futility          :    1731 (0.8%)
+  safety            :    1028 (0.5%)
+  external_evidence :     244 (0.1%)
+  benefit_risk      :     136 (0.1%)
+  efficacy_success  :      32 (0.0%)
+  conservative by design: unmatched text -> 'other', never 'futility'.
+
+==========================================================================
+FDAAA COMPONENT COVERAGE (inputs only -- NO applicability verdict)
+==========================================================================
+  Tri-state on purpose. 'false' means the sponsor said no; 'unknown' means the
+  question was never asked -- most often because the field postdates the trial.
+  Collapsing the two would manufacture a finding.
+
+  is_fda_regulated_drug
+    true=45675 (22.1%)  false=65288 (31.5%)  unknown=96004 (46.4%)
+    why carried: sponsor's own declaration that a regulated drug is involved. Collected on the post-Final-Rule form, so expect it missing for older trials -- which is exactly why it is carried tri-state rather than defaulted.
+
+  is_fda_regulated_device
+    true=1430 (0.7%)  false=109414 (52.9%)  unknown=96123 (46.4%)
+    why carried: device counterpart of the above; a trial can be either or both.
+
+  is_us_export
+    true=7591 (3.7%)  false=22110 (10.7%)  unknown=177266 (85.6%)
+    why carried: product exported from the US, one of the jurisdictional hooks.
+
+  has_us_facility
+    true=81880 (39.6%)  false=106219 (51.3%)  unknown=18868 (9.1%)
+    why carried: AACT-derived flag for a US study location. The other jurisdictional hook, and the one that exists for old trials, since it comes from facility records rather than a sponsor declaration.
+
+  has_expanded_access
+    true=809 (0.4%)  false=199809 (96.5%)  unknown=6349 (3.1%)
+    why carried: expanded-access programmes are out of scope for an endpoint label; carried so they can be counted rather than assumed absent.
+
+  phase
+    present=183552 (88.7%)  not_applicable=23401 (11.3%)  unknown=14 (0.0%)
+    why carried: phase-1-only drug trials fall outside the FDAAA results obligation, so phase is a component of applicability and not merely a feature.
+
+  primary_completion_date
+    present=196248 (94.8%)  not_applicable=0 (0.0%)  unknown=10719 (5.2%)
+    why carried: the date the posting deadline runs from. Determines WHICH era's rule applies, so it matters more than completion_date for applicability.
+
+==========================================================================
+REGULATORY ERA (descriptive bins, derived from the statutory dates)
+==========================================================================
+  era date fallback: ON (--era-fallback / --no-era-fallback)
+  Binned on primary_completion_date -- the date a posting deadline runs from --
+  falling back to completion_date where the flag allows and primary is absent.
+  Reported BOTH ways below so the fallback's effect is visible, not assumed.
+
+  A. primary_completion_date only (no fallback):
+    all rows                 pre=16922 (8.2%)  fdaaa=58901 (28.5%)  final=120425 (58.2%)  unknown=10719 (5.2%)
+
+  B. with fallback, split by which date was used:
+    primary_completion_date (n=196248) pre=16922 (8.6%)  fdaaa=58901 (30.0%)  final=120425 (61.4%)  unknown=0 (0.0%)
+      primary completion: the date a posting deadline runs from
+    completion_date (n=7553) pre=6978 (92.4%)  fdaaa=574 (7.6%)  final=1 (0.0%)  unknown=0 (0.0%)
+      overall completion, used because primary completion was absent. Can be later than the primary readout, so this row's era may be too late rather than too early
+    absent (n=3166)          pre=0 (0.0%)  fdaaa=0 (0.0%)  final=0 (0.0%)  unknown=3166 (100.0%)
+      neither date available; era is unknown
+
+    pooled                   pre=23900 (11.5%)  fdaaa=59475 (28.7%)  final=120426 (58.2%)  unknown=3166 (1.5%)
+
+  era recovered by the fallback: 7553 trials (3.6% of the pull)
+  COMPARE A against the pooled line of B. If the era distribution shifts
+  materially, the fallback is doing work that needs justifying: overall
+  completion can postdate the primary readout, so a fallback row's era can
+  be too LATE, which would overstate how many trials faced the tighter rule.
+
+  primary-to-overall completion gap, where both dates exist:
+    comparable rows 191065  median 0d  p90 487d  min -487d  max 31777d
+    negative gaps (overall BEFORE primary -- registry errors): 238
+    A median of days means the fallback is nearly harmless. A median of
+    years means it moves trials across era boundaries and the
+    completion_date-sourced rows must be read separately, never pooled.
+
+  pre_fdaaa: before 2008-09-27: no results-submission obligation. Absence of posted results here says nothing about disclosure behaviour.
+
+  fdaaa_801: 2008-09-27 to 2017-04-18: FDAAA 801 in force, narrower scope, weak enforcement.
+
+  final_rule: from 2017-04-18: Final Rule compliance date. Broader scope, and the form that collects several FDAAA component fields dates from here.
+
+  These bins are DESCRIPTIVE. They do not assert that any trial was required
+  to post; that determination is Step 6.3's, with the coverage above in hand.
+
+==========================================================================
+DATE TYPE: ACTUAL EVENT vs STATED PLAN
+==========================================================================
+  Missed in the first full pull. An anticipated date is a plan, not an event.
+  The temporal split trains on trials that COMPLETED before a boundary, so
+  splitting on an anticipated date would put unfinished trials in training --
+  the exact leak the split exists to prevent. Carried, never filtered here.
+
+  start_date_type: actual=107275 (51.8%)  unknown=81976 (39.6%)  estimated=17716 (8.6%)
+
+  primary_completion_date_type: actual=131631 (63.6%)  estimated=64591 (31.2%)  unknown=10745 (5.2%)
+
+  completion_date_type: actual=127020 (61.4%)  estimated=68420 (33.1%)  unknown=11527 (5.6%)
+
+  era x date type (does the era rest on an event or a plan?):
+    pre_fdaaa      n=  23900  actual=20638 (86.4%)  estimated=296 (1.2%)  unknown=2966 (12.4%)
+    fdaaa_801      n=  59475  actual=52445 (88.2%)  estimated=6936 (11.7%)  unknown=94 (0.2%)
+    final_rule     n= 120426  actual=62739 (52.1%)  estimated=57686 (47.9%)  unknown=1 (0.0%)
+    unknown        n=   3166  unknown=3166 (100.0%)
+    An era resting mostly on PLANNED dates is a weak claim: those trials
+    have not finished, so they carry no endpoint label anyway, but they
+    must not be counted as evidence about posting behaviour.
+    era rests on an ACTUAL date: 135822 (65.6%)
+    era rests on a PLANNED date: 64918 (31.4%)
+    The planned share is the part of the era picture that describes
+    intentions rather than history. It is also, by definition, unlabelled.
+
+==========================================================================
+DATE PLAUSIBILITY (bounds are flags; both are printed above)
+==========================================================================
+  floor 1900-01-01   horizon 7300 days after 2026-12-15
+  Motivated by a real finding: the first full pull reported a
+  primary-to-overall completion gap with a maximum of 31,777 days -- 87 years.
+
+  start_date
+    ok=204711 (98.9%)  implausible_past=0 (0.0%)  implausible_future=3 (0.0%)  unparseable=2253 (1.1%)
+
+  primary_completion_date
+    ok=196234 (94.8%)  implausible_past=0 (0.0%)  implausible_future=14 (0.0%)  unparseable=10719 (5.2%)
+
+  completion_date
+    ok=198590 (96.0%)  implausible_past=0 (0.0%)  implausible_future=28 (0.0%)  unparseable=8349 (4.0%)
+
+  quality meanings:
+    ok                   parses and falls inside the plausible window
+    implausible_past     before the floor; a typo rather than a retrospective registration
+    implausible_future   further ahead than any credible plan; a data-entry error
+    unparseable          absent or not a date at all
+  Implausible dates are REPORTED, not dropped. Dropping them here would hide
+  how much of the population the era analysis cannot speak for.
+
+==========================================================================
+DRUG-TRIAL SIGNALS (scoping input -- no scope decision is made)
+==========================================================================
+  The first full pull found phase explicitly not-applicable for 51% of
+  interventional trials: over half this population is device, behavioural,
+  surgical or dietary. Those trials have no mechanism, so they cannot carry
+  the mechanism attribution the product promises.
+  Three signals are carried because they DISAGREE, and collapsing them is the
+  judgment being deferred. is_drug_trial rests on intervention_type alone, so
+  it has one stated meaning and can be re-derived differently later.
+
+  is_drug_trial
+    true=206957 (100.0%)  false=10 (0.0%)  unknown=0 (0.0%)
+    intervention_type includes drug or biological -- authoritative
+
+  phase_is_drug_like
+    true=183552 (88.7%)  false=23401 (11.3%)  unknown=14 (0.0%)
+    phase is stated rather than 'NA'; phases are a drug concept
+
+  is_fda_regulated_drug
+    true=45675 (22.1%)  false=65288 (31.5%)  unknown=96004 (46.4%)
+    sponsor declaration; mostly absent before the 2017 form
+
+  pairwise agreement (not_comparable = at least one signal unknown):
+    is_drug_trial vs phase_is_drug_like
+      agree=183556  disagree=23397  not_comparable=14  (agreement where comparable: 88.7%)
+    is_drug_trial vs is_fda_regulated_drug
+      agree=45683  disagree=65280  not_comparable=96004  (agreement where comparable: 41.2%)
+    phase_is_drug_like vs is_fda_regulated_drug
+      agree=58771  disagree=52184  not_comparable=96012  (agreement where comparable: 53.0%)
+  If the authoritative signal and the phase proxy agree almost always, the
+  proxy is usable where interventions are missing. If they diverge, scoping
+  must be decided on intervention_type alone.
+
+==========================================================================
+REFUSAL ACCOUNTING (labels withheld on purpose, counted not buried)
+==========================================================================
+  A refusal that is not counted vanishes into tier D with 400k+ other rows.
+  ni_design          analysis rows    5591   trials    1383
+  percent_scaled_ratio analysis rows    1243   trials     207
+  geometric_ratio_equivalence analysis rows    1649   trials     237
+  coverage_mismatch  analysis rows     144   trials      57
+
+  endpoint_na_reason -- why a trial has NO verdict, stated rather than blank:
+    ni_design_margin_unavailable        1383  0.7%
+      this trial tested non-inferiority or equivalence, so success is defined against a margin rather than against no effect. The margin is not recorded in a structured field, so no endpoint verdict is produced.
+    geometric_ratio_acceptance_window_unavailable     210  0.1%
+      every posted primary analysis was a ratio of geometric means on a unit scale. That is the statistic of an equivalence design, decided by CONTAINMENT inside an acceptance window rather than by exclusion of 1, and the window is not a structured AACT field -- so the trial asked a question this tool cannot read, which is different from having failed it.
+    percent_scaled_ratio_only            205  0.1%
+      every posted primary analysis was a percent-scaled ratio interval. Almost always a bioequivalence study, which tests formulation sameness rather than efficacy -- a different question, not a missing answer.
+    ci_coverage_mismatch_only             46  0.0%
+      the posted intervals do not have the coverage needed to decide the endpoint at this alpha, and their coverage does not imply the verdict either way.
+    (a verdict was produced)          205123  99.1%
+
+==========================================================================
+SPONSOR CLASS vs RESPONSIBLE PARTY (paired, never marginal)
+==========================================================================
+  Convention bins posting rate by LEAD SPONSOR; the FDAAA obligation falls on
+  the RESPONSIBLE PARTY. Both are carried so the disagreement is measured.
+  Compared PAIRED because matching marginal totals do not mean two fields
+  agree -- that is how a 49,759-row disagreement hid behind totals within 1%.
+
+  coverage:
+    both            183932  88.9%
+    lead_only        23035  11.1%
+    party_only           0  0.0%
+    neither              0  0.0%
+
+  joint distribution (top 12 cells):
+    lead=industry         party=sponsor                    68673  33.2%
+    lead=other            party=principal_investigator     47857  23.1%
+    lead=other            party=sponsor                    45654  22.1%
+    lead=industry         party=unknown                    10353  5.0%
+    lead=other            party=sponsor_investigator       10233  4.9%
+    lead=other            party=unknown                     9632  4.7%
+    lead=nih              party=sponsor                     3966  1.9%
+    lead=network          party=sponsor                     1895  0.9%
+    lead=other_gov        party=principal_investigator      1840  0.9%
+    lead=nih              party=unknown                     1817  0.9%
+    lead=other_gov        party=sponsor                     1621  0.8%
+    lead=other_gov        party=unknown                      618  0.3%
+
+==========================================================================
+ENTITY COVERAGE (drug-name and condition sources, reported SEPARATELY)
+==========================================================================
+  Three name sources are pulled rather than one. Picking one and discovering
+  later that it was the weak source is the expensive mistake, so coverage is
+  reported per source. This says nothing about whether a value RESOLVES to a
+  drug -- that needs DrugCentral and is the market feasibility gate.
+
+  source                               all trials     DRUG TRIALS only
+                                       (n=206967)           (n=206957)
+    intervention_names           206967   100.0%     206957   100.0%
+    intervention_other_names      88625    42.8%      88622    42.8%
+    intervention_mesh_terms      157880    76.3%     157878    76.3%
+    condition_mesh_terms         164785    79.6%     164776    79.6%
+    condition_mesh_ancestors     162136    78.3%     162127    78.3%
+
+    ANY drug-name source         206967   100.0%     206957   100.0%
+    BOTH MeSH sides              128091    61.9%     128090    61.9%
+
+  READ THE DRUG-TRIALS COLUMN. Scoping is drug-only, so a percentage
+  over all trials answers a question nobody asked.
+  'ANY drug-name source' is a WEAK ceiling: intervention_names is free
+  text present on essentially every trial, including 'Placebo' and
+  'Standard of care', so its presence says nothing about whether the
+  value resolves to a drug entity.
+  'BOTH MeSH sides' is the informative one: a curated drug term AND a
+  curated condition term on the same trial is the actual ceiling on
+  code-to-code indication matching, and no downstream rate can exceed it.
+
+==========================================================================
+POSTING OUTCOME (the audit's dependent variable, never a feature)
+==========================================================================
+  were_results_reported: true=38551  false=168416  unknown=0
+  agreement with our own results_posted flag: 206967/206967 (100.0%)
+  Disagreement here is worth reading BEFORE the audit: the two are
+  derived differently (posting DATES vs AACT's own flag), so a gap is a
+  definition difference to resolve, not noise to average over.
+
+==========================================================================
+R7 REMINDER
+==========================================================================
+  These fields are LABEL INPUTS and must be excluded from every feature matrix:
+    why_stopped, overall_status, why_stopped_class, termination_score, safety_termination, results_first_posted_date, results_first_submitted_date, results_posted, were_results_reported
+  The FDAAA components above are NOT on that list and may become features.
+  This is still only a printed reminder -- there is no feature builder yet to
+  assert against the constant. Build the assertion as code in Step 6.5.
+  alpha used for the p-value rule: 0.05 (a parameter, not a constant --
+  group-sequential designs and alpha-splitting across primaries use others).
+  population scope: interventional
+
+  wrote 206967 rows this run -> C:\Users\camer\Documents\Coding\novartis\ClinTrialPredictor\data\aact_202612\trial_labels.csv
+  NEXT: Step 6.3, the posting-bias audit, reading this file. It decides the
+  applicability domain and the reweighting. No modelling before that.

@@ -1,0 +1,13 @@
+﻿
+==============================================================================
+0. THE CANDIDATES (October: in the features file, unlabelled for want of a result)
+==============================================================================
+  206,977: no_primary_analysis_posted 206,977
+
+==============================================================================
+1. DECEMBER (pull as_of 2026-12-15): 154 GRADED
+==============================================================================
+  December rows for the candidates 206,967; not graded: still unlabelled: no_primary_analysis_posted 206,785; still unlabelled: label_rests_on_a_non_headline_tier 15; not in December's pull 10; still unlabelled: not_a_drug_trial 10; still unlabelled: registered_after_primary_completion 2; still unlabelled: endpoint_gate_refuses_this_trial 1
+  graded by month the result was first posted: 2026-10 61; 2026-11 52; 2026-12 41
+  files: model f7b0f3f3e1fc9f2a; October features c1c17994b2617853; December labels 1433e74469473439
+  154 graded trials, under 200: nothing is read beyond the counts; repeat with next month's pull

@@ -1,0 +1,4 @@
+﻿run late_split_2d started 2026-12-15T00:13:59
+python C:\Users\camer\Documents\Coding\novartis\ClinTrialPredictor\.venv\Scripts\python.exe
+00:16:53 exit 0  gate  C:\Users\camer\Documents\Coding\novartis\ClinTrialPredictor\.venv\Scripts\python.exe scripts\run_checks.py  -> probe_results\20261215_0013_late_split_2d\run_checks_aact20261001.txt
+00:24:06 exit 0  2d: selection on the late training side  C:\Users\camer\Documents\Coding\novartis\ClinTrialPredictor\.venv\Scripts\python.exe audit\compare_late_split.py  -> probe_results\20261215_0013_late_split_2d\compare_late_split_aact20261001.txt

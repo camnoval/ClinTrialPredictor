@@ -201,12 +201,21 @@ EXCLUDED = (
                              "pinned by revision): hypothesis testing, D-131"),
     # D-137 (2026-12-10): pinned by the release folder and download.manifest.json (URL, size
     # and SHA-256 per file); declared in the bundle if a feature built on it is adopted.
-    ("data/open_targets/", "Open Targets Platform release, pinned by its download manifest: "
-                           "genetic support (D-137)"),
+    # D-147 (2026-12-15): credible_set added beside it under its own credible_set.manifest.json.
+    ("data/open_targets/", "Open Targets Platform release, pinned by its download manifests: "
+                           "genetic support (D-137, D-147)"),
     # D-142 (2026-12-11): SEC's cumulative CIK list, pinned by sec.manifest.json (URL, size and
-    # SHA-256); declared in the bundle if a feature built on it is adopted.
-    ("data/sec/", "SEC EDGAR reference files, pinned by their manifest: sponsor resources "
-                  "(D-142)"),
+    # SHA-256); declared in the bundle if a feature built on it is adopted. D-147 (2026-12-15):
+    # the quarterly form indexes and Financial Statement Data Sets, by late_sources.manifest.json.
+    ("data/sec/", "SEC EDGAR reference files, pinned by their manifests: sponsor resources "
+                  "(D-142, D-147)"),
+    # D-151 (2026-12-15): the December results pull for the early out-of-sample check, its
+    # pull date in its manifest; never read by training or serving.
+    ("data/aact_202612/", "AACT results pulled in December 2026 for the December check "
+                          "(D-151); report-only"),
+    # D-151 RESULT: every later monthly repeat of the check, one folder per pull month.
+    ("data/aact_monthly/", "AACT results pulled monthly for the December check's repeats "
+                           "(D-151); report-only"),
 )
 
 

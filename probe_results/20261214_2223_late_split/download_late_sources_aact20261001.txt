@@ -1,0 +1,20 @@
+﻿  the plan (sizes announced by the servers):
+    credible_set     1 files   338.0 MB  (00000000.parquet .. 00000000.parquet; largest 338.0 MB)
+    sec_index      129 files   454.1 MB  (1994Q3 .. 2026Q3; largest 5.6 MB)
+    sec_fsds        70 files     5.3 GB  (2009Q2 .. 2026Q3; largest 121.9 MB)
+  total 6.1 GB (0 files without a size); free on this disk 103.6 GB; limit 15.0 GB, margin 5 GB
+    retry 1/4 in 2s: https://ftp.ebi.ac.uk/pub/databases/opentargets/platform/26.12/output/credible_set/00000000.parquet: ('Connection broken: IncompleteRead(49239723 bytes read, 305134356 more expected)', IncompleteRead(49239723 bytes read, 305134356 more expected))
+    retry 2/4 in 5s: https://ftp.ebi.ac.uk/pub/databases/opentargets/platform/26.12/output/credible_set/00000000.parquet: ('Connection broken: IncompleteRead(132631723 bytes read, 221742356 more expected)', IncompleteRead(132631723 bytes read, 221742356 more expected))
+  [1/200] credible_set 00000000.parquet: 338.0 MB downloaded
+  [20/200] sec_index 1999Q1: 2.0 MB downloaded
+  [40/200] sec_index 2004Q1: 5.0 MB downloaded
+  [60/200] sec_index 2009Q1: 5.0 MB downloaded
+  [80/200] sec_index 2014Q1: 5.0 MB downloaded
+  [100/200] sec_index 2019Q1: 4.6 MB downloaded
+  [120/200] sec_index 2024Q1: 5.4 MB downloaded
+  [140/200] sec_fsds 2011Q3: 55.3 MB downloaded
+  [160/200] sec_fsds 2016Q3: 67.8 MB downloaded
+  [180/200] sec_fsds 2021Q3: 92.7 MB downloaded
+  [200/200] sec_fsds 2026Q3: 62.1 MB downloaded
+  pinned credible_set: 1 files, 338.0 MB; data\open_targets\26.12\credible_set.manifest.json
+  pinned sec: 199 files, 5.8 GB; data\sec\late_sources.manifest.json

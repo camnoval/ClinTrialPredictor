@@ -1,0 +1,6 @@
+﻿
+==============================================================================
+0. THE CANDIDATES (October: in the features file, unlabelled for want of a result)
+==============================================================================
+  206,977: no_primary_analysis_posted 206,977
+  written to probe_results\20261215_2038_december_check\december_candidates.txt

@@ -73,7 +73,9 @@ BUNDLE_GROUPS = (GROUP_PRIOR_APPROVAL, GROUP_TRACK_RECORD)
 # the features file: the comparison adds the column itself. Its as-of source is allowed in this
 # group only, as D-69's are in the bundle's.
 GROUP_GENETIC = "genetic_support"
-RESEARCH_GROUPS = (GROUP_GENETIC,)
+# D-148: the sponsor-public feature of D-144's research split, on the same terms.
+GROUP_SPONSOR_PUBLIC = "sponsor_public"
+RESEARCH_GROUPS = (GROUP_GENETIC, GROUP_SPONSOR_PUBLIC)
 GROUPS = SERVED_GROUPS + TOGGLE_GROUPS + BUNDLE_GROUPS + RESEARCH_GROUPS
 
 # AS-OF SOURCES (D-69): the only sources outside AACT a feature may name, and only a
@@ -90,6 +92,13 @@ AS_OF_SOURCES = (AS_OF_APPROVALS, AS_OF_OUTCOMES)
 #   germline genetic evidence (D-140, D-143): Open Targets' manual-mechanism target x disease
 #     evidence, each row dated by evidenceDate strictly before registration (D-140's rules).
 AS_OF_GENETIC = ("open_targets_germline_evidence", "evidence_date_before_registration")
+#   SEC filings (D-147, D-148): the lead sponsor's periodic reports, each dated by its filing
+#     date strictly before registration, from SEC's quarterly form indexes.
+AS_OF_SEC = ("sec_edgar_form_indexes", "periodic_report_filed_before_registration")
+#   (D-149) SEC's financial statement data sets, a filing's own numbers dated by its filing date
+#     strictly before registration. The sponsor group holds every SEC-derived signal.
+AS_OF_SEC_FINANCIALS = ("sec_financial_statement_data_sets", "filing_date_before_registration")
+SEC_SOURCES = (AS_OF_SEC, AS_OF_SEC_FINANCIALS)
 
 KIND_NUMERIC = "numeric"
 KIND_TRISTATE = "tristate"
@@ -372,6 +381,10 @@ def leakage_violations(specs: Iterable[FeatureSpec], target: str) -> list:
             out.append(f"{s.name}: the genetic as-of source outside its group (D-143)")
         if s.group == GROUP_GENETIC and any(src != AS_OF_GENETIC for src in s.sources):
             out.append(f"{s.name}: the genetic group takes only its as-of source (D-143)")
+        if any(src in SEC_SOURCES for src in s.sources) and s.group != GROUP_SPONSOR_PUBLIC:
+            out.append(f"{s.name}: the SEC as-of source outside its group (D-148)")
+        if s.group == GROUP_SPONSOR_PUBLIC and any(src not in SEC_SOURCES for src in s.sources):
+            out.append(f"{s.name}: the sponsor-public group takes only its as-of source (D-148)")
         if s.group not in GROUPS or s.kind not in KINDS:
             out.append(f"{s.name}: unknown group {s.group!r} or kind {s.kind!r}")
         if not s.sources:
@@ -379,7 +392,7 @@ def leakage_violations(specs: Iterable[FeatureSpec], target: str) -> list:
         if s.name in gate_only:
             out.append(f"{s.name}: a gate-only field (rev 7 section 12.8)")
         for table, column in s.sources:
-            if (table, column) in AS_OF_SOURCES or (table, column) == AS_OF_GENETIC:
+            if (table, column) in AS_OF_SOURCES or (table, column) in (AS_OF_GENETIC,) + SEC_SOURCES:
                 continue                      # dated before registration by construction
             if provenance_for(table, column) == PROVENANCE_POST_HOC:
                 out.append(f"{s.name}: {table}.{column} is post_hoc")

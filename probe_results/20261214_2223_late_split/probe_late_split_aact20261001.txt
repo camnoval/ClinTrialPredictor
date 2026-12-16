@@ -1,0 +1,235 @@
+﻿
+==============================================================================
+0. INPUTS (every pinned file verified first)
+==============================================================================
+  Open Targets 26.12: credible_set 1 file(s), 354,374,079 bytes, verified
+  SEC: 129 form indexes, 70 financial data sets, 6,185,675,677 bytes, verified; CIK list 40,638,389 bytes, verified
+  late boundary 2020-01-01; targets ['endpoint_met', 'advancement']
+
+==============================================================================
+1. ENDPOINT_MET: SIZES (13,487 labelled; test-side labels not read)
+==============================================================================
+  served split from this loader (check against the log): train 7,303, test 3,950
+  late split, every labelled trial with a start date: straddler 1,925; test 1,717; train 9,842; undeterminable 3; with a features row: train 9,842, LATE TEST 1,717
+  late training trials on the served TEST side (fitted on in this research only): 766
+  late test by start year: 2020 601; 2021 549; 2022 327; 2023 172; 2024 60; 2025 8
+  start to readout, late test: 0-2y 60.5%; 2-4y 34.7%; 4-6y 4.9%; 6y+ 0.0%; unknown 0.0%   late training: 0-2y 50.3%; 2-4y 32.4%; 4-6y 11.2%; 6y+ 6.1%; unknown 0.0%
+  late training by readout era: <=2004 22; 2005-2007 356; 2008-2010 2,236; 2011-2013 2,251; 2014-2016 2,438; 2017+ 2,539
+  slices (known from): validation 2018-01-01 1,680; early 2016-01-01 1,686; inner 8,162
+  late training success 62.2% (training side; the late test's is not read)
+  the 1,000 rule: passes
+
+==============================================================================
+1. ADVANCEMENT: SIZES (29,871 labelled; test-side labels not read)
+==============================================================================
+  served split from this loader (check against the log): train 10,587, test 8,149
+  late split, every labelled trial with a start date: before_left_cut 1,789; straddler 8,878; test 3,381; train 15,820; undeterminable 3; with a features row: train 15,820, LATE TEST 3,381
+  late training trials on the served TEST side (fitted on in this research only): 0
+  late test by start year: 2020 1,423; 2021 1,207; 2022 620; 2023 131
+  start to readout, late test: 0-2y 85.4%; 2-4y 14.6%; 4-6y 0.0%; 6y+ 0.0%; unknown 0.0%   late training: 0-2y 54.6%; 2-4y 28.4%; 4-6y 11.2%; 6y+ 5.8%; unknown 0.1%
+  late training by readout era: 2005-2007 1,009; 2008-2010 4,530; 2011-2013 5,048; 2014-2016 5,233
+  slices (known from): validation 2018-01-01 3,491; early 2016-01-01 3,374; inner 12,329
+  late training success 15.0% (training side; the late test's is not read)
+  the 1,000 rule: passes
+
+==============================================================================
+2. ENDPOINT_MET: G7 (seven curated sources) and GD (GWAS by distance), as of registration
+==============================================================================
+  release 26.12: 16 files verified (567,240,344 bytes), downloaded 2026-12-10T20:31:42+00:00
+  drug_molecule: 19,411 rows; read ['canonicalSmiles', 'childChemblIds', 'crossReferences', 'drugType', 'id', 'inchiKey', 'name', 'parentId', 'synonyms', 'tradeNames']; REFUSED (never read): ['description', 'maximumClinicalStage', 'molblock']
+  drug_mechanism_of_action: 8,526 rows; read ['actionType', 'chemblIds', 'curation', 'mechanismOfAction', 'targetName', 'targetType', 'targets']; REFUSED (never read): ['references']
+  disease: 46,288 rows; read ['descendants', 'id', 'name', 'therapeuticAreas']; REFUSED (never read): ['ancestors', 'broadSynonyms', 'children', 'code', 'dbXRefs', 'description', 'exactSynonyms', 'narrowSynonyms', 'obsoleteTerms', 'obsoleteXRefs', 'ontology', 'parents', 'relatedSynonyms', 'synonyms']
+  curations used ('manual',); parents with mechanism targets 4,180
+  diseases 46,288; broad (therapeutic areas and above) 27
+  MONDO name keys 90,373; MONDO ids with an EFO cross-reference 2,387
+  endpoint_met: 13,487 labelled (data\labels); registration dates 13,487
+  evidence rows kept for these trials' targets and diseases: 283,069
+    clingen              REFUSED (never read): ['allelicRequirements', 'confidence', 'datatypeId', 'diseaseFromSource', 'diseaseFromSourceId', 'diseaseFromSourceMappedId', 'id', 'qualityControls', 'releaseDate', 'score', 'studyId', 'targetFromSourceId', 'urls']
+    eva                  REFUSED (never read): ['alleleOrigins', 'allelicRequirements', 'clinicalSignificances', 'cohortPhenotypes', 'confidence', 'datatypeId', 'directionOnTarget', 'directionOnTrait', 'diseaseFromSource', 'diseaseFromSourceId', 'diseaseFromSourceMappedId', 'id', 'literature', 'qualityControls', 'releaseDate', 'score', 'studyId', 'targetFromSourceId', 'variantFromSourceId', 'variantFunctionalConsequenceId', 'variantHgvsId', 'variantId', 'variantRsId']
+    gene2phenotype       REFUSED (never read): ['allelicRequirements', 'confidence', 'datatypeId', 'directionOnTarget', 'directionOnTrait', 'diseaseFromSource', 'diseaseFromSourceId', 'diseaseFromSourceMappedId', 'id', 'literature', 'qualityControls', 'score', 'studyId', 'targetFromSourceId', 'variantFunctionalConsequenceId']
+    gene_burden          REFUSED (never read): ['allelicRequirements', 'ancestry', 'ancestryId', 'beta', 'betaConfidenceIntervalLower', 'betaConfidenceIntervalUpper', 'cohortId', 'datatypeId', 'directionOnTarget', 'directionOnTrait', 'diseaseFromSource', 'diseaseFromSourceId', 'diseaseFromSourceMappedId', 'id', 'literature', 'oddsRatio', 'oddsRatioConfidenceIntervalLower', 'oddsRatioConfidenceIntervalUpper', 'pValueExponent', 'pValueMantissa', 'projectId', 'qualityControls', 'releaseVersion', 'resourceScore', 'score', 'sex', 'statisticalMethod', 'statisticalMethodOverview', 'studyCases', 'studyCasesWithQualifyingVariants', 'studySampleSize', 'targetFromSourceId', 'urls']
+    genomics_england     REFUSED (never read): ['allelicRequirements', 'cohortPhenotypes', 'confidence', 'datatypeId', 'diseaseFromSource', 'diseaseFromSourceId', 'diseaseFromSourceMappedId', 'id', 'literature', 'qualityControls', 'score', 'studyId', 'studyOverview', 'targetFromSourceId']
+    gwas_credible_sets   REFUSED (never read): ['curationDate', 'datatypeId', 'diseaseFromSourceMappedId', 'id', 'literature', 'qualityControls', 'resourceScore', 'score', 'studyLocusId', 'targetFromSourceId']
+    orphanet             REFUSED (never read): ['alleleOrigins', 'confidence', 'datatypeId', 'directionOnTarget', 'directionOnTrait', 'diseaseFromSource', 'diseaseFromSourceId', 'diseaseFromSourceMappedId', 'id', 'literature', 'qualityControls', 'score', 'targetFromSource', 'targetFromSourceId', 'variantFunctionalConsequenceId']
+    uniprot_literature   REFUSED (never read): ['confidence', 'datatypeId', 'diseaseFromSource', 'diseaseFromSourceId', 'diseaseFromSourceMappedId', 'id', 'literature', 'qualityControls', 'score', 'targetFromSourceId', 'targetModulation']
+    uniprot_variants     REFUSED (never read): ['confidence', 'datatypeId', 'diseaseFromSource', 'diseaseFromSourceId', 'diseaseFromSourceMappedId', 'id', 'literature', 'qualityControls', 'score', 'targetFromSourceId', 'targetModulation', 'variantId', 'variantRsId']
+  headline sources after 2a: ['clingen', 'gene2phenotype', 'gene_burden', 'genomics_england', 'orphanet', 'uniprot_literature', 'uniprot_variants']
+  target: 78,733 rows; protein-coding genes placed 20,107; read ['approvedSymbol', 'biotype', 'genomicLocation', 'id']; REFUSED (never read) ['approvedName', 'constraint', 'dbXrefs', 'functionDescriptions', 'go', 'hallmarks', 'nameSynonyms', 'obsoleteNames', 'obsoleteSymbols', 'pathways', 'proteinIds', 'subcellularLocations', 'symbolSynonyms', 'synonyms', 'targetClass', 'tss']
+  study: GWAS studies 168,166; REFUSED (never read) ['analysisFlags', 'backgroundDiseaseIds', 'backgroundTraitFromSourceMappedIds', 'biosampleFromSourceId', 'biosampleId', 'cohorts', 'condition', 'discoverySamples', 'geneId', 'hasSumstats', 'initialSampleSize', 'ldPopulationStructure', 'nCases', 'nControls', 'nSamples', 'publicationFirstAuthor', 'publicationJournal', 'publicationTitle', 'qualityControls', 'replicationSamples', 'summarystatsLocation', 'sumstatQCValues', 'traitFromSource', 'traitFromSourceMappedIds']
+  credible_set: GWAS credible sets of known studies 1,527,162; REFUSED (never read) ['logBayesFactor', 'purityMeanR2', 'purityMinR2', 'qualityControls']
+  GD dating: 59,228 GWAS studies with a credible set; dated 57,972; earliest 2006-04-30; before 2005-01-01 0 []; undated by project {'FINNGEN_R12': 1256}
+  GD dating check: passes []
+  GD genes: 20,107 protein-coding; credible sets 1,527,162; lead id unparsed 0; no gene within 500,000 bp 32,124; tied nearest 88,898; by distance {'inside a gene': 971787, 'under 50 kb': 323886, '50-500 kb': 199365}; rows kept for these trials 10,390
+
+  G7:
+    late train   9,842: not supported 29.9%; supported 3.1%; unknown 67.1%
+    late test    1,717: not supported 20.8%; supported 2.0%; unknown 77.2%
+    covered share by readout era (late training): <=2004 0.0% (n 22); 2005-2007 5.3% (n 356); 2008-2010 3.3% (n 2,236); 2011-2013 3.0% (n 2,251); 2014-2016 2.7% (n 2,438); 2017+ 3.0% (n 2,539)
+    swing 0.026; highest over lowest 1.94 (eras of 50+)
+    covered in the slices: validation 45 of 1,680; early 52 of 1,686; inner 257 of 8,162
+    within its non-missing set (3,241): success covered 0.748, not 0.675; difference +0.073 [+0.021, +0.125]; Brier gain 0.00015 [0.00001, 0.00043] (MARGINAL)
+    late-training covered 302: passes
+
+  GD:
+    late train   9,842: not supported 32.1%; supported 0.9%; unknown 67.1%
+    late test    1,717: not supported 18.3%; supported 4.5%; unknown 77.2%
+    covered share by readout era (late training): <=2004 0.0% (n 22); 2005-2007 0.0% (n 356); 2008-2010 0.1% (n 2,236); 2011-2013 0.3% (n 2,251); 2014-2016 1.1% (n 2,438); 2017+ 1.9% (n 2,539)
+    swing 0.019; highest over lowest inf (eras of 50+)
+    covered in the slices: validation 32 of 1,680; early 26 of 1,686; inner 54 of 8,162
+    within its non-missing set (3,241): success covered 0.872, not 0.677; difference +0.195 [+0.123, +0.268]; Brier gain 0.00032 [0.00013, 0.00061] (MARGINAL)
+    late-training covered 86: NOT GOOD
+      - covers 86 late-training trials, under 100
+      - era: the highest era's share is inf times the lowest (limit 2.0)
+
+  late training supported by both G7 and GD 7; GD today (any date, a diagnostic) 904
+
+==============================================================================
+2. ADVANCEMENT: G7 (seven curated sources) and GD (GWAS by distance), as of registration
+==============================================================================
+  release 26.12: 16 files verified (567,240,344 bytes), downloaded 2026-12-10T20:31:42+00:00
+  drug_molecule: 19,411 rows; read ['canonicalSmiles', 'childChemblIds', 'crossReferences', 'drugType', 'id', 'inchiKey', 'name', 'parentId', 'synonyms', 'tradeNames']; REFUSED (never read): ['description', 'maximumClinicalStage', 'molblock']
+  drug_mechanism_of_action: 8,526 rows; read ['actionType', 'chemblIds', 'curation', 'mechanismOfAction', 'targetName', 'targetType', 'targets']; REFUSED (never read): ['references']
+  disease: 46,288 rows; read ['descendants', 'id', 'name', 'therapeuticAreas']; REFUSED (never read): ['ancestors', 'broadSynonyms', 'children', 'code', 'dbXRefs', 'description', 'exactSynonyms', 'narrowSynonyms', 'obsoleteTerms', 'obsoleteXRefs', 'ontology', 'parents', 'relatedSynonyms', 'synonyms']
+  curations used ('manual',); parents with mechanism targets 4,180
+  diseases 46,288; broad (therapeutic areas and above) 27
+  MONDO name keys 90,373; MONDO ids with an EFO cross-reference 2,387
+  advancement: 29,871 labelled (data\labels); registration dates 29,871
+  evidence rows kept for these trials' targets and diseases: 311,370
+    clingen              REFUSED (never read): ['allelicRequirements', 'confidence', 'datatypeId', 'diseaseFromSource', 'diseaseFromSourceId', 'diseaseFromSourceMappedId', 'id', 'qualityControls', 'releaseDate', 'score', 'studyId', 'targetFromSourceId', 'urls']
+    eva                  REFUSED (never read): ['alleleOrigins', 'allelicRequirements', 'clinicalSignificances', 'cohortPhenotypes', 'confidence', 'datatypeId', 'directionOnTarget', 'directionOnTrait', 'diseaseFromSource', 'diseaseFromSourceId', 'diseaseFromSourceMappedId', 'id', 'literature', 'qualityControls', 'releaseDate', 'score', 'studyId', 'targetFromSourceId', 'variantFromSourceId', 'variantFunctionalConsequenceId', 'variantHgvsId', 'variantId', 'variantRsId']
+    gene2phenotype       REFUSED (never read): ['allelicRequirements', 'confidence', 'datatypeId', 'directionOnTarget', 'directionOnTrait', 'diseaseFromSource', 'diseaseFromSourceId', 'diseaseFromSourceMappedId', 'id', 'literature', 'qualityControls', 'score', 'studyId', 'targetFromSourceId', 'variantFunctionalConsequenceId']
+    gene_burden          REFUSED (never read): ['allelicRequirements', 'ancestry', 'ancestryId', 'beta', 'betaConfidenceIntervalLower', 'betaConfidenceIntervalUpper', 'cohortId', 'datatypeId', 'directionOnTarget', 'directionOnTrait', 'diseaseFromSource', 'diseaseFromSourceId', 'diseaseFromSourceMappedId', 'id', 'literature', 'oddsRatio', 'oddsRatioConfidenceIntervalLower', 'oddsRatioConfidenceIntervalUpper', 'pValueExponent', 'pValueMantissa', 'projectId', 'qualityControls', 'releaseVersion', 'resourceScore', 'score', 'sex', 'statisticalMethod', 'statisticalMethodOverview', 'studyCases', 'studyCasesWithQualifyingVariants', 'studySampleSize', 'targetFromSourceId', 'urls']
+    genomics_england     REFUSED (never read): ['allelicRequirements', 'cohortPhenotypes', 'confidence', 'datatypeId', 'diseaseFromSource', 'diseaseFromSourceId', 'diseaseFromSourceMappedId', 'id', 'literature', 'qualityControls', 'score', 'studyId', 'studyOverview', 'targetFromSourceId']
+    gwas_credible_sets   REFUSED (never read): ['curationDate', 'datatypeId', 'diseaseFromSourceMappedId', 'id', 'literature', 'qualityControls', 'resourceScore', 'score', 'studyLocusId', 'targetFromSourceId']
+    orphanet             REFUSED (never read): ['alleleOrigins', 'confidence', 'datatypeId', 'directionOnTarget', 'directionOnTrait', 'diseaseFromSource', 'diseaseFromSourceId', 'diseaseFromSourceMappedId', 'id', 'literature', 'qualityControls', 'score', 'targetFromSource', 'targetFromSourceId', 'variantFunctionalConsequenceId']
+    uniprot_literature   REFUSED (never read): ['confidence', 'datatypeId', 'diseaseFromSource', 'diseaseFromSourceId', 'diseaseFromSourceMappedId', 'id', 'literature', 'qualityControls', 'score', 'targetFromSourceId', 'targetModulation']
+    uniprot_variants     REFUSED (never read): ['confidence', 'datatypeId', 'diseaseFromSource', 'diseaseFromSourceId', 'diseaseFromSourceMappedId', 'id', 'literature', 'qualityControls', 'score', 'targetFromSourceId', 'targetModulation', 'variantId', 'variantRsId']
+  headline sources after 2a: ['clingen', 'gene2phenotype', 'gene_burden', 'genomics_england', 'orphanet', 'uniprot_literature', 'uniprot_variants']
+  target: 78,733 rows; protein-coding genes placed 20,107; read ['approvedSymbol', 'biotype', 'genomicLocation', 'id']; REFUSED (never read) ['approvedName', 'constraint', 'dbXrefs', 'functionDescriptions', 'go', 'hallmarks', 'nameSynonyms', 'obsoleteNames', 'obsoleteSymbols', 'pathways', 'proteinIds', 'subcellularLocations', 'symbolSynonyms', 'synonyms', 'targetClass', 'tss']
+  study: GWAS studies 168,166; REFUSED (never read) ['analysisFlags', 'backgroundDiseaseIds', 'backgroundTraitFromSourceMappedIds', 'biosampleFromSourceId', 'biosampleId', 'cohorts', 'condition', 'discoverySamples', 'geneId', 'hasSumstats', 'initialSampleSize', 'ldPopulationStructure', 'nCases', 'nControls', 'nSamples', 'publicationFirstAuthor', 'publicationJournal', 'publicationTitle', 'qualityControls', 'replicationSamples', 'summarystatsLocation', 'sumstatQCValues', 'traitFromSource', 'traitFromSourceMappedIds']
+  credible_set: GWAS credible sets of known studies 1,527,162; REFUSED (never read) ['logBayesFactor', 'purityMeanR2', 'purityMinR2', 'qualityControls']
+  GD dating: 59,228 GWAS studies with a credible set; dated 57,972; earliest 2006-04-30; before 2005-01-01 0 []; undated by project {'FINNGEN_R12': 1256}
+  GD dating check: passes []
+  GD genes: 20,107 protein-coding; credible sets 1,527,162; lead id unparsed 0; no gene within 500,000 bp 32,124; tied nearest 88,898; by distance {'inside a gene': 971787, 'under 50 kb': 323886, '50-500 kb': 199365}; rows kept for these trials 11,437
+
+  G7:
+    late train  15,820: not supported 21.2%; supported 1.6%; unknown 77.2%
+    late test    3,381: not supported 10.9%; supported 0.4%; unknown 88.7%
+    covered share by readout era (late training): 2005-2007 1.5% (n 1,009); 2008-2010 1.7% (n 4,530); 2011-2013 1.7% (n 5,048); 2014-2016 1.5% (n 5,233)
+    swing 0.003; highest over lowest 1.20 (eras of 50+)
+    covered in the slices: validation 54 of 3,491; early 58 of 3,374; inner 201 of 12,329
+    within its non-missing set (3,607): success covered 0.384, not 0.245; difference +0.140 [+0.078, +0.201]; Brier gain 0.00029 [0.00009, 0.00061] (MARGINAL)
+    late-training covered 255: passes
+
+  GD:
+    late train  15,820: not supported 22.6%; supported 0.2%; unknown 77.2%
+    late test    3,381: not supported 10.6%; supported 0.6%; unknown 88.7%
+    covered share by readout era (late training): 2005-2007 0.0% (n 1,009); 2008-2010 0.0% (n 4,530); 2011-2013 0.1% (n 5,048); 2014-2016 0.6% (n 5,233)
+    swing 0.006; highest over lowest inf (eras of 50+)
+    covered in the slices: validation 25 of 3,491; early 8 of 3,374; inner 10 of 12,329
+    within its non-missing set (3,607): success covered 0.143, not 0.256; difference -0.113 [-0.230, +0.004]; Brier gain 0.00003 [0.00000, 0.00012] (MARGINAL)
+    late-training covered 35: NOT GOOD
+      - covers 35 late-training trials, under 100
+      - era: the highest era's share is inf times the lowest (limit 2.0)
+
+  late training supported by both G7 and GD 3; GD today (any date, a diagnostic) 492
+
+==============================================================================
+3. SP (public before registration) and SF (financials at the last filing), SEC
+==============================================================================
+  CIKs matched (tier A) across the targets 1,210; with a periodic report in the indexes 636; index lines kept 1,121,330 (malformed 0, overflow 120,513)
+    forms filed 1994-1997 by these CIKs: 10-Q 567; 10-K 109; 10-K405 35
+    forms filed 1998-2001 by these CIKs: 10-Q 1,276; 10-K 293; 10-K405 116; 10-KT 1
+    forms filed 2002-2005 by these CIKs: 10-Q 1,544; 10-K 468; 20-F 40; 10-K405 32; 40-F 16; 10-QT 1
+    forms filed 2006-2009 by these CIKs: 10-Q 2,125; 10-K 688; 20-F 47; 40-F 8; 10-KT 1; 10-QT 1
+    forms filed 2010-2013 by these CIKs: 10-Q 2,566; 10-K 829; 20-F 58; 40-F 6; 10-KT 3
+    forms filed 2014-2017 by these CIKs: 10-Q 3,637; 10-K 1,168; 20-F 122; 40-F 7; 10-KT 4; 10-QT 1
+    forms filed 2018-2021 by these CIKs: 10-Q 4,517; 10-K 1,459; SEC 272; 20-F 178; 40-F 11; 10-KT 6
+    forms filed 2022-2025 by these CIKs: 10-Q 4,338; SCHEDULE 2,624; 10-K 1,485; 20-F 187; SEC 71; 40-F 6
+    forms filed 2026-2029 by these CIKs: SCHEDULE 1,950; 10-Q 598; 10-K 293; 20-F 37; 40-F 4; 10-KT 1
+  data sets: sub rows 440,233 (malformed 0); periodic filings of these CIKs 20,060; chosen for a trial 1,901; with a cash tag 1,897
+    filed 2009: CashAndCashEquivalentsAtCarryingValue 17
+    filed 2010: CashAndCashEquivalentsAtCarryingValue 36
+    filed 2011: CashAndCashEquivalentsAtCarryingValue 87
+    filed 2012: CashAndCashEquivalentsAtCarryingValue 124; Cash 2
+    filed 2013: CashAndCashEquivalentsAtCarryingValue 123; Cash 2
+    filed 2014: CashAndCashEquivalentsAtCarryingValue 162; Cash 6
+    filed 2015: CashAndCashEquivalentsAtCarryingValue 194; Cash 2
+    filed 2016: CashAndCashEquivalentsAtCarryingValue 141; Cash 4
+    filed 2017: CashAndCashEquivalentsAtCarryingValue 176; Cash 6; (no cash tag) 2
+    filed 2018: CashAndCashEquivalentsAtCarryingValue 168; Cash 5; CashCashEquivalentsRestrictedCashAndRestrictedCashEquivalents 4; CashAndCashEquivalents 3
+    filed 2019: CashAndCashEquivalentsAtCarryingValue 133; CashAndCashEquivalents 12; CashCashEquivalentsRestrictedCashAndRestrictedCashEquivalents 4; Cash 3
+    filed 2020: CashAndCashEquivalentsAtCarryingValue 180; CashAndCashEquivalents 12; CashCashEquivalentsRestrictedCashAndRestrictedCashEquivalents 5; Cash 4
+    filed 2021: CashAndCashEquivalentsAtCarryingValue 153; CashCashEquivalentsRestrictedCashAndRestrictedCashEquivalents 5; CashAndCashEquivalents 4; Cash 2
+    filed 2022: CashAndCashEquivalentsAtCarryingValue 82; CashAndCashEquivalents 6; CashCashEquivalentsRestrictedCashAndRestrictedCashEquivalents 4; Cash 1
+    filed 2023: CashAndCashEquivalentsAtCarryingValue 16; CashAndCashEquivalents 4
+    filed 2024: CashAndCashEquivalents 3; CashAndCashEquivalentsAtCarryingValue 1; CashCashEquivalentsRestrictedCashAndRestrictedCashEquivalents 1
+  non-USD 36; no operating flow 3
+
+  ENDPOINT_MET: late training matched 3,352 of 9,842; SP public 2,520 (still reporting within 456 days: 2,459)
+
+  SP:
+    late train   9,842: unknown 65.9%; 0 8.5%; 1 25.6%
+    late test    1,717: unknown 60.9%; 0 9.5%; 1 29.6%
+    covered share by readout era (late training): <=2004 18.2% (n 22); 2005-2007 33.1% (n 356); 2008-2010 25.4% (n 2,236); 2011-2013 26.8% (n 2,251); 2014-2016 23.6% (n 2,438); 2017+ 25.6% (n 2,539)
+    swing 0.096; highest over lowest 1.41 (eras of 50+)
+    covered in the slices: validation 425 of 1,680; early 419 of 1,686; inner 2,095 of 8,162
+    within its non-missing set (3,352): success covered 0.665, not 0.650; difference +0.015 [-0.022, +0.053]; Brier gain 0.00001 [0.00000, 0.00018] (MARGINAL)
+    late-training covered 2,520: passes
+
+  SF:
+    late train   9,842: unknown 88.1%; runway 8q+ 10.6%; runway <8q 1.3%
+    late test    1,717: unknown 73.6%; runway 8q+ 23.0%; runway <8q 3.4%
+    covered share by readout era (late training): <=2004 0.0% (n 22); 2005-2007 0.0% (n 356); 2008-2010 1.3% (n 2,236); 2011-2013 11.2% (n 2,251); 2014-2016 16.2% (n 2,438); 2017+ 19.6% (n 2,539)
+    swing 0.196; highest over lowest inf (eras of 50+)
+    covered in the slices: validation 331 of 1,680; early 315 of 1,686; inner 842 of 8,162
+    marginal gain within its coverage: undefined (an empty group)
+    late-training covered 1,173: NOT GOOD
+      - era: the highest era's share is inf times the lowest (limit 2.0)
+    SF by runway under 8 quarters vs not (late training, information only): success 0.690 vs 0.674; difference +0.016 [-0.069, +0.100]
+
+  ADVANCEMENT: late training matched 4,663 of 15,820; SP public 3,001 (still reporting within 456 days: 2,904)
+
+  SP:
+    late train  15,820: unknown 70.5%; 0 10.5%; 1 19.0%
+    late test    3,381: unknown 72.3%; 0 11.7%; 1 16.1%
+    covered share by readout era (late training): 2005-2007 24.7% (n 1,009); 2008-2010 21.7% (n 4,530); 2011-2013 18.3% (n 5,048); 2014-2016 16.1% (n 5,233)
+    swing 0.085; highest over lowest 1.53 (eras of 50+)
+    covered in the slices: validation 549 of 3,491; early 585 of 3,374; inner 2,452 of 12,329
+    within its non-missing set (4,663): success covered 0.172, not 0.172; difference -0.000 [-0.023, +0.022]; Brier gain 0.00000 [0.00000, 0.00004] (MARGINAL)
+    late-training covered 3,001: passes
+
+  SF:
+    late train  15,820: unknown 93.9%; runway 8q+ 5.2%; runway <8q 0.9%
+    late test    3,381: unknown 84.9%; runway 8q+ 10.7%; runway <8q 4.4%; runway unknown 0.0%
+    covered share by readout era (late training): 2005-2007 0.0% (n 1,009); 2008-2010 1.5% (n 4,530); 2011-2013 6.9% (n 5,048); 2014-2016 10.7% (n 5,233)
+    swing 0.107; highest over lowest inf (eras of 50+)
+    covered in the slices: validation 381 of 3,491; early 325 of 3,374; inner 590 of 12,329
+    marginal gain within its coverage: undefined (an empty group)
+    late-training covered 971: NOT GOOD
+      - era: the highest era's share is inf times the lowest (limit 2.0)
+    SF by runway under 8 quarters vs not (late training, information only): success 0.200 vs 0.169; difference +0.031 [-0.039, +0.100]
+
+==============================================================================
+4. D-144's RULES, fixed before this run (D-146, D-147)
+==============================================================================
+  endpoint_met  G7: covered    302; swing 0.026; ratio 1.94: passes
+  endpoint_met  GD: covered     86; swing 0.019; ratio inf: NOT GOOD
+      - covers 86 late-training trials, under 100
+      - era: the highest era's share is inf times the lowest (limit 2.0)
+  endpoint_met  SP: covered  2,520; swing 0.096; ratio 1.41: passes; wrong matches pending the hand-checked sample
+  endpoint_met  SF: covered  1,173; swing 0.196; ratio inf: NOT GOOD; wrong matches pending the hand-checked sample
+      - era: the highest era's share is inf times the lowest (limit 2.0)
+  advancement   G7: covered    255; swing 0.003; ratio 1.20: passes
+  advancement   GD: covered     35; swing 0.006; ratio inf: NOT GOOD
+      - covers 35 late-training trials, under 100
+      - era: the highest era's share is inf times the lowest (limit 2.0)
+  advancement   SP: covered  3,001; swing 0.085; ratio 1.53: passes; wrong matches pending the hand-checked sample
+  advancement   SF: covered    971; swing 0.107; ratio inf: NOT GOOD; wrong matches pending the hand-checked sample
+      - era: the highest era's share is inf times the lowest (limit 2.0)
+  Not decided here: the coverage-only controls (2d) and the late test (2e).
+
+==============================================================================
+5. THE SP/SF HAND-CHECK SAMPLE
+==============================================================================
+  probe_results\20261214_2223_late_split\late_sponsor_review_sample.csv: 100 rows (5,469 of 8,994 matched late-split trials in the top 25). Fill 'correct' with y or n: y if this CIK is the sponsor itself or its parent AND it had filed a periodic report (10-K, 10-Q, 20-F or their older forms) before the earliest registration shown; n otherwise.

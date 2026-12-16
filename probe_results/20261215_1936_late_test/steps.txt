@@ -1,0 +1,4 @@
+﻿run late_test started 2026-12-15T19:36:27
+python C:\Users\camer\Documents\Coding\novartis\ClinTrialPredictor\.venv\Scripts\python.exe
+19:38:06 exit 0  gate  C:\Users\camer\Documents\Coding\novartis\ClinTrialPredictor\.venv\Scripts\python.exe scripts\run_checks.py  -> probe_results\20261215_1936_late_test\run_checks_aact20261001.txt
+19:40:12 exit 0  2e: the one late-test look  C:\Users\camer\Documents\Coding\novartis\ClinTrialPredictor\.venv\Scripts\python.exe audit\score_late_test.py  -> probe_results\20261215_1936_late_test\score_late_test_aact20261001.txt

@@ -291,3 +291,22 @@ def test_every_declared_source_has_a_provenance_for_the_manifest():
         for table, column in sp.sources:
             assert F.source_provenance(table, column), (sp.name, table, column)
     assert F.source_provenance(*F.AS_OF_OUTCOMES) == F.PROVENANCE_AS_OF
+
+
+def test_the_sponsor_public_source_and_group_only_go_together():
+    # D-148, as D-143 did for genetic support
+    ok = F.FeatureSpec("sponsor_public", F.GROUP_SPONSOR_PUBLIC, F.KIND_TRISTATE, (F.AS_OF_SEC,), "x")
+    assert F.leakage_violations([ok], F.TARGET_ENDPOINT_MET) == []
+    stray = F.FeatureSpec("x", F.GROUP_DESIGN, F.KIND_TRISTATE, (F.AS_OF_SEC,), "x")
+    assert any("SEC as-of source" in w for w in F.leakage_violations([stray], F.TARGET_ENDPOINT_MET))
+    mixed = F.FeatureSpec("y", F.GROUP_SPONSOR_PUBLIC, F.KIND_TRISTATE,
+                          (F.AS_OF_SEC, F.AS_OF_GENETIC), "x")
+    assert any("sponsor-public group" in w for w in F.leakage_violations([mixed], F.TARGET_ENDPOINT_MET))
+
+
+def test_the_sec_financial_source_is_allowed_in_the_sponsor_group_only():
+    ok = F.FeatureSpec("runway", F.GROUP_SPONSOR_PUBLIC, F.KIND_NUMERIC, (F.AS_OF_SEC_FINANCIALS,), "x")
+    assert F.leakage_violations([ok], F.TARGET_ADVANCEMENT) == []
+    stray = F.FeatureSpec("runway", F.GROUP_DESIGN, F.KIND_NUMERIC, (F.AS_OF_SEC_FINANCIALS,), "x")
+    assert F.leakage_violations([stray], F.TARGET_ADVANCEMENT)
+

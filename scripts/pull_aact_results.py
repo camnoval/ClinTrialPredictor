@@ -992,6 +992,9 @@ def main() -> int:
                          "primary-endpoint analysis to label, so this is a diagnostic).")
     ap.add_argument("--ids", nargs="*", default=None,
                     help="explicit nct_ids for a spot check; overrides --population")
+    ap.add_argument("--ids-file", type=Path, default=None,
+                    help="D-151: nct_ids, one per line, for a list too long for the command "
+                         "line (the December check's candidates); overrides --population")
     ap.add_argument("--max-trials", type=int, default=0,
                     help="cap the pull for a smoke run (0 = no cap). Takes the first N "
                          "ids in nct_id order, which correlates with era -- so a capped "
@@ -1065,6 +1068,17 @@ def main() -> int:
                          "will contain rows labelled under DIFFERENT settings. Only use "
                          "this if mixing them is your stated intent.")
     args = ap.parse_args()
+    if args.ids_file is not None:
+        if args.ids:
+            print("!! give --ids or --ids-file, not both. Nothing pulled.")
+            return 2
+        if not args.ids_file.exists():
+            print(f"!! {args.ids_file} not found. Nothing pulled.")
+            return 2
+        args.ids = [s for s in args.ids_file.read_text(encoding="utf-8").split() if s.strip()]
+        if not args.ids:
+            print(f"!! {args.ids_file} lists no nct_ids. Nothing pulled.")
+            return 2
 
     if not re.fullmatch(r"[A-Za-z_][A-Za-z0-9_]*", args.schema):
         print(f"!! refusing an unsafe schema name: {args.schema!r}")

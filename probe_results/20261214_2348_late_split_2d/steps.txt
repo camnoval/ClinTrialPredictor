@@ -1,0 +1,3 @@
+﻿run late_split_2d started 2026-12-14T23:48:01
+python C:\Users\camer\Documents\Coding\novartis\ClinTrialPredictor\.venv\Scripts\python.exe
+23:50:38 exit 0  gate  C:\Users\camer\Documents\Coding\novartis\ClinTrialPredictor\.venv\Scripts\python.exe scripts\run_checks.py  -> probe_results\20261214_2348_late_split_2d\run_checks_aact20261001.txt

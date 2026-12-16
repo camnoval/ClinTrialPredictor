@@ -1,0 +1,4 @@
+﻿run sec_signals started 2026-12-15T00:42:08
+python C:\Users\camer\Documents\Coding\novartis\ClinTrialPredictor\.venv\Scripts\python.exe
+00:43:19 exit 0  gate  C:\Users\camer\Documents\Coding\novartis\ClinTrialPredictor\.venv\Scripts\python.exe scripts\run_checks.py  -> probe_results\20261215_0042_sec_signals\run_checks_aact20261001.txt
+00:51:03 exit 0  SEC signals: screen and selection  C:\Users\camer\Documents\Coding\novartis\ClinTrialPredictor\.venv\Scripts\python.exe audit\compare_sec_signals.py  -> probe_results\20261215_0042_sec_signals\compare_sec_signals_aact20261001.txt

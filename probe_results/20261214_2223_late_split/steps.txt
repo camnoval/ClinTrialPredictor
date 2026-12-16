@@ -1,0 +1,5 @@
+﻿run late_split started 2026-12-14T22:23:34
+python C:\Users\camer\Documents\Coding\novartis\ClinTrialPredictor\.venv\Scripts\python.exe
+22:25:55 exit 0  gate  C:\Users\camer\Documents\Coding\novartis\ClinTrialPredictor\.venv\Scripts\python.exe scripts\run_checks.py  -> probe_results\20261214_2223_late_split\run_checks_aact20261001.txt
+22:39:02 exit 0  2b: size and pin  C:\Users\camer\Documents\Coding\novartis\ClinTrialPredictor\.venv\Scripts\python.exe scripts\download_late_sources.py --contact cameronnoval@gmail.com --max-gb 15  -> probe_results\20261214_2223_late_split\download_late_sources_aact20261001.txt
+23:28:13 exit 0  2a: sizes and coverage  C:\Users\camer\Documents\Coding\novartis\ClinTrialPredictor\.venv\Scripts\python.exe audit\probe_late_split.py --sample-out probe_results\20261214_2223_late_split  -> probe_results\20261214_2223_late_split\probe_late_split_aact20261001.txt

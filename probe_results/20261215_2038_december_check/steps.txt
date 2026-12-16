@@ -1,0 +1,5 @@
+﻿run december_check started 2026-12-15T20:38:39
+python C:\Users\camer\Documents\Coding\novartis\ClinTrialPredictor\.venv\Scripts\python.exe
+20:41:19 exit 0  gate  C:\Users\camer\Documents\Coding\novartis\ClinTrialPredictor\.venv\Scripts\python.exe scripts\run_checks.py  -> probe_results\20261215_2038_december_check\run_checks_aact20261001.txt
+20:41:41 exit 0  candidates  C:\Users\camer\Documents\Coding\novartis\ClinTrialPredictor\.venv\Scripts\python.exe audit\december_check.py --write-ids probe_results\20261215_2038_december_check\december_candidates.txt  -> probe_results\20261215_2038_december_check\december_candidates_aact20261001.txt
+20:44:26 exit 0  grade  C:\Users\camer\Documents\Coding\novartis\ClinTrialPredictor\.venv\Scripts\python.exe audit\december_check.py --labels C:\Users\camer\Documents\Coding\novartis\ClinTrialPredictor\data\aact_202612\trial_labels.csv --min-graded 0  -> probe_results\20261215_2038_december_check\december_check_aact20261001.txt

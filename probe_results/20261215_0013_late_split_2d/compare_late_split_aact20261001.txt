@@ -1,0 +1,111 @@
+﻿
+==============================================================================
+0. INPUTS (every pinned file verified first)
+==============================================================================
+  SEC files 199 verified; late boundary 2020-01-01
+  matched CIKs 1,210; with a periodic report 628 (v1 counted 636 with the overflow bug); index lines kept 1,000,817, overflow skipped 120,513 [3m53s]
+  genetic evidence: one pass for 40,799 trials of both targets; headline sources ['clingen', 'gene2phenotype', 'gene_burden', 'genomics_england', 'orphanet', 'uniprot_literature', 'uniprot_variants'] [5m03s]
+
+==============================================================================
+1. ENDPOINT_MET: THE FEATURES ON THE LATE SPLIT [5m03s]
+==============================================================================
+
+==============================================================================
+0b. REPRODUCTION: endpoint_met V0 at the served boundary against D-143 RESULT
+==============================================================================
+  logistic_l2 valid: fit 5,667, scored 1,636: Brier 0.2191 (logged 0.2191) same
+  logistic_l2 early: fit 4,100, scored 1,567: Brier 0.2094 (logged 0.2094) same
+  shallow_boosting valid: fit 5,667, scored 1,636: Brier 0.2157 (logged 0.2157) same
+  shallow_boosting early: fit 4,100, scored 1,567: Brier 0.2027 (logged 0.2027) same
+  curated genetic support covered on late training 302 (D-147 RESULT 302)
+  V0 98 served features (served family shallow_boosting); late training 9,842; validation from 2018-01-01, early from 2016-01-01
+  sponsor public, recomputed: covered 2,520 of 9,842 (v1 counted 2,520); swing 0.096; ratio 1.41: passes
+    genetic support (curated, seven sources), valid fitted on 8,162: covered 257 3.1%, without 2,495, unknown 5,410
+    genetic support (curated, seven sources), valid scored 1,680: covered 45 2.7%, without 444, unknown 1,191
+    genetic support (curated, seven sources), early fitted on 6,476: covered 205 3.2%, without 2,039, unknown 4,232
+    genetic support (curated, seven sources), early scored 1,686: covered 52 3.1%, without 456, unknown 1,178
+    sponsor public before registration, valid fitted on 8,162: covered 2,095 25.7%, without 678, unknown 5,389
+    sponsor public before registration, valid scored 1,680: covered 425 25.3%, without 154, unknown 1,101
+    sponsor public before registration, early fitted on 6,476: covered 1,676 25.9%, without 554, unknown 4,246
+    sponsor public before registration, early scored 1,686: covered 419 24.9%, without 124, unknown 1,143
+
+==============================================================================
+2. ENDPOINT_MET: FAMILY logistic_l2 [5m18s]
+==============================================================================
+  valid: fit 8,162, scored 1,680, observed 0.595; V0 Brier 0.2162, mean 0.613
+    genetic support (curated, seven sources): V1-V0 -0.00117 [-0.00185, -0.00048]; V1-VC -0.00008 [-0.00019, +0.00003]; VC-V0 -0.00109 [-0.00176, -0.00043]; its 45 covered: observed 0.844, V0 0.703, V1 0.733
+    sponsor public before registration: V1-V0 +0.00031 [+0.00007, +0.00053]; V1-VC +0.00013 [-0.00003, +0.00030]; VC-V0 +0.00017 [-0.00000, +0.00034]; its 425 covered: observed 0.711, V0 0.670, V1 0.666
+  early: fit 6,476, scored 1,686, observed 0.588; V0 Brier 0.2220, mean 0.615
+    genetic support (curated, seven sources): V1-V0 +0.00004 [-0.00071, +0.00083]; V1-VC +0.00035 [-0.00004, +0.00076]; VC-V0 -0.00030 [-0.00090, +0.00033]; its 52 covered: observed 0.615, V0 0.652, V1 0.708
+    sponsor public before registration: V1-V0 +0.00028 [-0.00009, +0.00063]; V1-VC +0.00001 [-0.00012, +0.00015]; VC-V0 +0.00026 [-0.00011, +0.00066]; its 419 covered: observed 0.671, V0 0.653, V1 0.643
+
+==============================================================================
+2. ENDPOINT_MET: FAMILY shallow_boosting [5m37s]
+==============================================================================
+  valid: fit 8,162, scored 1,680, observed 0.595; V0 Brier 0.2153, mean 0.614
+    genetic support (curated, seven sources): V1-V0 -0.00064 [-0.00156, +0.00021]; V1-VC -0.00014 [-0.00077, +0.00050]; VC-V0 -0.00050 [-0.00144, +0.00038]; its 45 covered: observed 0.844, V0 0.694, V1 0.703
+    sponsor public before registration: V1-V0 -0.00019 [-0.00099, +0.00064]; V1-VC -0.00037 [-0.00111, +0.00040]; VC-V0 +0.00018 [-0.00049, +0.00082]; its 425 covered: observed 0.711, V0 0.677, V1 0.675
+  early: fit 6,476, scored 1,686, observed 0.588; V0 Brier 0.2158, mean 0.619
+    genetic support (curated, seven sources): V1-V0 -0.00022 [-0.00114, +0.00074]; V1-VC +0.00000 [-0.00078, +0.00085]; VC-V0 -0.00023 [-0.00109, +0.00067]; its 52 covered: observed 0.615, V0 0.663, V1 0.689
+    sponsor public before registration: V1-V0 +0.00089 [+0.00004, +0.00178]; V1-VC +0.00097 [+0.00020, +0.00170]; VC-V0 -0.00008 [-0.00074, +0.00062]; its 419 covered: observed 0.671, V0 0.662, V1 0.656
+
+==============================================================================
+1. ADVANCEMENT: THE FEATURES ON THE LATE SPLIT [6m02s]
+==============================================================================
+  curated genetic support covered on late training 255 (D-147 RESULT 255)
+  V0 98 served features (served family shallow_boosting); late training 15,820; validation from 2018-01-01, early from 2016-01-01
+  sponsor public, recomputed: covered 3,001 of 15,820 (v1 counted 3,001); swing 0.085; ratio 1.53: passes
+    genetic support (curated, seven sources), valid fitted on 12,329: covered 201 1.6%, without 2,648, unknown 9,480
+    genetic support (curated, seven sources), valid scored 3,491: covered 54 1.5%, without 704, unknown 2,733
+    genetic support (curated, seven sources), early fitted on 8,955: covered 143 1.6%, without 1,944, unknown 6,868
+    genetic support (curated, seven sources), early scored 3,374: covered 58 1.7%, without 704, unknown 2,612
+    sponsor public before registration, valid fitted on 12,329: covered 2,452 19.9%, without 1,240, unknown 8,637
+    sponsor public before registration, valid scored 3,491: covered 549 15.7%, without 422, unknown 2,520
+    sponsor public before registration, early fitted on 8,955: covered 1,867 20.8%, without 903, unknown 6,185
+    sponsor public before registration, early scored 3,374: covered 585 17.3%, without 337, unknown 2,452
+
+==============================================================================
+2. ADVANCEMENT: FAMILY logistic_l2 [6m03s]
+==============================================================================
+  valid: fit 12,329, scored 3,491, observed 0.144; V0 Brier 0.1181, mean 0.139
+    genetic support (curated, seven sources): V1-V0 -0.00161 [-0.00286, -0.00034]; V1-VC -0.00015 [-0.00054, +0.00022]; VC-V0 -0.00146 [-0.00263, -0.00028]; its 54 covered: observed 0.426, V0 0.250, V1 0.409
+    sponsor public before registration: V1-V0 +0.00001 [-0.00007, +0.00009]; V1-VC +0.00001 [-0.00006, +0.00008]; VC-V0 +0.00000 [-0.00005, +0.00006]; its 549 covered: observed 0.175, V0 0.181, V1 0.180
+  early: fit 8,955, scored 3,374, observed 0.151; V0 Brier 0.1195, mean 0.134
+    genetic support (curated, seven sources): V1-V0 -0.00233 [-0.00359, -0.00103]; V1-VC +0.00001 [-0.00042, +0.00045]; VC-V0 -0.00234 [-0.00354, -0.00115]; its 58 covered: observed 0.328, V0 0.185, V1 0.333
+    sponsor public before registration: V1-V0 +0.00003 [-0.00002, +0.00008]; V1-VC -0.00002 [-0.00006, +0.00002]; VC-V0 +0.00005 [+0.00001, +0.00010]; its 585 covered: observed 0.193, V0 0.164, V1 0.164
+
+==============================================================================
+2. ADVANCEMENT: FAMILY shallow_boosting [6m31s]
+==============================================================================
+  valid: fit 12,329, scored 3,491, observed 0.144; V0 Brier 0.1159, mean 0.142
+    genetic support (curated, seven sources): V1-V0 -0.00122 [-0.00283, +0.00036]; V1-VC -0.00003 [-0.00049, +0.00044]; VC-V0 -0.00119 [-0.00270, +0.00027]; its 54 covered: observed 0.426, V0 0.223, V1 0.365
+    sponsor public before registration: V1-V0 -0.00005 [-0.00040, +0.00029]; V1-VC +0.00002 [-0.00019, +0.00023]; VC-V0 -0.00007 [-0.00038, +0.00025]; its 549 covered: observed 0.175, V0 0.185, V1 0.185
+  early: fit 8,955, scored 3,374, observed 0.151; V0 Brier 0.1178, mean 0.138
+    genetic support (curated, seven sources): V1-V0 -0.00409 [-0.00558, -0.00251]; V1-VC +0.00013 [-0.00029, +0.00053]; VC-V0 -0.00422 [-0.00557, -0.00274]; its 58 covered: observed 0.328, V0 0.176, V1 0.290
+    sponsor public before registration: V1-V0 +0.00016 [-0.00011, +0.00042]; V1-VC +0.00014 [-0.00019, +0.00048]; VC-V0 +0.00001 [-0.00026, +0.00030]; its 585 covered: observed 0.193, V0 0.166, V1 0.164
+
+==============================================================================
+3. THE RULE (D-143 as D-144 restates it; fixed before the run) [7m06s]
+==============================================================================
+  endpoint_met  genetic support (curated, seven sources): not adopted
+      - logistic_l2, early: V1 0.2220 does not beat the served features 0.2220
+      - logistic_l2, early: V1 0.2220 does not beat its coverage-only control 0.2217
+      - shallow_boosting, early: V1 0.2155 does not beat its coverage-only control 0.2155
+  endpoint_met  sponsor public before registration: not adopted
+      - logistic_l2, valid: V1 0.2165 does not beat the served features 0.2162
+      - logistic_l2, early: V1 0.2222 does not beat the served features 0.2220
+      - logistic_l2, valid: V1 0.2165 does not beat its coverage-only control 0.2163
+      - logistic_l2, early: V1 0.2222 does not beat its coverage-only control 0.2222
+      - shallow_boosting, early: V1 0.2167 does not beat the served features 0.2158
+      - shallow_boosting, early: V1 0.2167 does not beat its coverage-only control 0.2157
+  advancement   genetic support (curated, seven sources): not adopted
+      - logistic_l2, early: V1 0.1172 does not beat its coverage-only control 0.1171
+      - shallow_boosting, early: V1 0.1137 does not beat its coverage-only control 0.1135
+  advancement   sponsor public before registration: not adopted
+      - logistic_l2, valid: V1 0.1181 does not beat the served features 0.1181
+      - logistic_l2, early: V1 0.1195 does not beat the served features 0.1195
+      - logistic_l2, valid: V1 0.1181 does not beat its coverage-only control 0.1181
+      - shallow_boosting, early: V1 0.1179 does not beat the served features 0.1178
+      - shallow_boosting, valid: V1 0.1159 does not beat its coverage-only control 0.1159
+      - shallow_boosting, early: V1 0.1179 does not beat its coverage-only control 0.1178
+  The late test is scored only in 2e, once, for V0 and what was adopted here.

@@ -41,8 +41,11 @@ def required_paths(conditions: Path) -> tuple:
 
 
 def assemble(root: Path, release: str, pq, target: str, label_column: str, conditions: Path,
-             mesh_list_type: str, log=print) -> SimpleNamespace:
-    """-> everything the probe's sections and the comparison read, as attributes."""
+             mesh_list_type: str, log=print, data=None) -> SimpleNamespace:
+    """-> everything the probe's sections and the comparison read, as attributes. `data`: a
+    run_inputs.Labelled already loaded (D-147: late_split.load_presence, which never parses a
+    late-test label); None loads the target's labels as before. Only its keys, readouts and
+    starts are read here."""
     files, manifest = OI.verified_files(root, release)
     log(f"  release {manifest['release']}: {sum(len(v) for v in files.values())} files "
           f"verified ({sum(f['bytes'] for f in manifest['files']):,} bytes), downloaded "
@@ -74,8 +77,9 @@ def assemble(root: Path, release: str, pq, target: str, label_column: str, condi
     log(f"  MONDO name keys {len(exact):,}; MONDO ids with an EFO cross-reference {len(efo):,}")
 
     labels_dir, features_dir, _ = I.target_dirs(target)
-    data, _ = I.load_labelled(labels_dir / RF.TARGETS, FIELDS, features_dir / RF.FEATURES,
-                              label_column)
+    if data is None:
+        data, _ = I.load_labelled(labels_dir / RF.TARGETS, FIELDS, features_dir / RF.FEATURES,
+                                  label_column)
     ids = sorted(data.label)
     drugs = {r["nct_id"]: T.drug_ids(r["drugs"])
              for r in I.read_rows(labels_dir / RF.DRUG_RESOLUTION, ("nct_id", "drugs"))
