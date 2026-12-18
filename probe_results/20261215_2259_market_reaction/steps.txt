@@ -1,0 +1,5 @@
+﻿run market_reaction started 2026-12-15T22:59:50
+python C:\Users\camer\Documents\Coding\novartis\ClinTrialPredictor\.venv\Scripts\python.exe
+22:59:52 exit 0  gate  C:\Users\camer\Documents\Coding\novartis\ClinTrialPredictor\.venv\Scripts\python.exe scripts\run_checks.py --skip-if-unchanged  -> probe_results\20261215_2259_market_reaction\run_checks_aact20261001.txt
+22:59:54 exit 0  SEC ticker file (pin)  C:\Users\camer\Documents\Coding\novartis\ClinTrialPredictor\.venv\Scripts\python.exe scripts\download_sec_tickers.py --contact cameronnoval@gmail.com  -> probe_results\20261215_2259_market_reaction\download_sec_tickers_aact20261001.txt
+23:03:04 exit 0  step 1: sizing  C:\Users\camer\Documents\Coding\novartis\ClinTrialPredictor\.venv\Scripts\python.exe audit\probe_market_reaction.py --out-dir probe_results\20261215_2259_market_reaction  -> probe_results\20261215_2259_market_reaction\probe_market_reaction_aact20261001.txt

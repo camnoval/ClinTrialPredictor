@@ -158,6 +158,11 @@ D-72, D-78) and DEFERRED (D-87): not built. The live mode and the forward test a
 - **Plan:** D-118 predict before readout; A: live mode (registration-only models) and the
   forward test, APPROVED (D-119); B: market's label fixes in one batch. D-119 this session's
   order. D-120 new framings and new information before the live builds.
+- **Market reaction (D-153, D-154):** the model against the stock market's reaction to readout
+  announcements, report-only; every input available at prediction or used only to reach the
+  stock; the population never asks about posting; small, big and combined sponsors measured
+  separately; no size floor. D-164: the 72% precision accepted as dilution, with three conditions;
+  D-165: three legs (run-up, announcement, after), verdicts at 98.3%, an edge only if both looks agree.
 - **This session (2026-12-06/07):** D-121 Part 1's decisions (the gate, runners, the shared
   harness, retirements, no market-window default, compact_keys_v2 built unwired, the
   handoff split; (g) Zenodo WITHDRAWN). D-122 the registry is a LOCAL integrity manifest,
@@ -279,7 +284,41 @@ indexes; the financial data sets dropped (5.32 GB, confirmed); the December chec
 D-152: indicative, the edge holds on 154 new results; repeat monthly from mid-January);
 NEXT SESSION STARTS AT D-153: the model against the market's reaction to readout announcements
 (Yahoo's historical prices), then the registration-only model's calibration and Part 4's
-forward freeze; (3) the training-side importance report (proposed 2026-12-14);
+forward freeze; D-154 (2026-12-16) SIGNED its plan with the owner's changes and built step 1
+(sizing: `scripts\run_market_reaction.ps1`); D-154 RESULT: step 1's rule NOT GOOD (combined
+gap 0.101, big 0.109; small passes, 0.033): by the rule the retrospective route closes, and
+whether small sponsors go on as a logged override is the owner's to decide; D-155: a diagnostic of
+who leaves each mapping stage and why, before any new mapping (rules fixed before it is read);
+D-155 RESULT: three failures (names missing their listed parent, companies listed outside the
+US, the current ticker file); D-156: the owner chose all three, research first (done: the
+announcement source per market is the binding cost); D-157: the census and the 100-draw sample of
+the unreached industry trials' sponsors (`run_market_reaction.ps1`, section 7); D-157 RESULT:
+US exchanges could reach at most 48.9% [46.5%, 52.2%] of industry-led trials (24.5% now); D-158:
+OTC ADRs in as their own measurement, listed abroad only out for now; the dated parent table (110
+census sponsors) built into `run_market_reaction.ps1` (section 8), step 1's rule rerun on it;
+D-158 RESULT: reach of industry-led trials 24.5% to 47.4%; the rule as fixed fails (0.115) but
+cannot be passed by any full mapping (ceiling 0.141); inside industry-led trials 0.026; the
+re-basing is the owner's to decide; 7 unresolved rows fixed in the sandbox, not yet delivered;
+D-159: the rule re-based to industry-led trials (the owner); step 2 built (announcement days by
+SEC full-text search, one query per trial), run with step 1 in `run_market_reaction.ps1`;
+D-159 RESULT: step 1 PASSES on the industry-led base (0.032; reach 9,850); step 2 stopped on
+HTTP 403; v11 slows to 3 a second, waits out SEC's block, and resumes from the cache; v11's
+run was refused again at the same point ("Access Denied", the network edge's page, not SEC's
+rate-limit page): v12's diagnosis: a plain query passed, that query was refused (its text);
+v13 drops firewall-trigger words from names and carries on past a refused query; D-159
+RESULT 2: step 2 ran to the end, found 512 of 8,391, ALL by NCT number: the drug query's form
+was wrong (SEC's search ignores AND); v15 picks the form by recall on positive controls;
+D-159 RESULT 3: v15 found 6,549 of 8,391 (78%) and the hand-check FAILS (at least 19 of 50
+wrong); the drug form did not require the drug; D-160 rebuilds step 2 as a corpus of readout
+press releases (built, v16) and a local matcher (next); D-160 RESULT: corpus 9,595 documents of
+388 companies, 436 of 512 controls in it; D-161: the matcher built (v17), run locally; D-161
+RESULT: 455 of 4,948 phase 2+ trials matched (gap 0.023), the owner's hand-check 32 yes of 50:
+FAILS; D-162: the matcher tightened (acronym, condition words, phase conflict; v18), the owner's 50
+now the development sample, a fresh sheet the test; D-162 RESULT: sheet 3 at 78% (39 of 50, the
+assistant's calls, the owner accepting them): FAILS; D-163: the last matcher cycle (v19); D-163
+RESULT (2026-12-18): sheet 4 at 72% (36 of 50): NOT GOOD; D-159 to D-163 moved to archive 8; D-164:
+the owner accepts the precision as dilution; D-165: steps 3 and 4 built with three legs
+(`scripts\run_market_reading.ps1`): NEXT is that run, then guidance timing; (3) the training-side importance report (proposed 2026-12-14);
 (4) Part 4. Market stays held.
 
 **At every data refresh (STANDING, D-145):** a new AACT snapshot, a new Open Targets release
@@ -358,6 +397,10 @@ covariates of D-141, with their caveats.
   prints the `Remove-Item` line. Never ship `data_sources.json` or `requirements-lock.txt`:
   the owner's machine writes them. Install-test over a clean copy of the snapshot and over
   the owner's current state before sending.
+- **A delivery carries something to run (D-158, the owner):** "dont show me zips that require
+  running between sessions if they dont add any info". A change that only logs (a result, a
+  decision) rides with the next delivery that has a run; the log stays current in the sandbox
+  meanwhile. A delivery that has a run says what the run adds.
 - **Commands:** ONE combined PowerShell line per run, starting with `Set-Location
   C:\Users\camer\Documents\Coding\novartis\ClinTrialPredictor`, with
   `.venv\Scripts\python.exe` named explicitly. Long runs go through `scripts\*.ps1`
@@ -397,6 +440,25 @@ covariates of D-141, with their caveats.
 - **Explaining:** plainly; own mistakes in the reply and in §8.
 
 ## 8. Lessons (the newest; older ones in the archive: §8 and the per-revision lists)
+
+- A rehearsal on the development sample is not a test: D-163's rehearsal kept 30 of 32 right rows
+  and dropped 13 of 18 wrong ones, and the fresh sheet came in at 72%, below the cycle before (78%).
+  Once the errors need information the rules are not given (sibling registrations with the same
+  text, a topline outside the corpus), another cycle fits the development rows, not the population.
+- Check every reasonable base before saying a verdict does not depend on one: the assistant
+  checked the population and the matched stage, wrote "does not rest on the base", and the
+  industry stage between them passes (D-154 RESULT, corrected the same day).
+- A control check needs both halves: a positive control (what must be found is found) and a
+  negative control (what must not match does not). D-159 RESULT 3: recall alone passed a query
+  that did not require the drug at all.
+- Test a query against the live service before a bulk run: D-159 RESULT 2's drug search used AND
+  and brackets, which SEC's search does not recognise, and ~7,900 queries found nothing; a
+  positive control (a filing known to exist) now decides the form first.
+- Send a zip only when it carries a run that adds information; a log-only change waits for the
+  next delivery with a run (D-158: v8 cost the owner an install for nothing).
+- A summary line must not rest on an arbitrary order: step 1's "first listed ticker" was the
+  alphabetically first, so GSK's and Novo Nordisk's OTC lines stood in for their NYSE listings
+  (D-154 RESULT). Pick the representative by a stated rule, or print all of them.
 
 - A step can only measure what its inputs hold: D-146's 2a was to give "coverage of each
   feature" before 2b pinned the data three of them need (the owner reordered, D-147). Check a
@@ -605,31 +667,175 @@ the owner's clock).
 Full entries, with every figure, quote and correction: D-147 to D-152 verbatim in
 `docs/Handoff_archive_5.md`. Archive 5 SHA-256: 6d864b0022df59a44f569fb460bd2de08f62c35ceab19093df1a55db588bbfce
 
-**D-153 (2026-12-15, owner) The next phase: the model against the stock market's reaction to
-readout announcements, on past trials, with Yahoo's historical prices; in a NEW conversation.**
-The owner: "i think the next phase is testing it against the press releases because these would
-be predicting them and they would be purchasing them before the press releases regardless of
-the announcements to clintrials (its the initial listing that matters more than the results
-posted yknow? thats why we account for that in the data and only use things that are known
-before results are posted)"; then "use the historical data from yahoo, this should all be a new
-conversation though. glad the model is looking good so far".
-- **Agreed reading:** every feature is known from the trial's listing before any result, so a
-  prediction is effectively made before the press release. The one nuance: editable fields
-  (actual enrollment and the like) show CURRENT values, which can move after a result is known;
-  the registration-only model (D-118 A1) is the clean "first listing" model for this test.
-- **The plan to size and fix in the next session (rules before any result):** on the test side
-  (trials the model never trained on; endpoint met 3,950 started 2017 on), for trials whose lead
-  sponsor is a public company: trial -> CIK (D-142's tier-A match) -> ticker (SEC's ticker
-  file); the announcement day from the company's 8-K filings after primary completion (the
-  pinned form indexes); the day's return against the market from Yahoo's historical daily
-  prices; then the trading question: do highly rated trials see positive announcement moves on
-  average and low-rated ones negative (a slope across prediction bands), where a market that
-  had already priced the model's information would show none. Single-asset small biotechs are
-  the clean cases.
-- **Price source: Yahoo's historical daily data (the owner).** Its terms and reliability are
-  the caveats to state; pin every download by hash as with every other source.
-- **Open for the next session:** the registration-only endpoint met model's calibration (the
-  assistant's proposal: its own shift by D-80's method on the training side, fixed before any
-  outcome; the owner asked why, answered: without it its predictions run a few points high,
-  as the served model's did); then Part 4's forward freeze; the December check repeats monthly
-  from mid-January (`run_december_check.ps1`).
+**The 2026-12-16 session** (D-154 on; base snapshot `trial_pos_full_20261215.zip`; gate 1488
+GREEN in the sandbox at the start; `date` gave 2026-12-16 02:17 UTC, the evening of 15 December on
+the owner's clock).
+- **D-154** D-153's plan SIGNED with four changes: every input available at prediction (the
+  population never asks about posting; the served model's editable fields left out); no size
+  floor; small, big and combined sponsors as three measurements; the 50-event hand-check kept,
+  the owner checking it. Step 1 built.
+- **D-154 RESULT** Step 1's rule NOT GOOD, narrowly: reaching a stock follows the outcome
+  (combined gap 0.101, big 0.109); small sponsors pass on their own (0.033). By the rule the
+  retrospective route closes; the owner decides whether small sponsors go on as an override.
+- **D-155** A better trial-to-stock mapping (the owner); first a diagnostic of who leaves each
+  stage and why, with the rules for any mapping fix fixed before it is read. Built. The assistant
+  corrected D-154 RESULT: from the industry stage the combined gap is 0.075 (passes).
+- **D-155 RESULT** Three different mapping failures, each with its own fix: names that miss
+  their listed parent, companies listed outside the US (no SEC filings at all), and the current
+  ticker file losing companies acquired after the readout. The owner chooses the scope.
+- **D-156** All three fixes (the owner), assumptions researched first: non-US sponsors span
+  Europe, China and Hong Kong, Japan and Korea; a US ADR gives a price but not the announcement
+  day; each market's disclosure archive differs in cost and depth; Yahoo drops delisted stocks.
+- **D-157** The owner asked what share of trials and companies are private or academic; half the
+  population is not industry-led (21,077 of 41,731); within industry, private against listed
+  is measured by a census and a proportional sample of the unreached sponsors (built), then the
+  parent table and the cheap fixes, then testing continues.
+- **D-157 RESULT** Of 20,654 industry-led trials: reached now 24.5%; unreached but on NYSE or
+  Nasdaq 24.4%; abroad with a US OTC ADR 7.6%; abroad only 17.0%; private 24.2%; not identified
+  2.3%. US exchanges could reach at most 48.9% [46.5%, 52.2%]; with OTC ADRs 56.6%.
+- **D-158** OTC ADRs included as a separate measurement beside small and big; listed abroad only
+  omitted for now; no zip that needs running unless the run adds information (the owner). The
+  dated parent table built; step 1 reruns on it under D-154's rule.
+- **D-158 RESULT** Reach of industry-led trials 24.5% to 47.4% (9,781). D-154's rule fails, 0.115,
+  but it measures the industry-led share by label (a 14.1-point gap known at registration) as much
+  as selection: no full mapping could pass it. Inside industry-led trials the gap is 0.026 (US
+  exchanges alone 0.061; small 0.048, big 0.005). The base is the owner's to decide.
+- **D-159** The rule re-based to industry-led trials, the 10-point limit kept (the owner, after
+  the result, on the arithmetic); step 2's rules fixed before its run; built.
+- **D-159 RESULT** Step 1 passes: among industry-led trials the reachable share is 70.3% of met
+  and 67.1% of not met (gap 0.032; small 0.054, big 0.005); every US row resolved. Step 2 stopped
+  on an HTTP 403 from the full-text search; it resumes from the cache in v11.
+- **D-159 RESULT 2** Step 2 ran to the end: 512 of 8,391 found, all by NCT number; the drug-name
+  query form was wrong (SEC's search ignores AND); v15 chooses the form by recall on positive controls.
+- **D-159 RESULT 3** v15 found 6,549 of 8,391 and the hand-check FAILS (at least 19 of 50 wrong): the
+  chosen form did not require the drug; a negative control had been missing.
+- **D-160** Step 2 rebuilt: a corpus of readout press releases per company from SEC's archive (v16),
+  then a local matcher with its rules fixed first; phase 1 measured apart.
+- **D-160 RESULT** The corpus: 9,595 documents of 388 companies; 436 of the 512 controls in it.
+- **D-161** The matcher (v17): the company's earliest readout document in the window naming the trial
+  by NCT number, or by drug with its condition; portfolio releases dropped; controls first.
+- **D-161 RESULT** 455 of 4,948 phase 2 or later trials matched (gap 0.023); the owner's sheet 2: 32 of
+  50 right (64%): NOT GOOD.
+- **D-162** Tightened (acronym, condition words, phase conflict, amendments skipped; v18); sheet 2 the
+  development sample.
+- **D-162 RESULT** 364 matched (gap 0.010); sheet 3, the assistant's calls accepted by the owner: 39 of
+  50 (78%): NOT GOOD.
+- **D-163** The last matcher cycle (v19): without an acronym the condition must be in the headline;
+  update releases are not results; sheets 2 and 3 the development sample, sheet 4 the test.
+
+Full entries, with every figure, quote and correction: D-153 to D-155 RESULT verbatim in
+`docs/Handoff_archive_6.md`. Archive 6 SHA-256: e9d17ef8b7929009e418cbb619a233b374a9bc6a6e9e4c67ff6dd2e9fed14d3b
+Full entries of D-156 to D-158 RESULT verbatim in `docs/Handoff_archive_7.md`. Archive 7 SHA-256: 0b3648c6bff00f1e8092e1beb3dd02a25385dd517db66121755bc19ce4353b6f
+Full entries of D-159 to D-163 verbatim in `docs/Handoff_archive_8.md`. Archive 8 SHA-256: f169eff8bddfc10b811be799518b6df6726b7032b39925d8f3e31b81b849c3f9
+
+**The 2026-12-18 session** (D-163 RESULT on; base snapshot `trial_pos_full_20261217.zip`; gate 1553
+GREEN in the sandbox at the start; `date` gave 2026-12-18 03:14 UTC, the evening of 17 December on the
+owner's clock). First, D-159 to D-163 moved verbatim to archive 8 (this file was at 972 of 1,000 lines).
+
+**D-163 RESULT (2026-12-18, owner's run of v19 in `20261216_2253_market_reaction`; gate 1553 GREEN):
+matched; sheet 4 FAILS at 72%.** Negative control 0; positive controls 154 matched again, 44 to the
+same document. Development check: sheet 2 (the owner's) yes -> same document 28, another 1, none 3;
+no -> same 2, another 7, none 9; sheet 3 (the assistant's) yes -> same 36, another 2, none 1; no ->
+same 7, another 2, none 2. Phase 2 or later: found 345 of 4,948 (met 103 of 1,096, 9.4%; not met 44
+of 556, 7.9%; gap 0.015, passes); small 209 of 1,180 (gap 0.018), big 136 of 3,768 (gap 0.022);
+phase 1 or none 24 of 3,443; by NCT 31, by drug 338.
+- **Sheet 4** (50 rows, seed 20261220, phase 2 or later, sheets 2 and 3 excluded; 36 small, 14 big,
+  16 with an acronym): the owner asked the assistant to judge it and accepted its reading in advance.
+  Read from each document's opening in the corpus beside the trial's title, acronym, conditions, phase
+  and drugs, with same-company documents nearby; four registry facts checked by web search (rows 3,
+  12, 26, 39). The trial links in the sheet could not be opened: the fetch tool refused them
+  (PERMISSIONS_ERROR, links only from a message or a search result), against the owner's note.
+- **36 right, 14 wrong: precision 72% [58%, 83%], NOT GOOD** (the rule allows 5). With an acronym 11
+  of 16, without 25 of 34; small 26 of 36, big 10 of 14. Across the cycles: 64% (v17), 78% (v18), 72%
+  (v19), each on a fresh 50; no gain since v18 beyond sampling noise.
+- **The wrong 14:** (a) the same drug's other trial at the same company, 7: rows 1 (OSMO, not the
+  safety-syringe study), 20 (AGAVE-201, not the phase 1/2), 24 (the phase 2, not its extension), 25
+  (notalgia paresthetica, not cholestatic pruritus: one word of two sufficed, D-163's allowance), 33
+  (GEMINI, not EVOLVE, named in the title), 36 (CAHtalyst adult, not pediatric, named in the title),
+  39 (Study 501, not 502: the registrations share title, condition and drug; only the sponsor's study
+  id differs); (b) not a result, 4: rows 11 (last patient visit), 19 (year-end update, results "on
+  track"), 30 (an emergency use authorisation), 46 (data to be released in two days); (c) the right
+  trial, the wrong document, 3: rows 27 (a deck six months after a topline not in the corpus), 32
+  (updated data at a congress), 35 (blinded pooled data a month before the topline, which is in the
+  corpus). All five acronym errors are (b) or (c).
+- **Counted right, judgement calls:** row 21 (an interim week-8 topline; the week-16 primary came
+  later), 17 (a congress release; the abstract may have been public days earlier), 26 (an early-stop
+  notice came a month before the topline).
+- **Day 0, beside the question:** 3 of the 36 right documents were filed 3 to 6 days after the release
+  they carry (rows 3, 4, 37: a 6-K filed late, a release first filed with quarterly results, an 8-K on
+  its fourth business day). D-159 fixed day 0 as the filing date, so D-154's -1 to +1 window would
+  miss those reactions. Not sized on the population (a sandbox count gives no figure).
+- Kept as `docs/market_reaction/handcheck_4_assistant.csv`. No further matcher cycle (D-163). The
+  owner decides whether the precision is accepted as dilution; the assistant recommended accepting it
+  as a logged override for a report-only reading, with the attenuation stated, a second look on the
+  107 hand-verified pairs of sheets 2 to 4, and day 0 taken from the release's own date where the
+  document gives an earlier one, all fixed before any price is read.
+
+**D-164 (2026-12-18, owner; after D-163 RESULT) The precision is accepted as dilution; steps 3 and 4
+go ahead under three conditions.** The owner: "i agree, this is all just to justify the historical value
+of the model's market predictions, its better to have the investor news be accurate than any signal
+exist (false positives are worse here than false negatives) ... these trial results are really only
+being used for their dates so we can see buying before/after. remember the core mission here, the model
+isnt using this data to predict whether its a success or not".
+- **An override of D-154's 10% rule for step 2's hand-check, logged as made after the result** (the
+  second, after D-159's re-basing). Report-only, as D-154. Read: a wrong pair mostly pulls the reading
+  toward zero (a false negative); the one route to a false positive is a sibling trial's news, so the
+  conditions below guard that side.
+- **Conditions, fixed in step 3's build before any price is read:** (1) the reading states the
+  attenuation (about 28% wrong pairs on sheet 4); (2) a second look on the 107 hand-verified pairs of
+  sheets 2 to 4, and an edge is claimed only if both looks agree in sign; (3) day 0 is the release's
+  own date where the document gives one earlier than the filing, else the filing date.
+- **Unchanged (D-154 (d), D-118):** announcements give only the day; labels are read only for step 4's
+  validity check; the prediction is the registration-only model's.
+
+**D-165 (2026-12-18, owner; rules fixed before any price is read) Steps 3 and 4 built, with D-164's
+conditions and three legs; guidance timing next.** The owner asked when readouts are known in real
+life and whether a trade could be timed as one would be ("the purchasing pattern should be similar to
+what the best move would be in real life"), chose "Go now with the three legs (fixed offsets); guidance
+timing built next", then: "do what you proposed and step 3 and 4 with it built in. take your time, i can
+give diagnostic runs as well especially of the data. i want progress and i want it truly measured. i
+think those compilation sites would be very useful, but im sure theres a free version out there
+somewhere of the catalyst calendars".
+- **Day 0 (D-164 (3)):** the earliest date the document's opening states 1 to 14 days before the
+  filing in a dateline-like context (a newswire dateline, "On <date>, the Company announced", "press
+  release dated <date>", "Issued: <date>", an 8-K cover's period of report); else the filing date; a
+  weekend or holiday moves to the next trading day. Rehearsed on documents only: sheet 4's rows 3, 4
+  and 37 move to their release dates; row 14's balance-sheet date does not move anything.
+- **The legs (D-165), in XBI trading days, close to close, abnormal return against XBI:** run-up (-60
+  to -2), announcement (-2 to +1: D-154's days -1 to +1), after (+1 to +20); hold-through (-60 to +20)
+  printed with no verdict; the S&P 500 beside on the announcement leg. Fixed offsets assume the date
+  was roughly known (roughly true for small biotechs; slightly optimistic); guidance timing comes next.
+- **Step 3, prices:** Yahoo's daily chart (adjusted closes), one request per symbol for 2015-01-01 to
+  2026-12-15, at most one a second, each response cached in `data\market\prices\` and pinned by
+  SHA-256 (`prices.manifest.jsonl`); XBI and the S&P 500 checked first. Excluded and printed: a symbol
+  Yahoo holds no data for; a parent-table symbol whose Yahoo company shares no distinctive word with
+  our row (a reused symbol); anything not a USD equity; D-154's split check. **The rule (D-154,
+  unchanged):** NOT GOOD if over 10% of v19's phase 2 or later events lack days -1 to +1; step 4 then
+  does not run. Expected beforehand: Yahoo drops many delisted and acquired companies (D-156), so the
+  rule may fail; the run lists every symbol lost by events, to choose a second source on evidence.
+- **Step 4, the reading:** the registration-only endpoint met model refitted on the training side with
+  the served attempt's family and candidate (`metrics.json`); it must reproduce that file's
+  registration-only Brier and AUROC within 0.001, else the run stops. (a) D-154's validity check on the
+  announcement leg (met minus not met, company-clustered interval wholly above 0, else stop). (b) Per
+  leg: Spearman and the top-minus-bottom quarter gap with company-clustered intervals; the verdict on
+  the quarter gap at 98.3% (95% shared among three legs: the owner's false-positive preference): NOT
+  PRICED if wholly above 0; PRICED if below the no-pricing benchmark (the quarters' predicted gap
+  times the leg's met-minus-not-met); else INCONCLUSIVE. An edge is claimed for a leg only if it is
+  NOT PRICED, the phase-rate control shows no slope, and the 107 hand-verified pairs
+  (`docs/market_reaction/verified_pairs.csv`) agree in sign on both statistics. Combined, phase 2 or
+  later decides; small and big apart; phase 3 beside; phase 1 apart; OTC ADR has no events (D-159).
+- **Expected (the assistant's view):** (a) passes if the days are real; most legs INCONCLUSIVE at this
+  size; if anything, the run-up leg is where information the market already holds would show.
+- **Built:** `services/market_prices.py`, `services/market_reading.py` (19 tests; ten planted
+  breakages caught, after two tests were strengthened), `audit/fetch_prices.py`,
+  `audit/read_market_reaction.py`, `scripts/run_market_reading.ps1`. Smoke on fabricated, real-shaped
+  files: step 3's rule failing (exit 3), (a) failing, the reproduction check failing, each stopping
+  as written; a stand-in for Yahoo (a 429 waited out, a no-data answer cached, an error page refused
+  and never cached, a dropped connection waited out); identical output across hash seeds.
+- **Catalyst calendars (researched for the guidance step):** free ones exist (Benzinga's FDA calendar
+  with estimated readout dates and a historical tab; RTTNews' 30-day list; Fintel's; community
+  scrapers built from the registry and 8-Ks). Their history shows the final date, not what was
+  expected then: a look-ahead in a backtest. The as-of sources are the companies' own dated guidance
+  (in the corpus's cached full texts) and archived snapshots of a free calendar (the Internet
+  Archive; coverage and terms to check); for the forward test, a free calendar saved daily is as-of
+  by construction.

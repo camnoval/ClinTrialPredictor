@@ -1,0 +1,31 @@
+{
+  "form": "flat",
+  "forms_filter": false,
+  "recall": {
+    "flat|True": 0,
+    "flat|False": 17,
+    "grouped|True": 0,
+    "grouped|False": 0
+  },
+  "controls": [
+    "NCT03009396",
+    "NCT03277248",
+    "NCT03329092",
+    "NCT03412773",
+    "NCT03507790",
+    "NCT03580369",
+    "NCT03799718",
+    "NCT04380701",
+    "NCT04638660",
+    "NCT04762602",
+    "NCT04877691",
+    "NCT05139316",
+    "NCT05169671",
+    "NCT05357950",
+    "NCT05425745",
+    "NCT05507203",
+    "NCT05507216",
+    "NCT05537038",
+    "NCT06073093"
+  ]
+}

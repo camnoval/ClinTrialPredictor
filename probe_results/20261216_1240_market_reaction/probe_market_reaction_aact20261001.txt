@@ -1,0 +1,167 @@
+﻿
+==============================================================================
+0. INPUTS (every pinned file verified first)
+==============================================================================
+  SEC form indexes 129 verified (to 2026-09-30); CIK list 40,638,389 bytes verified; ticker file 519,124 bytes downloaded 2026-12-16T03:59:54+00:00 verified: 10,348 rows, 7,944 CIKs
+  trials: AACT rows 461,824; registration dates 461,824; features 222,329; targets rows 461,824
+  as of: every population fact is known by the trial's primary completion; the lead sponsor, start and completion are the October 2026 snapshot's current values
+
+==============================================================================
+1. THE PRE-READOUT POPULATION (posting never asked)
+==============================================================================
+  in the population 41,731 of 461,824 AACT trials; out, by first reason: not a drug trial 239,495; registered after its primary completion 19,487; registration against primary completion unknown 10,830; start absent or not actual 86,251; started before the split boundary (training era) 23,794; primary completion absent or not actual 36,069; primary completion after the last date the pinned indexes can cover 4,167
+  by endpoint met label: met 2,323; not met 1,602; no endpoint met label 37,806
+  by start year: 2017 6,640; 2018 6,388; 2019 6,069; 2020 6,108; 2021 6,084; 2022 4,669; 2023 3,365; 2024 1,931; 2025 477
+  by phase: PHASE1 11,254; PHASE2 10,738; PHASE3 6,286; PHASE4 5,110; NA 3,288; PHASE1/PHASE2 2,761; EARLY_PHASE1 1,219; PHASE2/PHASE3 1,071; (blank) 4
+
+==============================================================================
+2. SPONSORS: tier-A match for the population and for every phase 2-or-later trial
+==============================================================================
+  matched: population 8,971; phase 2-or-later trials 22,728 of 151,520; index lines kept 3,668,230
+
+==============================================================================
+3. THE REACH FUNNEL (each trial stops at the first stage it fails)
+==============================================================================
+
+  COMBINED (41,731 trials)
+    population                                                  41,731   met 2,323 (100.0%); not met 1,602 (100.0%); no endpoint met label 37,806 (100.0%)
+    industry lead sponsor                                       20,654   met 1,796 (77.3%); not met 1,012 (63.2%); no endpoint met label 17,846 (47.2%)
+    matched to an SEC filer (tier A)                             8,971   met 975 (42.0%); not met 524 (32.7%); no endpoint met label 7,472 (19.8%)
+    a periodic report in the 456 days before primary completion   5,955   met 762 (32.8%); not met 365 (22.8%); no endpoint met label 4,828 (12.8%)
+    an 8-K or 6-K inside the search window                       5,868   met 753 (32.4%); not met 362 (22.6%); no endpoint met label 4,753 (12.6%)
+    a current ticker                                             5,060   met 676 (29.1%); not met 305 (19.0%); no endpoint met label 4,079 (10.8%)
+
+  SMALL (3,840 trials, from the matched stage on)
+    matched to an SEC filer (tier A)                             3,840   met 278 (100.0%); not met 193 (100.0%); no endpoint met label 3,369 (100.0%)
+    a periodic report in the 456 days before primary completion   2,151   met 179 (64.4%); not met 123 (63.7%); no endpoint met label 1,849 (54.9%)
+    an 8-K or 6-K inside the search window                       2,098   met 174 (62.6%); not met 121 (62.7%); no endpoint met label 1,803 (53.5%)
+    a current ticker                                             1,470   met 120 (43.2%); not met 77 (39.9%); no endpoint met label 1,273 (37.8%)
+
+  BIG (5,131 trials, from the matched stage on)
+    matched to an SEC filer (tier A)                             5,131   met 697 (100.0%); not met 331 (100.0%); no endpoint met label 4,103 (100.0%)
+    a periodic report in the 456 days before primary completion   3,804   met 583 (83.6%); not met 242 (73.1%); no endpoint met label 2,979 (72.6%)
+    an 8-K or 6-K inside the search window                       3,770   met 579 (83.1%); not met 241 (72.8%); no endpoint met label 2,950 (71.9%)
+    a current ticker                                             3,590   met 556 (79.8%); not met 228 (68.9%); no endpoint met label 2,806 (68.4%)
+  other phase 2-or-later trials in the 3 years before registration, matched trials: median 10; at most 5 (small) 3,840
+
+==============================================================================
+4. THE RULE, fixed before the run: reachable share, met against not met
+==============================================================================
+  combined  reachable 5,060: met 676 (29.1%); not met 305 (19.0%); no endpoint met label 4,079 (10.8%); NOT GOOD: reaching a stock follows the outcome (gap 0.101 over 0.10)
+  small     reachable 1,470: met 120 (43.2%); not met 77 (39.9%); no endpoint met label 1,273 (37.8%); passes (gap 0.033, at most 0.10)
+  big       reachable 3,590: met 556 (79.8%); not met 228 (68.9%); no endpoint met label 2,806 (68.4%); NOT GOOD: reaching a stock follows the outcome (gap 0.109 over 0.10)
+  (small and big read from the matched stage, whose own shares are in section 3; the verdict that decides is COMBINED's)
+  information, never the rule (D-154 RESULT corrected): the combined gap from other bases
+    of trials past 'industry lead sponsor': met 676 (37.6%); not met 305 (30.1%); no endpoint met label 4,079 (22.9%); gap 0.075
+    of trials past 'matched to an SEC filer (tier A)': met 676 (69.3%); not met 305 (58.2%); no endpoint met label 4,079 (54.6%); gap 0.111
+
+==============================================================================
+5. STEP 2'S BUDGET AND THE STOCKS (information)
+==============================================================================
+  combined  5,060 trials, 369 companies; 8-K/6-K filings in their windows: 19,258 distinct company-days (median 14 per trial)
+  small     1,470 trials, 353 companies; 8-K/6-K filings in their windows: 14,537 distinct company-days (median 14 per trial)
+  big       3,590 trials, 67 companies; 8-K/6-K filings in their windows: 6,237 distinct company-days (median 15 per trial)
+  exchange of the first listed ticker: Nasdaq 2,520; NYSE 1,756; OTC 784
+  companies with more than one current ticker (share classes, warrants): trials 1,308
+
+==============================================================================
+6. WHO LEAVES, AND WHY (D-155: mapping facts; sponsor lines carry trial counts only)
+==============================================================================
+  a. industry-led, NOT MATCHED: 11,683
+  by match status (no size without a match):
+    no SEC filer by that name                            combined 10,026 (met 606, not met 360)
+    refused: the name names more than one CIK            combined 1,657 (met 215, not met 128)
+    refused: lead sponsors name different CIKs           combined 0 (met 0, not met 0)
+  the 25 commonest lead sponsor names here (trials):
+      499  AstraZeneca
+      421  Novartis Pharmaceuticals
+      362  Boehringer Ingelheim
+      325  Merck Sharp & Dohme LLC
+      324  Janssen Research & Development, LLC
+      213  Jiangsu HengRui Medicine Co., Ltd.
+      181  Takeda
+      108  Innovent Biologics (Suzhou) Co. Ltd.
+       93  Vertex Pharmaceuticals Incorporated
+       88  Biogen
+       80  Sanofi Pasteur, a Sanofi Company
+       78  UCB Biopharma SRL
+       78  H. Lundbeck A/S
+       69  Otsuka Pharmaceutical Development & Commercialization, Inc.
+       63  Astellas Pharma Global Development, Inc.
+       61  Akeso
+       59  ViiV Healthcare
+       58  LEO Pharma
+       58  Idorsia Pharmaceuticals Ltd.
+       52  Chia Tai Tianqing Pharmaceutical Group Co., Ltd.
+       51  Eisai Inc.
+       48  Daiichi Sankyo
+       42  Chiesi Farmaceutici S.p.A.
+       42  Boryung Pharmaceutical Co., Ltd
+       41  EMD Serono Research & Development Institute, Inc.
+
+  b. matched, NOT REPORTING at primary completion: 3,016
+  by kind:
+    stopped periodic reports before the 456 days         combined 362 (met 41, not met 32); small 106 (met 15, not met 9); big 256 (met 26, not met 23)
+    first periodic report after primary completion       combined 218 (met 20, not met 11); small 199 (met 15, not met 11); big 19 (met 5, not met 0)
+    no periodic report ever (pinned indexes)             combined 2,432 (met 152, not met 116); small 1,381 (met 69, not met 50); big 1,051 (met 83, not met 66)
+    reports before and after, none in the 456 days       combined 4 (met 0, not met 0); small 3 (met 0, not met 0); big 1 (met 0, not met 0)
+  the 25 CIKs with most trials here: trials | CIK | AACT lead name | SEC name | first and last periodic report | kind
+      295 | 1284393 | Hoffmann-La Roche | HOFFMANN LA ROCHE INC | none | no periodic report ever (pinned indexes)
+      232 | 1008007 | Bayer | BAYER CORP | none | no periodic report ever (pinned indexes)
+      101 | 1317330 | Chong Kun Dang Pharmaceutical | CHONG KUN DANG PHARMACEUTICAL CORP. | none | no periodic report ever (pinned indexes)
+       83 | 816284 | Celgene | CELGENE CORP /DE/ | 1995-05-09 to 2019-10-31 | stopped periodic reports before the 456 days
+       66 | 318771 | Genentech, Inc. | GENENTECH INC | 1995-03-30 to 2009-02-20 | stopped periodic reports before the 456 days
+       52 | 1854452 | Daewoong Pharmaceutical Co. LTD. | DAEWOONG PHARMACEUTICAL CO., LTD. | none | no periodic report ever (pinned indexes)
+       52 | 2022329 | Sunshine Lake Pharma Co., Ltd. | SUNSHINE LAKE PHARMA CO., LTD. | none | no periodic report ever (pinned indexes)
+       51 | 1904921 | Hanmi Pharmaceutical Company Limited | HANMI PHARMACEUTICAL CO., LTD. | none | no periodic report ever (pinned indexes)
+       50 | 1962626 | ModernaTX, Inc. | MODERNATX, INC. | none | no periodic report ever (pinned indexes)
+       44 | 1799260 | Dong-A ST Co., Ltd. | DONG-A ST CO., LTD | none | no periodic report ever (pinned indexes)
+       43 | 899866 | Alexion Pharmaceuticals, Inc. | ALEXION PHARMACEUTICALS INC | 1996-06-13 to 2021-04-30 | stopped periodic reports before the 456 days
+       38 | 1673975 | Yuhan Corporation | YUHAN CORP | none | no periodic report ever (pinned indexes)
+       37 | 1281721 | Shionogi | SHIONOGI & CO LTD | none | no periodic report ever (pinned indexes)
+       37 | 1790714 | MedImmune LLC | MEDIMMUNE LTD | none | no periodic report ever (pinned indexes)
+       36 | 1034230 | Otsuka Pharmaceutical Co., Ltd. | OTSUKA PHARMACEUTICAL CO LTD | none | no periodic report ever (pinned indexes)
+       33 | 1002637 | Millennium Pharmaceuticals, Inc. | MILLENNIUM PHARMACEUTICALS INC | 1996-06-20 to 2008-05-12 | stopped periodic reports before the 456 days
+       27 | 1966830 | LG Chem | LG CHEM, LTD. | none | no periodic report ever (pinned indexes)
+       25 | 936402 | Shire | SHIRE LTD. | 2000-03-30 to 2018-11-01 | stopped periodic reports before the 456 days
+       23 | 1158268 | Taisho Pharmaceutical Co., Ltd. | TAISHO PHARMACEUTICAL CO LTD | none | no periodic report ever (pinned indexes)
+       22 | 1651595 | Basilea Pharmaceutica | BASILEA PHARMACEUTICA LTD. | none | no periodic report ever (pinned indexes)
+       16 | 924074 | Sandoz | SANDOZ LTD | none | no periodic report ever (pinned indexes)
+       16 | 1496398 | Tonix Pharmaceuticals, Inc. | TONIX PHARMACEUTICALS, INC. | none | no periodic report ever (pinned indexes)
+       16 | 1798101 | Handok Inc. | HANDOK, INC. | none | no periodic report ever (pinned indexes)
+       15 | 1814155 | Shanghai Pharmaceuticals Holding Co., Lt | SHANGHAI PHARMACEUTICALS HOLDING CO., LT | none | no periodic report ever (pinned indexes)
+       14 | 1532923 | Kissei Pharmaceutical Co., Ltd. | KISSEI PHARMACEUTICAL CO., LTD. | none | no periodic report ever (pinned indexes)
+
+  c. reporting, NO CURRENT TICKER: 808
+  by kind:
+    still filing after the search window                 combined 602 (met 60, not met 48); small 470 (met 40, not met 39); big 132 (met 20, not met 9)
+    last filing inside the search window                 combined 206 (met 17, not met 9); small 158 (met 14, not met 5); big 48 (met 3, not met 4)
+    by year of the last filing (trials): 2018 2; 2019 35; 2020 37; 2021 50; 2022 45; 2023 179; 2024 131; 2025 160; 2026 169
+  the 25 CIKs with most trials here: trials | CIK | AACT lead name | SEC name | last filing | kind
+       28 | 1356576 | Supernus Pharmaceuticals, Inc. | SUPERNUS PHARMACEUTICALS INC | 2026-08-03 | still filing after the search window
+       26 | 899866 | Alexion Pharmaceuticals, Inc. | ALEXION PHARMACEUTICALS INC | 2021-07-22 | last filing inside the search window
+       23 | 1583107 | Theravance Biopharma | THERAVANCE BIOPHARMA, INC. | 2026-09-23 | still filing after the search window
+       22 | 1396814 | Pacira Pharmaceuticals, Inc | BLUE ACQUISITION CORP | 2026-08-04 | still filing after the search window
+       21 | 816284 | Celgene | CELGENE CORP /DE/ | 2019-11-22 | last filing inside the search window
+       20 | 1060736 | Seagen Inc. | SEAGEN INC. | 2023-12-14 | still filing after the search window
+       19 | 1367920 | Concert Pharmaceuticals | CONCERT PHARMACEUTICALS INC | 2023-03-06 | still filing after the search window
+       15 | 1492422 | Apellis Pharmaceuticals, Inc. | APELLIS PHARMACEUTICALS, INC. | 2026-05-14 | still filing after the search window
+       15 | 1576263 | Mirati Therapeutics Inc. | MIRATI THERAPEUTICS, INC. | 2024-01-23 | still filing after the search window
+       14 | 1496671 | Calithera Biosciences, Inc | CALITHERA BIOSCIENCES, INC. | 2023-03-31 | still filing after the search window
+       13 | 1564824 | Allakos Inc. | ALLAKOS INC. | 2025-05-15 | still filing after the search window
+       11 | 831547 | Spectrum Pharmaceuticals, Inc | NEOTHERAPEUTICS INC | 2023-08-01 | still filing after the search window
+       10 | 1337553 | Aerie Pharmaceuticals | AERIE PHARMACEUTICALS INC | 2022-11-21 | still filing after the search window
+       10 | 1426332 | NGM Biopharmaceuticals, Inc | NGM BIOPHARMACEUTICALS INC | 2024-04-05 | still filing after the search window
+       10 | 1560241 | G1 Therapeutics, Inc. | G-ZERO THERAPEUTICS, INC. | 2024-09-18 | still filing after the search window
+       10 | 1597264 | Blueprint Medicines Corporation | BLUEPRINT MEDICINES CORP | 2025-07-18 | still filing after the search window
+       10 | 1694665 | Evelo Biosciences, Inc. | EVELO BIOSCIENCES, INC. | 2024-01-26 | still filing after the search window
+        9 | 1080709 | Arena Pharmaceuticals | ARENA PHARMACEUTICALS INC | 2022-03-11 | still filing after the search window
+        9 | 1496323 | IGM Biosciences, Inc. | IGM BIOSCIENCES, INC. | 2025-08-14 | still filing after the search window
+        9 | 1679082 | Myovant Sciences GmbH | MYOVANT SCIENCES LTD. | 2023-03-10 | still filing after the search window
+        8 | 936402 | Shire | SHIRE LTD. | 2019-01-11 | last filing inside the search window
+        8 | 1267813 | Marinus Pharmaceuticals | MARINUS PHARMACEUTICALS INC | 2025-02-11 | still filing after the search window
+        8 | 1411906 | Ampio Pharmaceuticals. Inc. | AMPIO PHARMACEUTICALS, INC. | 2025-01-29 | still filing after the search window
+        8 | 1624658 | Allena Pharmaceuticals | ALLENA PHARMACEUTICALS, INC. | 2022-09-07 | still filing after the search window
+        8 | 1662524 | Akcea Therapeutics | AKCEA THERAPEUTICS, INC. | 2020-10-13 | still filing after the search window
+
+  reachable trials written to probe_results\20261216_1240_market_reaction\market_reaction_reachable.csv (no labels in it)

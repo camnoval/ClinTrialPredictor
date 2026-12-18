@@ -1,0 +1,6 @@
+﻿
+==============================================================================
+STEP 2. THE ANNOUNCEMENT DAY (D-159: SEC full-text search, one company and window per query)
+==============================================================================
+  routed trials 9,850: US route with a CIK 8,391; OTC ADR 1,459 (no SEC filings: their days need company sources, not built); other 0
+!! EDGAR full-text search: HTTP 403 for '("Fexofenadine tablet dosing" OR "Osimertininb tablet dosing', after 6 waits. Stopped; the cache keeps what was fetched, so a rerun resumes. A 403 that persists usually means the User-Agent's contact was refused.

@@ -1,0 +1,64 @@
+﻿
+==============================================================================
+0. INPUTS (every pinned file verified first)
+==============================================================================
+  SEC form indexes 129 verified (to 2026-09-30); CIK list 40,638,389 bytes verified; ticker file 519,124 bytes downloaded 2026-12-16T03:59:54+00:00 verified: 10,348 rows, 7,944 CIKs
+  trials: AACT rows 461,824; registration dates 461,824; features 222,329; targets rows 461,824
+  as of: every population fact is known by the trial's primary completion; the lead sponsor, start and completion are the October 2026 snapshot's current values
+
+==============================================================================
+1. THE PRE-READOUT POPULATION (posting never asked)
+==============================================================================
+  in the population 41,731 of 461,824 AACT trials; out, by first reason: not a drug trial 239,495; registered after its primary completion 19,487; registration against primary completion unknown 10,830; start absent or not actual 86,251; started before the split boundary (training era) 23,794; primary completion absent or not actual 36,069; primary completion after the last date the pinned indexes can cover 4,167
+  by endpoint met label: met 2,323; not met 1,602; no endpoint met label 37,806
+  by start year: 2017 6,640; 2018 6,388; 2019 6,069; 2020 6,108; 2021 6,084; 2022 4,669; 2023 3,365; 2024 1,931; 2025 477
+  by phase: PHASE1 11,254; PHASE2 10,738; PHASE3 6,286; PHASE4 5,110; NA 3,288; PHASE1/PHASE2 2,761; EARLY_PHASE1 1,219; PHASE2/PHASE3 1,071; (blank) 4
+
+==============================================================================
+2. SPONSORS: tier-A match for the population and for every phase 2-or-later trial
+==============================================================================
+  matched: population 8,971; phase 2-or-later trials 22,728 of 151,520; index lines kept 3,668,230
+
+==============================================================================
+3. THE REACH FUNNEL (each trial stops at the first stage it fails)
+==============================================================================
+
+  COMBINED (41,731 trials)
+    population                                                  41,731   met 2,323 (100.0%); not met 1,602 (100.0%); no endpoint met label 37,806 (100.0%)
+    industry lead sponsor                                       20,654   met 1,796 (77.3%); not met 1,012 (63.2%); no endpoint met label 17,846 (47.2%)
+    matched to an SEC filer (tier A)                             8,971   met 975 (42.0%); not met 524 (32.7%); no endpoint met label 7,472 (19.8%)
+    a periodic report in the 456 days before primary completion   5,955   met 762 (32.8%); not met 365 (22.8%); no endpoint met label 4,828 (12.8%)
+    an 8-K or 6-K inside the search window                       5,868   met 753 (32.4%); not met 362 (22.6%); no endpoint met label 4,753 (12.6%)
+    a current ticker                                             5,060   met 676 (29.1%); not met 305 (19.0%); no endpoint met label 4,079 (10.8%)
+
+  SMALL (3,840 trials, from the matched stage on)
+    matched to an SEC filer (tier A)                             3,840   met 278 (100.0%); not met 193 (100.0%); no endpoint met label 3,369 (100.0%)
+    a periodic report in the 456 days before primary completion   2,151   met 179 (64.4%); not met 123 (63.7%); no endpoint met label 1,849 (54.9%)
+    an 8-K or 6-K inside the search window                       2,098   met 174 (62.6%); not met 121 (62.7%); no endpoint met label 1,803 (53.5%)
+    a current ticker                                             1,470   met 120 (43.2%); not met 77 (39.9%); no endpoint met label 1,273 (37.8%)
+
+  BIG (5,131 trials, from the matched stage on)
+    matched to an SEC filer (tier A)                             5,131   met 697 (100.0%); not met 331 (100.0%); no endpoint met label 4,103 (100.0%)
+    a periodic report in the 456 days before primary completion   3,804   met 583 (83.6%); not met 242 (73.1%); no endpoint met label 2,979 (72.6%)
+    an 8-K or 6-K inside the search window                       3,770   met 579 (83.1%); not met 241 (72.8%); no endpoint met label 2,950 (71.9%)
+    a current ticker                                             3,590   met 556 (79.8%); not met 228 (68.9%); no endpoint met label 2,806 (68.4%)
+  other phase 2-or-later trials in the 3 years before registration, matched trials: median 10; at most 5 (small) 3,840
+
+==============================================================================
+4. THE RULE, fixed before the run: reachable share, met against not met
+==============================================================================
+  combined  reachable 5,060: met 676 (29.1%); not met 305 (19.0%); no endpoint met label 4,079 (10.8%); NOT GOOD: reaching a stock follows the outcome (gap 0.101 over 0.10)
+  small     reachable 1,470: met 120 (43.2%); not met 77 (39.9%); no endpoint met label 1,273 (37.8%); passes (gap 0.033, at most 0.10)
+  big       reachable 3,590: met 556 (79.8%); not met 228 (68.9%); no endpoint met label 2,806 (68.4%); NOT GOOD: reaching a stock follows the outcome (gap 0.109 over 0.10)
+  (small and big read from the matched stage, whose own shares are in section 3; the verdict that decides is COMBINED's)
+
+==============================================================================
+5. STEP 2'S BUDGET AND THE STOCKS (information)
+==============================================================================
+  combined  5,060 trials, 369 companies; 8-K/6-K filings in their windows: 19,258 distinct company-days (median 14 per trial)
+  small     1,470 trials, 353 companies; 8-K/6-K filings in their windows: 14,537 distinct company-days (median 14 per trial)
+  big       3,590 trials, 67 companies; 8-K/6-K filings in their windows: 6,237 distinct company-days (median 15 per trial)
+  exchange of the first listed ticker: Nasdaq 2,520; NYSE 1,756; OTC 784
+  companies with more than one current ticker (share classes, warrants): trials 1,308
+
+  reachable trials written to probe_results\20261215_2259_market_reaction\market_reaction_reachable.csv (no labels in it)

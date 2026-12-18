@@ -216,6 +216,11 @@ EXCLUDED = (
     # D-151 RESULT: every later monthly repeat of the check, one folder per pull month.
     ("data/aact_monthly/", "AACT results pulled monthly for the December check's repeats "
                            "(D-151); report-only"),
+    # D-154 (2026-12-16): the market reaction test. SEC's current ticker file now (pinned by
+    # tickers.manifest.json); the announcement filings and Yahoo's daily prices in steps 2 and
+    # 3, each under its own manifest. Report-only: never a feature.
+    ("data/market/", "the market reaction test (D-154): SEC's ticker file, announcement "
+                     "filings and daily prices, pinned by their manifests; report-only"),
 )
 
 
