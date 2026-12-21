@@ -25,7 +25,12 @@ search it by decision number (`D-55`) or section (`§4`).
   measured once on trials it never saw; the forward test is the definitive measure.
 - **Never a large language model as the predictor.** It has read which past drugs
   succeeded, so any backtest on past trials is contaminated. It may turn trial text into
-  features, nothing else.
+  features, nothing else; an AI may label training data, never run day to day (D-167).
+- **Trading first (D-176, the owner, 2026-12-20):** the next goal is a measured edge over the
+  MARKET, not only over base rates; the registration-only endpoint met model is FROZEN feature-wise
+  for that test, and design advice is unaffected by it. Later, a public website that tracks the
+  frozen predictions, the running success rate and the strategy's gain against XBI (D-179, PARKED
+  until the trading question is answered). Free sources only; false positives are worse than misses.
 
 ## 2. Where things stand (figures from runs on the owner's machine; archive §4)
 
@@ -78,7 +83,8 @@ alone "means nothing relatively" (the owner); these are the same test sides, sco
   (disclosures, interim data, analysts); no comparison with market-implied odds exists. The
   test belongs in the forward test (Part 4): record market-implied odds beside each frozen
   prediction (needs the current ticker map and a price source), then score both against what
-  happens. Published models with higher AUROCs mostly use the trial's own outcome, status and
+  happens (2026-12-20: measured in part; see "Against the market" below). Published models with
+  higher AUROCs mostly use the trial's own outcome, status and
   duration (Lo et al. 2019, D-69), which D-114 to D-118 forbid: not comparable.
 
 **What the served models contain (inventory, 2026-12-14; `services/trial_features.py`).** About
@@ -125,6 +131,25 @@ IN-SAMPLE when a trial's outcome is already known. Design advice is pre-register
 D-72, D-78) and DEFERRED (D-87): not built. The live mode and the forward test are approved
 (D-118 A, D-119), not built (§6, Part 4).
 
+**Against the market: what the 2026-12-20 conversation established (D-176 to D-181; archives 12, 13).**
+- **Proven:** the model predicts outcomes on trials it never saw (above); readouts move the stocks of
+  companies under $10 billion: met minus missed +38.9 points [+22.1, +58.6] in days -2 to +1 against
+  XBI (D-180 RESULT, 416 events); companies over $10 billion do not move (+0.2 [-2.9, +3.9]).
+- **Not yet shown:** whether the market already knows what the model knows. The ceiling (the edge a
+  market ignoring the model would leave) is about 12 points per long-short pair for the rank split S11
+  on companies under $10 billion; a readout window spreads about 55 points; so the test needs
+  hundreds of correctly dated events. Counted in EVENTS, not years (D-181): about 310 correct events
+  for the best case one-sided, against about 270 in hand (416 at 65% right) ONCE THE WRONG LINKS ARE
+  REMOVED; while they stay in, the 416 are worth about 176 clean events (416 x 0.65 squared; D-182,
+  which verifies every link to remove them). Within reach of a
+  backtest with rolling-origin predictions before 2017 and better recall; out of reach of any free
+  backtest if the market already prices half (about 1,200 needed): then only a stronger model shows it.
+- **Built and on the owner's machine:** the forward freeze as of 2026-10-01 (`20261220_1714_forward`:
+  42,221 predictions, 20,486 genuinely forward once stale records are dropped, hashed with every input);
+  prices with volume for the small-sponsor universe and all 848 events; SEC company facts for 273
+  companies (`data\market\companyfacts`); the trade engine (`services/market_trading.py`), the sizing
+  (`audit/size_trading.py`) and the size bands (`services/market_size.py`).
+
 ## 3. Ruled out: do not retry without a new reason, logged first
 
 - Model-setting tuning and calibration (D-113 to D-115: gains did not survive a proper-order
@@ -138,6 +163,12 @@ D-72, D-78) and DEFERRED (D-87): not built. The live mode and the forward test a
 - Sponsors matched to SEC filers by NAME alone, undated (D-142 RESULT): a match means "filed
   something with SEC at some time" (subsidiaries, foreign companies, the 2021 Organon's CIK
   on trials that read out before 2017), and big pharma matches by name format. The dated version is in D-144.
+- The trial-level announcement reading as a decision instrument (D-176): a Spearman of returns on the
+  odds is positive even when the market prices them exactly; its quarter gap rested on a few moves.
+- Holds of six months or more, and buying when the trial is posted (D-178 RESULT): the noise of a long
+  hold swamps any edge (six months 30 to 237 years; posting entry hundreds).
+- Companies over $10 billion as trades (D-180 RESULT): a readout does not move them.
+- The binary 0.5 call as a split (D-178 RESULT): the worst of the twelve; it discards the model's confidence.
 - Code for all of these is in `archive/retired/` (README there) or marked research-only.
 
 ## 4. Decisions that bind (one line each; full text in the archive's §2)
@@ -163,6 +194,14 @@ D-72, D-78) and DEFERRED (D-87): not built. The live mode and the forward test a
   stock; the population never asks about posting; small, big and combined sponsors measured
   separately; no size floor. D-164: the 72% precision accepted as dilution, with three conditions;
   D-165: three legs (run-up, announcement, after), verdicts at 98.3%, an edge only if both looks agree.
+- **Trading test (D-176, D-177):** the registration-only endpoint met model FROZEN; ten strategies (five
+  retail, five institutional) entering after primary completion and holding through the readout; a verdict
+  only where sizing passes, chosen on entries before 2022, confirmed once at 97.5% on entries from 2022.
+- **Trading test (D-181):** one rule fixed before any price is read: S11 (every trade, long above the
+  median of the prediction minus the phase rate, short below, weighted by rank) on companies under $10
+  billion at the readout, days -2 to +1 against XBI; one-sided at 95%; the luck line beside; ceilings
+  against a market that knows the phase rate (D-178 RESULT); spreads measured on real readout windows,
+  never assumed (D-179); no return ever grouped by a prediction before the rule is fixed.
 - **This session (2026-12-06/07):** D-121 Part 1's decisions (the gate, runners, the shared
   harness, retirements, no market-window default, compact_keys_v2 built unwired, the
   handoff split; (g) Zenodo WITHDRAWN). D-122 the registry is a LOCAL integrity manifest,
@@ -273,7 +312,7 @@ drugs; advancement fails the ceiling and drops out. Step 1a PASSED (D-135 RESULT
 built (D-137) and RAN: Open Targets 26.12 pinned (541.0 MB). By D-138, features use manual
 mechanisms only; on them **endpoint met passes and market fails** (gap 10.5 points).
 
-**NEXT SESSION STARTS HERE (D-143, D-144, D-145).** In order: (0) DONE 2026-12-14: the first
+**Done from D-143 to D-180 (2026-12-14 to 2026-12-20; the next steps are below).** (0) DONE 2026-12-14: the first
 re-test ran; the adjustment is NOT adopted, failing only part (a), narrowly (D-145 RESULT); (1) DONE 2026-12-14: genetic support's step 3 RAN, NOT adopted
 (D-143 RESULT: inside noise on the served split, as expected); (2) D-144 SIGNED as written
 (D-146); 2b and 2a RAN 2026-12-15 (D-147 RESULT): G7 and SP go on to 2d, GD and SF are not
@@ -282,44 +321,35 @@ D-149 and D-150 RAN: D-144 CLOSED, no genetic or sponsor feature helps
 newer trials; kept for later: the GWAS credible sets (a later boundary) and the SEC form
 indexes; the financial data sets dropped (5.32 GB, confirmed); the December check RAN (D-151,
 D-152: indicative, the edge holds on 154 new results; repeat monthly from mid-January);
-NEXT SESSION STARTS AT D-153: the model against the market's reaction to readout announcements
-(Yahoo's historical prices), then the registration-only model's calibration and Part 4's
-forward freeze; D-154 (2026-12-16) SIGNED its plan with the owner's changes and built step 1
-(sizing: `scripts\run_market_reaction.ps1`); D-154 RESULT: step 1's rule NOT GOOD (combined
-gap 0.101, big 0.109; small passes, 0.033): by the rule the retrospective route closes, and
-whether small sponsors go on as a logged override is the owner's to decide; D-155: a diagnostic of
-who leaves each mapping stage and why, before any new mapping (rules fixed before it is read);
-D-155 RESULT: three failures (names missing their listed parent, companies listed outside the
-US, the current ticker file); D-156: the owner chose all three, research first (done: the
-announcement source per market is the binding cost); D-157: the census and the 100-draw sample of
-the unreached industry trials' sponsors (`run_market_reaction.ps1`, section 7); D-157 RESULT:
-US exchanges could reach at most 48.9% [46.5%, 52.2%] of industry-led trials (24.5% now); D-158:
-OTC ADRs in as their own measurement, listed abroad only out for now; the dated parent table (110
-census sponsors) built into `run_market_reaction.ps1` (section 8), step 1's rule rerun on it;
-D-158 RESULT: reach of industry-led trials 24.5% to 47.4%; the rule as fixed fails (0.115) but
-cannot be passed by any full mapping (ceiling 0.141); inside industry-led trials 0.026; the
-re-basing is the owner's to decide; 7 unresolved rows fixed in the sandbox, not yet delivered;
-D-159: the rule re-based to industry-led trials (the owner); step 2 built (announcement days by
-SEC full-text search, one query per trial), run with step 1 in `run_market_reaction.ps1`;
-D-159 RESULT: step 1 PASSES on the industry-led base (0.032; reach 9,850); step 2 stopped on
-HTTP 403; v11 slows to 3 a second, waits out SEC's block, and resumes from the cache; v11's
-run was refused again at the same point ("Access Denied", the network edge's page, not SEC's
-rate-limit page): v12's diagnosis: a plain query passed, that query was refused (its text);
-v13 drops firewall-trigger words from names and carries on past a refused query; D-159
-RESULT 2: step 2 ran to the end, found 512 of 8,391, ALL by NCT number: the drug query's form
-was wrong (SEC's search ignores AND); v15 picks the form by recall on positive controls;
-D-159 RESULT 3: v15 found 6,549 of 8,391 (78%) and the hand-check FAILS (at least 19 of 50
-wrong); the drug form did not require the drug; D-160 rebuilds step 2 as a corpus of readout
-press releases (built, v16) and a local matcher (next); D-160 RESULT: corpus 9,595 documents of
-388 companies, 436 of 512 controls in it; D-161: the matcher built (v17), run locally; D-161
-RESULT: 455 of 4,948 phase 2+ trials matched (gap 0.023), the owner's hand-check 32 yes of 50:
-FAILS; D-162: the matcher tightened (acronym, condition words, phase conflict; v18), the owner's 50
-now the development sample, a fresh sheet the test; D-162 RESULT: sheet 3 at 78% (39 of 50, the
-assistant's calls, the owner accepting them): FAILS; D-163: the last matcher cycle (v19); D-163
-RESULT (2026-12-18): sheet 4 at 72% (36 of 50): NOT GOOD; D-159 to D-163 moved to archive 8; D-164:
-the owner accepts the precision as dilution; D-165: steps 3 and 4 built with three legs
-(`scripts\run_market_reading.ps1`): NEXT is that run, then guidance timing; (3) the training-side importance report (proposed 2026-12-14);
-(4) Part 4. Market stays held.
+the market reaction work from D-153 to D-180 is summarised in §2 ("Against the market") and §9,
+in full in archives 6 to 13.
+
+**NEXT CONVERSATION STARTS HERE (D-181).** The goal: a fair backtest that can show an edge over the
+market if the model has one, then the forward test that confirms it. In order, each step with its
+rule fixed and its sizing worked out before it is built:
+1. **The jump on clean links:** met minus missed for companies under $10 billion on the scorer's
+   pairs at 0.80 or more (81% right) and the 102 hand-checked pairs; it firms up the dilution
+   correction (the needed events fall with the square of the jump). D-182 (v18): every link verified
+   instead (598 events; the assistant labels, the owner spot-checks 50); the sheet is built and labelled;
+   relabelled under D-184 and accepted on the fresh 50 (D-185); DONE: D-182 RESULT, +46.0 (lower +36.5).
+2. **Rolling-origin predictions for 2008 to 2016:** the frozen model's features and family, each
+   year's trials scored by a model trained only on outcomes known before them (D-167's "thinking
+   larger"); reproduce the frozen model exactly at the 2017 origin first, as D-121 did. DONE (D-186
+   RESULT): pooled worth 0.88 per event, 2009 to 2016 (2008 not fitted).
+3. **The event pipeline back to 2008:** the corpus and the any-filer search over the older windows,
+   BioSpace's archive (back to 2005), prices from 2005 (Yahoo, Tiingo), company facts already cached;
+   size for the 182 unknown-size events (foreign filers) by another measure (dollar volume).
+4. **The sizing in events:** correct events in hand against the events S11 needs, best case and at
+   half priced; then the backtest only if it can decide.
+5. **The backtest:** S11, one-sided 95%, the luck line, the hand-verified look beside.
+6. **In parallel, training side:** the readout-time model (information dated before the readout: the
+   company's own pre-readout news, FDA designations, the strength of earlier results; §2's ceiling
+   rises with the square of the model's separation), and the training-side importance report
+   (proposed 2026-12-14).
+7. **Real world, kept running:** the forward freeze's grading once the trade rule is fixed (drop the
+   21,735 stale records first: an anticipated date already past, 16,449 of them status UNKNOWN), the
+   stock mapping of the live frozen trials, and an expected-readout calendar from companies' guidance;
+   the December check monthly from mid-January (`run_december_check.ps1`). Market stays held.
 
 **At every data refresh (STANDING, D-145):** a new AACT snapshot, a new Open Targets release
 pinned, or relabelled targets triggers `scripts\run_genetic_retest.ps1`, logged here each time.
@@ -437,10 +467,55 @@ covariates of D-141, with their caveats.
 - **Checks:** a check is tested on what it must catch and on what it must leave alone; a
   check of the CODE must not depend on the ENVIRONMENT; a failing test names what failed.
 - **Measurement:** say what would make a result not good before reading it.
+- **Size before building, in the unit that decides (D-181):** before any test is built, work out from
+  figures already printed what it could show: for a backtest, the events needed against the events in
+  hand (not years); for a forward test, the years at the real pace. Use MEASURED noise (the real
+  readout windows), never an idealised one. Say what each possible outcome would change; a test every
+  outcome of which leaves the plan unchanged is not built (D-177 RESULT).
+- **Realistic, not defeatist (the owner, 2026-12-20):** lead with what can be done and the strongest
+  feasible design; give the best case and the realistic case side by side, and the one or two things
+  that would move the answer; when a route fails, say what would make it work before closing it.
+- **Planted breakages restore in a `finally`** (D-177): a check that edits a module must put it back
+  however it ends.
 - **Explaining:** plainly; own mistakes in the reply and in §8.
 
 ## 8. Lessons (the newest; older ones in the archive: §8 and the per-revision lists)
 
+- Compare like with like when counting events: D-181 set 310 needed in a CLEAN sample against 270
+  correct ones inside a sample that also holds 146 wrong ones, which add scatter and no jump; in hand
+  is about 176 clean-equivalent until the wrong ones are removed (D-182). Say which sample a count is.
+- A snapshot named `*_start` is a conversation's BASE, not its end (D-139's naming): the gate's count
+  against the opener's (1608 against 1631) caught it before anything was read (D-182).
+- Count a backtest's need in events, not years: "20 years at today's pace" read as hopeless while the
+  same arithmetic in events (about 310 correct ones against about 270 in hand) is within reach (D-181).
+- Measure the noise, never assume its shape: a readout jump of fixed size gave a 27-point spread where
+  the real readout windows spread 95 for small sponsors (D-179). Heavy tails decide these tests.
+- A ceiling must be measured against what the market surely knows: splits on the raw prediction gain
+  from the phase, which any market prices (D-178 RESULT); measure against the phase rate.
+- A freeze's eligibility must refuse stale records: half the "still to come" carried an anticipated
+  date already past, most of them status UNKNOWN (D-178 RESULT).
+- A strong predictor of outcomes is a weak trade unless its separation is large against the stock's
+  noise; separate the proven pieces (accuracy, the readout jump) from the unproven one (what the
+  market already knows) and test only the last (D-181).
+- A planted-breakage run must restore the file in a `finally`: one piped to `head` died on the closed
+  pipe and left a breakage in the module; the gate caught it (1 failed), not the assistant (D-177).
+- A statistic must read zero under the null it is meant to reject: the Spearman of an announcement
+  return on the model's odds is positive even when the market prices those odds exactly (a high-odds
+  trial rises more often, by less), so D-170's "direction positive" was no evidence (D-176). And a
+  test every feasible outcome of which leaves the plan unchanged should not be built.
+- A probe's match must be as strict as the use it measures: D-171's readout words counted quarterly
+  results and conference notices, so "11 of 13 found" was 2 of 13. Check a sample of hits by eye
+  before reading a probe's totals.
+- A long run starts with positive controls that can stop it: v5's search ran six hours with a
+  query the log had already shown broken (D-159 RESULT 3), because nothing in its first minutes
+  checked that it finds what is known to exist. Reread the RESULT of any constant being reused.
+- Size the sample a test needs before building it, not only its likely verdict: the market test
+  was built, matched, priced and read before anyone computed that 336 events could not separate
+  "priced" from "ignored" (D-166 RESULT). Every figure for that sum was printed by D-161.
+- A loss that is balanced by label can still be selective: D-165 RESULT priced 83.5% of met and
+  86.4% of not-met events, yet the missing stocks are the acquired ones, bought on later news. Name
+  what a loss follows, not only whether it follows the label; and check a company's status on the
+  web when it may have changed past the knowledge cutoff (TBPH was delisted in September 2026).
 - A rehearsal on the development sample is not a test: D-163's rehearsal kept 30 of 32 right rows
   and dropped 13 of 18 wrong ones, and the fresh sheet came in at 72%, below the cycle before (78%).
   Once the errors need information the rules are not given (sibling registrations with the same
@@ -732,110 +807,167 @@ Full entries of D-159 to D-163 verbatim in `docs/Handoff_archive_8.md`. Archive 
 GREEN in the sandbox at the start; `date` gave 2026-12-18 03:14 UTC, the evening of 17 December on the
 owner's clock). First, D-159 to D-163 moved verbatim to archive 8 (this file was at 972 of 1,000 lines).
 
-**D-163 RESULT (2026-12-18, owner's run of v19 in `20261216_2253_market_reaction`; gate 1553 GREEN):
-matched; sheet 4 FAILS at 72%.** Negative control 0; positive controls 154 matched again, 44 to the
-same document. Development check: sheet 2 (the owner's) yes -> same document 28, another 1, none 3;
-no -> same 2, another 7, none 9; sheet 3 (the assistant's) yes -> same 36, another 2, none 1; no ->
-same 7, another 2, none 2. Phase 2 or later: found 345 of 4,948 (met 103 of 1,096, 9.4%; not met 44
-of 556, 7.9%; gap 0.015, passes); small 209 of 1,180 (gap 0.018), big 136 of 3,768 (gap 0.022);
-phase 1 or none 24 of 3,443; by NCT 31, by drug 338.
-- **Sheet 4** (50 rows, seed 20261220, phase 2 or later, sheets 2 and 3 excluded; 36 small, 14 big,
-  16 with an acronym): the owner asked the assistant to judge it and accepted its reading in advance.
-  Read from each document's opening in the corpus beside the trial's title, acronym, conditions, phase
-  and drugs, with same-company documents nearby; four registry facts checked by web search (rows 3,
-  12, 26, 39). The trial links in the sheet could not be opened: the fetch tool refused them
-  (PERMISSIONS_ERROR, links only from a message or a search result), against the owner's note.
-- **36 right, 14 wrong: precision 72% [58%, 83%], NOT GOOD** (the rule allows 5). With an acronym 11
-  of 16, without 25 of 34; small 26 of 36, big 10 of 14. Across the cycles: 64% (v17), 78% (v18), 72%
-  (v19), each on a fresh 50; no gain since v18 beyond sampling noise.
-- **The wrong 14:** (a) the same drug's other trial at the same company, 7: rows 1 (OSMO, not the
-  safety-syringe study), 20 (AGAVE-201, not the phase 1/2), 24 (the phase 2, not its extension), 25
-  (notalgia paresthetica, not cholestatic pruritus: one word of two sufficed, D-163's allowance), 33
-  (GEMINI, not EVOLVE, named in the title), 36 (CAHtalyst adult, not pediatric, named in the title),
-  39 (Study 501, not 502: the registrations share title, condition and drug; only the sponsor's study
-  id differs); (b) not a result, 4: rows 11 (last patient visit), 19 (year-end update, results "on
-  track"), 30 (an emergency use authorisation), 46 (data to be released in two days); (c) the right
-  trial, the wrong document, 3: rows 27 (a deck six months after a topline not in the corpus), 32
-  (updated data at a congress), 35 (blinded pooled data a month before the topline, which is in the
-  corpus). All five acronym errors are (b) or (c).
-- **Counted right, judgement calls:** row 21 (an interim week-8 topline; the week-16 primary came
-  later), 17 (a congress release; the abstract may have been public days earlier), 26 (an early-stop
-  notice came a month before the topline).
-- **Day 0, beside the question:** 3 of the 36 right documents were filed 3 to 6 days after the release
-  they carry (rows 3, 4, 37: a 6-K filed late, a release first filed with quarterly results, an 8-K on
-  its fourth business day). D-159 fixed day 0 as the filing date, so D-154's -1 to +1 window would
-  miss those reactions. Not sized on the population (a sandbox count gives no figure).
-- Kept as `docs/market_reaction/handcheck_4_assistant.csv`. No further matcher cycle (D-163). The
-  owner decides whether the precision is accepted as dilution; the assistant recommended accepting it
-  as a logged override for a report-only reading, with the attenuation stated, a second look on the
-  107 hand-verified pairs of sheets 2 to 4, and day 0 taken from the release's own date where the
-  document gives an earlier one, all fixed before any price is read.
+- **D-163 RESULT** v19 matched 345 of 4,948 phase 2 or later trials (gap 0.015); sheet 4, the
+  assistant's calls: 36 of 50 right (72%): NOT GOOD; archive 8 made.
+- **D-164** The owner accepts 72% as dilution (report-only), with three conditions: attenuation stated,
+  the 107 hand-verified pairs must agree in sign, day 0 from the release's own date.
+- **D-165** Steps 3 and 4 built: Yahoo prices, three legs (run-up, announcement, after) against XBI,
+  verdicts at 98.3%, the registration-only model refitted and checked against its logged score.
+- **D-165 RESULT** Step 3 NOT GOOD on coverage, 44 of 345 (12.8%): delisted and renamed stocks.
+- **D-166** A rename (OCUP as IRD) and free second sources (Tiingo, Stooq), each checked on controls.
+- **D-166 RESULT** Coverage 2.6% lacking (Tiingo priced 12 of 13); the model reproduced; (a) passes at
+  +29.4 points; every leg INCONCLUSIVE on 336 events (roughly 1,400 to 4,000 needed).
 
-**D-164 (2026-12-18, owner; after D-163 RESULT) The precision is accepted as dilution; steps 3 and 4
-go ahead under three conditions.** The owner: "i agree, this is all just to justify the historical value
-of the model's market predictions, its better to have the investor news be accurate than any signal
-exist (false positives are worse here than false negatives) ... these trial results are really only
-being used for their dates so we can see buying before/after. remember the core mission here, the model
-isnt using this data to predict whether its a success or not".
-- **An override of D-154's 10% rule for step 2's hand-check, logged as made after the result** (the
-  second, after D-159's re-basing). Report-only, as D-154. Read: a wrong pair mostly pulls the reading
-  toward zero (a false negative); the one route to a false positive is a sibling trial's news, so the
-  conditions below guard that side.
-- **Conditions, fixed in step 3's build before any price is read:** (1) the reading states the
-  attenuation (about 28% wrong pairs on sheet 4); (2) a second look on the 107 hand-verified pairs of
-  sheets 2 to 4, and an edge is claimed only if both looks agree in sign; (3) day 0 is the release's
-  own date where the document gives one earlier than the filing, else the filing date.
-- **Unchanged (D-154 (d), D-118):** announcements give only the day; labels are read only for step 4's
-  validity check; the prediction is the registration-only model's.
+Full entries of D-163 RESULT to D-166 RESULT verbatim in `docs/Handoff_archive_9.md`. Archive 9 SHA-256: 9a5a011064fea306a221e36b206445ec86c2755b45454aec7372214c26d0faa2
 
-**D-165 (2026-12-18, owner; rules fixed before any price is read) Steps 3 and 4 built, with D-164's
-conditions and three legs; guidance timing next.** The owner asked when readouts are known in real
-life and whether a trade could be timed as one would be ("the purchasing pattern should be similar to
-what the best move would be in real life"), chose "Go now with the three legs (fixed offsets); guidance
-timing built next", then: "do what you proposed and step 3 and 4 with it built in. take your time, i can
-give diagnostic runs as well especially of the data. i want progress and i want it truly measured. i
-think those compilation sites would be very useful, but im sure theres a free version out there
-somewhere of the catalyst calendars".
-- **Day 0 (D-164 (3)):** the earliest date the document's opening states 1 to 14 days before the
-  filing in a dateline-like context (a newswire dateline, "On <date>, the Company announced", "press
-  release dated <date>", "Issued: <date>", an 8-K cover's period of report); else the filing date; a
-  weekend or holiday moves to the next trading day. Rehearsed on documents only: sheet 4's rows 3, 4
-  and 37 move to their release dates; row 14's balance-sheet date does not move anything.
-- **The legs (D-165), in XBI trading days, close to close, abnormal return against XBI:** run-up (-60
-  to -2), announcement (-2 to +1: D-154's days -1 to +1), after (+1 to +20); hold-through (-60 to +20)
-  printed with no verdict; the S&P 500 beside on the announcement leg. Fixed offsets assume the date
-  was roughly known (roughly true for small biotechs; slightly optimistic); guidance timing comes next.
-- **Step 3, prices:** Yahoo's daily chart (adjusted closes), one request per symbol for 2015-01-01 to
-  2026-12-15, at most one a second, each response cached in `data\market\prices\` and pinned by
-  SHA-256 (`prices.manifest.jsonl`); XBI and the S&P 500 checked first. Excluded and printed: a symbol
-  Yahoo holds no data for; a parent-table symbol whose Yahoo company shares no distinctive word with
-  our row (a reused symbol); anything not a USD equity; D-154's split check. **The rule (D-154,
-  unchanged):** NOT GOOD if over 10% of v19's phase 2 or later events lack days -1 to +1; step 4 then
-  does not run. Expected beforehand: Yahoo drops many delisted and acquired companies (D-156), so the
-  rule may fail; the run lists every symbol lost by events, to choose a second source on evidence.
-- **Step 4, the reading:** the registration-only endpoint met model refitted on the training side with
-  the served attempt's family and candidate (`metrics.json`); it must reproduce that file's
-  registration-only Brier and AUROC within 0.001, else the run stops. (a) D-154's validity check on the
-  announcement leg (met minus not met, company-clustered interval wholly above 0, else stop). (b) Per
-  leg: Spearman and the top-minus-bottom quarter gap with company-clustered intervals; the verdict on
-  the quarter gap at 98.3% (95% shared among three legs: the owner's false-positive preference): NOT
-  PRICED if wholly above 0; PRICED if below the no-pricing benchmark (the quarters' predicted gap
-  times the leg's met-minus-not-met); else INCONCLUSIVE. An edge is claimed for a leg only if it is
-  NOT PRICED, the phase-rate control shows no slope, and the 107 hand-verified pairs
-  (`docs/market_reaction/verified_pairs.csv`) agree in sign on both statistics. Combined, phase 2 or
-  later decides; small and big apart; phase 3 beside; phase 1 apart; OTC ADR has no events (D-159).
-- **Expected (the assistant's view):** (a) passes if the days are real; most legs INCONCLUSIVE at this
-  size; if anything, the run-up leg is where information the market already holds would show.
-- **Built:** `services/market_prices.py`, `services/market_reading.py` (19 tests; ten planted
-  breakages caught, after two tests were strengthened), `audit/fetch_prices.py`,
-  `audit/read_market_reaction.py`, `scripts/run_market_reading.ps1`. Smoke on fabricated, real-shaped
-  files: step 3's rule failing (exit 3), (a) failing, the reproduction check failing, each stopping
-  as written; a stand-in for Yahoo (a 429 waited out, a no-data answer cached, an error page refused
-  and never cached, a dropped connection waited out); identical output across hash seeds.
-- **Catalyst calendars (researched for the guidance step):** free ones exist (Benzinga's FDA calendar
-  with estimated readout dates and a historical tab; RTTNews' 30-day list; Fintel's; community
-  scrapers built from the registry and 8-Ks). Their history shows the final date, not what was
-  expected then: a look-ahead in a backtest. The as-of sources are the companies' own dated guidance
-  (in the corpus's cached full texts) and archived snapshots of a free calendar (the Internet
-  Archive; coverage and terms to check); for the forward test, a free calendar saved daily is as-of
-  by construction.
+- **D-167** The linking rethink: the widened population (outcome unseen by the model), a document-first
+  diagnostic, an AI only for training labels (free, no API); resumable runner, optional gate skip.
+- **D-167 RESULT** 1,870 readout-looking releases; the recall sheet: 9 of 50 trials' readouts in the
+  corpus, 13 more elsewhere; recall, not linking, is the larger loss; both sheets labelled.
+- **D-168** The overnight any-filer search (NCT number, study codes, drug codes across every filer)
+  and the web archive probe.
+- **D-168 RESULT** The search's recall broken by SEC's forms filter (6 of 266); the archive mostly 503.
+- **D-168 RESULT 2** v6 (no forms filter, controls first): 20 of 20 controls; hits on 3,797 trials.
+
+Full entries of D-167 to D-168 RESULT 2 verbatim in `docs/Handoff_archive_10.md`. Archive 10 SHA-256: 537d9c90f547e6eed6c15a23144f314b46ba6a836ecaed9fa976968423c978a5
+
+- **D-169** The scorer (logistic, fitted locally on hand labels) and the assignment; threshold by 90%
+  out-of-fold precision; each trial's earliest release.
+- **D-169 RESULT** 333 events at 0.80; measured precision 85% (51 of 60); recall low.
+- **D-170** Steps 3 and 4 on those events; the owner: an NCT number is not needed if the readout is real.
+- **D-170 RESULT** INCONCLUSIVE on every leg; the direction positive (announcement gap +10.7 against +11.6).
+- **D-171** The news and release sites probe (ten sites, sitemaps, robots.txt honoured).
+- **D-171 RESULT** BioSpace is the path (open, complete, dated); five sites refuse; the match was too loose.
+- **D-172** BioSpace readout releases (strict slugs, one sponsor, in a trial window), then the scorer again.
+- **D-172 RESULT** 2,697 BioSpace releases; the rule's threshold jumped to 0.90 (171 events): a cliff.
+- **D-173** The trade printed at every threshold; the owner's threshold by `-Threshold`.
+- **D-173 RESULT** 848 events at 0.50 at 65% measured precision; 0.80 gives 475 at 81%.
+
+Full entries of D-169 to D-173 RESULT verbatim in `docs/Handoff_archive_11.md`. Archive 11 SHA-256: db8484a1a441e4bc691734dd6f51e5ef558278d8d50fdb7301511f5d6e2da758
+
+**The 2026-12-20 review conversation** (D-174 to D-178 RESULT; base snapshot `trial_pos_full_20261220.zip`;
+gate 1608 GREEN in the sandbox at the start).
+- **D-174** The reading on the 0.80 events, fixed beforehand; never run (D-175).
+- **D-175** Stop building; review the market plan, its sources and the probes in a new conversation.
+- **D-176** The review agreed: the event reading cannot decide (outcome about 4% of the reaction's variance,
+  a Spearman not zero under full pricing, a few moves carrying the gap); trading first; the registration-only
+  endpoint met model FROZEN; a trading rule in a retail and an institutional version.
+- **D-177** Ten strategies, sized, chosen before 2022, confirmed once after (v14).
+- **D-177 RESULT** Every strategy fails sizing; nothing above the luck line; the assistant's mistake: built
+  a test whose failure the figures on disk foretold.
+- **D-178** The forward freeze as of 2026-10-01 and the sizing of twelve splits and five holds (v15).
+- **D-178 RESULT** Frozen 42,221 (20,486 genuinely forward; 21,735 stale records let in); only a few days
+  around the readout comes near reach; posting entry out; the raw-prediction splits flattered by phase.
+
+Full entries of D-174 to D-178 RESULT verbatim in `docs/Handoff_archive_12.md`. Archive 12 SHA-256: 793ff1f5fcbee340b199d1f226190fcdff84e10146d7b762e18e32f4ee83a7df
+
+**The same conversation, continued** (D-179 to D-181).
+- **D-179** A 95% interval is the standard (two-sided then; one-sided from D-181); the goal a public tracking
+  website, then PARKED by the owner ("stick to the hard stuff first"); the assistant's third miss (D-178's
+  few-days spread assumed a fixed jump: the real readout window spreads 95 points for small sponsors).
+- **D-180** Who moves, by company size at the readout (SEC share counts times the actual close; v16).
+- **D-180 RESULT** Over $10 billion no move (+0.2 [-2.9, +3.9]); under $10 billion +38.9 [+22.1, +58.6], 46
+  events a year found; best case about 20 years at that pace, before the dilution and recall corrections.
+
+Full entries of D-179 to D-180 RESULT verbatim in `docs/Handoff_archive_13.md`. Archive 13 SHA-256: f8d5707ec0cd877e3932abd836f6adcc93ea7ffd3722a53a7c2296240a361553
+
+- **D-181** The backtest counted in events, one-sided 95%: about 310 correct events for the best case
+  against about 270 in hand (D-182: 270 only once the wrong links are removed; about 176 clean-equivalent before).
+- **D-182** Step 1 by verifying every link: the assistant labels the 598 events under $10 billion or of unknown
+  size blind (v18); the owner's blind spot check of 50 (labels stand at 47); the reading's rules fixed first.
+- **D-182** (the labels) 446 yes, 152 no; outcomes met 246, missed 70, unclear 130; answers digest committed.
+- **D-183** The reading built (v19, `scripts\run_clean_jump.ps1`); run with the spot check or a logged waiver.
+
+Full entries of D-181 to D-183 verbatim in `docs/Handoff_archive_14.md`. Archive 14 SHA-256: 1ad5196f33ba113f4b5fd3cb25bad1ecc76942efa4f87e8123af7f9501f8fee7
+
+- **D-183** (RESULT) The first spot check NOT ACCEPTED: 38 of 50 (47 needed); the assistant's yes held 34 of 35.
+- **D-184** The 50 checked rows teach the rules (trial identity unchanged; "first" loosened; ongoing trials; the
+  owner's outcome convention); all 598 relabelled (489 yes, 109 no); a fresh blind 50: 39 blind.
+- **D-185** The owner defers on all 17 disagreements: 50 of 50 final; the labels stand (identity screens: no change).
+- **D-182** (RESULT) Clean jump +46.0 [one-sided lower +36.5]; 350 of 416 links correct; S11 needs 591 correct
+  events at best, 936 realistic (four times at half priced); in hand 350, about 450 with the unknown sizes.
+
+Full entries of D-183 RESULT to D-185 and D-182 RESULT verbatim in `docs/Handoff_archive_15.md`. Archive 15 SHA-256: a74b689ea44715795d39aa39e50f50f6b39ec719812414c83d923b16e6235494
+
+**D-186 (2026-12-20, owner) Step 2, rolling-origin predictions; the sizing formula explained.** The owner: "is that
+equation like a statistically known calculation or did you come up with it arbitrarily; if its like an
+established thing explain thaat then go ahead with the plan. if best case is within reach and we get it what
+does that actually me, we can make a determination of the % edge against the market outside of noise?"
+- **The formula (the assistant):** the events needed are the textbook sample-size formula for detecting a mean,
+  n = (z_alpha + z_beta)^2 x sigma^2 / delta^2: z_alpha 1.645 (one-sided 95%), z_beta 0.842 (80% power, the usual
+  convention), sigma the per-event scatter (59.2 points), delta the expected per-event return of the books (the
+  ceiling). Two project-specific inputs sit inside it: the variance factor (5.3, how unevenly the S11 books
+  weight their trades: n times the sum of squared weights over the squared sum, a design-effect correction)
+  and the ceiling (the clean jump times the books' separation, assuming a market that ignores the model: the
+  best case is that assumption). The worth per event of a weaker origin, (separation ratio)^2, is the same
+  formula read backwards (effective sample size), an approximation that holds the scatter fixed.
+- **What reaching the best case would mean (the assistant):** at about 591 correct events the test has an 80%
+  chance to pass IF the market ignores the model. A pass says the edge is above zero at one-sided 95% and gives
+  a point estimate, but at the designed size the interval is wide (its lower end near zero; the edge measured
+  to within roughly two thirds of itself); a precise percentage needs several times the events or forward
+  years. A fail does not separate "the market prices it" from "half prices it" or bad luck (20%). Costs,
+  borrow on small-cap shorts and liquidity come on top.
+- **The rule, fixed before any origin is fitted:** the 2017 origin must give the frozen fit's test predictions
+  IDENTICALLY or nothing is written; each origin Y (2008 to 2017) refits the frozen family and 86 features (no
+  reselection, no recalibration) on the outcomes known before 1 January Y (fewer than 500, not fitted), scores
+  the outcomes known during Y, and predicts every trial whose primary completion falls in Y. The reading is
+  the 2008 to 2016 outcomes POOLED (each scored by its own origin) against the frozen fit's separation on its
+  test side (D-182 RESULT's basis): ratio 0.8 or more counts nearly in full, 0.5 or less a quarter or less; each
+  year alone printed beside (one year is noisy). Predictions written with their SHA-256 before any price.
+- **Known limits:** labels need posted results (about 2008 on), so the earliest origins are weak or unfitted by
+  design. (Corrected in D-186 RESULT: this entry first also named editable fields and track records, wrongly.)
+- **Built (v21):** `services/rolling_origin.py` (7 tests; eight planted breakages caught, restored in a
+  `finally`), `audit/rolling_origin.py`, `scripts\run_rolling_origin.ps1`. Smoke on fabricated, real-shaped
+  files with a three-feature stand-in: early origins refused, the pooled reading, identical across three hash
+  seeds; a planted 1e-9 difference at 2017 stops it (exit 3). No figures. Gate 1655.
+
+**D-186 RESULT (2026-12-21, run `20261221_0000_rolling_origin`, v21, gate 1655 GREEN in the `.venv`) History counts
+nearly in full: pooled ratio 0.94 [0.87, 1.02], worth 0.88 per event; 2008 not fitted.** The frozen fit REPRODUCED
+(Brier 0.2152, AUROC 0.700) and the 2017 origin IDENTICAL (largest difference 0). Origins (train / outcomes of the
+year / AUROC / separation): 2008 378, not fitted; 2009 1,107 / 775 / 0.662 / +25.1; 2010 1,882 / 732 / 0.650 / +21.8;
+2011 2,614 / 738 / 0.677 / +28.2; 2012 3,352 / 748 / 0.684 / +32.9; 2013 4,100 / 765 / 0.702 / +31.3; 2014 4,865 / 802
+/ 0.713 / +31.8; 2015 5,667 / 809 / 0.657 / +26.6; 2016 6,476 / 827 / 0.697 / +31.1; 2017 7,303 / 859 / 0.683 / +29.4.
+Reference (the frozen fit on its 3,950 test trials) +30.4 points; POOLED 2009 to 2016, 6,196 outcomes, +28.6 [+26.5,
++30.9]. Predictions 70,685 (trials completing 2009 to 2017), digest `3b61867141955fcc...`; in the sandbox the
+uploaded file matches its digest and its SHA-256.
+- **Correction (the assistant):** D-186's limits named editable fields from today's snapshot and thin track records
+  as risks for the early origins. Neither applies: the trading model is the registration-only one, whose features
+  all have registration provenance (`trial_features.is_registration_only`), so the editable fields (D-56, D-68) and
+  the as-of drug histories are not in it.
+- **Read (the assistant):** 2008 completions have no model, so the history is 2009 to 2016, eight years. With 350
+  correct events in hand and about 100 more from the unknown sizes, the best case (591) needs about (591 - 450) /
+  0.88 = 160 correct events from those eight years, 20 a year against today's 41; the realistic case (936) about
+  550, 69 a year, more than today's pace: not from history alone.
+- **Next, step 3 (sized first):** the 2017 to 2025 pipeline mapped 12,931 trials and kept 350 correct events under
+  $10 billion (2.7%). For 2009 to 2016 three things decide the yield: how many trials map to SEC filers (older names,
+  since-merged companies), how many releases the corpus and BioSpace find, and how many of those companies have
+  prices at all. Yahoo drops delisted symbols, and the small biotechs of 2009 to 2016 that failed or were bought
+  are the ones most likely gone: a SURVIVORSHIP risk, since survivors' trials skew toward success.
+
+**D-187 (2026-12-21, owner) Step 3a: the history funnel first, the ticker of the company AT THE TIME next.** The owner:
+"well we should make sure that the ticker is of the company at that time, wheres the *0.88 coming from, the 12/13?
+these are good results so far right? discuss then continue".
+- **The 0.88 (the assistant):** D-186 RESULT's pooled ratio squared, 0.94 x 0.94; not D-166's Tiingo coverage (12
+  of 13 delisted symbols priced), which is a different figure.
+- **Good so far? (the assistant):** good for FEASIBILITY: the market moves on readouts (+46.0 clean), wrong links
+  carry nothing, and the model's history counts nearly in full. It says nothing yet about the edge: whether the
+  market already knows what the model knows is still open. Weak points stated: the labels are the assistant's
+  (39 of 50 blind), the positive control is weak (30 events), survivorship is unmeasured for 2009 to 2016, and
+  the realistic case (936) is not reachable from history alone.
+- **The ticker at the time (agreed; the design for step 3b, built after 3a sizes it):** the release itself names
+  the company's symbol on the day ("(NASDAQ: XXXX)"); the SEC index line gives the filer's name on the filing
+  date; the price source's own record (Tiingo's name, first and last trading day) must agree with that name and
+  cover the readout, else the event is not priced (D-166's reuse guard, extended to the date). A sample of
+  companies by outcome measures how many such tickers are found, met against not met.
+- **Step 3a (built, v22):** D-154's reach funnel run on a new population, `history`: drug trials registered
+  before an ACTUAL primary completion in 2009 to 2016, with a features row (`market_reaction.
+  population_reason_history`; `probe_market_reaction.py --population history`; `scripts\run_history_funnel.ps1`).
+  Counts only, offline, every stage by label; its "current ticker" stage is the lower bound the dated ticker
+  must lift, and "who leaves: no current ticker, by year of the last filing" measures the companies gone since.
+- **What each outcome changes:** the trials reaching an 8-K window size the most step 3 can yield (against the
+  2017 to 2025 run's 350 correct events from its own funnel); the met-against-not-met gap at the current-ticker
+  stage says how much survivorship step 3b must undo (D-154's rule, 0.10); if even the window stage is too few
+  for about 160 correct events, history cannot close the best case and the readout-time model comes first.
+- **Built:** 3 tests (four planted breakages caught, restored in a `finally`); the probe's change is the population
+  branch and a completion-year line; no end-to-end smoke here (the probe reads pinned SEC files not in the
+  sandbox). Gate 1658.

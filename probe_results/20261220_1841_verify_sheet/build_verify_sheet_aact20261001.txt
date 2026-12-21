@@ -1,0 +1,12 @@
+﻿
+==============================================================================
+D-182, STEP 1: THE VERIFICATION SHEET (blind: no return, price, prediction, size or label written)
+==============================================================================
+  priced events of phase 2 or later: 745 (D-180 RESULT: 745)
+  by band: under $300 million 155 (D-180 155); $300 million to $2 billion 162 (D-180 162); $2 billion to $10 billion 99 (D-180 99); over $10 billion 147 (D-180 147); size unknown 182 (D-180 182)
+  REPRODUCED: the population is D-180's
+  on the sheet: 598 (every band under $10 billion 416, size unknown 182); over $10 billion left out 147
+  full text from the cache for 598 of 598 (the rest show the corpus's opening); releases shared by two or more trials 36
+  earlier answers on the same pair: no 18; none 503; yes 77
+  written: verify_sheet.csv (598 rows, SHA-256 3f4aa19159346696...) and verify_sheet.json
+  next (D-182): the assistant labels every row from the release text only; the owner's blind spot check of 50 rows follows, drawn from the finished answers; the reading runs only after it

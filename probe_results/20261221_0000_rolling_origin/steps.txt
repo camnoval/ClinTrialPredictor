@@ -1,0 +1,4 @@
+﻿run rolling_origin started 2026-12-21T00:00:23
+python C:\Users\camer\Documents\Coding\novartis\ClinTrialPredictor\.venv\Scripts\python.exe
+00:00:24 exit 0  gate  C:\Users\camer\Documents\Coding\novartis\ClinTrialPredictor\.venv\Scripts\python.exe scripts\run_checks.py --skip-if-unchanged  -> probe_results\20261221_0000_rolling_origin\run_checks_aact20261001.txt
+00:01:40 exit 0  the rolling origins  C:\Users\camer\Documents\Coding\novartis\ClinTrialPredictor\.venv\Scripts\python.exe audit\rolling_origin.py --out-dir probe_results\20261221_0000_rolling_origin  -> probe_results\20261221_0000_rolling_origin\rolling_origin_aact20261001.txt

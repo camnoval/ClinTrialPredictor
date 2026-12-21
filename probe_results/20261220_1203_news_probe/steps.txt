@@ -1,0 +1,5 @@
+﻿run news_probe started 2026-12-20T12:03:24
+python C:\Users\camer\Documents\Coding\novartis\ClinTrialPredictor\.venv\Scripts\python.exe
+events from C:\Users\camer\Documents\Coding\novartis\ClinTrialPredictor\probe_results\20261220_1106_market_assign
+12:05:55 exit 0  gate  C:\Users\camer\Documents\Coding\novartis\ClinTrialPredictor\.venv\Scripts\python.exe scripts\run_checks.py --skip-if-unchanged  -> probe_results\20261220_1203_news_probe\run_checks_aact20261001.txt
+12:25:47 exit 0  news and release sites probe  C:\Users\camer\Documents\Coding\novartis\ClinTrialPredictor\.venv\Scripts\python.exe audit\probe_news_sites.py --assign-dir C:\Users\camer\Documents\Coding\novartis\ClinTrialPredictor\probe_results\20261220_1106_market_assign --out-dir probe_results\20261220_1203_news_probe --contact cameronnoval@gmail.com  -> probe_results\20261220_1203_news_probe\probe_news_sites_aact20261001.txt

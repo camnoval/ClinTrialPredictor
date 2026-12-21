@@ -1,0 +1,5 @@
+﻿run trading started 2026-12-20T16:29:21
+python C:\Users\camer\Documents\Coding\novartis\ClinTrialPredictor\.venv\Scripts\python.exe
+universe from C:\Users\camer\Documents\Coding\novartis\ClinTrialPredictor\probe_results\20261220_1435_market_assign; readout dates from C:\Users\camer\Documents\Coding\novartis\ClinTrialPredictor\probe_results\20261220_1435_market_assign
+16:29:23 exit 0  gate  C:\Users\camer\Documents\Coding\novartis\ClinTrialPredictor\.venv\Scripts\python.exe scripts\run_checks.py --skip-if-unchanged  -> probe_results\20261220_1629_trading\run_checks_aact20261001.txt
+16:34:03 exit 0  the trading test  C:\Users\camer\Documents\Coding\novartis\ClinTrialPredictor\.venv\Scripts\python.exe audit\trade_backtest.py --mapped-from C:\Users\camer\Documents\Coding\novartis\ClinTrialPredictor\probe_results\20261220_1435_market_assign --assign-from C:\Users\camer\Documents\Coding\novartis\ClinTrialPredictor\probe_results\20261220_1435_market_assign --out-dir probe_results\20261220_1629_trading  -> probe_results\20261220_1629_trading\trade_backtest_aact20261001.txt

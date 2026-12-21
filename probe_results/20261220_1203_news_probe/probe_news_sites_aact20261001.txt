@@ -1,0 +1,111 @@
+﻿
+==============================================================================
+THE NEWS AND RELEASE SITES PROBE (D-171: sitemaps, measured against known events; nothing assigned)
+==============================================================================
+  controls: 317 events with a company word; 13 readouts SEC missed; 153 company words
+
+==============================================================================
+BioSpace (https://www.biospace.com)
+==============================================================================
+  robots.txt read; sitemaps listed 2
+  sitemaps followed 137 (queue left 0; refused by robots.txt 0); 2 min; requests: HTTP 200 138
+  addresses by year: 2016: 37,496, 2017: 36,388, 2018: 37,938, 2019: 50,812, 2020: 56,403, 2021: 57,998, 2022: 52,933, 2023: 39,914, 2024: 43,183, 2025: 32,920, 2026: 38,251
+  events found (company word, readout words, within 5 days): 217 of 317 (68.5%); met 77 of 112 (68.8%), not met 20 of 38 (52.6%); small 154, big 63
+  readouts SEC missed, found in their window: 11 of 13
+
+==============================================================================
+Fierce Biotech (https://www.fiercebiotech.com)
+==============================================================================
+  robots.txt not read; sitemaps listed 0
+  sitemaps followed 1 (queue left 0; refused by robots.txt 0); 0 min; requests: HTTP 403 2
+  addresses by year: none
+  events found (company word, readout words, within 5 days): 0 of 317 (0.0%); met 0 of 112 (0.0%), not met 0 of 38 (0.0%); small 0, big 0
+  readouts SEC missed, found in their window: 0 of 13
+
+==============================================================================
+Fierce Pharma (https://www.fiercepharma.com)
+==============================================================================
+  robots.txt not read; sitemaps listed 0
+  sitemaps followed 1 (queue left 0; refused by robots.txt 0); 0 min; requests: HTTP 403 2
+  addresses by year: none
+  events found (company word, readout words, within 5 days): 0 of 317 (0.0%); met 0 of 112 (0.0%), not met 0 of 38 (0.0%); small 0, big 0
+  readouts SEC missed, found in their window: 0 of 13
+
+==============================================================================
+GlobeNewswire (https://www.globenewswire.com)
+==============================================================================
+  robots.txt not read; sitemaps listed 0
+  sitemaps followed 1 (queue left 0; refused by robots.txt 0); 0 min; requests: HTTP 403 2
+  addresses by year: none
+  events found (company word, readout words, within 5 days): 0 of 317 (0.0%); met 0 of 112 (0.0%), not met 0 of 38 (0.0%); small 0, big 0
+  readouts SEC missed, found in their window: 0 of 13
+
+==============================================================================
+PR Newswire (https://www.prnewswire.com)
+==============================================================================
+  robots.txt read; sitemaps listed 57
+  sitemaps followed 600 (queue left 3911; refused by robots.txt 0); 11 min; requests: HTTP 200 601
+  addresses by year: 2016: 116,521, 2017: 114,732, 2018: 85,344, 2019: 72,413, 2020: 65,280, 2021: 63,520, 2022: 59,156, 2023: 51,360, 2024: 36,796, 2025: 32,603, 2026: 33,770
+  events found (company word, readout words, within 5 days): 17 of 317 (5.4%); met 6 of 112 (5.4%), not met 1 of 38 (2.6%); small 12, big 5
+  readouts SEC missed, found in their window: 5 of 13
+
+==============================================================================
+Business Wire (https://www.businesswire.com)
+==============================================================================
+  robots.txt not read; sitemaps listed 0
+  sitemaps followed 1 (queue left 0; refused by robots.txt 0); 0 min; requests: HTTP 403 2
+  addresses by year: none
+  events found (company word, readout words, within 5 days): 0 of 317 (0.0%); met 0 of 112 (0.0%), not met 0 of 38 (0.0%); small 0, big 0
+  readouts SEC missed, found in their window: 0 of 13
+
+==============================================================================
+Endpoints News (https://endpts.com)
+==============================================================================
+  robots.txt not read; sitemaps listed 0
+  sitemaps followed 1 (queue left 0; refused by robots.txt 0); 0 min; requests: HTTP 403 2
+  addresses by year: none
+  events found (company word, readout words, within 5 days): 0 of 317 (0.0%); met 0 of 112 (0.0%), not met 0 of 38 (0.0%); small 0, big 0
+  readouts SEC missed, found in their window: 0 of 13
+
+==============================================================================
+STAT (https://www.statnews.com)
+==============================================================================
+  robots.txt read; sitemaps listed 1
+  sitemaps followed 57 (queue left 0; refused by robots.txt 0); 1 min; requests: HTTP 200 58
+  addresses by year: 2016: 3,727, 2017: 4,240, 2018: 3,406, 2019: 3,350, 2020: 3,665, 2021: 3,245, 2022: 3,144, 2023: 3,444, 2024: 3,756, 2025: 4,120, 2026: 4,044
+  events found (company word, readout words, within 5 days): 39 of 317 (12.3%); met 17 of 112 (15.2%), not met 5 of 38 (13.2%); small 21, big 18
+  readouts SEC missed, found in their window: 2 of 13
+
+==============================================================================
+PMLive (https://pmlive.com)
+==============================================================================
+  robots.txt read; sitemaps listed 1
+  sitemaps followed 116 (queue left 0; refused by robots.txt 0); 5 min; requests: HTTP 200 117
+  addresses by year: 2016: 64, 2017: 51, 2018: 874, 2019: 85, 2020: 118, 2021: 99, 2022: 88, 2023: 78, 2024: 21,617, 2025: 1,516, 2026: 796
+  events found (company word, readout words, within 5 days): 10 of 317 (3.2%); met 3 of 112 (2.7%), not met 2 of 38 (5.3%); small 5, big 5
+  readouts SEC missed, found in their window: 0 of 13
+
+==============================================================================
+Clinical Leader (https://www.clinicalleader.com)
+==============================================================================
+  robots.txt read; sitemaps listed 0
+  sitemaps followed 1 (queue left 0; refused by robots.txt 0); 0 min; requests: HTTP 200 1; HTTP 404 1
+  addresses by year: none
+  events found (company word, readout words, within 5 days): 0 of 317 (0.0%); met 0 of 112 (0.0%), not met 0 of 38 (0.0%); small 0, big 0
+  readouts SEC missed, found in their window: 0 of 13
+
+==============================================================================
+THE MAP (sites ranked by events found)
+==============================================================================
+  BioSpace         events  217 of 317 (68.5%); missed 11 of 13; addresses 484,236; sitemaps 137 (0 left)
+  STAT             events   39 of 317 (12.3%); missed 2 of 13; addresses 40,141; sitemaps 57 (0 left)
+  PR Newswire      events   17 of 317 (5.4%); missed 5 of 13; addresses 731,495; sitemaps 600 (3911 left)
+  PMLive           events   10 of 317 (3.2%); missed 0 of 13; addresses 25,386; sitemaps 116 (0 left)
+  Fierce Biotech   events    0 of 317 (0.0%); missed 0 of 13; addresses 0; sitemaps 1 (0 left)
+  Fierce Pharma    events    0 of 317 (0.0%); missed 0 of 13; addresses 0; sitemaps 1 (0 left)
+  GlobeNewswire    events    0 of 317 (0.0%); missed 0 of 13; addresses 0; sitemaps 1 (0 left)
+  Business Wire    events    0 of 317 (0.0%); missed 0 of 13; addresses 0; sitemaps 1 (0 left)
+  Endpoints News   events    0 of 317 (0.0%); missed 0 of 13; addresses 0; sitemaps 1 (0 left)
+  Clinical Leader  events    0 of 317 (0.0%); missed 0 of 13; addresses 0; sitemaps 1 (0 left)
+
+  written: news_sites_probe.csv, news_sites_hits.csv

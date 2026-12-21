@@ -7,6 +7,7 @@ SETTINGS
   sides {'before_left_cut': 1789, 'straddler': 9334, 'test': 8149, 'train': 10587, 'undeterminable': 12}
   train n 10587, positive 1650 (15.6%), events 1650
   test  n 8149, positive 1152 (14.1%), events 1152
+
   validation (inside train, outcome from 2015-01-01) n 3341, positive 516 (15.4%), events 516; inner train n 7246, positive 1134 (15.7%), events 1134
 
 ==============================================================================

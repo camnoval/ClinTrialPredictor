@@ -1,0 +1,56 @@
+﻿
+==============================================================================
+D-182, STEP 1: THE READOUT JUMP ON CLEAN LINKS (rules fixed before any label existed)
+==============================================================================
+
+==============================================================================
+0. INTEGRITY
+==============================================================================
+  built sheet 598 rows (SHA-256 matches its run); labelled sheet the same pairs, every row answered; answers digest e0693afd7d41aec6... = the committed one; the draw follows from it
+
+==============================================================================
+1. THE OWNER'S BLIND SPOT CHECK
+==============================================================================
+  blind: rows 50; answered 50 of 50; agree on the link 39; trial mismatches 0; outcome answered 49, agree 34
+  final (the owner's calls on 17 disagreements): agree on the link 50 of 50; outcome 40 of 50
+  ACCEPTED: the assistant's labels stand (50 of 50 final; 39 blind)
+
+==============================================================================
+2. THE POPULATION (D-180's events and sizes, reproduced)
+==============================================================================
+  priced events 745; under $10 billion 416; registry labels: met minus missed +38.9 [+22.1, +58.6] on 108 met and 53 missed (D-180 RESULT +38.9 on 108 and 53)
+  REPRODUCED
+  under $10 billion: correct 350 (84.1%), wrong 66; size unknown: correct 139 of 182 (they join after step 3 sizes them)
+
+==============================================================================
+3. THE RELEASE'S STATED OUTCOME AGAINST THE REGISTRY'S LABEL (correct links, under $10 billion and of unknown size)
+==============================================================================
+  compared 195 (unclear 33); agree 182 (93.3%)
+  USABLE at 90%: the primary's labels are the registry's and, where it has none, the release's
+
+==============================================================================
+4. CONTROLS (read before the primary)
+==============================================================================
+  positive, the hand-verified pairs under $10 billion (D-164): +6.3 [-21.5, +30.9] on 21 met and 9 missed
+  passes (above zero)
+  negative, the placebo window (days -30 to -27) on the clean events: +1.3 [-1.1, +3.9] on 226 met and 89 missed
+  passes (its 95% interval includes zero)
+  negative, the rejected links under $10 billion (registry labels): +1.6 [-9.7, +17.8] on 9 met and 3 missed (read against the primary below)
+
+==============================================================================
+5. PRIMARY: THE CLEAN JUMP AND THE CORRECT EVENTS S11 NEEDS
+==============================================================================
+  clean jump +46.0 on 226 met and 89 missed; one-sided 95% lower bound +36.5; two-sided 95% [+35.1, +57.8]
+  dilution check: the rejected links' jump +1.6 is under half the clean jump: wrong links carry little; the backtest uses the clean events
+    registration-only endpoint met model: family shallow_boosting, candidate without_bundle, 86 features, trained on 7,303 trials. Reproduction on its 3,950 test trials: Brier 0.2152 (logged 0.2152), AUROC 0.700 (logged 0.700): REPRODUCED
+  S11 on the clean events: variance factor 5.3; readout-window spread +59.2 points; z 2.486 (one-sided 95%, 80% power); correct events in hand under $10 billion 350
+    best case (the point)        jump +46.0: ceiling +14.0; needed 591 correct events (at half priced 2,362); in hand 350
+    realistic (the lower bound)  jump +36.5: ceiling +11.1; needed 936 correct events (at half priced 3,746); in hand 350
+
+==============================================================================
+6. BESIDE (not the primary)
+==============================================================================
+  scorer's pairs at 0.80 or more (all, unverified)  217 events: +45.4 [+29.5, +64.6] on 64 met and 34 missed
+  clean events, registry labels only                350 events: +41.5 [+22.9, +61.2] on 99 met and 50 missed
+  clean events by band: under $300 million 130; $300 million to $2 billion 142; $2 billion to $10 billion 78
+  written: clean_events.csv (every event under $10 billion and the correct unknown-size ones)

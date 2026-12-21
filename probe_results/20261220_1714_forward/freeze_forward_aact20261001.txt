@@ -1,0 +1,18 @@
+﻿
+==============================================================================
+D-178, THE FORWARD FREEZE (as of the AACT snapshot, 2026-10-01; nothing dated after it is read)
+==============================================================================
+  registration-only endpoint met model: family shallow_boosting, candidate without_bundle, 86 features, trained on 7,303 trials. Reproduction on its 3,950 test trials: Brier 0.2152 (logged 0.2152), AUROC 0.700 (logged 0.700): REPRODUCED
+  AACT trials 461,824; in the freeze 42,221; out, by first reason: not a drug trial 239,495; completed over 180 days before the snapshot 78,252; phase 1 or none 74,318; stopped as of the snapshot 20,795; primary completion date or its type unknown 6,686; registered after its primary completion 57
+  tiers: completed in the 180 days before, readout not known 841; primary completion still to come 41,380
+  forward_predictions.csv: 42,221 trials; SHA-256 94ba2d02514a332623fa68442eaa5349282860b501b4d8327451d4dc8eb18ad3
+  forward_freeze.json: the inputs' and the code's SHA-256, the snapshot, the time written
+
+==============================================================================
+WHEN THEY READ OUT (the snapshot's primary completion dates; a readout follows, a median 60 days later)
+==============================================================================
+  completed in the 180 days before, readout not known: 2026 Q2 539, 2026 Q3 302
+  primary completion still to come: 1997 Q4 1, 2003 Q3 1, 2006 Q2 1, 2007 Q1 3, 2007 Q2 2, 2007 Q3 1, 2007 Q4 4, 2008 Q1 13, 2008 Q2 18, 2008 Q3 23, 2008 Q4 38, 2009 Q1 39, 2009 Q2 54, 2009 Q3 64, 2009 Q4 100, 2010 Q1 76, 2010 Q2 87, 2010 Q3 73, 2010 Q4 121, 2011 Q1 53, 2011 Q2 72, 2011 Q3 79, 2011 Q4 135, 2012 Q1 70, 2012 Q2 106, 2012 Q3 106, 2012 Q4 195, 2013 Q1 85, 2013 Q2 103, 2013 Q3 101, 2013 Q4 202, 2014 Q1 87, 2014 Q2 118, 2014 Q3 113, 2014 Q4 176, 2015 Q1 92, 2015 Q2 123, 2015 Q3 123, 2015 Q4 228, 2016 Q1 129, 2016 Q2 157, 2016 Q3 164, 2016 Q4 293, 2017 Q1 141, 2017 Q2 191, 2017 Q3 185, 2017 Q4 347, 2018 Q1 185, 2018 Q2 205, 2018 Q3 181, 2018 Q4 375, 2019 Q1 168, 2019 Q2 217, 2019 Q3 198, 2019 Q4 442, 2020 Q1 208, 2020 Q2 257, 2020 Q3 296, 2020 Q4 465, 2021 Q1 262, 2021 Q2 282, 2021 Q3 329, 2021 Q4 534, 2022 Q1 300, 2022 Q2 391, 2022 Q3 347, 2022 Q4 683, 2023 Q1 298, 2023 Q2 404, 2023 Q3 388, 2023 Q4 795, 2024 Q1 411, 2024 Q2 516, 2024 Q3 503, 2024 Q4 960, 2025 Q1 514, 2025 Q2 718, 2025 Q3 648, 2025 Q4 1,334, 2026 Q1 680, 2026 Q2 1,103, 2026 Q3 1,445, 2026 Q4 3,181, 2027 Q1 1,713, 2027 Q2 1,959, 2027 Q3 1,646, 2027 Q4 2,317, 2028 Q1 1,146, 2028 Q2 1,105, 2028 Q3 1,020, 2028 Q4 1,237, 2029 Q1 587, 2029 Q2 521, 2029 Q3 468, 2029 Q4 579, 2030 Q1 260, 2030 Q2 285, 2030 Q3 247, 2030 Q4 337, 2031 Q1 123, 2031 Q2 139, 2031 Q3 110, 2031 Q4 121, 2032 Q1 71, 2032 Q2 68, 2032 Q3 48, 2032 Q4 61, 2033 Q1 37, 2033 Q2 31, 2033 Q3 22, 2033 Q4 29, 2034 Q1 14, 2034 Q2 11, 2034 Q3 13, 2034 Q4 17, 2035 Q1 9, 2035 Q2 9, 2035 Q3 8, 2035 Q4 23, 2036 Q1 4, 2036 Q2 8, 2036 Q3 8, 2036 Q4 8, 2037 Q2 2, 2037 Q3 3, 2037 Q4 5, 2038 Q1 2, 2038 Q2 4, 2038 Q3 3, 2038 Q4 1, 2039 Q1 1, 2039 Q2 2, 2039 Q3 3, 2039 Q4 3, 2040 Q1 2, 2040 Q2 1, 2040 Q3 3, 2040 Q4 1, 2041 Q3 1, 2042 Q1 1, 2043 Q3 3, 2043 Q4 1, 2044 Q3 1, 2044 Q4 1, 2074 Q2 1
+  of those still to come, an anticipated date already past at the snapshot (a stale record): 21,735
+  by phase: PHASE1/PHASE2 5,494; PHASE2 17,240; PHASE2/PHASE3 2,105; PHASE3 8,736; PHASE4 8,646
+  predictions: 10th percentile 0.416, median 0.623, 90th 0.803

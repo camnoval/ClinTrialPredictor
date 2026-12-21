@@ -117,6 +117,10 @@ class NoData(Exception):
     """Yahoo answered that it holds no data for the symbol (delisted, unknown)."""
 
 
+class SourceRefused(Exception):
+    """A price source refused the request (a key needed, a limit page): not an answer about the symbol."""
+
+
 class Series(NamedTuple):
     symbol: str
     name: str                 # Yahoo's longName (else shortName)
@@ -164,7 +168,7 @@ def parse_chart(body: bytes) -> Series:
 # ---- the reuse guard: a delisted symbol can now belong to another company --------------------------
 NAME_STOP = frozenset("""inc inc. incorporated corp corporation co company plc ltd limited llc lp sa s.a.
 ag nv n.v. se ab asa as holding holdings group the and of de pharma pharmaceutical pharmaceuticals
-therapeutics therapeutic biotherapeutics bio biotech biotechnology biosciences bioscience sciences
+therapeutics therapeutic therapies therapy biotherapeutics bio biotech biotechnology biosciences bioscience sciences
 science biopharma biopharmaceutical biopharmaceuticals medical medicine medicines health healthcare
 laboratories labs oncology genetics international global ads adr nasdaq nyse until from renamed
 bought merger acquired by its with after same ticker owned majority medium status unchecked ipo
@@ -232,3 +236,149 @@ def split_error(stock: Mapping, cal: Calendar, i0: int, span: tuple = SPAN) -> O
         if (jump >= SPLIT_JUMP or jump <= 1 / SPLIT_JUMP) and 1 / SPLIT_BACK <= back <= SPLIT_BACK:
             return d
     return None
+# ---- D-166 (2026-12-18): symbols renamed after the readout, and second sources for delisted ones -----
+# A company still trading under a new symbol: Yahoo files its whole history under the new one. Each row
+# sourced; the reuse guard still applies (the parent table's text names the new company).
+RENAMED = {
+    "OCUP": ("IRD", "Nasdaq Equity Corporate Actions Alert #2024-513: Ocuphire Pharma became Opus Genetics, "
+                    "symbol IRD from 2024-10-24, same CUSIP 67577R102"),
+}
+STOOQ_URL = "https://stooq.com/q/d/l/"
+TIINGO_META_URL = "https://api.tiingo.com/tiingo/daily/{symbol}"
+TIINGO_PRICES_URL = "https://api.tiingo.com/tiingo/daily/{symbol}/prices"
+CONTROL_SYMBOLS = ("AXSM", "VRTX")       # listed throughout 2019-2024: a second source must agree with Yahoo
+AGREE_FROM, AGREE_TO = date(2019, 1, 1), date(2024, 12, 31)
+MIN_AGREEMENT = 0.99                      # correlation of daily returns with Yahoo's on the controls
+ENDED_BEFORE = date(2026, 12, 1)          # a delisted symbol's series has ended; a reused one trades on
+
+
+def price_symbol(symbol: str) -> str:
+    """The symbol Yahoo files the company's prices under today."""
+    return RENAMED.get(symbol, (symbol, ""))[0]
+
+
+def parse_stooq(body: bytes) -> dict:
+    """Stooq's daily CSV -> {date: close}. NoData for Stooq's 'No data'; ValueError for anything
+    else that is not its CSV (a limit page, a key request)."""
+    text = body.decode("utf-8", "replace").strip()
+    if not text or text.lower().startswith("no data"):
+        raise NoData("no data at Stooq")
+    lines = text.splitlines()
+    head = [h.strip().lower() for h in lines[0].split(",")]
+    if "date" not in head or "close" not in head:
+        raise ValueError(f"not Stooq's CSV: {' '.join(text.split())[:120]}")
+    i_d, i_c = head.index("date"), head.index("close")
+    out = {}
+    for ln in lines[1:]:
+        cells = ln.split(",")
+        try:
+            d, c = date.fromisoformat(cells[i_d].strip()), float(cells[i_c])
+        except (ValueError, IndexError):
+            continue
+        if c > 0:
+            out[d] = c
+    if not out:
+        raise NoData("no closes at Stooq")
+    return out
+
+
+def parse_tiingo_meta(body: bytes) -> tuple:
+    """Tiingo's ticker metadata -> (name, start date or None, end date or None). NoData when Tiingo
+    says it does not know the ticker; ValueError for anything else."""
+    try:
+        doc = json.loads(body)
+    except ValueError:
+        raise ValueError("not a Tiingo response")
+    if isinstance(doc, dict) and "detail" in doc and "ticker" not in doc:
+        raise NoData(str(doc["detail"]))
+    if not isinstance(doc, dict) or "ticker" not in doc:
+        raise ValueError("not Tiingo's metadata")
+    def d(x):
+        try:
+            return date.fromisoformat(str(x)[:10])
+        except ValueError:
+            return None
+    return str(doc.get("name") or ""), d(doc.get("startDate")), d(doc.get("endDate"))
+
+
+def parse_tiingo_prices(body: bytes) -> dict:
+    """Tiingo's daily prices -> {date: adjusted close} (the close when no adjusted one)."""
+    try:
+        doc = json.loads(body)
+    except ValueError:
+        raise ValueError("not a Tiingo response")
+    if isinstance(doc, dict) and "detail" in doc:
+        raise NoData(str(doc["detail"]))
+    if not isinstance(doc, list):
+        raise ValueError("not Tiingo's price list")
+    out = {}
+    for r in doc:
+        try:
+            d = date.fromisoformat(str(r["date"])[:10])
+            c = r.get("adjClose") if r.get("adjClose") is not None else r.get("close")
+            c = float(c)
+        except (KeyError, TypeError, ValueError):
+            continue
+        if c > 0:
+            out[d] = c
+    if not out:
+        raise NoData("no closes at Tiingo")
+    return out
+
+
+def return_agreement(a: Mapping, b: Mapping, first: date = AGREE_FROM, last: date = AGREE_TO) -> tuple:
+    """(correlation of daily returns on the days both hold, days compared); nan with under 100 days."""
+    days = sorted(d for d in a if d in b and first <= d <= last)
+    ra, rb = [], []
+    for p, d in zip(days, days[1:]):
+        ra.append(a[d] / a[p] - 1.0)
+        rb.append(b[d] / b[p] - 1.0)
+    if len(ra) < 100:
+        return float("nan"), len(ra)
+    n = len(ra)
+    ma, mb = sum(ra) / n, sum(rb) / n
+    sa = sum((x - ma) ** 2 for x in ra) ** 0.5
+    sb = sum((y - mb) ** 2 for y in rb) ** 0.5
+    if sa == 0 or sb == 0:
+        return float("nan"), n
+    return sum((x - ma) * (y - mb) for x, y in zip(ra, rb)) / (sa * sb), n
+
+
+def has_ended(closes: Mapping, before: date = ENDED_BEFORE) -> bool:
+    """True when the series stops before `before`: the delisted company, not a later one reusing its symbol."""
+    return bool(closes) and max(closes) < before
+
+
+# ---- D-177 (2026-12-20): daily dollar volume, for the trading test's liquidity floor -----------------
+def parse_chart_dollar_volume(body: bytes) -> dict:
+    """Yahoo's chart response -> {date: unadjusted close times volume}; {} when it carries no volume.
+    NoData and ValueError as parse_chart."""
+    parse_chart(body)                                      # the same refusals as the closes
+    r = json.loads(body)["chart"]["result"][0]
+    offset = int((r.get("meta") or {}).get("gmtoffset") or 0)
+    quote_ = ((r.get("indicators") or {}).get("quote") or [{}])[0] or {}
+    close, vol = quote_.get("close"), quote_.get("volume")
+    stamps = r.get("timestamp") or []
+    if close is None or vol is None or len(close) != len(stamps) or len(vol) != len(stamps):
+        return {}
+    out = {}
+    for t, c, v in zip(stamps, close, vol):
+        if c is None or v is None or not (c > 0) or not (v > 0):
+            continue
+        out[datetime.fromtimestamp(int(t) + offset, tz=timezone.utc).date()] = float(c) * float(v)
+    return out
+
+
+def parse_tiingo_dollar_volume(body: bytes) -> dict:
+    """Tiingo's daily prices -> {date: close times volume}. NoData and ValueError as parse_tiingo_prices."""
+    parse_tiingo_prices(body)
+    out = {}
+    for r in json.loads(body):
+        try:
+            d = date.fromisoformat(str(r["date"])[:10])
+            c, v = float(r["close"]), float(r["volume"])
+        except (KeyError, TypeError, ValueError):
+            continue
+        if c > 0 and v > 0:
+            out[d] = c * v
+    return out

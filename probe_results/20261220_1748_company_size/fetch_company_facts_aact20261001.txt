@@ -1,0 +1,11 @@
+﻿
+==============================================================================
+D-180, SEC COMPANY FACTS (shares outstanding and public float, for each company with a priced event)
+==============================================================================
+  positive control CIK 875320 (Vertex): 67 share counts, 2010-04-22 to 2026-10-31
+    ... 50 fetched, 1 from the cache
+    ... 100 fetched, 1 from the cache
+    ... 150 fetched, 1 from the cache
+    ... 200 fetched, 1 from the cache
+    ... 250 fetched, 1 from the cache
+  companies 273: with share counts 264, without 9; fetched 273, from the cache 1

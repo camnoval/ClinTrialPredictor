@@ -1,0 +1,85 @@
+﻿
+==============================================================================
+STEP 3, PRICES (D-154; day 0 by D-164; legs by D-165; rules fixed before any price was read)
+==============================================================================
+  events: 369 matched (v19) and 107 hand-verified pairs (sheets 2 to 4)
+  prices: Yahoo's daily chart, adjusted closes 2015-01-01 to 2026-12-15; cache data\market\prices (0 held); at most 1 request a second
+  caveats (D-154): unofficial; for personal use; Yahoo's terms bar earning income from it without written permission (a trading use needs a licensed source); delisted symbols often absent; adjusted prices are revised over time (each response is pinned by SHA-256)
+  positive control XBI: 3,006 days, 2015-01-02 to 2026-12-15 (State Street SPDR S&P Biotech ETF)
+  positive control ^GSPC: 3,006 days, 2015-01-02 to 2026-12-15 (S&P 500)
+    ... 50 fetched, 0 from the cache
+    ... 100 fetched, 0 from the cache
+    ... 150 fetched, 0 from the cache
+  symbols: 160; with data 146; none 14; fetched 162, from the cache 0
+
+==============================================================================
+SYMBOLS FROM THE DATED PARENT TABLE (route 'us'): Yahoo's company against ours (reuse guard)
+==============================================================================
+    TBPH     no data (no trading days in the range) | ours: Theravance Biopharma, Nasdaq TBPH
+    GTHX     no data (No data found, symbol may be delisted) | ours: G1 Therapeutics, Nasdaq GTHX, until Pharmacosmos bought it
+    SGEN     no data (No data found, symbol may be delisted) | ours: Seagen, Nasdaq SGEN, until Pfizer bought it
+    XLRN     no data (No data found, symbol may be delisted) | ours: Acceleron, Nasdaq XLRN, until Merck & Co bought it
+    AERI     no data (No data found, symbol may be delisted) | ours: Aerie, Nasdaq AERI, until Alcon bought it
+    SUPN     same | Yahoo: Supernus, Inc.                           | ours: Supernus, Nasdaq SUPN, until its merger with Indivior
+    ITCI     no data (No data found, symbol may be delisted) | ours: Intra-Cellular, Nasdaq ITCI, until Johnson & Johnson bought it
+    AZN      same | Yahoo: AstraZeneca PLC                          | ours: AstraZeneca PLC ADS (NYSE, Nasdaq from 2021; same ticker)
+    SNY      same | Yahoo: Sanofi                                   | ours: Genzyme owned by Sanofi
+    CALA     same | Yahoo: Calithera Biosciences, Inc.              | ours: Calithera, Nasdaq CALA
+    BPMC     no data (No data found, symbol may be delisted) | ours: Blueprint Medicines, Nasdaq BPMC, until Sanofi bought it
+    VNDA     same | Yahoo: Vanda Pharmaceuticals Inc.               | ours: Vanda, Nasdaq
+    ZEAL     no data (No data found, symbol may be delisted) | ours: Zealand Pharma ADS, Nasdaq (medium: ADS status after 2022 unchecked)
+    GRTX     no data (No data found, symbol may be delisted) | ours: Galera, Nasdaq GRTX from its 2019-11-07 IPO
+    TNXP     same | Yahoo: Tonix Pharmaceuticals Holding Corp.      | ours: Tonix Pharmaceuticals Holding, Nasdaq
+    GSK      same | Yahoo: GSK plc                                  | ours: ViiV majority-owned by GSK, NYSE GSK
+    CERE     no data (No data found, symbol may be delisted) | ours: Cerevel, Nasdaq CERE, until AbbVie bought it
+    HCM      same | Yahoo: HUTCHMED (China) Limited                 | ours: HUTCHMED ADS, Nasdaq
+    ALLK     no data (No data found, symbol may be delisted) | ours: Allakos, Nasdaq ALLK
+    GMAB     same | Yahoo: Genmab A/S                               | ours: Genmab ADS, Nasdaq from 2019-07-18
+    NGM      no data (No data found, symbol may be delisted) | ours: NGM Bio, Nasdaq NGM
+    SYBX     same | Yahoo: Synlogic, Inc.                           | ours: Synlogic, Nasdaq
+    EVLO     same | Yahoo: Evelo Biosciences, Inc.                  | ours: Evelo, Nasdaq EVLO
+    OCUP     no data (No data found, symbol may be delisted) | ours: Ocuphire, Nasdaq OCUP (renamed Opus Genetics, IRD, in 2024)
+    KRTX     no data (No data found, symbol may be delisted) | ours: Karuna, Nasdaq KRTX, until Bristol Myers Squibb bought it
+    TAK      same | Yahoo: Takeda Pharmaceutical Company Limited    | ours: Takeda ADS, NYSE from 2018-12-28
+    ALVO     same | Yahoo: Alvotech                                 | ours: Alvotech, Nasdaq from 2022-06-16
+    NAMS     same | Yahoo: NewAmsterdam Pharma Company N.V.         | ours: NewAmsterdam Pharma, Nasdaq from 2022-11-22
+    VXRT     same | Yahoo: Vaxart, Inc.                             | ours: Vaxart, Nasdaq
+    RYTM     same | Yahoo: Rhythm Pharmaceuticals, Inc.             | ours: Rhythm, Nasdaq
+
+==============================================================================
+DAY 0 (D-164: the release's own date when the document states one 1 to 14 days before the filing)
+==============================================================================
+  matched (v19)  filing date 310; release date 59 (days before the filing: 1: 39, 2: 5, 3: 6, 4: 2, 5: 3, 6: 4)
+  hand-verified  filing date 89; release date 18 (days before the filing: 1: 13, 2: 2, 3: 1, 6: 2)
+
+==============================================================================
+COVERAGE BY STATUS (labels read only to show who is lost, as in step 1)
+==============================================================================
+  matched (v19)  phase 2 or later combined   345: ok 301; no data at Yahoo 39; lacks days -1 to +1 4; split error (excluded) 1
+      met                    priced   86 of  103 (83.5%)
+      not met                priced   38 of   44 (86.4%)
+      no endpoint met label  priced  177 of  198 (89.4%)
+  matched (v19)  phase 2 or later small      209: ok 178; no data at Yahoo 26; lacks days -1 to +1 4; split error (excluded) 1
+  matched (v19)  phase 2 or later big        136: ok 123; no data at Yahoo 13
+  matched (v19)  phase 1 or none  combined    24: ok 23; no data at Yahoo 1
+      met                    priced    0 of    0 (undefined)
+      not met                priced    0 of    0 (undefined)
+      no endpoint met label  priced   23 of   24 (95.8%)
+  matched (v19)  phase 1 or none  small       21: ok 20; no data at Yahoo 1
+  matched (v19)  phase 1 or none  big          3: ok 3
+  hand-verified  phase 2 or later combined   107: ok 89; no data at Yahoo 16; lacks days -1 to +1 1; split error (excluded) 1
+      met                    priced   25 of   31 (80.6%)
+      not met                priced    9 of   13 (69.2%)
+      no endpoint met label  priced   55 of   63 (87.3%)
+  hand-verified  phase 2 or later small       73: ok 59; no data at Yahoo 12; lacks days -1 to +1 1; split error (excluded) 1
+  hand-verified  phase 2 or later big         34: ok 30; no data at Yahoo 4
+  split errors (excluded): NCT03393884 IMNN 2024-07-30; NCT03393884 IMNN 2024-07-30
+  symbols with no data, by events lost: ITCI 6, OCUP 6, ZEAL 5, ALLK 5, TBPH 3, GTHX 3, AERI 3, SGEN 2, XLRN 2, BPMC 1, GRTX 1, CERE 1, NGM 1, KRTX 1
+
+==============================================================================
+STEP 3'S RULE (D-154: NOT GOOD if over 10% of phase 2 or later events lack days -1 to +1)
+==============================================================================
+  matched (v19), phase 2 or later, small and big combined: 44 of 345 lack days -1 to +1 (12.8%): NOT GOOD (limit 10%)
+
+  events written to market_reaction_returns.csv (no labels)
+  Step 4 does not run (D-154). The list above names what was lost.

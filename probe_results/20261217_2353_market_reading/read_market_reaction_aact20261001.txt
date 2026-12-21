@@ -1,0 +1,72 @@
+﻿
+==============================================================================
+STEP 4, THE READING (D-154, D-164, D-165; report-only; one look; rules fixed before any return was read)
+==============================================================================
+  registration-only endpoint met model: family shallow_boosting, candidate without_bundle, 86 features, trained on 7,303 trials. Reproduction on its 3,950 test trials: Brier 0.2152 (logged 0.2152), AUROC 0.700 (logged 0.700): REPRODUCED
+  priced events read: 462
+  OTC ADR sponsors: none here (their announcement days need company sources, not built: D-159)
+  D-164 (1), attenuation: sheet 4 put 14 of 50 matches wrong (28% [17%, 42%]). If a wrong pair's return is noise, every gap below is expected at about 0.72 times the true one: the matched look can understate an edge, not invent one, except through a sibling trial's news, which the hand-verified look guards (D-164 (2)).
+
+==============================================================================
+(a) VALIDITY (D-154): announcement leg, labelled events, met minus not met; NOT GOOD unless wholly above 0
+==============================================================================
+  combined  met 102, not met  43, companies  67: met minus not met +29.4 points [+19.3, +38.1]; the model's AUROC in this set 0.670
+  small     met  47, not met  26, companies  48: met minus not met +33.1 points [+16.8, +47.6]; the model's AUROC in this set 0.670
+  big       met  55, not met  17, companies  26: met minus not met +25.7 points [+11.9, +39.5]; the model's AUROC in this set 0.662
+  (a) PASSES: the announcement days carry the outcome (combined decides)
+
+==============================================================================
+(b) EACH LEG (D-165): Spearman and top-minus-bottom quarter, company-clustered intervals; verdict on the quarter difference at 98.3%
+==============================================================================
+  points are abnormal return against XBI, in percentage points; the benchmark is the gap prices would show if they ignored the model (predicted gap times the leg's met-minus-not-met)
+
+  -- run-up --
+    matched (v19)  phase 2 or later combined  n 336 (146 companies): Spearman -0.006 [-0.138, +0.120]; quarter gap +11.6 [-12.6, +37.4] (98.3%: [-16.3, +43.7]); benchmark +4.7; INCONCLUSIVE; phase-rate control [-0.131, +0.135]
+    matched (v19)  phase 2 or later small     n 200 (129 companies): Spearman +0.055 [-0.088, +0.200]; quarter gap +24.5 [-12.3, +70.8] (98.3%: [-17.0, +81.8]); benchmark +8.2; INCONCLUSIVE; phase-rate control [-0.166, +0.145]
+    matched (v19)  phase 2 or later big       n 136 ( 33 companies): Spearman -0.096 [-0.338, +0.144]; quarter gap -10.9 [-26.9, +7.6] (98.3%: [-30.2, +11.3]); benchmark +2.0; INCONCLUSIVE; phase-rate control [-0.202, +0.248]
+    matched (v19)  phase 3          combined  n 164 ( 72 companies): Spearman +0.004 [-0.171, +0.193]; quarter gap +13.5 [-10.2, +39.3] (98.3%: [-13.8, +46.3]); benchmark +4.9; INCONCLUSIVE; phase-rate control [  n/a ,   n/a ]
+    matched (v19)  phase 1 or none  combined  n  24 ( 19 companies): Spearman -0.016 [-0.513, +0.408]; quarter gap +21.8 [-29.8, +85.2] (98.3%: [-42.9, +110.3]); benchmark   n/a ; INCONCLUSIVE; phase-rate control [-0.476, -0.129] SHOWS A SLOPE
+    hand-verified  phase 2 or later combined  n 102 ( 71 companies): Spearman +0.066 [-0.131, +0.249]; quarter gap +1.6 [-27.9, +23.5] (98.3%: [-35.4, +27.5]); benchmark +5.5; INCONCLUSIVE; phase-rate control [-0.135, +0.290]
+    hand-verified  phase 2 or later small     n  68 ( 59 companies): Spearman +0.040 [-0.206, +0.270]; quarter gap -3.4 [-42.2, +28.4] (98.3%: [-51.3, +33.6]); benchmark +6.8; INCONCLUSIVE; phase-rate control [-0.285, +0.246]
+    hand-verified  phase 2 or later big       n  34 ( 18 companies): Spearman +0.017 [-0.405, +0.357]; quarter gap -0.9 [-27.6, +17.5] (98.3%: [-34.2, +21.8]); benchmark +3.3; INCONCLUSIVE; phase-rate control [-0.139, +0.473]
+
+  -- announcement --
+    matched (v19)  phase 2 or later combined  n 336 (146 companies): Spearman +0.072 [-0.041, +0.180]; quarter gap +1.2 [-19.1, +26.7] (98.3%: [-25.4, +38.9]); benchmark +10.6; INCONCLUSIVE; phase-rate control [-0.043, +0.190]
+    matched (v19)  phase 2 or later small     n 200 (129 companies): Spearman +0.067 [-0.081, +0.212]; quarter gap -0.4 [-31.7, +61.9] (98.3%: [-39.3, +76.7]); benchmark +11.7; INCONCLUSIVE; phase-rate control [-0.154, +0.141]
+    matched (v19)  phase 2 or later big       n 136 ( 33 companies): Spearman +0.097 [-0.097, +0.300]; quarter gap +3.1 [-15.2, +18.3] (98.3%: [-18.3, +21.2]); benchmark +9.4; INCONCLUSIVE; phase-rate control [+0.049, +0.431] SHOWS A SLOPE
+    matched (v19)  phase 3          combined  n 164 ( 72 companies): Spearman -0.052 [-0.205, +0.130]; quarter gap -2.7 [-23.5, +16.9] (98.3%: [-28.2, +22.4]); benchmark +9.0; INCONCLUSIVE; phase-rate control [  n/a ,   n/a ]
+    matched (v19)  phase 1 or none  combined  n  24 ( 19 companies): Spearman +0.151 [-0.322, +0.514]; quarter gap +21.5 [-12.1, +51.9] (98.3%: [-19.6, +62.0]); benchmark   n/a ; INCONCLUSIVE; phase-rate control [+0.052, +0.397] SHOWS A SLOPE
+    hand-verified  phase 2 or later combined  n 102 ( 71 companies): Spearman +0.032 [-0.144, +0.217]; quarter gap +7.4 [-13.7, +21.6] (98.3%: [-18.9, +25.0]); benchmark +2.4; INCONCLUSIVE; phase-rate control [-0.128, +0.262]
+    hand-verified  phase 2 or later small     n  68 ( 59 companies): Spearman +0.002 [-0.225, +0.214]; quarter gap +2.2 [-24.0, +21.2] (98.3%: [-29.5, +26.3]); benchmark -0.3; INCONCLUSIVE; phase-rate control [-0.269, +0.216]
+    hand-verified  phase 2 or later big       n  34 ( 18 companies): Spearman -0.003 [-0.397, +0.418]; quarter gap -24.0 [-67.4, +21.5] (98.3%: [-80.8, +28.4]); benchmark +4.0; INCONCLUSIVE; phase-rate control [-0.291, +0.365]
+    beside (D-154): against the S&P 500 instead, n 336: Spearman +0.080; quarter gap +1.3
+
+  -- after --
+    matched (v19)  phase 2 or later combined  n 336 (146 companies): Spearman +0.104 [-0.019, +0.231]; quarter gap +4.1 [-6.0, +15.3] (98.3%: [-8.3, +17.1]); benchmark +1.9; INCONCLUSIVE; phase-rate control [-0.028, +0.204]
+    matched (v19)  phase 2 or later small     n 200 (129 companies): Spearman +0.112 [-0.049, +0.273]; quarter gap -0.1 [-17.6, +14.5] (98.3%: [-21.5, +16.7]); benchmark +3.2; INCONCLUSIVE; phase-rate control [-0.054, +0.248]
+    matched (v19)  phase 2 or later big       n 136 ( 33 companies): Spearman +0.064 [-0.124, +0.269]; quarter gap +10.5 [-1.5, +20.1] (98.3%: [-3.3, +22.9]); benchmark +0.4; INCONCLUSIVE; phase-rate control [-0.159, +0.178]
+    matched (v19)  phase 3          combined  n 164 ( 72 companies): Spearman +0.171 [-0.021, +0.368]; quarter gap +13.3 [+2.5, +24.6] (98.3%: [+0.1, +27.4]); benchmark +1.1; NOT PRICED; phase-rate control [  n/a ,   n/a ]
+    matched (v19)  phase 1 or none  combined  n  24 ( 19 companies): Spearman +0.075 [-0.362, +0.457]; quarter gap +5.8 [-12.3, +17.5] (98.3%: [-15.6, +20.1]); benchmark   n/a ; INCONCLUSIVE; phase-rate control [-0.241, +0.149]
+    hand-verified  phase 2 or later combined  n 102 ( 71 companies): Spearman -0.045 [-0.237, +0.160]; quarter gap -2.8 [-19.7, +8.1] (98.3%: [-23.3, +10.8]); benchmark +1.6; INCONCLUSIVE; phase-rate control [-0.009, +0.403]
+    hand-verified  phase 2 or later small     n  68 ( 59 companies): Spearman -0.109 [-0.359, +0.150]; quarter gap -10.8 [-25.5, +6.9] (98.3%: [-30.0, +10.3]); benchmark +2.7; INCONCLUSIVE; phase-rate control [-0.091, +0.398]
+    hand-verified  phase 2 or later big       n  34 ( 18 companies): Spearman +0.078 [-0.315, +0.358]; quarter gap +1.9 [-12.1, +24.3] (98.3%: [-15.4, +30.2]); benchmark +1.4; INCONCLUSIVE; phase-rate control [-0.085, +0.543]
+
+  -- hold-through --
+    matched (v19)  phase 2 or later combined  n 336 (146 companies): Spearman +0.097 [-0.023, +0.212]; quarter gap +23.5 [-7.6, +68.1] (98.3%: [-13.9, +85.0]); benchmark +18.9; (no verdict); phase-rate control [-0.050, +0.195]
+    matched (v19)  phase 2 or later small     n 200 (129 companies): Spearman +0.124 [-0.025, +0.264]; quarter gap +37.6 [-10.5, +134.1] (98.3%: [-20.2, +156.6]); benchmark +25.8; (no verdict); phase-rate control [-0.143, +0.153]
+    matched (v19)  phase 2 or later big       n 136 ( 33 companies): Spearman +0.053 [-0.165, +0.266]; quarter gap +3.3 [-28.8, +27.7] (98.3%: [-36.1, +33.5]); benchmark +12.8; (no verdict); phase-rate control [-0.022, +0.357]
+    matched (v19)  phase 3          combined  n 164 ( 72 companies): Spearman +0.019 [-0.149, +0.192]; quarter gap +29.8 [-15.7, +86.1] (98.3%: [-21.7, +99.4]); benchmark +14.9; (no verdict); phase-rate control [  n/a ,   n/a ]
+    matched (v19)  phase 1 or none  combined  n  24 ( 19 companies): Spearman +0.123 [-0.396, +0.534]; quarter gap +37.1 [-36.8, +105.0] (98.3%: [-51.7, +127.7]); benchmark   n/a ; (no verdict); phase-rate control [-0.344, +0.089]
+    hand-verified  phase 2 or later combined  n 102 ( 71 companies): Spearman +0.053 [-0.134, +0.251]; quarter gap +9.0 [-41.2, +27.6] (98.3%: [-50.4, +33.2]); benchmark +12.4; (no verdict); phase-rate control [-0.029, +0.362]
+    hand-verified  phase 2 or later small     n  68 ( 59 companies): Spearman -0.044 [-0.297, +0.196]; quarter gap -3.7 [-45.0, +25.7] (98.3%: [-53.9, +32.2]); benchmark +13.9; (no verdict); phase-rate control [-0.267, +0.246]
+    hand-verified  phase 2 or later big       n  34 ( 18 companies): Spearman +0.088 [-0.245, +0.407]; quarter gap -47.9 [-143.9, +23.0] (98.3%: [-179.4, +28.7]); benchmark +9.3; (no verdict); phase-rate control [-0.010, +0.510]
+
+==============================================================================
+WHAT THE READING SAYS (phase 2 or later, small and big combined, decides; D-164 (2): the verified look must agree)
+==============================================================================
+  run-up        INCONCLUSIVE
+  announcement  INCONCLUSIVE
+  after         INCONCLUSIVE
+  hold-through (run-up, announcement and after together) is printed above without a verdict
+
+  written: market_reaction_reading.csv, market_reaction_predictions.csv (no labels)

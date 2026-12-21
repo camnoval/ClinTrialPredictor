@@ -1,0 +1,6 @@
+﻿run market_linking started 2026-12-18T17:10:11
+python C:\Users\camer\Documents\Coding\novartis\ClinTrialPredictor\.venv\Scripts\python.exe
+gate skipped (-SkipGate)
+step 1 taken from C:\Users\camer\Documents\Coding\novartis\ClinTrialPredictor\probe_results\20261218_1326_market_linking (resumed)
+17:21:54 exit 0  corpus: widened windows  C:\Users\camer\Documents\Coding\novartis\ClinTrialPredictor\.venv\Scripts\python.exe audit\build_readout_corpus.py --run-dir probe_results\20261218_1710_market_linking --contact cameronnoval@gmail.com  -> probe_results\20261218_1710_market_linking\build_readout_corpus_aact20261001.txt
+17:25:48 exit 0  linking diagnostic  C:\Users\camer\Documents\Coding\novartis\ClinTrialPredictor\.venv\Scripts\python.exe audit\link_diagnostic.py --run-dir probe_results\20261218_1710_market_linking  -> probe_results\20261218_1710_market_linking\link_diagnostic_aact20261001.txt

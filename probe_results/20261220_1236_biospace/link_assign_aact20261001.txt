@@ -1,0 +1,55 @@
+﻿
+==============================================================================
+ASSIGNING RELEASES TO TRIALS (D-169: the scorer fitted here, on hand labels only; no API)
+==============================================================================
+  trials 10,846
+  documents 21,898 (any filer 8,479; biospace 2,697; corpus 10,722)
+  releases scored 5,035 (readout-looking 5,027; labelled, not readout-looking 8); pairs 63,329
+
+==============================================================================
+THE FIT (out-of-fold, 5 folds grouped by release)
+==============================================================================
+  labelled pairs 2415 (210 right); 
+    threshold 0.30: accepted 237, precision 0.78, recall 0.89
+    threshold 0.35: accepted 230, precision 0.80, recall 0.88
+    threshold 0.40: accepted 224, precision 0.81, recall 0.87
+    threshold 0.45: accepted 218, precision 0.81, recall 0.84
+    threshold 0.50: accepted 210, precision 0.82, recall 0.82
+    threshold 0.55: accepted 203, precision 0.84, recall 0.81
+    threshold 0.60: accepted 188, precision 0.85, recall 0.76
+    threshold 0.65: accepted 179, precision 0.87, recall 0.74
+    threshold 0.70: accepted 173, precision 0.87, recall 0.72
+    threshold 0.75: accepted 161, precision 0.88, recall 0.67
+    threshold 0.80: accepted 136, precision 0.90, recall 0.58
+    threshold 0.85: accepted  88, precision 0.88, recall 0.37
+    threshold 0.90: accepted  43, precision 0.91, recall 0.19
+    threshold 0.95: accepted  13, precision 0.92, recall 0.06
+  chosen threshold (lowest with precision at least 90%): 0.9
+  what the scorer leans on (coefficients):
+    -1.84  the text cites another NCT number
+    -1.69  phase named in the headline conflicts
+    +1.58  condition in the headline
+    +1.55  released 0 to 60 days after primary completion
+    -1.54  other candidates at the same evidence level (log of 1 plus the count)
+    -1.51  released over 365 days after primary completion
+    +1.42  study code in the text
+    +1.32  released 61 to 180 days after primary completion
+    -1.23  released before primary completion
+    +1.03  NCT number in the text
+    +0.91  the headline reads as a readout
+    -0.89  the filer is not the sponsor
+
+==============================================================================
+THE EVENTS (each trial's earliest assigned release)
+==============================================================================
+  assigned pairs 239; events 171
+    base big phase 2 or later                     62
+    base small phase 1 or none                    11
+    base small phase 2 or later                   76
+    widened big phase 2 or later                  14
+    widened small phase 2 or later                8
+  by source: any filer 4; biospace 112; corpus 55
+  by evidence: NCT number in the text 124; study code in the text 30; acronym in the headline 15; drug and condition in the headline 2
+  lean check (phase 2 or later): met 68 of 1,567 (4.3%), not met 19 of 814 (2.3%); gap +0.020 (within D-159's 0.10)
+
+  test sheets drawn after the fit: link_test_precision.csv (60 events, seed 20261225), link_test_recall.csv (50 trials, seed 20261226); events written to market_reaction_matched.csv (171; 1.6% of the trials)

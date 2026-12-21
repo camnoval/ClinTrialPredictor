@@ -22,6 +22,7 @@ import json
 import sys
 from collections import Counter
 from pathlib import Path
+from typing import NamedTuple
 
 ROOT = Path(__file__).resolve().parent.parent
 for p in (ROOT / "src", ROOT / "scripts", ROOT / "audit"):
@@ -49,13 +50,33 @@ METRICS = "metrics.json"
 VARIANT = "registration_only"          # train_target.py's name for the D-56 variant
 REPRODUCE_TOLERANCE = 0.001            # D-121: reruns differ only below the fourth decimal
 HANDCHECK_4 = ROOT / "docs" / "market_reaction" / "handcheck_4_assistant.csv"
+PRECISION_LABELS = ROOT / "docs" / "market_reaction" / "link_test_precision_2_at080_assistant.csv"   # D-174
 READING_FILE = "market_reaction_reading.csv"
 PREDICTIONS_FILE = "market_reaction_predictions.csv"
 LEG_NAMES = tuple(n for n, _a, _b in MP.LEGS)
 
 
+class RegistrationOnly(NamedTuple):
+    """D-177 (2026-12-20): the refit and its scored test side, for the trading test's sizing."""
+    predict: object            # rows -> predictions
+    phase_rate: object         # rows -> training-side phase rates
+    line: str                  # the reproduction line
+    features_path: Path
+    test_ids: list
+    test_prediction: object    # np.ndarray over test_ids
+    test_phase_rate: object
+    test_label: object
+
+
 def registration_only_model():
-    """-> (predict(rows) function, phase-rate function, reproduction line). Stops on any mismatch."""
+    """-> (predict(rows) function, phase-rate function, reproduction line, features path). Stops on
+    any mismatch."""
+    f = registration_only_fit()
+    return f.predict, f.phase_rate, f.line, f.features_path
+
+
+def registration_only_fit() -> RegistrationOnly:
+    """The registration-only refit, reproduced against metrics.json (else the run stops)."""
     labels_dir, features_dir, models_dir = I.target_dirs(TARGET)
     paths = {"targets": labels_dir / RF.TARGETS, "fields": AACT / RF.REGISTRATION_FIELDS,
              "features": features_dir / RF.FEATURES, "manifest": features_dir / RF.FEATURES_MANIFEST,
@@ -94,8 +115,9 @@ def registration_only_model():
     if not same:
         print(line)
         raise SystemExit("!! the refit is not the logged registration-only model. Nothing concluded.")
-    return (lambda rows: M.predict(fitted, rows)), (lambda rows: M.rate_predict(table, [r["phase"] for r in rows])), \
-        line, paths["features"]
+    return RegistrationOnly((lambda rows: M.predict(fitted, rows)),
+                            (lambda rows: M.rate_predict(table, [r["phase"] for r in rows])), line, paths["features"],
+                            test, p_test, M.rate_predict(table, [data.rows[n]["phase"] for n in test]), y(test))
 
 
 def fmt(v: float, pts: bool = True) -> str:
@@ -112,10 +134,13 @@ def main() -> int:
     sys.stdout.reconfigure(errors="backslashreplace")
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("--run-dir", type=Path, required=True)
+    ap.add_argument("--precision-labels", type=Path, default=PRECISION_LABELS,
+                    help="the hand-checked precision sheet of these events (D-169 RESULT); sheet 4 if absent")
     args = ap.parse_args()
     ev_path = args.run_dir / FP.RETURNS_FILE
-    if not ev_path.exists() or not HANDCHECK_4.exists():
-        raise I.MissingInput(f"{ev_path if not ev_path.exists() else HANDCHECK_4} not found")
+    labels_path = args.precision_labels if args.precision_labels.exists() else HANDCHECK_4
+    if not ev_path.exists() or not labels_path.exists():
+        raise I.MissingInput(f"{ev_path if not ev_path.exists() else labels_path} not found")
     rule("STEP 4, THE READING (D-154, D-164, D-165; report-only; one look; rules fixed before any return was read)")
     predict, phase_rate, line, features_path = registration_only_model()
     print(line)
@@ -133,11 +158,12 @@ def main() -> int:
     print(f"  priced events read: {len(events):,}" + (f"; {len(dropped)} without a features row, dropped" if dropped else ""))
     print("  OTC ADR sponsors: none here (their announcement days need company sources, not built: D-159)")
 
-    calls = list(csv.DictReader(HANDCHECK_4.open(encoding="utf-8-sig")))
-    qcol = next(k for k in calls[0] if k.startswith("is this"))
+    calls = list(csv.DictReader(labels_path.open(encoding="utf-8-sig")))
+    qcol = "answer" if "answer" in calls[0] else next(k for k in calls[0] if k.startswith("is this"))
+    calls = [r for r in calls if r[qcol].strip().lower() in ("yes", "no")]
     wrong = sum(1 for r in calls if r[qcol].strip().lower() == "no")
     lo, hi = RD.wilson(wrong, len(calls))
-    print(f"  D-164 (1), attenuation: sheet 4 put {wrong} of {len(calls)} matches wrong ({wrong / len(calls):.0%} "
+    print(f"  D-164 (1), attenuation: {labels_path.name} put {wrong} of {len(calls)} events wrong ({wrong / len(calls):.0%} "
           f"[{lo:.0%}, {hi:.0%}]). If a wrong pair's return is noise, every gap below is expected at about "
           f"{1 - wrong / len(calls):.2f} times the true one: the matched look can understate an edge, not invent one, "
           "except through a sibling trial's news, which the hand-verified look guards (D-164 (2)).")

@@ -1,0 +1,286 @@
+﻿
+==============================================================================
+THE ANY-FILER SEARCH (D-168: every filer's 8-Ks and 6-Ks; NCT number, study codes, drug codes)
+==============================================================================
+  trials 12,931 (groups: OTC ADR 2,085, big 8,412, small 2,434); queries planned 40,003 (NCT number 12,931, study code 19,387, drug code 7,685)
+  window: primary completion minus 120 days to plus 540; forms 8-K,8-K/A,6-K,6-K/A
+  cache: 27,048 responses already held in data\market\efts; pace at most 3 requests a second
+    ... 200 fetched, 0 from the cache, 3 min
+    ... 400 fetched, 0 from the cache, 4 min
+    ... 600 fetched, 1 from the cache, 7 min
+    20:27:51 trials 250 of 12,931; hits 8; requests fetched 695, cached 2; 8 min
+    ... 800 fetched, 2 from the cache, 9 min
+    ... 1,000 fetched, 3 from the cache, 13 min
+    ... 1,200 fetched, 4 from the cache, 15 min
+    ... 1,400 fetched, 5 from the cache, 18 min
+    20:38:06 trials 500 of 12,931; hits 25; requests fetched 1,415, cached 5; 18 min
+    ... 1,600 fetched, 6 from the cache, 22 min
+    ... 1,800 fetched, 6 from the cache, 26 min
+    ... 2,000 fetched, 6 from the cache, 30 min
+    20:51:12 trials 750 of 12,931; hits 37; requests fetched 2,146, cached 6; 31 min
+    ... 2,200 fetched, 6 from the cache, 33 min
+    ... 2,400 fetched, 8 from the cache, 37 min
+    ... 2,600 fetched, 8 from the cache, 39 min
+    ... 2,800 fetched, 8 from the cache, 41 min
+    21:01:55 trials 1,000 of 12,931; hits 57; requests fetched 2,860, cached 8; 42 min
+    ... 3,000 fetched, 8 from the cache, 43 min
+    ... 3,200 fetched, 9 from the cache, 45 min
+    ... 3,400 fetched, 9 from the cache, 47 min
+    21:08:03 trials 1,250 of 12,931; hits 76; requests fetched 3,566, cached 9; 48 min
+    ... 3,600 fetched, 9 from the cache, 49 min
+    ... 3,800 fetched, 11 from the cache, 50 min
+    ... 4,000 fetched, 12 from the cache, 53 min
+    ... 4,200 fetched, 12 from the cache, 54 min
+    21:14:22 trials 1,500 of 12,931; hits 96; requests fetched 4,223, cached 12; 55 min
+    ... 4,400 fetched, 12 from the cache, 56 min
+    ... 4,600 fetched, 12 from the cache, 58 min
+    ... 4,800 fetched, 12 from the cache, 61 min
+    21:22:45 trials 1,750 of 12,931; hits 107; requests fetched 4,999, cached 12; 63 min
+    ... 5,000 fetched, 12 from the cache, 63 min
+    ... 5,200 fetched, 12 from the cache, 65 min
+    ... 5,400 fetched, 12 from the cache, 66 min
+    ... 5,600 fetched, 12 from the cache, 67 min
+    ... 5,800 fetched, 12 from the cache, 69 min
+    21:29:04 trials 2,000 of 12,931; hits 108; requests fetched 5,804, cached 12; 69 min
+    ... 6,000 fetched, 12 from the cache, 71 min
+    ... 6,200 fetched, 13 from the cache, 73 min
+    ... 6,400 fetched, 13 from the cache, 75 min
+    21:39:00 trials 2,250 of 12,931; hits 108; requests fetched 6,575, cached 13; 79 min
+    ... 6,600 fetched, 13 from the cache, 80 min
+    ... 6,800 fetched, 13 from the cache, 84 min
+    ... 7,000 fetched, 13 from the cache, 85 min
+    ... 7,200 fetched, 13 from the cache, 87 min
+    ... 7,400 fetched, 13 from the cache, 88 min
+    21:48:07 trials 2,500 of 12,931; hits 110; requests fetched 7,400, cached 13; 88 min
+    ... 7,600 fetched, 13 from the cache, 90 min
+    ... 7,800 fetched, 13 from the cache, 91 min
+    ... 8,000 fetched, 13 from the cache, 93 min
+    ... 8,200 fetched, 13 from the cache, 94 min
+    21:54:14 trials 2,750 of 12,931; hits 113; requests fetched 8,207, cached 13; 94 min
+    ... 8,400 fetched, 13 from the cache, 96 min
+    ... 8,600 fetched, 13 from the cache, 97 min
+    ... 8,800 fetched, 13 from the cache, 99 min
+    ... 9,000 fetched, 13 from the cache, 100 min
+    21:59:53 trials 3,000 of 12,931; hits 121; requests fetched 9,014, cached 14; 100 min
+    ... 9,200 fetched, 14 from the cache, 102 min
+    ... 9,400 fetched, 14 from the cache, 104 min
+    ... 9,600 fetched, 14 from the cache, 106 min
+    ... 9,800 fetched, 14 from the cache, 107 min
+    22:07:08 trials 3,250 of 12,931; hits 125; requests fetched 9,809, cached 14; 107 min
+    ... 10,000 fetched, 14 from the cache, 109 min
+    ... 10,200 fetched, 15 from the cache, 110 min
+    ... 10,400 fetched, 15 from the cache, 112 min
+    ... 10,600 fetched, 15 from the cache, 113 min
+    22:13:06 trials 3,500 of 12,931; hits 125; requests fetched 10,616, cached 15; 113 min
+    ... 10,800 fetched, 15 from the cache, 114 min
+    ... 11,000 fetched, 16 from the cache, 116 min
+    ... 11,200 fetched, 16 from the cache, 118 min
+    ... 11,400 fetched, 16 from the cache, 119 min
+    22:19:14 trials 3,750 of 12,931; hits 129; requests fetched 11,411, cached 16; 119 min
+    ... 11,600 fetched, 16 from the cache, 121 min
+    ... 11,800 fetched, 16 from the cache, 122 min
+    ... 12,000 fetched, 16 from the cache, 124 min
+    ... 12,200 fetched, 17 from the cache, 125 min
+    22:24:43 trials 4,000 of 12,931; hits 135; requests fetched 12,220, cached 17; 125 min
+    ... 12,400 fetched, 17 from the cache, 126 min
+    ... 12,600 fetched, 17 from the cache, 127 min
+    ... 12,800 fetched, 17 from the cache, 129 min
+    ... 13,000 fetched, 17 from the cache, 130 min
+    22:29:43 trials 4,250 of 12,931; hits 188; requests fetched 13,022, cached 17; 130 min
+    ... 13,200 fetched, 18 from the cache, 132 min
+    ... 13,400 fetched, 18 from the cache, 134 min
+    ... 13,600 fetched, 18 from the cache, 135 min
+    ... 13,800 fetched, 18 from the cache, 136 min
+    22:36:09 trials 4,500 of 12,931; hits 190; requests fetched 13,844, cached 18; 136 min
+    ... 14,000 fetched, 18 from the cache, 138 min
+    ... 14,200 fetched, 18 from the cache, 139 min
+    ... 14,400 fetched, 18 from the cache, 140 min
+    ... 14,600 fetched, 19 from the cache, 142 min
+    22:41:41 trials 4,750 of 12,931; hits 193; requests fetched 14,632, cached 19; 142 min
+    ... 14,800 fetched, 19 from the cache, 143 min
+    ... 15,000 fetched, 19 from the cache, 145 min
+    ... 15,200 fetched, 19 from the cache, 146 min
+    ... 15,400 fetched, 21 from the cache, 147 min
+    22:47:11 trials 5,000 of 12,931; hits 198; requests fetched 15,431, cached 21; 147 min
+    ... 15,600 fetched, 21 from the cache, 149 min
+    ... 15,800 fetched, 22 from the cache, 150 min
+    ... 16,000 fetched, 22 from the cache, 151 min
+    ... 16,200 fetched, 22 from the cache, 153 min
+    22:52:58 trials 5,250 of 12,931; hits 198; requests fetched 16,231, cached 22; 153 min
+    ... 16,400 fetched, 22 from the cache, 154 min
+    ... 16,600 fetched, 22 from the cache, 156 min
+    ... 16,800 fetched, 22 from the cache, 157 min
+    ... 17,000 fetched, 22 from the cache, 159 min
+    22:59:04 trials 5,500 of 12,931; hits 199; requests fetched 17,018, cached 22; 159 min
+    ... 17,200 fetched, 22 from the cache, 162 min
+    ... 17,400 fetched, 23 from the cache, 163 min
+    ... 17,600 fetched, 23 from the cache, 165 min
+    ... 17,800 fetched, 23 from the cache, 167 min
+    23:06:53 trials 5,750 of 12,931; hits 201; requests fetched 17,847, cached 23; 167 min
+    ... 18,000 fetched, 23 from the cache, 169 min
+    ... 18,200 fetched, 23 from the cache, 170 min
+    ... 18,400 fetched, 25 from the cache, 171 min
+    ... 18,600 fetched, 25 from the cache, 173 min
+    23:12:57 trials 6,000 of 12,931; hits 203; requests fetched 18,651, cached 25; 173 min
+    ... 18,800 fetched, 25 from the cache, 174 min
+    ... 19,000 fetched, 25 from the cache, 176 min
+    ... 19,200 fetched, 25 from the cache, 178 min
+    ... 19,400 fetched, 25 from the cache, 179 min
+    23:19:39 trials 6,250 of 12,931; hits 207; requests fetched 19,477, cached 25; 180 min
+    ... 19,600 fetched, 25 from the cache, 181 min
+    ... 19,800 fetched, 26 from the cache, 182 min
+    ... 20,000 fetched, 26 from the cache, 184 min
+    ... 20,200 fetched, 29 from the cache, 185 min
+    23:26:02 trials 6,500 of 12,931; hits 213; requests fetched 20,304, cached 32; 186 min
+    ... 20,400 fetched, 32 from the cache, 187 min
+    ... 20,600 fetched, 32 from the cache, 189 min
+    ... 20,800 fetched, 32 from the cache, 190 min
+    ... 21,000 fetched, 37 from the cache, 192 min
+    23:32:32 trials 6,750 of 12,931; hits 216; requests fetched 21,111, cached 41; 193 min
+    ... 21,200 fetched, 43 from the cache, 193 min
+    ... 21,400 fetched, 45 from the cache, 195 min
+    ... 21,600 fetched, 45 from the cache, 196 min
+    ... 21,800 fetched, 45 from the cache, 198 min
+    23:38:34 trials 7,000 of 12,931; hits 219; requests fetched 21,925, cached 45; 199 min
+    ... 22,000 fetched, 45 from the cache, 199 min
+    ... 22,200 fetched, 45 from the cache, 201 min
+    ... 22,400 fetched, 45 from the cache, 202 min
+    ... 22,600 fetched, 45 from the cache, 204 min
+    23:44:30 trials 7,250 of 12,931; hits 222; requests fetched 22,712, cached 45; 205 min
+    ... 22,800 fetched, 45 from the cache, 205 min
+    ... 23,000 fetched, 45 from the cache, 207 min
+    ... 23,200 fetched, 45 from the cache, 209 min
+    ... 23,400 fetched, 45 from the cache, 210 min
+    23:50:49 trials 7,500 of 12,931; hits 224; requests fetched 23,516, cached 46; 211 min
+    ... 23,600 fetched, 46 from the cache, 212 min
+    ... 23,800 fetched, 46 from the cache, 213 min
+    ... 24,000 fetched, 47 from the cache, 215 min
+    ... 24,200 fetched, 47 from the cache, 216 min
+    23:56:23 trials 7,750 of 12,931; hits 226; requests fetched 24,230, cached 47; 217 min
+    ... 24,400 fetched, 47 from the cache, 218 min
+    ... 24,600 fetched, 47 from the cache, 220 min
+    ... 24,800 fetched, 47 from the cache, 222 min
+    00:02:38 trials 8,000 of 12,931; hits 245; requests fetched 24,962, cached 47; 223 min
+    ... 25,000 fetched, 47 from the cache, 223 min
+    ... 25,200 fetched, 47 from the cache, 226 min
+    ... 25,400 fetched, 47 from the cache, 227 min
+    ... 25,600 fetched, 47 from the cache, 229 min
+    00:10:04 trials 8,250 of 12,931; hits 249; requests fetched 25,765, cached 48; 230 min
+    ... 25,800 fetched, 48 from the cache, 230 min
+    ... 26,000 fetched, 48 from the cache, 232 min
+    ... 26,200 fetched, 48 from the cache, 234 min
+    ... 26,400 fetched, 48 from the cache, 235 min
+    00:16:55 trials 8,500 of 12,931; hits 257; requests fetched 26,567, cached 48; 237 min
+    ... 26,600 fetched, 48 from the cache, 237 min
+    ... 26,800 fetched, 48 from the cache, 239 min
+    ... 27,000 fetched, 48 from the cache, 240 min
+    ... 27,200 fetched, 48 from the cache, 242 min
+    00:22:51 trials 8,750 of 12,931; hits 261; requests fetched 27,359, cached 48; 243 min
+    ... 27,400 fetched, 48 from the cache, 243 min
+    ... 27,600 fetched, 48 from the cache, 245 min
+    ... 27,800 fetched, 51 from the cache, 247 min
+    ... 28,000 fetched, 51 from the cache, 249 min
+    00:30:19 trials 9,000 of 12,931; hits 264; requests fetched 28,141, cached 51; 251 min
+    ... 28,200 fetched, 51 from the cache, 251 min
+    ... 28,400 fetched, 51 from the cache, 253 min
+    ... 28,600 fetched, 51 from the cache, 254 min
+    ... 28,800 fetched, 51 from the cache, 256 min
+    00:36:18 trials 9,250 of 12,931; hits 274; requests fetched 28,914, cached 51; 257 min
+    ... 29,000 fetched, 51 from the cache, 257 min
+    ... 29,200 fetched, 51 from the cache, 259 min
+    ... 29,400 fetched, 51 from the cache, 261 min
+    ... 29,600 fetched, 51 from the cache, 263 min
+    00:43:01 trials 9,500 of 12,931; hits 278; requests fetched 29,670, cached 52; 263 min
+    ... 29,800 fetched, 53 from the cache, 264 min
+    ... 30,000 fetched, 53 from the cache, 266 min
+    ... 30,200 fetched, 53 from the cache, 268 min
+    ... 30,400 fetched, 53 from the cache, 270 min
+    00:50:48 trials 9,750 of 12,931; hits 279; requests fetched 30,429, cached 53; 271 min
+    ... 30,600 fetched, 53 from the cache, 273 min
+    ... 30,800 fetched, 53 from the cache, 274 min
+    ... 31,000 fetched, 53 from the cache, 276 min
+    ... 31,200 fetched, 53 from the cache, 278 min
+    00:57:53 trials 10,000 of 12,931; hits 279; requests fetched 31,205, cached 53; 278 min
+    ... 31,400 fetched, 54 from the cache, 280 min
+    ... 31,600 fetched, 54 from the cache, 283 min
+    ... 31,800 fetched, 54 from the cache, 285 min
+    01:06:12 trials 10,250 of 12,931; hits 283; requests fetched 31,967, cached 54; 286 min
+    ... 32,000 fetched, 54 from the cache, 287 min
+    ... 32,200 fetched, 55 from the cache, 288 min
+    ... 32,400 fetched, 55 from the cache, 290 min
+    ... 32,600 fetched, 55 from the cache, 292 min
+    01:12:35 trials 10,500 of 12,931; hits 291; requests fetched 32,722, cached 55; 293 min
+    ... 32,800 fetched, 55 from the cache, 293 min
+    ... 33,000 fetched, 55 from the cache, 296 min
+    ... 33,200 fetched, 55 from the cache, 297 min
+    ... 33,400 fetched, 55 from the cache, 299 min
+    01:19:29 trials 10,750 of 12,931; hits 293; requests fetched 33,496, cached 55; 300 min
+    ... 33,600 fetched, 55 from the cache, 301 min
+    ... 33,800 fetched, 55 from the cache, 303 min
+    ... 34,000 fetched, 55 from the cache, 304 min
+    ... 34,200 fetched, 55 from the cache, 306 min
+    01:26:08 trials 11,000 of 12,931; hits 299; requests fetched 34,269, cached 55; 306 min
+    ... 34,400 fetched, 56 from the cache, 307 min
+    ... 34,600 fetched, 56 from the cache, 309 min
+    ... 34,800 fetched, 56 from the cache, 311 min
+    ... 35,000 fetched, 56 from the cache, 313 min
+    01:32:40 trials 11,250 of 12,931; hits 303; requests fetched 35,031, cached 56; 313 min
+    ... 35,200 fetched, 56 from the cache, 314 min
+    ... 35,400 fetched, 58 from the cache, 315 min
+    ... 35,600 fetched, 58 from the cache, 317 min
+    ... 35,800 fetched, 58 from the cache, 318 min
+    01:38:05 trials 11,500 of 12,931; hits 308; requests fetched 35,804, cached 58; 318 min
+    ... 36,000 fetched, 58 from the cache, 320 min
+    ... 36,200 fetched, 58 from the cache, 321 min
+    ... 36,400 fetched, 59 from the cache, 324 min
+    01:45:29 trials 11,750 of 12,931; hits 316; requests fetched 36,554, cached 59; 326 min
+    ... 36,600 fetched, 59 from the cache, 326 min
+    ... 36,800 fetched, 59 from the cache, 329 min
+    ... 37,000 fetched, 59 from the cache, 331 min
+    ... 37,200 fetched, 59 from the cache, 334 min
+    01:54:43 trials 12,000 of 12,931; hits 319; requests fetched 37,307, cached 59; 335 min
+    ... 37,400 fetched, 59 from the cache, 336 min
+    ... 37,600 fetched, 59 from the cache, 339 min
+    ... 37,800 fetched, 59 from the cache, 342 min
+    ... 38,000 fetched, 59 from the cache, 344 min
+    02:04:33 trials 12,250 of 12,931; hits 322; requests fetched 38,060, cached 59; 345 min
+    ... 38,200 fetched, 59 from the cache, 346 min
+    ... 38,400 fetched, 59 from the cache, 347 min
+    ... 38,600 fetched, 59 from the cache, 349 min
+    02:10:07 trials 12,500 of 12,931; hits 324; requests fetched 38,772, cached 60; 350 min
+    ... 38,800 fetched, 60 from the cache, 351 min
+    ... 39,000 fetched, 60 from the cache, 352 min
+    ... 39,200 fetched, 60 from the cache, 354 min
+    ... 39,400 fetched, 60 from the cache, 355 min
+    02:15:35 trials 12,750 of 12,931; hits 333; requests fetched 39,458, cached 60; 356 min
+    ... 39,600 fetched, 60 from the cache, 357 min
+    ... 39,800 fetched, 60 from the cache, 358 min
+  search done: hits 334 on 200 trials; queries refused by SEC 0; truncated at 5 pages 0; requests fetched 39,942, cached 61
+
+==============================================================================
+THE DOCUMENTS (SEC's archive; at most 25 per trial, other filers first)
+==============================================================================
+  documents to read: 131 (not already in the corpus)
+  documents: fetched 130, cached 0; by kind: other release 97; results release 33; not text (pdf or image) 1
+
+==============================================================================
+WHAT IT FOUND (counts; nothing matched yet)
+==============================================================================
+  trials with any hit 200 of 12,931 (1.5%); with a hit from a filer other than the sponsor 86
+    OTC ADR 9 of 2,085
+    big    83 of 8,412
+    small  108 of 2,434
+  D-167's recall trials whose readout lay outside the corpus, and what this search holds for them:
+    row  1 NCT05032196 (channel unknown): 0 hits
+    row  3 NCT03824587 (headline rules refused an 8-K cover): 0 hits
+    row 10 NCT03388749 (outside the window): 0 hits
+    row 13 NCT02785900 (outside the window): 0 hits
+    row 19 NCT01960348 (not on an SEC filing): 0 hits
+    row 27 NCT02809118 (channel unknown): 0 hits
+    row 31 NCT04688931 (headline rules refused an 8-K cover and a deck): 0 hits
+    row 33 NCT03619902 (sponsor at the readout differs): 0 hits
+    row 34 NCT03232567 (channel unknown): 0 hits
+    row 35 NCT03268954 (not on an SEC filing): 0 hits
+    row 38 NCT02036970 (sponsor at the readout differs): 0 hits
+    row 43 NCT03653026 (not on an SEC filing): 0 hits
+    row 45 NCT03104413 (not on an SEC filing): 0 hits

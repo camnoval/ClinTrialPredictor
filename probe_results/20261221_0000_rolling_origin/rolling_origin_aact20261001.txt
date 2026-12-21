@@ -1,0 +1,39 @@
+﻿
+==============================================================================
+D-186, STEP 2: ROLLING-ORIGIN PREDICTIONS, READOUTS OF 2008 TO 2016 (no return or price read)
+==============================================================================
+  registration-only endpoint met model: family shallow_boosting, candidate without_bundle, 86 features, trained on 7,303 trials. Reproduction on its 3,950 test trials: Brier 0.2152 (logged 0.2152), AUROC 0.700 (logged 0.700): REPRODUCED
+  this script's 2017 origin: trained on 7,303; its predictions on the frozen fit's 3,950 test trials IDENTICAL (largest difference 0.00e+00)
+
+==============================================================================
+2. EACH ORIGIN: trained on outcomes known before 1 January Y; scored on outcomes known during Y
+==============================================================================
+  origin   train   eval  met %  AUROC      BSS         separation [90%] candidates
+    2008     378   not fitted (under 500 training trials or one class)
+    2009   1,107    775   65.5  0.662  +0.0407   +25.1 [ +18.5,  +31.0]      6,846
+    2010   1,882    732   64.8  0.650  +0.0230   +21.8 [ +15.2,  +28.4]      7,119
+    2011   2,614    738   61.5  0.677  +0.0643   +28.2 [ +21.3,  +34.1]      7,350
+    2012   3,352    748   62.3  0.684  +0.0879   +32.9 [ +26.4,  +39.3]      7,643
+    2013   4,100    765   63.4  0.702  +0.0748   +31.3 [ +25.4,  +37.9]      7,631
+    2014   4,865    802   62.1  0.713  +0.0874   +31.8 [ +25.6,  +38.0]      8,179
+    2015   5,667    809   62.2  0.657  +0.0523   +26.6 [ +20.5,  +32.4]      8,320
+    2016   6,476    827   59.1  0.697  +0.0770   +31.1 [ +25.2,  +37.0]      8,869
+    2017   7,303    859   58.4  0.683  +0.0698   +29.4 [ +23.2,  +35.4]      8,728
+
+==============================================================================
+3. WORTH PER EVENT: (separation / the frozen fit's)^2, POOLED over 2008 to 2016 (the rule fixed in D-186)
+==============================================================================
+  reference: the frozen fit's separation on its 3,950 test trials +30.4 points (met rate above phase, long book minus short; the basis of D-182 RESULT's sizing)
+  2009 alone: ratio 0.82 [0.61, 1.02] on 775 outcomes (one year: noisy; information, not the reading)
+  2010 alone: ratio 0.72 [0.50, 0.93] on 732 outcomes (one year: noisy; information, not the reading)
+  2011 alone: ratio 0.93 [0.70, 1.12] on 738 outcomes (one year: noisy; information, not the reading)
+  2012 alone: ratio 1.08 [0.87, 1.29] on 748 outcomes (one year: noisy; information, not the reading)
+  2013 alone: ratio 1.03 [0.84, 1.25] on 765 outcomes (one year: noisy; information, not the reading)
+  2014 alone: ratio 1.04 [0.84, 1.25] on 802 outcomes (one year: noisy; information, not the reading)
+  2015 alone: ratio 0.87 [0.67, 1.07] on 809 outcomes (one year: noisy; information, not the reading)
+  2016 alone: ratio 1.02 [0.83, 1.22] on 827 outcomes (one year: noisy; information, not the reading)
+  2017 alone: ratio 0.97 [0.76, 1.16] on 859 outcomes (one year: noisy; information, not the reading)
+  POOLED 2008 to 2016 (6,196 outcomes, each scored by its own origin): separation +28.6 [+26.5, +30.9]; ratio 0.94 [0.87, 1.02]; worth per event 0.88: NEARLY IN FULL
+  reading (D-186): step 4 counts a 2008 to 2016 event at the pooled worth; 0.8 or more in ratio counts nearly in full, 0.5 or less a quarter or less
+
+  written: rolling_predictions.csv (70,685 predictions; digest 3b61867141955fcc...) and rolling_predictions.json, before any price is joined

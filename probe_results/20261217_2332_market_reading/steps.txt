@@ -1,0 +1,4 @@
+﻿run market_reading started 2026-12-17T23:32:28
+python C:\Users\camer\Documents\Coding\novartis\ClinTrialPredictor\.venv\Scripts\python.exe
+23:32:33 exit 0  gate  C:\Users\camer\Documents\Coding\novartis\ClinTrialPredictor\.venv\Scripts\python.exe scripts\run_checks.py --skip-if-unchanged  -> probe_results\20261217_2332_market_reading\run_checks_aact20261001.txt
+23:35:49 exit 3  step 3: prices  C:\Users\camer\Documents\Coding\novartis\ClinTrialPredictor\.venv\Scripts\python.exe audit\fetch_prices.py --from probe_results\20261216_2253_market_reaction --out-dir probe_results\20261217_2332_market_reading  -> probe_results\20261217_2332_market_reading\fetch_prices_aact20261001.txt

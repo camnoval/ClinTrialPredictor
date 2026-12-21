@@ -153,3 +153,77 @@ def test_the_legs_are_d165s_and_the_announcement_is_d154s():
     assert legs[MP.RUNUP][1] == legs[MP.ANNOUNCEMENT][0] and legs[MP.AFTER][0] == legs[MP.ANNOUNCEMENT][1]
     assert MP.HOLD_LEG[1:] == (legs[MP.RUNUP][0], legs[MP.AFTER][1])
     assert MP.SPAN == MP.HOLD_LEG[1:]
+
+
+# ---- D-166: renames and second sources -----------------------------------------------------------
+def test_a_renamed_symbol_is_fetched_under_its_new_one():
+    assert MP.price_symbol("OCUP") == "IRD" and MP.price_symbol("ITCI") == "ITCI"
+    assert all(why for _new, why in MP.RENAMED.values())           # every rename carries its source
+
+
+def test_parse_stooq():
+    body = b"Date,Open,High,Low,Close,Volume\n2019-01-02,1,1,1,10.5,100\n2019-01-03,1,1,1,x,100\n2019-01-04,1,1,1,11,9\n"
+    assert MP.parse_stooq(body) == {date(2019, 1, 2): 10.5, date(2019, 1, 4): 11.0}
+    for body, exc in ((b"No data", MP.NoData), (b"Date,Open,Close\n", MP.NoData),
+                      (b"<html>Get your apikey</html>", ValueError), (b"Exceeded the daily hits limit", ValueError)):
+        try:
+            MP.parse_stooq(body)
+        except exc:
+            continue
+        raise AssertionError(f"{body[:30]!r} not refused as {exc.__name__}")
+
+
+def test_parse_tiingo():
+    meta = json.dumps({"ticker": "itci", "name": "Intra-Cellular Therapies Inc", "startDate": "2014-02-06",
+                       "endDate": "2025-04-01"}).encode()
+    assert MP.parse_tiingo_meta(meta) == ("Intra-Cellular Therapies Inc", date(2014, 2, 6), date(2025, 4, 1))
+    prices = json.dumps([{"date": "2019-07-08T00:00:00.000Z", "close": 20.0, "adjClose": 19.5},
+                         {"date": "2019-07-09T00:00:00.000Z", "close": 21.0, "adjClose": None}]).encode()
+    assert MP.parse_tiingo_prices(prices) == {date(2019, 7, 8): 19.5, date(2019, 7, 9): 21.0}
+    for fn, body, exc in ((MP.parse_tiingo_meta, b'{"detail": "Not found."}', MP.NoData),
+                          (MP.parse_tiingo_prices, b'{"detail": "Not found."}', MP.NoData),
+                          (MP.parse_tiingo_meta, b"<html>error</html>", ValueError),
+                          (MP.parse_tiingo_prices, b"[]", MP.NoData),
+                          (MP.parse_tiingo_prices, b'{"x": 1}', ValueError)):
+        try:
+            fn(body)
+        except exc:
+            continue
+        raise AssertionError(f"{fn.__name__} {body[:30]!r} not refused as {exc.__name__}")
+
+
+def test_return_agreement_and_an_ended_series():
+    cal, days = _cal(300, date(2020, 1, 1))
+    import random
+    rnd = random.Random(1)
+    a, b, c, p = {}, {}, {}, 10.0
+    for d in days:
+        p *= 1 + rnd.gauss(0, 0.02)
+        a[d], b[d] = p, p * 3                                # the same returns at another price level
+        c[d] = 10.0 * (1 + rnd.gauss(0, 0.02))               # unrelated
+    r, n = MP.return_agreement(a, b, days[0], days[-1])
+    assert abs(r - 1.0) < 1e-9 and n == len(days) - 1
+    assert MP.return_agreement(a, c, days[0], days[-1])[0] < 0.5
+    assert MP.return_agreement(a, b, days[0], days[50])[0] != MP.return_agreement(a, b, days[0], days[50])[0]  # nan
+    assert MP.has_ended({date(2025, 4, 1): 1.0}) and not MP.has_ended({date(2026, 12, 14): 1.0})
+    assert not MP.has_ended({})
+
+
+def test_read_leads_merges_document_files_first_wins():
+    import csv as _csv
+    import sys as _sys
+    import tempfile
+    from pathlib import Path
+    root = Path(__file__).resolve().parent.parent
+    for p in (root / "audit", root / "scripts"):
+        if str(p) not in _sys.path:
+            _sys.path.insert(0, str(p))
+    import fetch_prices as FP
+    d = Path(tempfile.mkdtemp())
+    for name, rows in (("a.csv", [("u1", "2020-01-02", "first")]), ("b.csv", [("u1", "2021-01-01", "second"), ("u2", "2020-03-04", "x")])):
+        with (d / name).open("w", newline="", encoding="utf-8") as fh:
+            w = _csv.writer(fh)
+            w.writerow(("url", "filed", "lead"))
+            w.writerows(rows)
+    got = FP.read_leads([d / "a.csv", d / "missing.csv", d / "b.csv"])
+    assert got == {"u1": ("first", date(2020, 1, 2)), "u2": ("x", date(2020, 3, 4))}

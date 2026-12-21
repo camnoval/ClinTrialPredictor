@@ -1,0 +1,6 @@
+﻿run overnight started 2026-12-18T20:18:00
+python C:\Users\camer\Documents\Coding\novartis\ClinTrialPredictor\.venv\Scripts\python.exe
+mapped trials from C:\Users\camer\Documents\Coding\novartis\ClinTrialPredictor\probe_results\20261218_1710_market_linking
+20:19:30 exit 0  gate  C:\Users\camer\Documents\Coding\novartis\ClinTrialPredictor\.venv\Scripts\python.exe scripts\run_checks.py --skip-if-unchanged  -> probe_results\20261218_2018_overnight\run_checks_aact20261001.txt
+02:20:01 exit 0  any-filer search, attempt 1 of 6  C:\Users\camer\Documents\Coding\novartis\ClinTrialPredictor\.venv\Scripts\python.exe audit\search_all_filers.py --run-dir C:\Users\camer\Documents\Coding\novartis\ClinTrialPredictor\probe_results\20261218_1710_market_linking --out-dir probe_results\20261218_2018_overnight --contact cameronnoval@gmail.com  -> probe_results\20261218_2018_overnight\search_all_filers_1_aact20261001.txt
+04:50:27 exit 0  web archive probe  C:\Users\camer\Documents\Coding\novartis\ClinTrialPredictor\.venv\Scripts\python.exe audit\probe_web_archive.py --run-dir C:\Users\camer\Documents\Coding\novartis\ClinTrialPredictor\probe_results\20261218_1710_market_linking --out-dir probe_results\20261218_2018_overnight  -> probe_results\20261218_2018_overnight\probe_web_archive_aact20261001.txt

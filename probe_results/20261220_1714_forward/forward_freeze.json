@@ -1,0 +1,45 @@
+{
+  "decision": "D-178",
+  "as_of": "2026-10-01",
+  "aact_snapshot": {
+    "file": "20261001_clinical_trials_ctgov.zip",
+    "sha256": "8f88d1f779c70050ee8679b4440ce3e62d8a5843cb61642bcb6f91f8669bc629"
+  },
+  "written": "2026-12-20T17:15:25",
+  "model": "registration-only endpoint met model: family shallow_boosting, candidate without_bundle, 86 features, trained on 7,303 trials. Reproduction on its 3,950 test trials: Brier 0.2152 (logged 0.2152), AUROC 0.700 (logged 0.700): REPRODUCED",
+  "predictions": {
+    "file": "forward_predictions.csv",
+    "rows": 42221,
+    "sha256": "94ba2d02514a332623fa68442eaa5349282860b501b4d8327451d4dc8eb18ad3"
+  },
+  "inputs": {
+    "features": {
+      "path": "data\\features\\trial_features.csv",
+      "sha256": "c1c17994b26178535ad04561fd2984a3f41482931f012bed6ea04f176c2405fa"
+    },
+    "metrics": {
+      "path": "data\\models\\endpoint_met\\metrics.json",
+      "sha256": "5ab651608fba080eef544907686741044f5d588457254299a664d99da7a03015"
+    },
+    "targets": {
+      "path": "data\\labels\\trial_targets.csv",
+      "sha256": "5fd79e1fb04c9fa8f2a0d6b9534c70318be98e0f206eed57f00b6c3d3ccdc315"
+    },
+    "trial_labels": {
+      "path": "data\\aact\\trial_labels.csv",
+      "sha256": "5cc4276686c7fc365eb2327f87055b5e8b47bbdd9378c6c8531cc4b00b6e4db6"
+    },
+    "registration_fields": {
+      "path": "data\\aact\\trial_registration_fields.csv",
+      "sha256": "90a51c0b0c33799e1b08474ff276bc4bc41cbf062c84bd6547e9ad45ca4ce381"
+    }
+  },
+  "code": {
+    "audit/freeze_forward.py": "d8a43cc972c5d374cde8ae453092749adbc84cd57c5bebde2362275e1ed63615",
+    "audit/read_market_reaction.py": "be4c59e7901c5499fea7c82302cc6cb8404c8cee4796397fc5784348d5bef91e",
+    "src/trial_pos/services/market_trading.py": "7c8415b0a4cac2d14e05220cfb5e898b297f51cfe0f876328f12554406ca8207",
+    "src/trial_pos/services/modeling.py": "efb98789ff6cf2002fd0d396887548c342827f3ef17ceb0f56a9875175a31c69",
+    "src/trial_pos/services/trial_features.py": "fe9d8a86d73aff267f86b41821debd4767a2f3c32b1358c12415c0590b01c3af"
+  },
+  "rule": "no price, release or posted result dated after as_of is read before the trade rule is fixed (D-178)"
+}

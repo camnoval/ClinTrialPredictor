@@ -1,0 +1,14 @@
+﻿
+==============================================================================
+THE READOUT CORPUS (D-160: per company, the readout phrases only; texts from SEC's archive)
+==============================================================================
+  companies on a US route: 454; year-or-shorter ranges to sweep: 2,343
+  cache: 26,186 responses already held in data\market\efts; pace at most 3 requests a second
+    ... 200 fetched, 87 from the cache, 6 min
+    company 50 of 454; documents 971
+    ... 400 fetched, 244 from the cache, 10 min
+    company 100 of 454; documents 2,878
+    company 150 of 454; documents 4,247
+    ... 600 fetched, 441 from the cache, 12 min
+    company 200 of 454; documents 5,767
+Traceback (most recent call last):

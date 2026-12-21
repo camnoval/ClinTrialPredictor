@@ -43,6 +43,7 @@ from trial_pos.services import repo_files as RF  # noqa: E402
 from trial_pos.services import run_inputs as I  # noqa: E402
 from trial_pos.services import sec_filings as SEC  # noqa: E402
 from trial_pos.services import sponsor_coverage as S  # noqa: E402
+from trial_pos.services import training_design as D  # noqa: E402
 from trial_pos.services.aact_fields import output_name  # noqa: E402
 from trial_pos.services.population import parse_date  # noqa: E402
 from trial_pos.services.report_format import pct, rule  # noqa: E402
@@ -304,11 +305,31 @@ def _sponsor_lines(gone, res, match, idx, filings, kind, group) -> None:
         print(f"    {len(ids):5,} | {cik} | {aname[:40]} | {sec[:40]} | {span} | {k}")
 
 
+def trained_side(targets_path: Path, fields_path: Path) -> set:
+    """D-167: the trials on endpoint met's training side (outcome known before the boundary), by
+    D-59's rule, read the way train_target reads them: they trained the model, so they are never
+    in the widened population."""
+    readout = {r[I.NCT]: parse_date(r[I.READOUT]) for r in I.read_rows(targets_path, (I.NCT, I.READOUT, LABEL_COLUMN))
+               if r[LABEL_COLUMN] in ("0", "1")}
+    start = {r[I.NCT]: (parse_date(r[I.START_COLUMN]), r[I.START_TYPE_COLUMN])
+             for r in I.read_rows(fields_path, (I.NCT, I.START_COLUMN, I.START_TYPE_COLUMN)) if r[I.NCT] in readout}
+    out = set()
+    for n, ro in readout.items():
+        s, st = start.get(n, (None, ""))
+        side, _why = D.split_side_for(T, ro, s, st)
+        if side == D.SIDE_TRAIN:
+            out.add(n)
+    return out
+
+
 def main() -> int:
     sys.stdout.reconfigure(errors="backslashreplace")
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("--out-dir", type=Path, default=None,
                     help="the run folder: the reachable trials are written there (no labels)")
+    ap.add_argument("--population", choices=MR.POPULATIONS, default=MR.POPULATION_BASE,
+                    help="D-167: 'widened' adds trials started before the boundary that completed after it; "
+                         "D-187: 'history' is the readouts of 2009 to 2016")
     args = ap.parse_args()
     labels_dir, features_dir, _ = I.target_dirs(T)
     for p in (AACT_LABELS, FIELDS, SPONSORS, labels_dir / RF.TARGETS, features_dir / RF.FEATURES):
@@ -334,16 +355,35 @@ def main() -> int:
           "lead sponsor, start and completion are the October 2026 snapshot's current values")
 
     rule("1. THE PRE-READOUT POPULATION (posting never asked)")
-    why = {n: MR.population_reason(r, registered.get(n), n in features) for n, r in aact.items()}
+    if args.population == MR.POPULATION_WIDENED:
+        trained = trained_side(labels_dir / RF.TARGETS, FIELDS)
+        why = {n: MR.population_reason_widened(r, registered.get(n), n in features, n in trained)
+               for n, r in aact.items()}
+        reasons = MR.WIDENED_REASONS
+    elif args.population == MR.POPULATION_HISTORY:
+        # D-187: readouts of 2009 to 2016, each with its rolling-origin model (D-186)
+        why = {n: MR.population_reason_history(r, registered.get(n), n in features) for n, r in aact.items()}
+        reasons = MR.HISTORY_REASONS
+    else:
+        why = {n: MR.population_reason(r, registered.get(n), n in features) for n, r in aact.items()}
+        reasons = MR.POPULATION_REASONS
     pop = sorted(n for n, w in why.items() if w == MR.IN_POPULATION)
     out_c = Counter(w for w in why.values() if w != MR.IN_POPULATION)
-    print(f"  in the population {len(pop):,} of {len(aact):,} AACT trials; out, by first reason: "
-          + "; ".join(f"{k} {out_c[k]:,}" for k in MR.POPULATION_REASONS if out_c[k]))
+    print(f"  population '{args.population}' (D-167): {len(pop):,} of {len(aact):,} AACT trials; out, by first reason: "
+          + "; ".join(f"{k} {out_c[k]:,}" for k in reasons if out_c[k]))
+    if args.population == MR.POPULATION_WIDENED:
+        base_n = sum(1 for n in pop if MR.in_base_population(aact[n]))
+        print(f"  of them in D-154's base population (an ACTUAL start on or after the boundary): {base_n:,}; "
+              f"added by the widening (started before it, completed after): {len(pop) - base_n:,}; on the "
+              f"training side, kept out: {out_c[MR.TRAINED_ON]:,}")
     group_of = {n: MR.label_group(label.get(n)) for n in pop}
     pop_l = by_label(pop, group_of)
     print(f"  by endpoint met label: {label_line(pop_l)}")
     years = Counter(parse_date(aact[n]["start_date"]).year for n in pop)
     print("  by start year: " + "; ".join(f"{y} {k:,}" for y, k in sorted(years.items())))
+    if args.population == MR.POPULATION_HISTORY:
+        done_y = Counter(parse_date(aact[n]["primary_completion_date"]).year for n in pop)
+        print("  by primary completion year (D-187): " + "; ".join(f"{y} {k:,}" for y, k in sorted(done_y.items())))
     phases = Counter(aact[n]["phase"] or "(blank)" for n in pop)
     print("  by phase: " + "; ".join(f"{p} {k:,}" for p, k in phases.most_common()))
 

@@ -1,0 +1,55 @@
+﻿
+==============================================================================
+D-178, SIZING THE SPLITS AND THE HOLDS (no trade's return is read; no price after 2026-10-01)
+==============================================================================
+  registration-only endpoint met model: family shallow_boosting, candidate without_bundle, 86 features, trained on 7,303 trials. Reproduction on its 3,950 test trials: Brier 0.2152 (logged 0.2152), AUROC 0.700 (logged 0.700): REPRODUCED
+  retail        trade universe (D-177's run): 387 trades; about 52 a year from 2022
+  institutional trade universe (D-177's run): 227 trades; about 31 a year from 2022
+
+==============================================================================
+1. THE SPREAD OF A HOLD (placebo windows, the same stocks, prices before the snapshot only)
+==============================================================================
+  symbols 294; not in the cache 0
+  retail        a few days around the readout    windows  5,508: the stock's own +12.6 points; with the readout's jump +26.9
+  retail        six months                       windows  5,339: the stock's own +81.7 points; with the readout's jump +85.0
+  retail        one year                         windows  4,832: the stock's own +148.5 points; with the readout's jump +150.4
+  retail        two years                        windows  4,209: the stock's own +189.8 points; with the readout's jump +191.3
+  retail        three years                      windows  3,613: the stock's own +228.7 points; with the readout's jump +229.9
+  institutional a few days around the readout    windows  3,008: the stock's own +10.2 points; with the readout's jump +25.8
+  institutional six months                       windows  2,919: the stock's own +56.2 points; with the readout's jump +61.0
+  institutional one year                         windows  2,662: the stock's own +106.5 points; with the readout's jump +109.1
+  institutional two years                        windows  2,326: the stock's own +169.3 points; with the readout's jump +171.0
+  institutional three years                      windows  1,988: the stock's own +159.8 points; with the readout's jump +161.6
+
+==============================================================================
+2. BUYING WHEN THE TRIAL IS POSTED (the owner's idea): listed then, and how long the hold runs
+==============================================================================
+  retail        listed when the trial was posted: 315 of 387 (81.4%); posting to completion: median 2.1 years, 90th percentile 5.0; the readout comes about 60 days after that
+  institutional listed when the trial was posted: 192 of 227 (84.6%); posting to completion: median 2.1 years, 90th percentile 4.8; the readout comes about 60 days after that
+
+==============================================================================
+3. EACH WAY OF DIVIDING THE TRADES, AT EACH HOLD: the years a test would need at today's pace
+==============================================================================
+  ceiling: the edge per trade (or per long-short pair) a market ignoring the model would leave; factor: the variance per trade the split's books carry; years: trades needed / trades a year
+
+  retail (387 trades, about 52 a year)
+    split                                                           ceiling  factor  a few days aro      six months        one year       two years     three years
+    S1 top fifth                                           long 79     +7.9     5.9              12             125             391             632             913
+    S2 top tenth                                           long 44     +8.6     9.8              17             174             543             879           1,269
+    S3 predicted pass (0.5 or more)                       long 333     +3.5     2.2              24             237             742           1,200           1,733
+    S4 confident pass (0.80 or more)                       long 67    +11.9     6.8               6              63             197             318             459
+    S5 above the phase rate                               long 263     +5.7     2.5              10             101             315             509             735
+    S6 above the phase rate, by how far                   long 263     +7.3     3.1               8              77             240             389             561
+    fewest years, a few days around the readout: S4, about 6 years
+
+  institutional (227 trades, about 31 a year)
+    split                                                           ceiling  factor  a few days aro      six months        one year       two years     three years
+    S7 top fifth / short bottom fifth                long 49, short 40    +16.4    10.3               8              44             141             347             310
+    S8 predicted pass (0.5 or more) / short predicte long 203, short 24    +14.9    10.6              10              55             175             431             385
+    S9 confident pass (0.80 or more) / short confide long 47, short 18    +25.3    17.4               6              31             101             247             221
+    S10 above the phase rate / short below the phase long 160, short 67    +11.3     4.8               8              43             138             339             303
+    S11 upper half, by rank / short lower half, by r long 116, short 111    +14.3     5.4               5              30              96             236             211
+    S12 above the phase rate, by how far / short bel long 160, short 67    +15.0     7.4               7              38             121             297             265
+    fewest years, a few days around the readout: S11, about 5 years
+
+  the few-days hold needs each readout's date known beforehand: forward, from a dated calendar of the companies' guidance (not built); the six-month hold needs only the completion date

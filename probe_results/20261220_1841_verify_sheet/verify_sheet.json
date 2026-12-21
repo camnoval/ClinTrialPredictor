@@ -1,0 +1,23 @@
+{
+ "decision": "D-182",
+ "written": "2026-12-20T18:42:15",
+ "rows": 598,
+ "by_band": {
+  "under $300 million": 155,
+  "$300 million to $2 billion": 162,
+  "$2 billion to $10 billion": 99,
+  "size unknown": 182
+ },
+ "sheet_sha256": "3f4aa19159346696879410b4fac059c7096866d61824a27eeaaeabcb55c8d47f",
+ "inputs": {
+  "C:\\Users\\camer\\Documents\\Coding\\novartis\\ClinTrialPredictor\\probe_results\\20261220_1748_company_size\\market_reaction_returns.csv": "90bebfbe1b0c2b542810c5ccff686a2c2ce2fbc19edffb3aab7be31a13c81833",
+  "C:\\Users\\camer\\Documents\\Coding\\novartis\\ClinTrialPredictor\\probe_results\\20261220_1435_market_assign\\market_reaction_matched.csv": "c100d96bb9f0913226f57accfc129bde4c392ec9ec0f2f24543d47880ff46ae4",
+  "C:\\Users\\camer\\Documents\\Coding\\novartis\\ClinTrialPredictor\\probe_results\\20261220_1435_market_assign\\market_reaction_reachable_mapped.csv": "1b3330f0d2b9ced507425cccd69e744d174e601d9dc1e1c080ef300e97df0516"
+ },
+ "rules": {
+  "spot_n": 50,
+  "spot_min_agree": 47,
+  "outcome_min_agree": 0.9,
+  "spot_seed": "SHA-256 of the finished answers (services/market_verify.answers_digest)"
+ }
+}

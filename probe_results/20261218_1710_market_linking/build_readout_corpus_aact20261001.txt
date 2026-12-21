@@ -1,0 +1,22 @@
+﻿
+==============================================================================
+THE READOUT CORPUS (D-160: per company, the readout phrases only; texts from SEC's archive)
+==============================================================================
+  companies on a US route: 454; year-or-shorter ranges to sweep: 2,343
+  cache: 26,890 responses already held in data\market\efts; pace at most 3 requests a second
+    company 50 of 454; documents 971
+    company 100 of 454; documents 2,878
+    company 150 of 454; documents 4,247
+    company 200 of 454; documents 5,767
+    company 250 of 454; documents 7,228
+    company 300 of 454; documents 8,213
+    company 350 of 454; documents 9,354
+    company 400 of 454; documents 10,010
+    company 450 of 454; documents 10,663
+  sweep: 2,343 queries (fetched 158, cached 2,185); documents on an 8-K or 6-K 10,722; ranges still truncated at two weeks 0; malformed hits 0
+  fetching 10,722 documents from SEC's archive (at most 5 a second)
+    ... 500 documents fetched, 3,495 from the cache
+    ... 1,000 documents fetched, 6,546 from the cache
+  archive: fetched 1,123, cached 9,573; by kind: other release 6,512; results release 4,184; not text (pdf or image) 26
+
+  the corpus written to data\market\readout_corpus.csv (10,722 documents) and its manifest; no trial is matched yet (the matcher is the next build)

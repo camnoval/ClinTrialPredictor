@@ -1,0 +1,106 @@
+﻿
+==============================================================================
+D-180, WHO MOVES, BY COMPANY SIZE AT THE READOUT (returns read by band and label only)
+==============================================================================
+  registration-only endpoint met model: family shallow_boosting, candidate without_bundle, 86 features, trained on 7,303 trials. Reproduction on its 3,950 test trials: Brier 0.2152 (logged 0.2152), AUROC 0.700 (logged 0.700): REPRODUCED
+  priced events of phase 2 or later: 745 (companies 248)
+
+==============================================================================
+1. SIZE AT THE READOUT (SEC share counts public five trading days before, times the actual close)
+==============================================================================
+  sized 563 of 745; unknown, by reason: a foreign filer's count (ordinary shares against an ADS price) 109; nothing filed by then 56; the latest count is over 400 days old 17
+  control, against the public float on the latest annual cover (where filed): 500 events, within a factor of 3 79.0%; median value / float 1.30 (above 1 expected: insiders' shares are not float)
+  by band: under $300 million 155; $300 million to $2 billion 162; $2 billion to $10 billion 99; over $10 billion 147; size unknown 182
+    pipeline group small: under $300 million 134; $300 million to $2 billion 128; $2 billion to $10 billion 59; over $10 billion 18; size unknown 75
+    pipeline group big  : under $300 million 21; $300 million to $2 billion 34; $2 billion to $10 billion 40; over $10 billion 129; size unknown 107
+
+==============================================================================
+2. PER BAND: THE READOUT WINDOW'S SPREAD, THE MET-MINUS-MISSED JUMP, EVENTS A YEAR
+==============================================================================
+  under $300 million                 events  155 ( 94 companies, about  17.1 a year): spread +48.5 points (log +53.7), median move +17.1; met minus missed +19.9 [-17.5, +55.0] on 24 met and 17 missed
+  $300 million to $2 billion         events  162 ( 91 companies, about  18.0 a year): spread +70.8 points (log +66.0), median move +15.4; met minus missed +65.4 [+36.9, +105.0] on 49 met and 24 missed
+  $2 billion to $10 billion          events   99 ( 48 companies, about  11.0 a year): spread +28.0 points (log +31.3), median move +5.3; met minus missed +14.9 [+0.2, +25.6] on 35 met and 12 missed
+  over $10 billion                   events  147 ( 26 companies, about  16.3 a year): spread +9.2 points (log +8.7), median move +3.1; met minus missed +0.2 [-2.9, +3.9] on 89 met and 12 missed
+  every band but over $10 billion    events  416 (180 companies, about  46.1 a year): spread +54.9 points (log +55.3), median move +13.2; met minus missed +38.9 [+22.1, +58.6] on 108 met and 53 missed
+
+==============================================================================
+3. THE YEARS A 95% TEST WOULD NEED, PER BAND AND SPLIT (ceiling against the phase rate)
+==============================================================================
+  years = factor x (z x spread / ceiling)^2 / events a year; the ceiling uses the band's own jump; in brackets, at the jump's lower 95% bound
+
+  under $300 million (events about 17.1 a year; spread +48.5, log +53.7; jump +19.9)
+    S1 reta top fifth                                                      ceiling   +3.7 factor   6.0: years    474 [n/a]; on log spread 581
+    S2 reta top tenth                                                      ceiling   +4.6 factor  11.3: years    575 [n/a]; on log spread 705
+    S3 reta predicted pass (0.5 or more)                                   ceiling   +1.0 factor   2.3: years   2301 [n/a]; on log spread 2824
+    S4 reta confident pass (0.80 or more)                                  ceiling   +3.8 factor   7.2: years    544 [n/a]; on log spread 668
+    S5 reta above the phase rate                                           ceiling   +2.3 factor   2.6: years    524 [n/a]; on log spread 643
+    S6 reta above the phase rate, by how far                               ceiling   +3.4 factor   3.5: years    333 [n/a]; on log spread 409
+    S7 inst top fifth / bottom fifth                                       ceiling   +7.1 factor  10.0: years    211 [n/a]; on log spread 259
+    S8 inst predicted pass (0.5 or more) / predicted fail (under 0.5)      ceiling   +4.5 factor   5.4: years    288 [n/a]; on log spread 354
+    S9 inst confident pass (0.80 or more) / confident fail (0.45 or less)  ceiling   +7.9 factor  12.4: years    216 [n/a]; on log spread 265
+    S10 inst above the phase rate / below the phase rate                   ceiling   +4.6 factor   4.3: years    219 [n/a]; on log spread 269
+    S11 inst upper half, by rank / lower half, by rank                     ceiling   +6.1 factor   5.3: years    156 [n/a]; on log spread 192
+    S12 inst above the phase rate, by how far / below the phase rate, by h ceiling   +6.5 factor   6.5: years    163 [n/a]; on log spread 200
+    fewest: S11, about 156 years
+
+  $300 million to $2 billion (events about 18.0 a year; spread +70.8, log +66.0; jump +65.4)
+    S1 reta top fifth                                                      ceiling  +12.1 factor   6.1: years     90 [283]; on log spread 78
+    S2 reta top tenth                                                      ceiling  +15.1 factor  11.1: years    106 [334]; on log spread 92
+    S3 reta predicted pass (0.5 or more)                                   ceiling   +3.4 factor   2.1: years    393 [1235]; on log spread 342
+    S4 reta confident pass (0.80 or more)                                  ceiling  +12.4 factor  10.0: years    142 [448]; on log spread 124
+    S5 reta above the phase rate                                           ceiling   +7.6 factor   2.5: years     95 [299]; on log spread 83
+    S6 reta above the phase rate, by how far                               ceiling  +11.0 factor   3.2: years     57 [179]; on log spread 50
+    S7 inst top fifth / bottom fifth                                       ceiling  +23.4 factor  10.1: years     40 [127]; on log spread 35
+    S8 inst predicted pass (0.5 or more) / predicted fail (under 0.5)      ceiling  +14.7 factor  11.2: years    113 [355]; on log spread 98
+    S9 inst confident pass (0.80 or more) / confident fail (0.45 or less)  ceiling  +25.8 factor  27.0: years     89 [278]; on log spread 77
+    S10 inst above the phase rate / below the phase rate                   ceiling  +15.1 factor   4.5: years     44 [137]; on log spread 38
+    S11 inst upper half, by rank / lower half, by rank                     ceiling  +19.9 factor   5.3: years     29 [93]; on log spread 26
+    S12 inst above the phase rate, by how far / below the phase rate, by h ceiling  +21.5 factor   6.7: years     32 [101]; on log spread 28
+    fewest: S11, about 29 years
+
+  $2 billion to $10 billion (events about 11.0 a year; spread +28.0, log +31.3; jump +14.9)
+    S1 reta top fifth                                                      ceiling   +2.8 factor   6.0: years    440 [1649215]; on log spread 547
+    S2 reta top tenth                                                      ceiling   +3.4 factor  10.9: years    517 [1940661]; on log spread 644
+    S3 reta predicted pass (0.5 or more)                                   ceiling   +0.8 factor   2.1: years   1968 [7385153]; on log spread 2449
+    S4 reta confident pass (0.80 or more)                                  ceiling   +2.8 factor   6.5: years    460 [1726213]; on log spread 572
+    S5 reta above the phase rate                                           ceiling   +1.7 factor   2.6: years    498 [1869084]; on log spread 620
+    S6 reta above the phase rate, by how far                               ceiling   +2.5 factor   3.7: years    331 [1242466]; on log spread 412
+    S7 inst top fifth / bottom fifth                                       ceiling   +5.3 factor   9.9: years    196 [734463]; on log spread 244
+    S8 inst predicted pass (0.5 or more) / predicted fail (under 0.5)      ceiling   +3.4 factor  10.1: years    505 [1896444]; on log spread 629
+    S9 inst confident pass (0.80 or more) / confident fail (0.45 or less)  ceiling   +5.9 factor  19.6: years    320 [1201944]; on log spread 399
+    S10 inst above the phase rate / below the phase rate                   ceiling   +3.4 factor   4.2: years    202 [757827]; on log spread 251
+    S11 inst upper half, by rank / lower half, by rank                     ceiling   +4.5 factor   5.3: years    146 [549536]; on log spread 182
+    S12 inst above the phase rate, by how far / below the phase rate, by h ceiling   +4.9 factor   6.9: years    163 [610312]; on log spread 202
+    fewest: S11, about 146 years
+
+  over $10 billion (events about 16.3 a year; spread +9.2, log +8.7; jump +0.2)
+    S1 reta top fifth                                                      ceiling   +0.0 factor   6.1: years 204182 [n/a]; on log spread 182499
+    S2 reta top tenth                                                      ceiling   +0.0 factor  10.8: years 233394 [n/a]; on log spread 208608
+    S3 reta predicted pass (0.5 or more)                                   ceiling   +0.0 factor   2.2: years 910103 [n/a]; on log spread 813452
+    S4 reta confident pass (0.80 or more)                                  ceiling   +0.0 factor   4.5: years 145056 [n/a]; on log spread 129652
+    S5 reta above the phase rate                                           ceiling   +0.0 factor   2.5: years 220330 [n/a]; on log spread 196931
+    S6 reta above the phase rate, by how far                               ceiling   +0.0 factor   3.1: years 126922 [n/a]; on log spread 113443
+    S7 inst top fifth / bottom fifth                                       ceiling   +0.1 factor  10.1: years  91291 [n/a]; on log spread 81596
+    S8 inst predicted pass (0.5 or more) / predicted fail (under 0.5)      ceiling   +0.0 factor   8.5: years 193415 [n/a]; on log spread 172874
+    S9 inst confident pass (0.80 or more) / confident fail (0.45 or less)  ceiling   +0.1 factor  19.8: years 147305 [n/a]; on log spread 131662
+    S10 inst above the phase rate / below the phase rate                   ceiling   +0.0 factor   4.4: years  95162 [n/a]; on log spread 85056
+    S11 inst upper half, by rank / lower half, by rank                     ceiling   +0.1 factor   5.3: years  66698 [n/a]; on log spread 59615
+    S12 inst above the phase rate, by how far / below the phase rate, by h ceiling   +0.1 factor   6.2: years  66120 [n/a]; on log spread 59098
+    fewest: S12, about 66120 years
+
+  every band but over $10 billion (events about 46.1 a year; spread +54.9, log +55.3; jump +38.9)
+    S1 reta top fifth                                                      ceiling   +7.2 factor   6.0: years     59 [184]; on log spread 60
+    S2 reta top tenth                                                      ceiling   +9.0 factor  10.9: years     69 [214]; on log spread 70
+    S3 reta predicted pass (0.5 or more)                                   ceiling   +2.0 factor   2.2: years    270 [837]; on log spread 273
+    S4 reta confident pass (0.80 or more)                                  ceiling   +7.4 factor   7.8: years     74 [229]; on log spread 75
+    S5 reta above the phase rate                                           ceiling   +4.5 factor   2.6: years     65 [200]; on log spread 65
+    S6 reta above the phase rate, by how far                               ceiling   +6.6 factor   3.4: years     41 [127]; on log spread 41
+    S7 inst top fifth / bottom fifth                                       ceiling  +13.9 factor  10.0: years     26 [82]; on log spread 27
+    S8 inst predicted pass (0.5 or more) / predicted fail (under 0.5)      ceiling   +8.8 factor   7.6: years     50 [157]; on log spread 51
+    S9 inst confident pass (0.80 or more) / confident fail (0.45 or less)  ceiling  +15.4 factor  17.0: years     37 [114]; on log spread 37
+    S10 inst above the phase rate / below the phase rate                   ceiling   +9.0 factor   4.4: years     28 [86]; on log spread 28
+    S11 inst upper half, by rank / lower half, by rank                     ceiling  +11.8 factor   5.3: years     20 [61]; on log spread 20
+    S12 inst above the phase rate, by how far / below the phase rate, by h ceiling  +12.8 factor   6.8: years     21 [66]; on log spread 22
+    fewest: S11, about 20 years
+
+  caveats: the events are the scorer's at 0.50 (65% right on its sheet: a wrong pair shrinks the jump and keeps the spread, so the years are too many rather than too few); events a year are what this pipeline found, not every readout; met trials are found more often than missed ones (D-173's lean)

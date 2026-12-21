@@ -1,0 +1,104 @@
+﻿
+==============================================================================
+STEP 3, PRICES (D-154; day 0 by D-164; legs by D-165; rules fixed before any price was read)
+==============================================================================
+  events: 369 matched (v19) and 107 hand-verified pairs (sheets 2 to 4)
+  prices: Yahoo's daily chart, adjusted closes 2015-01-01 to 2026-12-15; cache data\market\prices (162 held); at most 1 request a second
+  caveats (D-154): unofficial; for personal use; Yahoo's terms bar earning income from it without written permission (a trading use needs a licensed source); delisted symbols often absent; adjusted prices are revised over time (each response is pinned by SHA-256)
+  positive control XBI: 3,006 days, 2015-01-02 to 2026-12-15 (State Street SPDR S&P Biotech ETF)
+  positive control ^GSPC: 3,006 days, 2015-01-02 to 2026-12-15 (S&P 500)
+  symbols: 160; with data 147; none 13; fetched 1, from the cache 161
+  renamed (D-166): OCUP is fetched as IRD (Nasdaq Equity Corporate Actions Alert #2024-513: Ocuphire Pharma became Opus Genetics, symbol IRD from 2024-10-24, same CUSIP 67577R102)
+
+==============================================================================
+SECOND SOURCES FOR WHAT YAHOO LACKS (D-166: each checked against Yahoo on listed controls first)
+==============================================================================
+  tiingo: controls AXSM agreement 1.0000 over 1509 days; VRTX agreement 1.0000 over 1509 days: USED (needs 0.99 on each)
+    tiingo AERI     1,989 days 2015-01-02 to 2023-01-03 | name: Aerie Pharmaceuticals Inc | ended: used
+    tiingo ALLK     1,716 days 2018-07-19 to 2025-05-15 | name: Allakos Inc | ended: used
+    tiingo BPMC     2,570 days 2015-04-30 to 2025-07-18 | name: Blueprint Medicines Corp | ended: used
+    tiingo CERE     945 days 2020-10-28 to 2024-08-01 | name: Cerevel Therapeutics Holdings Inc | ended: used
+    tiingo GRTX     none (Not found.)
+    tiingo GTHX     1,847 days 2017-05-17 to 2024-09-18 | name: G1 Therapeutics Inc | ended | NAME DIFFERS: not used
+    tiingo ITCI     2,578 days 2015-01-02 to 2025-04-02 | name: Intra-Cellular Therapies Inc | ended: used
+    tiingo KRTX     1,189 days 2019-06-28 to 2024-04-01 | name: Karuna Therapeutics Inc | ended: used
+    tiingo NGM      1,260 days 2019-04-04 to 2024-04-05 | name: Ngm Biopharmaceuticals Inc | ended: used
+    tiingo SGEN     2,258 days 2015-01-02 to 2024-01-09 | name: Seagen Inc | ended: used
+    tiingo TBPH     2,948 days 2015-01-02 to 2026-09-23 | name: Theravance Biopharma Inc | ended: used
+    tiingo XLRN     1,736 days 2015-01-02 to 2021-11-22 | name: Acceleron Pharma Inc | ended: used
+    tiingo ZEAL     1,301 days 2017-08-09 to 2022-10-07 | name: Zealand Pharma A/S. | ended: used
+  tiingo: fetched 29, from the cache 0
+  stooq: controls AXSM none (refused: stooq answered HTTP 200: <!DOCTYPE html><html><head><meta charset="utf-8"><meta n); VRTX none (refused: stooq answered HTTP 200: <!DOCTYPE html><html><head><meta charset="utf-8"><meta n): NOT USED (needs 0.99 on each)
+  after the second sources: with data 158; none 2
+
+==============================================================================
+SYMBOLS FROM THE DATED PARENT TABLE (route 'us'): Yahoo's company against ours (reuse guard)
+==============================================================================
+    TBPH     same | tiingo: Theravance Biopharma Inc                 | ours: Theravance Biopharma, Nasdaq TBPH
+    GTHX     no data (No data found, symbol may be delisted) | ours: G1 Therapeutics, Nasdaq GTHX, until Pharmacosmos bought it
+    SGEN     same | tiingo: Seagen Inc                               | ours: Seagen, Nasdaq SGEN, until Pfizer bought it
+    XLRN     same | tiingo: Acceleron Pharma Inc                     | ours: Acceleron, Nasdaq XLRN, until Merck & Co bought it
+    AERI     same | tiingo: Aerie Pharmaceuticals Inc                | ours: Aerie, Nasdaq AERI, until Alcon bought it
+    SUPN     same | yahoo: Supernus, Inc.                           | ours: Supernus, Nasdaq SUPN, until its merger with Indivior
+    ITCI     same | tiingo: Intra-Cellular Therapies Inc             | ours: Intra-Cellular, Nasdaq ITCI, until Johnson & Johnson bought 
+    AZN      same | yahoo: AstraZeneca PLC                          | ours: AstraZeneca PLC ADS (NYSE, Nasdaq from 2021; same ticker)
+    SNY      same | yahoo: Sanofi                                   | ours: Genzyme owned by Sanofi
+    CALA     same | yahoo: Calithera Biosciences, Inc.              | ours: Calithera, Nasdaq CALA
+    BPMC     same | tiingo: Blueprint Medicines Corp                 | ours: Blueprint Medicines, Nasdaq BPMC, until Sanofi bought it
+    VNDA     same | yahoo: Vanda Pharmaceuticals Inc.               | ours: Vanda, Nasdaq
+    ZEAL     same | tiingo: Zealand Pharma A/S.                      | ours: Zealand Pharma ADS, Nasdaq (medium: ADS status after 2022 un
+    GRTX     no data (No data found, symbol may be delisted) | ours: Galera, Nasdaq GRTX from its 2019-11-07 IPO
+    TNXP     same | yahoo: Tonix Pharmaceuticals Holding Corp.      | ours: Tonix Pharmaceuticals Holding, Nasdaq
+    GSK      same | yahoo: GSK plc                                  | ours: ViiV majority-owned by GSK, NYSE GSK
+    CERE     same | tiingo: Cerevel Therapeutics Holdings Inc        | ours: Cerevel, Nasdaq CERE, until AbbVie bought it
+    HCM      same | yahoo: HUTCHMED (China) Limited                 | ours: HUTCHMED ADS, Nasdaq
+    ALLK     same | tiingo: Allakos Inc                              | ours: Allakos, Nasdaq ALLK
+    GMAB     same | yahoo: Genmab A/S                               | ours: Genmab ADS, Nasdaq from 2019-07-18
+    NGM      same | tiingo: Ngm Biopharmaceuticals Inc               | ours: NGM Bio, Nasdaq NGM
+    SYBX     same | yahoo: Synlogic, Inc.                           | ours: Synlogic, Nasdaq
+    EVLO     same | yahoo: Evelo Biosciences, Inc.                  | ours: Evelo, Nasdaq EVLO
+    IRD      same | yahoo: Opus Genetics, Inc.                      | ours: Ocuphire, Nasdaq OCUP (renamed Opus Genetics, IRD, in 2024)
+    KRTX     same | tiingo: Karuna Therapeutics Inc                  | ours: Karuna, Nasdaq KRTX, until Bristol Myers Squibb bought it
+    TAK      same | yahoo: Takeda Pharmaceutical Company Limited    | ours: Takeda ADS, NYSE from 2018-12-28
+    ALVO     same | yahoo: Alvotech                                 | ours: Alvotech, Nasdaq from 2022-06-16
+    NAMS     same | yahoo: NewAmsterdam Pharma Company N.V.         | ours: NewAmsterdam Pharma, Nasdaq from 2022-11-22
+    VXRT     same | yahoo: Vaxart, Inc.                             | ours: Vaxart, Nasdaq
+    RYTM     same | yahoo: Rhythm Pharmaceuticals, Inc.             | ours: Rhythm, Nasdaq
+
+==============================================================================
+DAY 0 (D-164: the release's own date when the document states one 1 to 14 days before the filing)
+==============================================================================
+  matched (v19)  filing date 310; release date 59 (days before the filing: 1: 39, 2: 5, 3: 6, 4: 2, 5: 3, 6: 4)
+  hand-verified  filing date 89; release date 18 (days before the filing: 1: 13, 2: 2, 3: 1, 6: 2)
+
+==============================================================================
+COVERAGE BY STATUS (labels read only to show who is lost, as in step 1)
+==============================================================================
+  matched (v19)  phase 2 or later combined   345: ok 336; no price data (Yahoo nor a second source) 4; lacks days -1 to +1 4; split error (excluded) 1
+      met                    priced  102 of  103 (99.0%)
+      not met                priced   43 of   44 (97.7%)
+      no endpoint met label  priced  191 of  198 (96.5%)
+  matched (v19)  phase 2 or later small      209: ok 200; no price data (Yahoo nor a second source) 4; lacks days -1 to +1 4; split error (excluded) 1
+  matched (v19)  phase 2 or later big        136: ok 136
+  matched (v19)  phase 1 or none  combined    24: ok 24
+      met                    priced    0 of    0 (undefined)
+      not met                priced    0 of    0 (undefined)
+      no endpoint met label  priced   24 of   24 (100.0%)
+  matched (v19)  phase 1 or none  small       21: ok 21
+  matched (v19)  phase 1 or none  big          3: ok 3
+  hand-verified  phase 2 or later combined   107: ok 102; no price data (Yahoo nor a second source) 3; lacks days -1 to +1 1; split error (excluded) 1
+      met                    priced   30 of   31 (96.8%)
+      not met                priced   12 of   13 (92.3%)
+      no endpoint met label  priced   60 of   63 (95.2%)
+  hand-verified  phase 2 or later small       73: ok 68; no price data (Yahoo nor a second source) 3; lacks days -1 to +1 1; split error (excluded) 1
+  hand-verified  phase 2 or later big         34: ok 34
+  priced by source: hand-verified tiingo 11; hand-verified yahoo 91; matched (v19) tiingo 30; matched (v19) yahoo 330
+  split errors (excluded): NCT03393884 IMNN 2024-07-30 (matched (v19)); NCT03393884 IMNN 2024-07-30 (hand-verified)
+  symbols with no data, by events lost: GTHX 3, GRTX 1
+
+==============================================================================
+STEP 3'S RULE (D-154: NOT GOOD if over 10% of phase 2 or later events lack days -1 to +1)
+==============================================================================
+  matched (v19), phase 2 or later, small and big combined: 9 of 345 lack days -1 to +1 (2.6%): PASSES (limit 10%)
+
+  events written to market_reaction_returns.csv (no labels)

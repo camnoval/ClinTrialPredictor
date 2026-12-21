@@ -1,0 +1,6 @@
+﻿run forward started 2026-12-20T17:14:17
+python C:\Users\camer\Documents\Coding\novartis\ClinTrialPredictor\.venv\Scripts\python.exe
+trade universe from C:\Users\camer\Documents\Coding\novartis\ClinTrialPredictor\probe_results\20261220_1629_trading
+17:14:19 exit 0  gate  C:\Users\camer\Documents\Coding\novartis\ClinTrialPredictor\.venv\Scripts\python.exe scripts\run_checks.py --skip-if-unchanged  -> probe_results\20261220_1714_forward\run_checks_aact20261001.txt
+17:15:29 exit 0  the forward freeze  C:\Users\camer\Documents\Coding\novartis\ClinTrialPredictor\.venv\Scripts\python.exe audit\freeze_forward.py --out-dir probe_results\20261220_1714_forward  -> probe_results\20261220_1714_forward\freeze_forward_aact20261001.txt
+17:16:31 exit 0  the sizing  C:\Users\camer\Documents\Coding\novartis\ClinTrialPredictor\.venv\Scripts\python.exe audit\size_trading.py --trades-from C:\Users\camer\Documents\Coding\novartis\ClinTrialPredictor\probe_results\20261220_1629_trading --out-dir probe_results\20261220_1714_forward  -> probe_results\20261220_1714_forward\size_trading_aact20261001.txt

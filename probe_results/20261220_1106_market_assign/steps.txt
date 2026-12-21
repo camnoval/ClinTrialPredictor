@@ -1,0 +1,5 @@
+﻿run market_assign started 2026-12-20T11:06:42
+python C:\Users\camer\Documents\Coding\novartis\ClinTrialPredictor\.venv\Scripts\python.exe
+mapped trials from C:\Users\camer\Documents\Coding\novartis\ClinTrialPredictor\probe_results\20261218_1710_market_linking; any-filer documents from C:\Users\camer\Documents\Coding\novartis\ClinTrialPredictor\probe_results\20261219_1638_overnight
+11:08:30 exit 0  gate  C:\Users\camer\Documents\Coding\novartis\ClinTrialPredictor\.venv\Scripts\python.exe scripts\run_checks.py --skip-if-unchanged  -> probe_results\20261220_1106_market_assign\run_checks_aact20261001.txt
+11:18:11 exit 0  assign releases to trials  C:\Users\camer\Documents\Coding\novartis\ClinTrialPredictor\.venv\Scripts\python.exe audit\link_assign.py --run-dir C:\Users\camer\Documents\Coding\novartis\ClinTrialPredictor\probe_results\20261218_1710_market_linking --anyfiler-dir C:\Users\camer\Documents\Coding\novartis\ClinTrialPredictor\probe_results\20261219_1638_overnight --out-dir probe_results\20261220_1106_market_assign  -> probe_results\20261220_1106_market_assign\link_assign_aact20261001.txt

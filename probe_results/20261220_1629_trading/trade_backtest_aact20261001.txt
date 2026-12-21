@@ -1,0 +1,167 @@
+﻿
+==============================================================================
+D-177, THE TRADING TEST (D-176: the model frozen; rules fixed before any price was read; report-only)
+==============================================================================
+  registration-only endpoint met model: family shallow_boosting, candidate without_bundle, 86 features, trained on 7,303 trials. Reproduction on its 3,950 test trials: Brier 0.2152 (logged 0.2152), AUROC 0.700 (logged 0.700): REPRODUCED
+  scored test side for the sizing: 3,950 trials, met 59.1%
+
+==============================================================================
+1. THE UNIVERSE (small sponsors, US route, phase 2 or later, actual primary completion; isolated)
+==============================================================================
+  mapped trials 12,931; in the universe 585; out, by first reason: not small 10,497; another phase 2+ trial of the company within 180 days 940; phase 1 or none 909
+  companies 304; stopped early (terminated, suspended or withdrawn: read beside) 145
+
+==============================================================================
+2. THE PREDICTIONS (written and hashed before any price is read)
+==============================================================================
+  trading_predictions.csv: 585 trials; SHA-256 716afecff0a8cd65531ef97efb19a9cfb4ad788589a61b19c8d53e058f4a9eee
+  readout dates (the scorer's pairs at 0.8 or more, earliest; exits only): 120 of 585
+
+==============================================================================
+3. PRICES (Yahoo's daily chart with volume; Tiingo for what Yahoo lacks, D-166's checks)
+==============================================================================
+  positive control XBI: 3,006 days, 2015-01-02 to 2026-12-15
+    ... 50 fetched, 44 from the cache
+    ... 100 fetched, 83 from the cache
+    ... 150 fetched, 135 from the cache
+  symbols 304; with data 286; none 18; fetched 159, from the cache 146
+  tiingo: controls AXSM agreement 1.0000 over 1509 days; VRTX agreement 1.0000 over 1509 days: USED (needs 0.99 on each)
+    tiingo ALLK     1,716 days 2018-07-19 to 2025-05-15 | name: Allakos Inc | ended: used
+    tiingo APLS     2,138 days 2017-11-09 to 2026-05-14 | name: Apellis Pharmaceuticals Inc | ended: used
+    tiingo BPMC     2,570 days 2015-04-30 to 2025-07-18 | name: Blueprint Medicines Corp | ended: used
+    tiingo CNCE     2,057 days 2015-01-02 to 2023-03-06 | name: Concert Pharmaceuticals Inc | ended: used
+    tiingo GNFT     1,673 days 2019-03-27 to 2025-11-19 | name: Genfit | ended: used
+    tiingo GRTX     none (Not found.)
+    tiingo GTHX     1,847 days 2017-05-17 to 2024-09-18 | name: G1 Therapeutics Inc | ended | NAME DIFFERS: not used
+    tiingo INDV     1 days 2025-11-05 to 2025-11-05 | ended | NAME DIFFERS: not used
+    tiingo ITCI     2,578 days 2015-01-02 to 2025-04-02 | name: Intra-Cellular Therapies Inc | ended: used
+    tiingo KRTX     1,189 days 2019-06-28 to 2024-04-01 | name: Karuna Therapeutics Inc | ended: used
+    tiingo MRTX     2,278 days 2015-01-02 to 2024-01-22 | name: Mirati Therapeutics Inc | ended: used
+    tiingo MYL      1,481 days 2015-01-02 to 2020-11-19 | name: Mylan N.V. | ended: used
+    tiingo NGM      1,260 days 2019-04-04 to 2024-04-05 | name: Ngm Biopharmaceuticals Inc | ended: used
+    tiingo SPPI     2,159 days 2015-01-02 to 2023-08-01 | name: Spectrum Pharmaceuticals Inc | ended: used
+    tiingo SVA      2,221 days 2015-01-02 to 2026-12-15 | name: Sinovac Biotech Ltd | STILL TRADING (a reused symbol?) | NAME DIFFERS: not used
+    tiingo TBPH     2,948 days 2015-01-02 to 2026-09-23 | name: Theravance Biopharma Inc | ended: used
+    tiingo XLRN     1,736 days 2015-01-02 to 2021-11-22 | name: Acceleron Pharma Inc | ended: used
+    tiingo ZEAL     1,301 days 2017-08-09 to 2022-10-07 | name: Zealand Pharma A/S. | ended: used
+  tiingo: fetched 12, from the cache 27
+  stooq: controls AXSM none (refused: stooq answered HTTP 200: <!DOCTYPE html><html><head><meta charset="utf-8"><meta n); VRTX none (refused: stooq answered HTTP 200: <!DOCTYPE html><html><head><meta charset="utf-8"><meta n): NOT USED (needs 0.99 on each)
+  after the second sources: with data 300; none 4
+  symbols with a volume series 300 of 300
+
+==============================================================================
+4. THE TRADES (entry the close after completion; exits by D-177; returns against XBI)
+==============================================================================
+  priced trades 567 of 585; lost, by reason and fifth of the score (1 lowest):
+    no close at entry                        1:   0  2:   3  3:   2  4:   1  5:   3
+    no price data (Yahoo nor a second source) 1:   3  2:   0  3:   1  4:   0  5:   3
+    symbol now another company's             1:   0  2:   0  3:   0  4:   0  5:   2
+  readout exits 106; six-month exits 461; series ended inside the hold 2 (exit at the last close)
+  trades whose found readout came on or before entry (a late trade by this rule): 9
+  retail        floor $1,000,000 a day: trades 387 (exploration 191, confirmation 196; companies 213); under the liquidity floor by fifth 1: 42 2: 33 3: 33 4: 42 5: 30
+  institutional floor $5,000,000 a day: trades 227 (exploration 112, confirmation 115; companies 129); under the liquidity floor by fifth 1: 74 2: 68 3: 73 4: 65 5: 60
+
+==============================================================================
+5. SIZING (D-177: on the confirmation half, before any trade's return is read)
+==============================================================================
+  retail: placebo windows 4,832 (every quarter's first day, the same stocks, six months), spread +81.9 points; with the readout's jump (+48.3, base rate 59.1%) +85.3; confirmation trades 196, about 52 a year
+    R1 buy the top fifth, out after the readout                 books  42 long   0 short: detectable +44.7, a market ignoring the model leaves +7.9: FAILS (needs about 32.2 times the trades; at today's pace about 121 years of confirmation-era trades)
+    R2 buy the top fifth, hold six months                       books  42 long   0 short: detectable +44.7, a market ignoring the model leaves +7.9: FAILS (needs about 32.2 times the trades; at today's pace about 121 years of confirmation-era trades)
+    R3 skip the bottom fifth, buy the rest                      books 167 long   0 short: detectable +27.7, a market ignoring the model leaves +2.1: FAILS (needs about 169.3 times the trades; at today's pace about 634 years of confirmation-era trades)
+    R4 buy the top fifth by the raw prediction                  books  48 long   0 short: detectable +42.3, a market ignoring the model leaves +10.6: FAILS (needs about 16.1 times the trades; at today's pace about 60 years of confirmation-era trades)
+    R5 buy the top tenth                                        books  23 long   0 short: detectable +57.9, a market ignoring the model leaves +8.6: FAILS (needs about 45.3 times the trades; at today's pace about 170 years of confirmation-era trades)
+  institutional: placebo windows 2,662 (every quarter's first day, the same stocks, six months), spread +56.1 points; with the readout's jump (+48.3, base rate 59.1%) +60.9; confirmation trades 115, about 31 a year
+    I1 long the top fifth, short the bottom fifth               books  27 long  17 short: detectable +58.1, a market ignoring the model leaves +16.4: FAILS (needs about 12.6 times the trades; at today's pace about 47 years of confirmation-era trades)
+    I2 long top, short bottom, risk-weighted                    books  27 long  17 short: detectable +66.5, a market ignoring the model leaves +16.4: FAILS (needs about 16.5 times the trades; at today's pace about 62 years of confirmation-era trades)
+    I3 short the bottom fifth only                              books   0 long  17 short: detectable +45.5, a market ignoring the model leaves +8.5: FAILS (needs about 28.6 times the trades; at today's pace about 107 years of confirmation-era trades)
+    I4 every trade, long above the median, short below, by rank books  63 long  52 short: detectable +40.9, a market ignoring the model leaves +14.3: FAILS (needs about 8.1 times the trades; at today's pace about 31 years of confirmation-era trades)
+    I5 long top, short bottom, hold six months                  books  27 long  17 short: detectable +58.1, a market ignoring the model leaves +16.4: FAILS (needs about 12.6 times the trades; at today's pace about 47 years of confirmation-era trades)
+
+==============================================================================
+6. THE BACKTEST (every strategy printed; a verdict only by section 8's rule)
+==============================================================================
+  points are returns per trade against XBI after costs (round trip 1%; shorts' borrow 10% a year unless named); intervals company-clustered
+
+  R1 buy the top fifth, out after the readout (retail; prediction minus phase rate; out after the readout; equal)
+    exploration   long  37 short   0 companies 136: edge over buying every trade +5.8 [-10.4, +22.2]; the book's own mean +7.8 [-8.9, +25.4]; positions losing 48.6%; worst drawdown 4.0 stakes
+    confirmation  long  42 short   0 companies 140: edge over buying every trade -0.3 [-21.5, +23.5] (97.5%: [-24.2, +28.2]); the book's own mean +0.1 [-22.3, +27.0] (97.5%: [-25.1, +31.9]); positions losing 64.3%; worst drawdown 5.2 stakes
+    whole period  long  79 short   0 companies 213: edge over buying every trade +2.5 [-11.5, +17.1]; the book's own mean +3.7 [-10.6, +19.2]; positions losing 57.0%; worst drawdown 5.2 stakes
+    by entry year: 2017 +16.7, 2018 -7.8, 2019 -47.3, 2020 +63.3, 2021 +16.6, 2022 +41.2, 2023 +24.8, 2024 -9.5, 2025 -28.4
+    beside: without early-stopped trials +4.4
+
+  R2 buy the top fifth, hold six months (retail; prediction minus phase rate; hold six months; equal)
+    exploration   long  37 short   0 companies 136: edge over buying every trade +5.3 [-11.2, +21.8]; the book's own mean +8.2 [-9.0, +27.0]; positions losing 51.4%; worst drawdown 4.1 stakes
+    confirmation  long  42 short   0 companies 140: edge over buying every trade -3.4 [-25.1, +20.7] (97.5%: [-27.7, +26.0]); the book's own mean -0.3 [-22.5, +26.3] (97.5%: [-25.2, +31.3]); positions losing 64.3%; worst drawdown 4.4 stakes
+    whole period  long  79 short   0 companies 213: edge over buying every trade +0.7 [-13.5, +15.4]; the book's own mean +3.7 [-10.6, +19.4]; positions losing 58.2%; worst drawdown 4.4 stakes
+    by entry year: 2017 +9.3, 2018 -6.9, 2019 -51.8, 2020 +72.2, 2021 +14.9, 2022 +32.6, 2023 +25.5, 2024 -8.0, 2025 -37.2
+    beside: without early-stopped trials +2.1
+
+  R3 skip the bottom fifth, buy the rest (retail; prediction minus phase rate; out after the readout; equal)
+    exploration   long 148 short   0 companies 136: edge over buying every trade +1.5 [-4.1, +6.4]; the book's own mean +3.4 [-6.5, +13.9]; positions losing 56.8%; worst drawdown 5.2 stakes
+    confirmation  long 167 short   0 companies 140: edge over buying every trade +0.8 [-2.4, +4.2] (97.5%: [-2.9, +4.6]); the book's own mean +1.2 [-9.6, +15.0] (97.5%: [-10.8, +17.5]); positions losing 61.1%; worst drawdown 12.6 stakes
+    whole period  long 315 short   0 companies 213: edge over buying every trade +1.1 [-1.6, +3.7]; the book's own mean +2.3 [-5.3, +10.2]; positions losing 59.0%; worst drawdown 12.6 stakes
+    by entry year: 2017 +6.2, 2018 +1.0, 2019 -9.2, 2020 +10.5, 2021 +0.7, 2022 +1.8, 2023 +2.6, 2024 -1.5, 2025 +2.3
+    beside: without early-stopped trials +2.3
+
+  R4 buy the top fifth by the raw prediction (retail; raw prediction; out after the readout; equal)
+    exploration   long  31 short   0 companies 136: edge over buying every trade +13.5 [-4.5, +31.1]; the book's own mean +15.4 [-2.6, +34.1]; positions losing 45.2%; worst drawdown 1.7 stakes
+    confirmation  long  48 short   0 companies 140: edge over buying every trade -1.1 [-20.8, +21.3] (97.5%: [-23.2, +24.9]); the book's own mean -0.7 [-21.1, +24.0] (97.5%: [-23.5, +29.6]); positions losing 66.7%; worst drawdown 5.7 stakes
+    whole period  long  79 short   0 companies 213: edge over buying every trade +4.5 [-10.0, +20.1]; the book's own mean +5.7 [-9.4, +22.8]; positions losing 58.2%; worst drawdown 5.7 stakes
+    by entry year: 2017 +26.1, 2018 -1.9, 2019 -31.7, 2020 +54.2, 2021 +12.7, 2022 +35.7, 2023 +26.0, 2024 -4.5, 2025 -49.0
+    beside: without early-stopped trials +2.3
+
+  R5 buy the top tenth (retail; prediction minus phase rate; out after the readout; equal)
+    exploration   long  21 short   0 companies 136: edge over buying every trade +6.6 [-13.5, +28.8]; the book's own mean +8.5 [-11.3, +29.8]; positions losing 42.9%; worst drawdown 1.7 stakes
+    confirmation  long  23 short   0 companies 140: edge over buying every trade -6.0 [-32.8, +26.2] (97.5%: [-35.9, +31.3]); the book's own mean -5.5 [-31.4, +28.1] (97.5%: [-35.5, +33.3]); positions losing 65.2%; worst drawdown 3.7 stakes
+    whole period  long  44 short   0 companies 213: edge over buying every trade +0.0 [-17.1, +19.5]; the book's own mean +1.2 [-16.0, +20.9]; positions losing 54.5%; worst drawdown 3.7 stakes
+    by entry year: 2017 +26.8, 2018 -2.5, 2019 -24.0, 2020 +30.0, 2021 +12.1, 2022 +18.5, 2023 +100.9, 2024 -20.5, 2025 -27.1
+    beside: without early-stopped trials -0.7
+
+  I1 long the top fifth, short the bottom fifth (institutional; prediction minus phase rate; out after the readout; equal)
+    exploration   long  22 short  23 companies  86: profit, $1 a book +7.7 [-15.7, +34.2]; positions losing 40.0%; worst drawdown 3.0 stakes
+    confirmation  long  27 short  17 companies  82: profit, $1 a book -6.4 [-34.7, +31.7] (97.5%: [-39.1, +35.8]); positions losing 54.5%; worst drawdown 4.9 stakes
+    whole period  long  49 short  40 companies 129: profit, $1 a book -1.3 [-21.1, +24.1]; positions losing 47.2%; worst drawdown 4.9 stakes
+    by entry year: 2017 +10.0, 2018 -18.9, 2019 -56.4, 2020 +40.9, 2021 +17.2, 2022 +0.6, 2023 +1.0, 2024 -32.9, 2025 -4.9
+    beside: without early-stopped trials -0.9; borrow 0% +2.9, 10% -1.3, 30% -9.7
+
+  I2 long top, short bottom, risk-weighted (institutional; prediction minus phase rate; out after the readout; risk-weighted)
+    exploration   long  22 short  23 companies  86: profit, $1 a book +9.2 [-9.2, +29.1]; positions losing 40.0%; worst drawdown 3.0 stakes
+    confirmation  long  27 short  17 companies  82: profit, $1 a book -7.0 [-32.9, +19.7] (97.5%: [-36.1, +24.2]); positions losing 54.5%; worst drawdown 4.9 stakes
+    whole period  long  49 short  40 companies 129: profit, $1 a book +2.1 [-14.9, +20.2]; positions losing 47.2%; worst drawdown 4.9 stakes
+    by entry year: 2017 +11.6, 2018 -16.5, 2019 -44.4, 2020 +34.0, 2021 +14.6, 2022 -25.1, 2023 -0.1, 2024 -25.1, 2025 -8.6
+    beside: without early-stopped trials +2.7; borrow 0% +6.0, 10% +2.1, 30% -5.9
+
+  I3 short the bottom fifth only (institutional; prediction minus phase rate; out after the readout; equal)
+    exploration   long   0 short  23 companies  86: profit, $1 a book -7.1 [-22.1, +4.7]; positions losing 39.1%; worst drawdown 1.6 stakes
+    confirmation  long   0 short  17 companies  82: profit, $1 a book +2.9 [-11.9, +18.7] (97.5%: [-14.3, +21.5]); positions losing 35.3%; worst drawdown 0.9 stakes
+    whole period  long   0 short  40 companies 129: profit, $1 a book -2.8 [-12.2, +6.5]; positions losing 37.5%; worst drawdown 2.4 stakes
+    by entry year: 2017 +13.8, 2018 +2.0, 2019 -31.0, 2020 -16.3, 2021 -5.9, 2022 -42.9, 2023 +8.4, 2024 -6.9, 2025 +14.0
+    beside: without early-stopped trials -1.5; borrow 0% +1.3, 10% -2.8, 30% -11.2
+
+  I4 every trade, long above the median, short below, by rank (institutional; prediction minus phase rate; out after the readout; rank-weighted)
+    exploration   long  53 short  59 companies  86: profit, $1 a book -7.3 [-26.3, +10.9]; positions losing 50.9%; worst drawdown 9.3 stakes
+    confirmation  long  63 short  52 companies  82: profit, $1 a book -4.3 [-24.3, +19.6] (97.5%: [-26.9, +22.7]); positions losing 53.0%; worst drawdown 6.0 stakes
+    whole period  long 116 short 111 companies 129: profit, $1 a book -7.1 [-20.8, +9.7]; positions losing 52.0%; worst drawdown 11.5 stakes
+    by entry year: 2017 -2.2, 2018 -12.2, 2019 -63.7, 2020 +23.9, 2021 +8.0, 2022 +21.3, 2023 -5.7, 2024 -18.8, 2025 -5.8
+    beside: without early-stopped trials -7.7; borrow 0% -3.0, 10% -7.1, 30% -15.3
+
+  I5 long top, short bottom, hold six months (institutional; prediction minus phase rate; hold six months; equal)
+    exploration   long  22 short  23 companies  86: profit, $1 a book +8.1 [-17.1, +36.9]; positions losing 42.2%; worst drawdown 3.1 stakes
+    confirmation  long  27 short  17 companies  82: profit, $1 a book -7.1 [-35.2, +30.8] (97.5%: [-40.1, +35.6]); positions losing 56.8%; worst drawdown 4.9 stakes
+    whole period  long  49 short  40 companies 129: profit, $1 a book -1.5 [-21.9, +24.7]; positions losing 49.4%; worst drawdown 4.9 stakes
+    by entry year: 2017 +4.0, 2018 -16.7, 2019 -66.1, 2020 +56.1, 2021 +10.1, 2022 -1.7, 2023 +1.8, 2024 -33.9, 2025 -6.7
+    beside: without early-stopped trials -0.9; borrow 0% +3.3, 10% -1.5, 30% -11.2
+
+==============================================================================
+7. THE LUCK LINE (the best strategy of each version when predictions are shuffled among its trades)
+==============================================================================
+  retail        best of its 5 strategies, whole period: +4.5; with the predictions shuffled (1000 times) the best reaches +18.9 one time in twenty: inside what luck gives
+  institutional best of its 5 strategies, whole period: +2.1; with the predictions shuffled (1000 times) the best reaches +14.7 one time in twenty: inside what luck gives
+
+==============================================================================
+8. THE CHOICE (exploration) AND THE VERDICT (confirmation, once, at 97.5%)
+==============================================================================
+  retail        NOT DECIDABLE AT THIS SIZE: no strategy passes sizing; the forward freeze (Part 4) decides
+  institutional NOT DECIDABLE AT THIS SIZE: no strategy passes sizing; the forward freeze (Part 4) decides
+
+  written: trading_predictions.csv, trading_trades.csv

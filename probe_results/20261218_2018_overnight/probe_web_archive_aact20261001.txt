@@ -1,0 +1,11 @@
+﻿
+==============================================================================
+THE WEB ARCHIVE PROBE (D-168: a measurement of the newswire route; the Internet Archive's CDX index)
+==============================================================================
+  stopped at the time limit (150 min)
+  requests: HTTP 503 286; HTTP 200 167; HTTP 504 39; HTTP 502 3; ConnectionError 1; 150 min
+  Business Wire  trials probed 18; with readout-like addresses  9; with any address 11; with failed requests 18
+  GlobeNewswire  trials probed 18; with readout-like addresses  6; with any address  9; with failed requests 17
+  PR Newswire    trials probed 18; with readout-like addresses  0; with any address  0; with failed requests 17
+  readout-like addresses by D-167's recall answer (rows x wires): exists outside the list 12; in the list 3
+  written to web_archive_probe.csv

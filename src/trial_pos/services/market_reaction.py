@@ -117,6 +117,103 @@ def population_reason(row: Mapping, registered: Optional[date], has_features: bo
     return IN_POPULATION
 
 
+# ---- D-167 (2026-12-18): the widened population -------------------------------------------------
+# The owner: the population is every trial whose outcome was unknown when the model was trained,
+# not only those started after the boundary. A trial that started before the boundary but
+# completed its primary endpoint on or after it (D-58's straddler) is as unseen by the model as a
+# test-side trial: the model trained only on outcomes known before the boundary. A trial whose
+# outcome WAS known before the boundary (it trained the model) is never in it.
+POPULATION_BASE, POPULATION_WIDENED = "base", "widened"
+POPULATIONS = (POPULATION_BASE, POPULATION_WIDENED)
+COMPLETED_BEFORE = "primary completion before the split boundary (outcome could have trained the model)"
+TRAINED_ON = "on the model's training side (its outcome was known before the boundary)"
+START_ABSENT = "start date absent"
+WIDENED_REASONS = (NOT_DRUG, NO_REGISTRATION, REGISTERED_LATE, TIMING_UNKNOWN, START_ABSENT,
+                   START_NOT_ACTUAL, COMPLETION_NOT_ACTUAL, COMPLETED_BEFORE, COMPLETION_TOO_LATE,
+                   TRAINED_ON, NO_FEATURES)
+
+
+def population_reason_widened(row: Mapping, registered: Optional[date], has_features: bool,
+                              trained_on: bool) -> str:
+    """D-167: '' when the trial is in the widened population, else the first reason it is not.
+    As population_reason, except the start: any start before the boundary (ACTUAL or not) is
+    kept when the primary completion is ACTUAL and on or after the boundary; a start on or after
+    the boundary must be ACTUAL, as before. `trained_on`: the trial is on the target's training side."""
+    if tribool(row.get("is_drug_trial")) is not True:
+        return NOT_DRUG
+    if registered is None:
+        return NO_REGISTRATION
+    late = registered_after_primary_completion(registered.isoformat(),
+                                               row.get("primary_completion_date"),
+                                               row.get("primary_completion_date_type"))
+    if late is None:
+        return TIMING_UNKNOWN
+    if late:
+        return REGISTERED_LATE
+    start = parse_date(row.get("start_date"))
+    if start is None:
+        return START_ABSENT
+    if start >= STARTED_FROM and is_actual_date(row.get("start_date_type")) is not True:
+        return START_NOT_ACTUAL
+    done = parse_date(row.get("primary_completion_date"))
+    if done is None or is_actual_date(row.get("primary_completion_date_type")) is not True:
+        return COMPLETION_NOT_ACTUAL
+    if done < STARTED_FROM:
+        return COMPLETED_BEFORE
+    if done > LATEST_PRIMARY_COMPLETION:
+        return COMPLETION_TOO_LATE
+    if trained_on:
+        return TRAINED_ON
+    if not has_features:
+        return NO_FEATURES
+    return IN_POPULATION
+
+
+# ---- D-187 (2026-12-21): the history population, step 3a of D-181's plan -------------------------
+# Readouts of 2009 to 2016, each scored by its own rolling-origin model (D-186): every drug trial
+# registered before its primary completion, that completion ACTUAL and inside 2009 to 2016 (2008 has
+# no model), with a features row. A trial completing in year Y was never in origin Y's training set
+# (its outcome could not be known before 1 January Y), so no training-side exclusion is needed.
+POPULATION_HISTORY = "history"
+POPULATIONS = (POPULATION_BASE, POPULATION_WIDENED, POPULATION_HISTORY)
+HISTORY_FROM, HISTORY_TO = date(2009, 1, 1), date(2017, 1, 1)
+COMPLETED_OUTSIDE_HISTORY = "primary completion outside 2009 to 2016 (no rolling-origin model)"
+HISTORY_REASONS = (NOT_DRUG, NO_REGISTRATION, REGISTERED_LATE, TIMING_UNKNOWN, START_ABSENT,
+                   COMPLETION_NOT_ACTUAL, COMPLETED_OUTSIDE_HISTORY, NO_FEATURES)
+
+
+def population_reason_history(row: Mapping, registered: Optional[date], has_features: bool) -> str:
+    """D-187: '' when the trial is in the history population, else the first reason it is not."""
+    if tribool(row.get("is_drug_trial")) is not True:
+        return NOT_DRUG
+    if registered is None:
+        return NO_REGISTRATION
+    late = registered_after_primary_completion(registered.isoformat(),
+                                               row.get("primary_completion_date"),
+                                               row.get("primary_completion_date_type"))
+    if late is None:
+        return TIMING_UNKNOWN
+    if late:
+        return REGISTERED_LATE
+    if parse_date(row.get("start_date")) is None:
+        return START_ABSENT
+    done = parse_date(row.get("primary_completion_date"))
+    if done is None or is_actual_date(row.get("primary_completion_date_type")) is not True:
+        return COMPLETION_NOT_ACTUAL
+    if not HISTORY_FROM <= done < HISTORY_TO:
+        return COMPLETED_OUTSIDE_HISTORY
+    if not has_features:
+        return NO_FEATURES
+    return IN_POPULATION
+
+
+def in_base_population(row: Mapping) -> bool:
+    """True when a widened-population trial is also in D-154's base population (an ACTUAL start on
+    or after the boundary): the run reports both, so the base figures stay comparable."""
+    start = parse_date(row.get("start_date"))
+    return start is not None and start >= STARTED_FROM and is_actual_date(row.get("start_date_type")) is True
+
+
 def search_window(primary_completion: date) -> tuple:
     """-> (first day, last day), both inclusive."""
     return (primary_completion - timedelta(days=WINDOW_BEFORE_DAYS),
