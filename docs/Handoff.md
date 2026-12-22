@@ -131,6 +131,15 @@ IN-SAMPLE when a trial's outcome is already known. Design advice is pre-register
 D-72, D-78) and DEFERRED (D-87): not built. The live mode and the forward test are approved
 (D-118 A, D-119), not built (§6, Part 4).
 
+**Against the market, as of 2026-12-21 (D-182 to D-188; archives 14 to 16).** On clean links (350 of 416 events
+under $10 billion verified correct) the readout jump is +46.0, one-sided 95% lower bound +36.5 (D-182 RESULT):
+S11 needs about 591 correct events at best, 936 realistic, four times either at half priced. Rolling-origin
+models for 2009 to 2016 separate nearly as well as the frozen one (worth 0.88 per event, D-186 RESULT), and the
+2009 to 2016 funnel reaches as many trials with no outcome bias (D-187 RESULT): in hand about 450 (350 plus about
+100 unknown-size), history projected to add about 165 to 220 at worth, so the best case is within reach and the
+realistic case needs a stronger model (the readout-time model). A pass would show an edge above zero; its size
+would be known only to within about 80% (D-186).
+
 **Against the market: what the 2026-12-20 conversation established (D-176 to D-181; archives 12, 13).**
 - **Proven:** the model predicts outcomes on trials it never saw (above); readouts move the stocks of
   companies under $10 billion: met minus missed +38.9 points [+22.1, +58.6] in days -2 to +1 against
@@ -324,7 +333,7 @@ D-152: indicative, the edge holds on 154 new results; repeat monthly from mid-Ja
 the market reaction work from D-153 to D-180 is summarised in §2 ("Against the market") and §9,
 in full in archives 6 to 13.
 
-**NEXT CONVERSATION STARTS HERE (D-181).** The goal: a fair backtest that can show an edge over the
+**NEXT CONVERSATION STARTS HERE (D-188; the plan of D-181, steps 1 and 2 done).** The goal: a fair backtest that can show an edge over the
 market if the model has one, then the forward test that confirms it. In order, each step with its
 rule fixed and its sizing worked out before it is built:
 1. **The jump on clean links:** met minus missed for companies under $10 billion on the scorer's
@@ -336,9 +345,19 @@ rule fixed and its sizing worked out before it is built:
    year's trials scored by a model trained only on outcomes known before them (D-167's "thinking
    larger"); reproduce the frozen model exactly at the 2017 origin first, as D-121 did. DONE (D-186
    RESULT): pooled worth 0.88 per event, 2009 to 2016 (2008 not fitted).
-3. **The event pipeline back to 2008:** the corpus and the any-filer search over the older windows,
-   BioSpace's archive (back to 2005), prices from 2005 (Yahoo, Tiingo), company facts already cached;
-   size for the 182 unknown-size events (foreign filers) by another measure (dollar volume).
+3. **The event pipeline for 2009 to 2016 (D-187 RESULT: reach passes the rule; best case needs about 160
+   correct events at worth 0.88; projected about 187 with current tickers, about 250 with dated ones):**
+   (a) the history corpus, DONE (D-188 RESULT; v23 to v25; runs `20261221_0100`, `_0959`, `_1741`, `_1946` and
+   `20261222_0804_history_corpus`; its own files, never 2017 to 2025's): SEC's corpus 4,975 documents
+   (`data\market\readout_corpus_history.csv`), the any-filer search's 6,918 (`anyfiler_docs.csv` in `_0804`),
+   BioSpace's 1,537 (`data\market\biospace_docs_history.csv`); (b) NEXT: the scorer and assignment on all three
+   (the corpus, `_0804`'s any-filer documents, BioSpace history), as D-173 did for 2017 to 2025; (c) the verification sheet, labelled by
+   the assistant under D-184's rules unchanged, the owner's blind 50 with final calls (45 of 50); (d) prices
+   from 2008 (Yahoo, Tiingo; `market_prices.HISTORY_FROM` is 2015 today) with the ticker DATED to the readout:
+   the release's own "(NASDAQ: XXXX)", the filer's name on the filing date (SEC's index line), and the price
+   source's record (name, first and last day) must agree, else unpriced; (e) a size rule for events without
+   SEC share counts (dollar volume), fixed before any price is read; it also sizes the 139 correct
+   unknown-size events of 2017 to 2025, and the small companies' 2009 to mid-2011 events (XBRL begins then).
 4. **The sizing in events:** correct events in hand against the events S11 needs, best case and at
    half priced; then the backtest only if it can decide.
 5. **The backtest:** S11, one-sided 95%, the luck line, the hand-verified look beside.
@@ -889,85 +908,81 @@ Full entries of D-181 to D-183 verbatim in `docs/Handoff_archive_14.md`. Archive
 
 Full entries of D-183 RESULT to D-185 and D-182 RESULT verbatim in `docs/Handoff_archive_15.md`. Archive 15 SHA-256: a74b689ea44715795d39aa39e50f50f6b39ec719812414c83d923b16e6235494
 
-**D-186 (2026-12-20, owner) Step 2, rolling-origin predictions; the sizing formula explained.** The owner: "is that
-equation like a statistically known calculation or did you come up with it arbitrarily; if its like an
-established thing explain thaat then go ahead with the plan. if best case is within reach and we get it what
-does that actually me, we can make a determination of the % edge against the market outside of noise?"
-- **The formula (the assistant):** the events needed are the textbook sample-size formula for detecting a mean,
-  n = (z_alpha + z_beta)^2 x sigma^2 / delta^2: z_alpha 1.645 (one-sided 95%), z_beta 0.842 (80% power, the usual
-  convention), sigma the per-event scatter (59.2 points), delta the expected per-event return of the books (the
-  ceiling). Two project-specific inputs sit inside it: the variance factor (5.3, how unevenly the S11 books
-  weight their trades: n times the sum of squared weights over the squared sum, a design-effect correction)
-  and the ceiling (the clean jump times the books' separation, assuming a market that ignores the model: the
-  best case is that assumption). The worth per event of a weaker origin, (separation ratio)^2, is the same
-  formula read backwards (effective sample size), an approximation that holds the scatter fixed.
-- **What reaching the best case would mean (the assistant):** at about 591 correct events the test has an 80%
-  chance to pass IF the market ignores the model. A pass says the edge is above zero at one-sided 95% and gives
-  a point estimate, but at the designed size the interval is wide (its lower end near zero; the edge measured
-  to within roughly two thirds of itself); a precise percentage needs several times the events or forward
-  years. A fail does not separate "the market prices it" from "half prices it" or bad luck (20%). Costs,
-  borrow on small-cap shorts and liquidity come on top.
-- **The rule, fixed before any origin is fitted:** the 2017 origin must give the frozen fit's test predictions
-  IDENTICALLY or nothing is written; each origin Y (2008 to 2017) refits the frozen family and 86 features (no
-  reselection, no recalibration) on the outcomes known before 1 January Y (fewer than 500, not fitted), scores
-  the outcomes known during Y, and predicts every trial whose primary completion falls in Y. The reading is
-  the 2008 to 2016 outcomes POOLED (each scored by its own origin) against the frozen fit's separation on its
-  test side (D-182 RESULT's basis): ratio 0.8 or more counts nearly in full, 0.5 or less a quarter or less; each
-  year alone printed beside (one year is noisy). Predictions written with their SHA-256 before any price.
-- **Known limits:** labels need posted results (about 2008 on), so the earliest origins are weak or unfitted by
-  design. (Corrected in D-186 RESULT: this entry first also named editable fields and track records, wrongly.)
-- **Built (v21):** `services/rolling_origin.py` (7 tests; eight planted breakages caught, restored in a
-  `finally`), `audit/rolling_origin.py`, `scripts\run_rolling_origin.ps1`. Smoke on fabricated, real-shaped
-  files with a three-feature stand-in: early origins refused, the pooled reading, identical across three hash
-  seeds; a planted 1e-9 difference at 2017 stops it (exit 3). No figures. Gate 1655.
+- **D-186** Step 2's rule and the sizing formula (n = (z_a + z_b)^2 sigma^2 / delta^2, textbook; the variance
+  factor and the ceiling are this project's inputs); what a best-case pass would mean (edge above zero, the size
+  to within about 80%); built v21.
+- **D-186** (RESULT) The 2017 origin IDENTICAL; 2008 not fitted; pooled 2009 to 2016 ratio 0.94 [0.87, 1.02],
+  worth 0.88 per event; 70,685 predictions frozen (digest 3b618671...). Corrected: editable fields and track
+  records are not in the registration-only model.
+- **D-187** Step 3a, the history funnel; the ticker must be the company's AT THE TIME (the owner); the 0.88 is
+  0.94 squared, not D-166's 12 of 13.
+- **D-187** (RESULT) 49,542 trials; reachable 13,056 (small 862); D-154's rule passes (gap 0.018); projected
+  about 187 correct events (current tickers), about 250 dated, against about 160 needed.
 
-**D-186 RESULT (2026-12-21, run `20261221_0000_rolling_origin`, v21, gate 1655 GREEN in the `.venv`) History counts
-nearly in full: pooled ratio 0.94 [0.87, 1.02], worth 0.88 per event; 2008 not fitted.** The frozen fit REPRODUCED
-(Brier 0.2152, AUROC 0.700) and the 2017 origin IDENTICAL (largest difference 0). Origins (train / outcomes of the
-year / AUROC / separation): 2008 378, not fitted; 2009 1,107 / 775 / 0.662 / +25.1; 2010 1,882 / 732 / 0.650 / +21.8;
-2011 2,614 / 738 / 0.677 / +28.2; 2012 3,352 / 748 / 0.684 / +32.9; 2013 4,100 / 765 / 0.702 / +31.3; 2014 4,865 / 802
-/ 0.713 / +31.8; 2015 5,667 / 809 / 0.657 / +26.6; 2016 6,476 / 827 / 0.697 / +31.1; 2017 7,303 / 859 / 0.683 / +29.4.
-Reference (the frozen fit on its 3,950 test trials) +30.4 points; POOLED 2009 to 2016, 6,196 outcomes, +28.6 [+26.5,
-+30.9]. Predictions 70,685 (trials completing 2009 to 2017), digest `3b61867141955fcc...`; in the sandbox the
-uploaded file matches its digest and its SHA-256.
-- **Correction (the assistant):** D-186's limits named editable fields from today's snapshot and thin track records
-  as risks for the early origins. Neither applies: the trading model is the registration-only one, whose features
-  all have registration provenance (`trial_features.is_registration_only`), so the editable fields (D-56, D-68) and
-  the as-of drug histories are not in it.
-- **Read (the assistant):** 2008 completions have no model, so the history is 2009 to 2016, eight years. With 350
-  correct events in hand and about 100 more from the unknown sizes, the best case (591) needs about (591 - 450) /
-  0.88 = 160 correct events from those eight years, 20 a year against today's 41; the realistic case (936) about
-  550, 69 a year, more than today's pace: not from history alone.
-- **Next, step 3 (sized first):** the 2017 to 2025 pipeline mapped 12,931 trials and kept 350 correct events under
-  $10 billion (2.7%). For 2009 to 2016 three things decide the yield: how many trials map to SEC filers (older names,
-  since-merged companies), how many releases the corpus and BioSpace find, and how many of those companies have
-  prices at all. Yahoo drops delisted symbols, and the small biotechs of 2009 to 2016 that failed or were bought
-  are the ones most likely gone: a SURVIVORSHIP risk, since survivors' trials skew toward success.
+Full entries of D-186 to D-187 RESULT verbatim in `docs/Handoff_archive_16.md`. Archive 16 SHA-256: 35366508f399e469f1fd7c01768425fede03d22a3b11c2e4d5a5ff4529c23f60
 
-**D-187 (2026-12-21, owner) Step 3a: the history funnel first, the ticker of the company AT THE TIME next.** The owner:
-"well we should make sure that the ticker is of the company at that time, wheres the *0.88 coming from, the 12/13?
-these are good results so far right? discuss then continue".
-- **The 0.88 (the assistant):** D-186 RESULT's pooled ratio squared, 0.94 x 0.94; not D-166's Tiingo coverage (12
-  of 13 delisted symbols priced), which is a different figure.
-- **Good so far? (the assistant):** good for FEASIBILITY: the market moves on readouts (+46.0 clean), wrong links
-  carry nothing, and the model's history counts nearly in full. It says nothing yet about the edge: whether the
-  market already knows what the model knows is still open. Weak points stated: the labels are the assistant's
-  (39 of 50 blind), the positive control is weak (30 events), survivorship is unmeasured for 2009 to 2016, and
-  the realistic case (936) is not reachable from history alone.
-- **The ticker at the time (agreed; the design for step 3b, built after 3a sizes it):** the release itself names
-  the company's symbol on the day ("(NASDAQ: XXXX)"); the SEC index line gives the filer's name on the filing
-  date; the price source's own record (Tiingo's name, first and last trading day) must agree with that name and
-  cover the readout, else the event is not priced (D-166's reuse guard, extended to the date). A sample of
-  companies by outcome measures how many such tickers are found, met against not met.
-- **Step 3a (built, v22):** D-154's reach funnel run on a new population, `history`: drug trials registered
-  before an ACTUAL primary completion in 2009 to 2016, with a features row (`market_reaction.
-  population_reason_history`; `probe_market_reaction.py --population history`; `scripts\run_history_funnel.ps1`).
-  Counts only, offline, every stage by label; its "current ticker" stage is the lower bound the dated ticker
-  must lift, and "who leaves: no current ticker, by year of the last filing" measures the companies gone since.
-- **What each outcome changes:** the trials reaching an 8-K window size the most step 3 can yield (against the
-  2017 to 2025 run's 350 correct events from its own funnel); the met-against-not-met gap at the current-ticker
-  stage says how much survivorship step 3b must undo (D-154's rule, 0.10); if even the window stage is too few
-  for about 160 correct events, history cannot close the best case and the readout-time model comes first.
-- **Built:** 3 tests (four planted breakages caught, restored in a `finally`); the probe's change is the population
-  branch and a completion-year line; no end-to-end smoke here (the probe reads pinned SEC files not in the
-  sandbox). Gate 1658.
+**D-188 (2026-12-21, owner) Step 3(a), the history corpus, built here; the next conversation starts from its
+run.** The owner: "yes should we start a new conversation? if not, build it all out here". The assistant built
+part (a) here and advised a new conversation after its run: the rest of step 3 needs this run's output (hours
+of SEC and BioSpace), and this conversation is long.
+- **Built (v23):** the history funnel now keeps the trials that failed ONLY the current-ticker stage, with their
+  CIK, a blank ticker and the basis "no current ticker: dated at pricing (D-188)" (`market_reaction.
+  dated_at_pricing`); the corpus builder takes `--corpus-out` and REFUSES to write the 2017 to 2025 corpus from
+  trials completing before 2017; BioSpace takes `--out`, `--first-year` and `--last-year`, with the same refusal,
+  and names a company without a current ticker by every name SEC's CIK list holds for it (never by the basis
+  text); the linking diagnostic takes `--corpus`; `scripts\run_history_corpus.ps1` runs funnel, corpus,
+  diagnostic, any-filer search (retried; exit 2, its controls failed, ends that step only) and BioSpace 2008 to
+  2018, resumable with `-ResumeFrom latest -SkipGate`. 3 tests; both refusals smoke-tested (each stops before
+  any request or write). Gate 1662.
+- **Known risk:** the any-filer search's positive controls come from the history corpus's NCT pairs; releases
+  of 2009 to 2016 carry NCT numbers less often, so too few controls stop that step (exit 2), not the run.
+- **To close:** install v23, run the history corpus, then `scripts\make_snapshot.py` (it writes
+  `trial_pos_full_<date>.zip`) and open the next conversation with that snapshot and the run folder.
+
+**D-189 (2026-12-21, the assistant) One document's server error no longer stops an hours-long run.** The history
+corpus run (`20261221_0100_history_corpus`, v23, gate 1662 GREEN) passed step 1 (802 trials kept with no current
+ticker: small 539, big 263; met 98, not met 39) and swept SEC (354 companies, 1,592 queries, 4,975 documents),
+then stopped in the archive at about 1,000 documents: one exhibit answered HTTP 504 through every backoff
+(about two minutes). Rule now: a document that keeps answering 500, 502, 503 or 504 after every backoff is
+written as "not fetched (HTTP n)", left out of the cache (a rerun tries it again) and counted in the summary;
+5 such documents in a row stop the run (the archive is down, not one file); 403 and 429 still stop it (SEC is
+blocking). The same in the any-filer search. Step 2 is now retried by the runner as the search is (six attempts,
+15 minutes apart). Built (v24): `Archive.get_or_skip` in `audit/build_readout_corpus.py`; 2 tests (a stand-in
+session; every patched global put back); four planted breakages caught, restored in a `finally`. Gate 1664.
+The rerun resumes from the cache: `run_history_corpus.ps1 -ResumeFrom latest`.
+
+**D-190 (2026-12-21, the assistant) One query's server error no longer stops the search.** The resumed history corpus
+(`20261221_1741_history_corpus`, v24) replayed the cache to trial about 3,450 in four minutes, searched on at 13 to 26
+trials a minute (SEC slow that evening), and stopped at about trial 4,100: EDGAR's full-text search answered HTTP
+500 for one study code ('"H3E-CR-JMIL"') through every wait. Rule now, as the 403 rule already was (D-159): after
+every wait on 500 to 504 a plain query for the same window is tried; if it passes, the failing query is this
+query's text, so it is skipped as refused (`find_announcements.QueryFailed`, a `QueryRefused`; not cached, a rerun
+asks again; counted in the search's summary); if the plain query fails too, SEC is down and the run stops (a rerun
+resumes). Built (v25): 2 tests (a stand-in session; every patched global put back); three planted breakages
+caught, restored in a `finally`. Gate 1666.
+
+**D-191 (2026-12-22, owner: "its resuming from step 4 which doesnt make sense") A resume skips a finished search.** The
+run `20261221_1946_history_corpus` (v25) FINISHED the any-filer search: hits on 2,667 of 13,858 trials (small 606 of
+1,401, big 1,932 of 9,706, OTC ADR 129 of 2,751; 1,143 with a hit from a filer other than the sponsor); documents
+6,892 (fetched 4,799, cached 2,093). BioSpace began at 03:11; the laptop's lid closed at about 04:00 (sleep: the
+keep-awake setting stops idle sleep only), and BioSpace counts a failed request as no page without stopping, so
+that attempt was rerun. The owner was right: the runner replayed step 4 from its cache on every resume. Now a
+resume also takes a FINISHED search (its `anyfiler_docs.csv` and an output that reached "WHAT IT FOUND") from the
+newest `*_history_corpus` folder holding one, and the search loop runs only when none is there. Built (v26): 1
+test. Gate 1667. Known small risk: BioSpace's page cache is written in place (not via a temporary file), so a
+stop in the middle of a write could leave one truncated page; its `requests:` line counts errors.
+
+**D-188 RESULT (2026-12-22, the history corpus complete; runs `20261221_0100` to `20261222_0804_history_corpus`, v23 to
+v25)** Step 1 kept 802 trials with no current ticker (small 539, big 263; met 98, not met 39). SEC's corpus: 354
+companies, 1,592 queries, 4,975 documents (results release 1,996; other release 2,961; pdf or image 17; one left
+unfetched after HTTP 504, D-189). The linking diagnostic (`20261221_0959`): at "drug and condition in the headline"
+or stronger 219 trials (small phase 2 or later 136); NCT-cited releases 35; pairs 19,633 (`link_pairs.csv`). The
+any-filer search (`20261222_0804`, the last of its attempts; every answer cached): 13,858 trials (small 1,401, big
+9,706, OTC ADR 2,751), 38,121 queries (NCT number 13,858, study code 17,319, drug code 6,944), controls 20 of 20,
+PASSES; hits 21,554 on 2,667 trials (small 606, big 1,932, OTC ADR 129), 1,143 with another filer's hit; queries
+refused 0 (the study code that answered HTTP 500 on 2026-12-21 answered on the rerun); 6,918 documents (results
+release 2,443; other 4,449; pdf or image 26), by filing year 2008 34 to 2016 1,236. BioSpace 2008 to 2018: 137
+sitemaps, 1,537 releases selected and written (by year 15 in 2008 to 242 in 2015; requests: no errors).
+- **Lessons:** the laptop's lid sleeps the computer whatever the runner asks (set "When plugged in: Do nothing"); the
+  `_0804` resume ran on v25 and so still replayed the cached search (about 15 minutes); v26 skips a finished one (D-191).
+- **Next (§6 step 3(b)):** the scorer and assignment over the three sources, as D-173 did for 2017 to 2025.

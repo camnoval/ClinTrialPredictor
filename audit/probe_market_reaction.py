@@ -169,7 +169,7 @@ def resolve_table(table, tickers, idx) -> dict:
 
 
 def mapped_funnel(pop, counted, res, match, aact, registered, filings, tickers, table,
-                  parent_cik, cik_of, group_of) -> list:
+                  parent_cik, cik_of, group_of, keep_no_ticker: bool = False) -> list:
     """D-158: the funnel again with the parent table; small, big and OTC ADR measured apart."""
     rule("8. THE FUNNEL WITH THE PARENT TABLE (D-158: small, big, OTC ADR; D-154's rule unchanged)")
 
@@ -208,6 +208,8 @@ def mapped_funnel(pop, counted, res, match, aact, registered, filings, tickers, 
             out.append((n, group[n], row.route if row else "match", res2[n].cik,
                         res2[n].tickers[0][0] if row else ":".join(MR.chosen_ticker(res2[n].tickers)),
                         row.basis if row else ""))
+        elif keep_no_ticker and row is None and MR.dated_at_pricing(res2[n]):
+            out.append((n, group[n], "match", res2[n].cik, "", MR.NO_TICKER_BASIS))       # D-188
     print(f"  trials newly reaching a stock through the table: US {moved[MP.ROUTE_US]:,}; "
           f"OTC ADR {moved[MP.ROUTE_OTC]:,}")
     print("\n  COMBINED, mapped (each trial stops at the first stage it fails; for a trial the table "
@@ -236,6 +238,12 @@ def mapped_funnel(pop, counted, res, match, aact, registered, filings, tickers, 
         print(f"    {g:8s} base {len(ids):6,}; reachable {len(r):6,}: {label_line(c, b)}; {verdict}")
     reach_by = Counter(group[n] for n in reach2)
     print("  reachable by group: " + "; ".join(f"{g} {reach_by[g]:,}" for g in MR.GROUPS_MAPPED))
+    if keep_no_ticker:
+        kept = [x[0] for x in out if x[5] == MR.NO_TICKER_BASIS]
+        kb = Counter(group[n] for n in kept)
+        print(f"\n  D-188: kept for the corpus with no current ticker (dated at pricing): {len(kept):,} "
+              f"({'; '.join(f'{g} {kb[g]:,}' for g in MR.GROUPS_MAPPED if kb[g])}); "
+              f"{label_line(by_label(kept, group_of))}")
     return out
 
 
@@ -474,7 +482,7 @@ def main() -> int:
     who_leaves(pop, res, match, size, group_of, filings, aact, idx)
     frame = sponsor_frame(pop, res, match, aact, idx)
     mapped = mapped_funnel(pop, counted, res, match, aact, registered, filings, tickers, table,
-                           parent_cik, cik_of, group_of)
+                           parent_cik, cik_of, group_of, keep_no_ticker=args.population == MR.POPULATION_HISTORY)
 
     if args.out_dir:
         args.out_dir.mkdir(parents=True, exist_ok=True)

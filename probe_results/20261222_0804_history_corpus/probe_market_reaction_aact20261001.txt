@@ -1,0 +1,207 @@
+﻿
+==============================================================================
+0. INPUTS (every pinned file verified first)
+==============================================================================
+  SEC form indexes 129 verified (to 2026-09-30); CIK list 40,638,389 bytes verified; ticker file 519,124 bytes downloaded 2026-12-16T03:59:54+00:00 verified: 10,348 rows, 7,944 CIKs
+  trials: AACT rows 461,824; registration dates 461,824; features 222,329; targets rows 461,824
+  as of: every population fact is known by the trial's primary completion; the lead sponsor, start and completion are the October 2026 snapshot's current values
+
+==============================================================================
+1. THE PRE-READOUT POPULATION (posting never asked)
+==============================================================================
+  population 'history' (D-167): 49,542 of 461,824 AACT trials; out, by first reason: not a drug trial 239,495; registered after its primary completion 19,487; registration against primary completion unknown 10,830; start date absent 234; primary completion absent or not actual 66,122; primary completion outside 2009 to 2016 (no rolling-origin model) 76,114
+  by endpoint met label: met 3,875; not met 2,319; no endpoint met label 43,348
+  by start year: 1976 1; 1985 1; 1986 1; 1989 1; 1990 1; 1991 5; 1992 2; 1993 6; 1994 9; 1995 7; 1996 13; 1997 25; 1998 27; 1999 55; 2000 93; 2001 158; 2002 227; 2003 410; 2004 680; 2005 1,143; 2006 2,047; 2007 3,400; 2008 5,129; 2009 6,074; 2010 5,982; 2011 5,805; 2012 5,402; 2013 4,848; 2014 4,273; 2015 2,816; 2016 901
+  by primary completion year (D-187): 2009 5,467; 2010 5,751; 2011 5,978; 2012 6,158; 2013 6,144; 2014 6,586; 2015 6,555; 2016 6,903
+  by phase: PHASE2 13,608; PHASE1 11,338; PHASE3 9,126; PHASE4 6,981; NA 4,232; PHASE1/PHASE2 2,688; PHASE2/PHASE3 1,083; EARLY_PHASE1 485; (blank) 1
+
+==============================================================================
+2. SPONSORS: tier-A match for the population and for every phase 2-or-later trial
+==============================================================================
+  parent table (D-158): 110 sponsors, 131 rows; US rows 99, resolved 99 (5 by the tie-break: the candidate reporting at each trial's date); OTC rows 32
+    SEVERAL 'Allergan' AGN: name 'Allergan plc': 2 candidates, the one reporting at each trial's date: CIKs 850693, 1578845
+    SEVERAL 'Intra-Cellular Therapies, Inc.' ITCI: name 'Intra-Cellular Therapies, Inc.': 2 candidates, the one reporting at each trial's date: CIKs 1176407, 1567514
+    SEVERAL 'Galera Therapeutics, Inc.' GRTX: name 'Galera Therapeutics, Inc.': 2 candidates, the one reporting at each trial's date: CIKs 1492474, 1563577
+    SEVERAL 'Sorrento Therapeutics, Inc.' SRNE: name 'Sorrento Therapeutics, Inc.': 2 candidates, the one reporting at each trial's date: CIKs 850261, 1466679
+    SEVERAL 'Ocuphire Pharma, Inc.' OCUP: name 'Ocuphire Pharma, Inc.': 2 candidates, the one reporting at each trial's date: CIKs 1228627, 1738266
+  matched: population 11,131; phase 2-or-later trials 22,728 of 151,520; index lines kept 3,668,230
+
+==============================================================================
+3. THE REACH FUNNEL (each trial stops at the first stage it fails)
+==============================================================================
+
+  COMBINED (49,542 trials)
+    population                                                  49,542   met 3,875 (100.0%); not met 2,319 (100.0%); no endpoint met label 43,348 (100.0%)
+    industry lead sponsor                                       23,885   met 2,713 (70.0%); not met 1,300 (56.1%); no endpoint met label 19,872 (45.8%)
+    matched to an SEC filer (tier A)                            11,131   met 1,336 (34.5%); not met 706 (30.4%); no endpoint met label 9,089 (21.0%)
+    a periodic report in the 456 days before primary completion   7,252   met 1,001 (25.8%); not met 528 (22.8%); no endpoint met label 5,723 (13.2%)
+    an 8-K or 6-K inside the search window                       7,177   met 991 (25.6%); not met 525 (22.6%); no endpoint met label 5,661 (13.1%)
+    a current ticker                                             5,919   met 805 (20.8%); not met 441 (19.0%); no endpoint met label 4,673 (10.8%)
+
+  SMALL (3,167 trials, from the matched stage on)
+    matched to an SEC filer (tier A)                             3,167   met 220 (100.0%); not met 96 (100.0%); no endpoint met label 2,851 (100.0%)
+    a periodic report in the 456 days before primary completion   1,345   met 110 (50.0%); not met 51 (53.1%); no endpoint met label 1,184 (41.5%)
+    an 8-K or 6-K inside the search window                       1,320   met 109 (49.5%); not met 51 (53.1%); no endpoint met label 1,160 (40.7%)
+    a current ticker                                               704   met 44 (20.0%); not met 27 (28.1%); no endpoint met label 633 (22.2%)
+
+  BIG (7,964 trials, from the matched stage on)
+    matched to an SEC filer (tier A)                             7,964   met 1,116 (100.0%); not met 610 (100.0%); no endpoint met label 6,238 (100.0%)
+    a periodic report in the 456 days before primary completion   5,907   met 891 (79.8%); not met 477 (78.2%); no endpoint met label 4,539 (72.8%)
+    an 8-K or 6-K inside the search window                       5,857   met 882 (79.0%); not met 474 (77.7%); no endpoint met label 4,501 (72.2%)
+    a current ticker                                             5,215   met 761 (68.2%); not met 414 (67.9%); no endpoint met label 4,040 (64.8%)
+  other phase 2-or-later trials in the 3 years before registration, matched trials: median 81; at most 5 (small) 3,167
+
+==============================================================================
+4. THE RULE, fixed before the run: reachable share, met against not met
+==============================================================================
+  combined  reachable 5,919: met 805 (20.8%); not met 441 (19.0%); no endpoint met label 4,673 (10.8%); passes (gap 0.018, at most 0.10)
+  small     reachable 704: met 44 (20.0%); not met 27 (28.1%); no endpoint met label 633 (22.2%); passes (gap 0.081, at most 0.10)
+  big       reachable 5,215: met 761 (68.2%); not met 414 (67.9%); no endpoint met label 4,040 (64.8%); passes (gap 0.003, at most 0.10)
+  (small and big read from the matched stage, whose own shares are in section 3; the verdict that decides is COMBINED's)
+  information, never the rule (D-154 RESULT corrected): the combined gap from other bases
+    of trials past 'industry lead sponsor': met 805 (29.7%); not met 441 (33.9%); no endpoint met label 4,673 (23.5%); gap 0.043
+    of trials past 'matched to an SEC filer (tier A)': met 805 (60.3%); not met 441 (62.5%); no endpoint met label 4,673 (51.4%); gap 0.022
+
+==============================================================================
+5. STEP 2'S BUDGET AND THE STOCKS (information)
+==============================================================================
+  combined  5,919 trials, 166 companies; 8-K/6-K filings in their windows: 10,126 distinct company-days (median 16 per trial)
+  small     704 trials, 155 companies; 8-K/6-K filings in their windows: 6,488 distinct company-days (median 15 per trial)
+  big       5,215 trials, 42 companies; 8-K/6-K filings in their windows: 4,341 distinct company-days (median 16 per trial)
+  exchange of the chosen ticker (D-157: plain symbol, US exchange first): NYSE 3,835; Nasdaq 2,005; OTC 77; (blank) 2
+  companies with more than one current ticker (share classes, warrants): trials 2,378
+
+==============================================================================
+6. WHO LEAVES, AND WHY (D-155: mapping facts; sponsor lines carry trial counts only)
+==============================================================================
+  a. industry-led, NOT MATCHED: 12,754
+  by match status (no size without a match):
+    no SEC filer by that name                            combined 9,724 (met 981, not met 443)
+    refused: the name names more than one CIK            combined 3,030 (met 396, not met 151)
+    refused: lead sponsors name different CIKs           combined 0 (met 0, not met 0)
+  the 25 commonest lead sponsor names here (trials):
+      925  Novartis Pharmaceuticals
+      786  AstraZeneca
+      646  Merck Sharp & Dohme LLC
+      530  Boehringer Ingelheim
+      269  Janssen Research & Development, LLC
+      230  Takeda
+      216  Astellas Pharma Inc
+      201  Novartis
+      179  Allergan
+      166  Biogen
+      149  Eisai Inc.
+      146  Alcon Research
+      139  Sanofi Pasteur, a Sanofi Company
+      134  Pfizer's Upjohn has merged with Mylan to form Viatris Inc.
+      126  AbbVie (prior sponsor, Abbott)
+      115  ViiV Healthcare
+      107  Novartis Vaccines
+      105  Teva Branded Pharmaceutical Products R&D, Inc.
+      104  LEO Pharma
+       97  Abbott
+       91  Merck KGaA, Darmstadt, Germany
+       89  Otsuka Pharmaceutical Development & Commercialization, Inc.
+       88  Daiichi Sankyo
+       88  H. Lundbeck A/S
+       81  Tanabe Pharma Corporation
+
+  b. matched, NOT REPORTING at primary completion: 3,879
+  by kind:
+    stopped periodic reports before the 456 days         combined 348 (met 35, not met 20); small 52 (met 4, not met 2); big 296 (met 31, not met 18)
+    first periodic report after primary completion       combined 799 (met 99, not met 33); small 629 (met 55, not met 17); big 170 (met 44, not met 16)
+    no periodic report ever (pinned indexes)             combined 2,732 (met 201, not met 125); small 1,141 (met 51, not met 26); big 1,591 (met 150, not met 99)
+    reports before and after, none in the 456 days       combined 0 (met 0, not met 0); small 0 (met 0, not met 0); big 0 (met 0, not met 0)
+  the 25 CIKs with most trials here: trials | CIK | AACT lead name | SEC name | first and last periodic report | kind
+      700 | 1284393 | Hoffmann-La Roche | HOFFMANN LA ROCHE INC | none | no periodic report ever (pinned indexes)
+      380 | 1008007 | Bayer | BAYER CORP | none | no periodic report ever (pinned indexes)
+      174 | 318771 | Genentech, Inc. | GENENTECH INC | 1995-03-30 to 2009-02-20 | stopped periodic reports before the 456 days
+      103 | 1821825 | Organon and Co | ORGANON & CO. | 2021-06-21 to 2026-07-31 | first periodic report after primary completion
+       92 | 1790714 | MedImmune LLC | MEDIMMUNE LTD | none | no periodic report ever (pinned indexes)
+       84 | 1002637 | Millennium Pharmaceuticals, Inc. | MILLENNIUM PHARMACEUTICALS INC | 1996-06-20 to 2008-05-12 | stopped periodic reports before the 456 days
+       72 | 1317330 | Chong Kun Dang Pharmaceutical | CHONG KUN DANG PHARMACEUTICAL CORP. | none | no periodic report ever (pinned indexes)
+       62 | 1034230 | Otsuka Pharmaceutical Co., Ltd. | OTSUKA PHARMACEUTICAL CO LTD | none | no periodic report ever (pinned indexes)
+       51 | 1904921 | Hanmi Pharmaceutical Company Limited | HANMI PHARMACEUTICAL CO., LTD. | none | no periodic report ever (pinned indexes)
+       39 | 1421876 | Lakefront Biotherapeutics NV | GALAPAGOS NV | 2016-03-25 to 2026-03-26 | first periodic report after primary completion
+       38 | 1673975 | Yuhan Corporation | YUHAN CORP | none | no periodic report ever (pinned indexes)
+       27 | 1799260 | Dong-A ST Co., Ltd. | DONG-A ST CO., LTD | none | no periodic report ever (pinned indexes)
+       25 | 1854452 | Daewoong Pharmaceutical Co. LTD. | DAEWOONG PHARMACEUTICAL CO., LTD. | none | no periodic report ever (pinned indexes)
+       24 | 1413805 | Pearl Therapeutics, Inc. | PEARL THERAPEUTICS INC | none | no periodic report ever (pinned indexes)
+       24 | 1598477 | Green Cross Corporation | GREEN CROSS CORP. | none | no periodic report ever (pinned indexes)
+       22 | 924074 | Sandoz | SANDOZ LTD | none | no periodic report ever (pinned indexes)
+       21 | 1347912 | Avid Radiopharmaceuticals | AVID RADIOPHARMACEUTICALS INC | none | no periodic report ever (pinned indexes)
+       21 | 2117529 | Dr. Reddy's Laboratories Limited | DR. REDDY'S LABORATORIES, INC. | none | no periodic report ever (pinned indexes)
+       20 | 708823 | Centocor, Inc. | CENTOCOR INC | 1994-08-12 to 1999-08-16 | stopped periodic reports before the 456 days
+       20 | 1281721 | Shionogi | SHIONOGI & CO LTD | none | no periodic report ever (pinned indexes)
+       20 | 1416422 | Vifor Pharma | GALENICA AG | none | no periodic report ever (pinned indexes)
+       20 | 1551152 | AbbVie | ABBVIE INC. | 2013-03-15 to 2026-08-03 | first periodic report after primary completion
+       17 | 1143228 | Morphotek | MORPHOTEK INC | none | no periodic report ever (pinned indexes)
+       17 | 1345099 | Mesoblast, Ltd. | MESOBLAST LTD | 2016-08-25 to 2026-08-27 | first periodic report after primary completion
+       16 | 2032940 | Pharmacosmos A/S | PHARMACOSMOS A/S | none | no periodic report ever (pinned indexes)
+
+  c. reporting, NO CURRENT TICKER: 1,258
+  by kind:
+    still filing after the search window                 combined 1,188 (met 171, not met 81); small 586 (met 59, not met 24); big 602 (met 112, not met 57)
+    last filing inside the search window                 combined 70 (met 15, not met 3); small 30 (met 6, not met 0); big 40 (met 9, not met 3)
+    by year of the last filing (trials): 2009 9; 2010 6; 2011 28; 2012 15; 2013 27; 2014 105; 2015 39; 2016 32; 2017 14; 2018 89; 2019 323; 2020 88; 2021 45; 2022 40; 2023 164; 2024 92; 2025 51; 2026 91
+  the 25 CIKs with most trials here: trials | CIK | AACT lead name | SEC name | last filing | kind
+      157 | 936402 | Shire | SHIRE LTD. | 2019-01-11 | still filing after the search window
+      123 | 816284 | Celgene | CELGENE CORP /DE/ | 2019-11-22 | still filing after the search window
+       83 | 38074 | Forest Laboratories | FOREST LABORATORIES INC | 2014-07-03 | still filing after the search window
+       40 | 897075 | Repros Therapeutics Inc. | REPROS THERAPEUTICS INC | 2018-01-31 | still filing after the search window
+       36 | 899866 | Alexion Pharmaceuticals, Inc. | ALEXION PHARMACEUTICALS INC | 2021-07-22 | still filing after the search window
+       32 | 881524 | VIVUS LLC | VIVUS INC | 2020-11-16 | still filing after the search window
+       29 | 831547 | Spectrum Pharmaceuticals, Inc | NEOTHERAPEUTICS INC | 2023-08-01 | still filing after the search window
+       27 | 1008848 | Acorda Therapeutics | ACORDA THERAPEUTICS INC | 2024-08-09 | still filing after the search window
+       26 | 1060736 | Seagen Inc. | SEAGEN INC. | 2023-12-14 | still filing after the search window
+       25 | 1396814 | Pacira Pharmaceuticals, Inc | BLUE ACQUISITION CORP | 2026-08-04 | still filing after the search window
+       22 | 873364 | Cephalon | CEPHALON INC | 2011-10-14 | still filing after the search window
+       22 | 1325879 | AVEO Pharmaceuticals, Inc. | AVEO PHARMACEUTICALS INC | 2023-01-19 | still filing after the search window
+       18 | 1461993 | Melinta Therapeutics, Inc. | CEMPRA HOLDINGS, LLC | 2020-04-20 | still filing after the search window
+       17 | 1274792 | Merrimack Pharmaceuticals | MERRIMACK PHARMACEUTICALS INC | 2024-05-15 | still filing after the search window
+       16 | 1130591 | XenoPort, Inc. | XENOPORT INC | 2016-07-05 | still filing after the search window
+       14 | 949699 | Pharmacyclics LLC. | PHARMACYCLICS INC | 2015-05-26 | still filing after the search window
+       13 | 1178879 | Amicus Therapeutics | AMICUS THERAPEUTICS INC | 2026-04-27 | still filing after the search window
+       12 | 704562 | Peregrine Pharmaceuticals | AVID BIOSERVICES, INC. | 2025-02-05 | still filing after the search window
+       12 | 1103021 | BioDelivery Sciences International | BIODELIVERY SCIENCES INTERNATIONAL INC | 2022-03-22 | still filing after the search window
+       11 | 1412067 | Cascadian Therapeutics Inc. | BIOMIRA CORP | 2018-03-09 | still filing after the search window
+       10 | 792977 | AMAG Pharmaceuticals, Inc. | ADVANCED MAGNETICS INC | 2020-11-17 | still filing after the search window
+       10 | 1126234 | NewLink Genetics Corporation | LUMOS PHARMA, INC. | 2024-12-12 | still filing after the search window
+       10 | 1429560 | Trevena Inc. | TREVENA INC | 2026-01-14 | still filing after the search window
+        9 | 884629 | Watson Pharmaceuticals | ACTAVIS, INC. | 2013-11-08 | still filing after the search window
+        9 | 901219 | Human Genome Sciences Inc. | HUMAN GENOME SCIENCES INC | 2012-08-08 | still filing after the search window
+
+==============================================================================
+7. WHO THE UNREACHED INDUSTRY TRIALS BELONG TO (D-157: census and sample, no labels)
+==============================================================================
+  the frame: 17,966 industry-led trials that reach no stock, 2,306 sponsor keys
+  census (at least 10 trials): 284 keys, 12,923 trials (71.9%); tail: 2,022 keys, 5,043 trials
+  tail sample: 100 draws proportional to trials, seed 20261216: 97 distinct sponsors to look up
+
+==============================================================================
+8. THE FUNNEL WITH THE PARENT TABLE (D-158: small, big, OTC ADR; D-154's rule unchanged)
+==============================================================================
+  trials newly reaching a stock through the table: US 4,386; OTC ADR 2,751
+
+  COMBINED, mapped (each trial stops at the first stage it fails; for a trial the table routes, the ticker stage is the table's ticker at the readout, and an OTC trial passes every SEC stage by construction)
+    population                                                  49,542   met 3,875 (100.0%); not met 2,319 (100.0%); no endpoint met label 43,348 (100.0%)
+    industry lead sponsor                                       23,885   met 2,713 (70.0%); not met 1,300 (56.1%); no endpoint met label 19,872 (45.8%)
+    matched to an SEC filer (tier A)                            16,254   met 2,034 (52.5%); not met 1,000 (43.1%); no endpoint met label 13,220 (30.5%)
+    a periodic report in the 456 days before primary completion  13,900   met 1,855 (47.9%); not met 927 (40.0%); no endpoint met label 11,118 (25.6%)
+    an 8-K or 6-K inside the search window                      13,858   met 1,852 (47.8%); not met 925 (39.9%); no endpoint met label 11,081 (25.6%)
+    a current ticker                                            13,056   met 1,754 (45.3%); not met 886 (38.2%); no endpoint met label 10,416 (24.0%)
+
+  THE RULE (D-159: among industry-led trials, 10 points; combined decides): combined reachable 13,056: met 1,754 (64.7%); not met 886 (68.2%); no endpoint met label 10,416 (52.4%); passes (gap 0.035, at most 0.10)
+    information (D-154's base, the whole population; D-158 RESULT: no full mapping could pass it): gap 0.071
+
+  BY GROUP (each read from its own base: trials routed to a company of that group)
+    small    base  3,244; reachable    862: met 55 (24.3%); not met 31 (30.4%); no endpoint met label 776 (26.6%); passes (gap 0.061, at most 0.10)
+    big      base 10,259; reachable  9,443: met 1,378 (92.7%); not met 661 (93.9%); no endpoint met label 7,404 (91.8%); passes (gap 0.012, at most 0.10)
+    OTC ADR  base  2,751; reachable  2,751: met 321 (100.0%); not met 194 (100.0%); no endpoint met label 2,236 (100.0%); all reach by construction (no SEC stage); a measurement, not a selection test
+  reachable by group: small 862; big 9,443; OTC ADR 2,751
+
+  D-188: kept for the corpus with no current ticker (dated at pricing): 802 (small 539; big 263); met 98; not met 39; no endpoint met label 665
+
+  reachable trials written to probe_results\20261221_0100_history_corpus\market_reaction_reachable.csv (no labels in it)
+  sponsor census and sample written to market_reaction_sponsor_census.csv and market_reaction_sponsor_sample.csv (no labels): the class and source columns are left empty for the hand lookup
+  the mapped reachable trials written to market_reaction_reachable_mapped.csv (no labels in it)

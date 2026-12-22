@@ -34,6 +34,8 @@ from trial_pos.services import market_biospace as BS  # noqa: E402
 from trial_pos.services import market_corpus as MC  # noqa: E402
 from trial_pos.services import market_newsites as NS  # noqa: E402
 from trial_pos.services import market_prices as MP  # noqa: E402
+from trial_pos.services import market_reaction as MR  # noqa: E402
+from trial_pos.services import late_split as LS  # noqa: E402
 from trial_pos.services import run_inputs as I  # noqa: E402
 from trial_pos.services.population import parse_date  # noqa: E402
 from trial_pos.services.report_format import rule  # noqa: E402
@@ -49,19 +51,37 @@ def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("--assign-dir", type=Path, required=True, help="a *_market_assign folder (its copy of the mapped trials)")
     ap.add_argument("--contact", required=True)
+    ap.add_argument("--out", type=Path, default=OUT, help="D-188: where the releases are written")
+    ap.add_argument("--first-year", type=int, default=NS.FIRST_YEAR)
+    ap.add_argument("--last-year", type=int, default=NS.LAST_YEAR)
     args = ap.parse_args()
+    out = Path(args.out)
+    if out.resolve() == OUT.resolve() and args.first_year < NS.FIRST_YEAR:
+        sys.exit(f"!! years from {args.first_year} would replace the 2017 to 2025 BioSpace file {OUT.relative_to(ROOT)}: "
+                 "give --out (D-188). Nothing written.")
     mapped_p = args.assign_dir / FA.MAPPED_FILE
     if not mapped_p.exists():
         raise I.MissingInput(f"{mapped_p} not found")
     rule("BIOSPACE READOUT RELEASES (D-172: strict readout slugs, one sponsor named, inside its trials' windows)")
     names = PN.company_names(PN.TICKERS)
+    rows_m = list(csv.DictReader(mapped_p.open(encoding="utf-8")))
+    sec_names = {}
+    if any(r.get("basis") == MR.NO_TICKER_BASIS for r in rows_m):
+        # D-188: a company without a current ticker is named by SEC's CIK list (every name it filed under),
+        # never by the mapped file's basis text
+        idx, _m = LS.cik_index(ROOT)
+        sec_names = {int(c): v for c, v in idx.names.items()}       # the list's CIKs are zero-padded text
     words_by_cik, windows = defaultdict(set), defaultdict(list)
-    for r in csv.DictReader(mapped_p.open(encoding="utf-8")):
+    for r in rows_m:
         if not r["cik"] or not r["primary_completion"]:
             continue
         cik = int(r["cik"])
-        nm = names.get(cik, "") or r.get("basis", "")
-        words_by_cik[cik] |= MP.name_words(nm)
+        if r.get("basis") == MR.NO_TICKER_BASIS:
+            for nm in (names.get(cik, ""),) + tuple(sec_names.get(cik, ())):
+                words_by_cik[cik] |= MP.name_words(nm)
+        else:
+            nm = names.get(cik, "") or r.get("basis", "")
+            words_by_cik[cik] |= MP.name_words(nm)
         windows[cik].append(AF.wide_window(parse_date(r["primary_completion"])))
     words = BS.unique_words(words_by_cik)
     print(f"  sponsors {len(words_by_cik):,}; unique name words {len(words):,}")
@@ -80,7 +100,7 @@ def main() -> int:
             continue
         index, locs = NS.parse_sitemap(NS.body_text(raw))
         if index:
-            queue += [loc for loc, lm in locs if NS.in_years(loc, lm) and loc not in seen]
+            queue += [loc for loc, lm in locs if NS.in_years(loc, lm, args.first_year, args.last_year) and loc not in seen]
         else:
             addresses += locs
     print(f"  sitemaps read {len(seen):,}; addresses {len(addresses):,}; requests: "
@@ -90,8 +110,8 @@ def main() -> int:
     for loc, lm in addresses:
         s = NS.slug(loc)
         d = NS.article_date(loc, lm)
-        if d is None or not (NS.FIRST_YEAR <= d.year <= NS.LAST_YEAR):
-            why["outside 2016 to 2026"] += 1
+        if d is None or not (args.first_year <= d.year <= args.last_year):
+            why[f"outside {args.first_year} to {args.last_year}"] += 1
             continue
         if not BS.readout_slug(s):
             why["not a readout slug"] += 1
@@ -128,12 +148,12 @@ def main() -> int:
         rows.append((cik, "", s, when.isoformat(), "BioSpace", kd, len(raw), loc, lead))
         if i % PROGRESS_EVERY == 0:
             print(f"    {time.strftime('%H:%M:%S')} pages {i:,} of {len(picked):,}; {(time.monotonic() - t0) / 60:.0f} min", flush=True)
-    with OUT.open("w", newline="", encoding="utf-8") as fh:
+    with out.open("w", newline="", encoding="utf-8") as fh:
         w = csv.writer(fh)
         w.writerow(BC.CORPUS_COLUMNS)
         w.writerows(rows)
     by_year = Counter(r[3][:4] for r in rows)
-    print(f"  written {OUT.relative_to(ROOT)}: {len(rows):,} releases (" + "; ".join(f"{k} {v:,}" for k, v in kinds.most_common())
+    print(f"  written {out}: {len(rows):,} releases (" + "; ".join(f"{k} {v:,}" for k, v in kinds.most_common())
           + "); by year " + ", ".join(f"{y}: {by_year[y]:,}" for y in sorted(by_year)))
     print("  requests: " + "; ".join(f"{k} {v}" for k, v in site.status.most_common()))
     return 0

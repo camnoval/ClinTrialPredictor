@@ -1,0 +1,4 @@
+﻿run history_funnel started 2026-12-21T00:29:55
+python C:\Users\camer\Documents\Coding\novartis\ClinTrialPredictor\.venv\Scripts\python.exe
+00:29:58 exit 0  gate  C:\Users\camer\Documents\Coding\novartis\ClinTrialPredictor\.venv\Scripts\python.exe scripts\run_checks.py --skip-if-unchanged  -> probe_results\20261221_0029_history_funnel\run_checks_aact20261001.txt
+00:32:06 exit 0  the history funnel  C:\Users\camer\Documents\Coding\novartis\ClinTrialPredictor\.venv\Scripts\python.exe audit\probe_market_reaction.py --population history --out-dir probe_results\20261221_0029_history_funnel  -> probe_results\20261221_0029_history_funnel\probe_market_reaction_aact20261001.txt

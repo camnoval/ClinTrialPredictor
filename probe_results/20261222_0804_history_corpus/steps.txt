@@ -1,0 +1,6 @@
+﻿run history_corpus started 2026-12-22T08:04:45
+python C:\Users\camer\Documents\Coding\novartis\ClinTrialPredictor\.venv\Scripts\python.exe
+gate skipped (-SkipGate)
+steps 1 to 3 taken from C:\Users\camer\Documents\Coding\novartis\ClinTrialPredictor\probe_results\20261221_1946_history_corpus (resumed)
+08:19:04 exit 0  step 4: any-filer search, attempt 1 of 6  C:\Users\camer\Documents\Coding\novartis\ClinTrialPredictor\.venv\Scripts\python.exe audit\search_all_filers.py --run-dir probe_results\20261222_0804_history_corpus --out-dir probe_results\20261222_0804_history_corpus --contact cameronnoval@gmail.com  -> probe_results\20261222_0804_history_corpus\search_all_filers_1_aact20261001.txt
+08:27:48 exit 0  step 5: BioSpace 2008 to 2018, attempt 1 of 6  C:\Users\camer\Documents\Coding\novartis\ClinTrialPredictor\.venv\Scripts\python.exe audit\fetch_biospace.py --assign-dir probe_results\20261222_0804_history_corpus --contact cameronnoval@gmail.com --out data\market\biospace_docs_history.csv --first-year 2008 --last-year 2018  -> probe_results\20261222_0804_history_corpus\fetch_biospace_1_aact20261001.txt

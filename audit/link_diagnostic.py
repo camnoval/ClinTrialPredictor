@@ -80,8 +80,10 @@ def main() -> int:
     sys.stdout.reconfigure(errors="backslashreplace")
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("--run-dir", type=Path, required=True)
+    ap.add_argument("--corpus", type=Path, default=CORPUS, help="D-188: the corpus to read (the history one for 2009 to 2016)")
     args = ap.parse_args()
-    for p in (args.run_dir / FA.MAPPED_FILE, CORPUS, FA.AACT_LABELS):
+    corpus = Path(args.corpus)
+    for p in (args.run_dir / FA.MAPPED_FILE, corpus, FA.AACT_LABELS):
         if not Path(p).exists():
             raise I.MissingInput(f"{p} not found")
     rule("THE LINKING DIAGNOSTIC (D-167: document first; counts only, no label read, nothing assigned)")
@@ -127,7 +129,7 @@ def main() -> int:
           f"{sum(1 for i in infos.values() if i.mesh):,}")
 
     docs = defaultdict(list)
-    for r in csv.DictReader(CORPUS.open(encoding="utf-8")):
+    for r in csv.DictReader(corpus.open(encoding="utf-8")):
         docs[int(r["cik"])].append(MM.Doc(int(r["cik"]), date.fromisoformat(r["filed"]), r["kind"], r["lead"],
                                           r["url"], r.get("forms", "")))
     readout = [d for c in sorted(docs) for d in sorted(docs[c], key=lambda x: (x.filed, x.url))

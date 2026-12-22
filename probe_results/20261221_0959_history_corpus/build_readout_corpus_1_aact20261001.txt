@@ -1,0 +1,25 @@
+﻿
+==============================================================================
+THE READOUT CORPUS (D-160: per company, the readout phrases only; texts from SEC's archive)
+==============================================================================
+  companies on a US route: 354; year-or-shorter ranges to sweep: 1,592
+  cache: 108,646 responses already held in data\market\efts; pace at most 3 requests a second
+    company 50 of 354; documents 706
+    company 100 of 354; documents 1,510
+    company 150 of 354; documents 2,410
+    company 200 of 354; documents 3,174
+    company 250 of 354; documents 3,679
+    company 300 of 354; documents 4,312
+    company 350 of 354; documents 4,954
+  sweep: 1,592 queries (fetched 0, cached 1,592); documents on an 8-K or 6-K 4,975; ranges still truncated at two weeks 0; malformed hits 0
+  fetching 4,975 documents from SEC's archive (at most 5 a second)
+    not fetched (HTTP 504 after every backoff): https://www.sec.gov/Archives/edgar/data/1061983/000129993309000892/exhibit1.htm; left for a rerun
+    ... 500 documents fetched, 1,468 from the cache
+    ... 1,000 documents fetched, 1,500 from the cache
+    ... 1,500 documents fetched, 1,543 from the cache
+    ... 2,000 documents fetched, 1,587 from the cache
+    ... 2,500 documents fetched, 1,627 from the cache
+    ... 3,000 documents fetched, 1,672 from the cache
+  archive: fetched 3,255, cached 1,702; left for a rerun after server errors 1 (HTTP 504 1); by kind: other release 2,961; results release 1,996; not text (pdf or image) 17; not fetched (HTTP 504) 1
+
+  the corpus written to data\market\readout_corpus_history.csv (4,975 documents) and its manifest readout_corpus_history.manifest.jsonl; no trial is matched yet (the matcher is the next build)

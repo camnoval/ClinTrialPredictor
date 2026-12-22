@@ -1,0 +1,6 @@
+﻿run history_corpus started 2026-12-21T09:59:23
+python C:\Users\camer\Documents\Coding\novartis\ClinTrialPredictor\.venv\Scripts\python.exe
+09:59:29 exit 0  gate  C:\Users\camer\Documents\Coding\novartis\ClinTrialPredictor\.venv\Scripts\python.exe scripts\run_checks.py --skip-if-unchanged  -> probe_results\20261221_0959_history_corpus\run_checks_aact20261001.txt
+steps 1 to 3 taken from C:\Users\camer\Documents\Coding\novartis\ClinTrialPredictor\probe_results\20261221_0100_history_corpus (resumed)
+10:13:50 exit 0  step 2: the history corpus, attempt 1 of 6  C:\Users\camer\Documents\Coding\novartis\ClinTrialPredictor\.venv\Scripts\python.exe audit\build_readout_corpus.py --run-dir probe_results\20261221_0959_history_corpus --contact cameronnoval@gmail.com --corpus-out data\market\readout_corpus_history.csv  -> probe_results\20261221_0959_history_corpus\build_readout_corpus_1_aact20261001.txt
+10:16:20 exit 0  step 3: the linking diagnostic  C:\Users\camer\Documents\Coding\novartis\ClinTrialPredictor\.venv\Scripts\python.exe audit\link_diagnostic.py --run-dir probe_results\20261221_0959_history_corpus --corpus data\market\readout_corpus_history.csv  -> probe_results\20261221_0959_history_corpus\link_diagnostic_aact20261001.txt

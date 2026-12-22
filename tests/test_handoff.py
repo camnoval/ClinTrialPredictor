@@ -21,6 +21,7 @@ ARCHIVE_12 = DOCS / "Handoff_archive_12.md"          # D-179: D-174 to D-178 RES
 ARCHIVE_13 = DOCS / "Handoff_archive_13.md"          # D-181: D-179 to D-180 RESULT, full entries
 ARCHIVE_14 = DOCS / "Handoff_archive_14.md"          # D-184: D-181 to D-183, full entries
 ARCHIVE_15 = DOCS / "Handoff_archive_15.md"          # D-186: D-183 RESULT to D-185, D-182 RESULT
+ARCHIVE_16 = DOCS / "Handoff_archive_16.md"          # D-188: D-186 to D-187 RESULT
 _SHA_2 = re.compile(r"Archive 2 SHA-256: ([0-9a-f]{64})")
 _SHA_3 = re.compile(r"Archive 3 SHA-256: ([0-9a-f]{64})")
 _SHA_4 = re.compile(r"Archive 4 SHA-256: ([0-9a-f]{64})")
@@ -35,6 +36,7 @@ _SHA_12 = re.compile(r"Archive 12 SHA-256: ([0-9a-f]{64})")
 _SHA_13 = re.compile(r"Archive 13 SHA-256: ([0-9a-f]{64})")
 _SHA_14 = re.compile(r"Archive 14 SHA-256: ([0-9a-f]{64})")
 _SHA_15 = re.compile(r"Archive 15 SHA-256: ([0-9a-f]{64})")
+_SHA_16 = re.compile(r"Archive 16 SHA-256: ([0-9a-f]{64})")
 _HEADING = re.compile(r"^\*\*(D-\d+) ", re.MULTILINE)
 _SUMMARY_ID = re.compile(r"^- \*\*(D-\d+)\*\*", re.MULTILINE)
 # The current file must stay readable whole by a new session; the old one reached 7,600 lines
@@ -83,6 +85,7 @@ def test_every_decision_the_summary_names_has_its_heading_in_an_archive():
     headed |= set(_HEADING.findall(ARCHIVE_13.read_text(encoding="utf-8")))
     headed |= set(_HEADING.findall(ARCHIVE_14.read_text(encoding="utf-8")))
     headed |= set(_HEADING.findall(ARCHIVE_15.read_text(encoding="utf-8")))
+    headed |= set(_HEADING.findall(ARCHIVE_16.read_text(encoding="utf-8")))
     headed |= set(_HEADING.findall(CURRENT.read_text(encoding="utf-8")))
     named = set(_SUMMARY_ID.findall(CURRENT.read_text(encoding="utf-8")))
     assert named, "the summary names no decision"
@@ -178,3 +181,10 @@ def test_archive_15_is_unchanged_since_it_was_made():
     assert m, "Handoff.md must record archive 15's SHA-256"
     assert hashlib.sha256(ARCHIVE_15.read_bytes()).hexdigest() == m.group(1), (
         "docs/Handoff_archive_15.md changed; it is frozen")
+
+
+def test_archive_16_is_unchanged_since_it_was_made():
+    m = _SHA_16.search(CURRENT.read_text(encoding="utf-8"))
+    assert m, "Handoff.md must record archive 16's SHA-256"
+    assert hashlib.sha256(ARCHIVE_16.read_bytes()).hexdigest() == m.group(1), (
+        "docs/Handoff_archive_16.md changed; it is frozen")

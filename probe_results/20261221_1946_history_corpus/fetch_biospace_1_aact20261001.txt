@@ -1,0 +1,9 @@
+﻿
+==============================================================================
+BIOSPACE READOUT RELEASES (D-172: strict readout slugs, one sponsor named, inside its trials' windows)
+==============================================================================
+  sponsors 354; unique name words 479
+  sitemaps read 137; addresses 432,959; requests: HTTP 200 96; cached 42
+  selected 1,537; left out: not a readout slug 416,668; outside 2008 to 2018 7,644; no single sponsor named 6,101; outside the sponsor's trial windows 1,009
+    03:22:31 pages 500 of 1,537; 8 min
+    03:30:52 pages 1,000 of 1,537; 17 min

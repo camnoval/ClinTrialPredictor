@@ -1,0 +1,25 @@
+﻿
+==============================================================================
+THE READOUT CORPUS (D-160: per company, the readout phrases only; texts from SEC's archive)
+==============================================================================
+  companies on a US route: 354; year-or-shorter ranges to sweep: 1,592
+  cache: 107,054 responses already held in data\market\efts; pace at most 3 requests a second
+    ... 200 fetched, 0 from the cache, 2 min
+    company 50 of 354; documents 706
+    ... 400 fetched, 0 from the cache, 4 min
+    company 100 of 354; documents 1,510
+    ... 600 fetched, 0 from the cache, 6 min
+    ... 800 fetched, 0 from the cache, 7 min
+    company 150 of 354; documents 2,410
+    ... 1,000 fetched, 0 from the cache, 8 min
+    company 200 of 354; documents 3,174
+    ... 1,200 fetched, 0 from the cache, 10 min
+    company 250 of 354; documents 3,679
+    ... 1,400 fetched, 0 from the cache, 11 min
+    company 300 of 354; documents 4,312
+    company 350 of 354; documents 4,954
+  sweep: 1,592 queries (fetched 1,592, cached 0); documents on an 8-K or 6-K 4,975; ranges still truncated at two weeks 0; malformed hits 0
+  fetching 4,975 documents from SEC's archive (at most 5 a second)
+    ... 500 documents fetched, 49 from the cache
+    ... 1,000 documents fetched, 88 from the cache
+!! the archive answered HTTP 504 for https://www.sec.gov/Archives/edgar/data/943502/000110465911056811/a11-28239_1ex99d1.htm. Stopped; a rerun resumes.

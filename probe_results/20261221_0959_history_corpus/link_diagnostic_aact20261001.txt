@@ -1,0 +1,49 @@
+﻿
+==============================================================================
+THE LINKING DIAGNOSTIC (D-167: document first; counts only, no label read, nothing assigned)
+==============================================================================
+  trials on a US route: widened big phase 1 or none 3,389; widened big phase 2 or later 6,317; widened small phase 1 or none 465; widened small phase 2 or later 936
+  with a usable study code 9,517; with an acronym 1,801; with MeSH condition terms 9,293
+  corpus: 4,975 documents; readout-looking (v19's headline rules, amendments skipped): 1,068
+
+==============================================================================
+v19'S RULES ON THE SAME TRIALS (the comparison)
+==============================================================================
+  v19's rules match 232 trials here (0 of the base population alone; D-163 RESULT: 369 on the corpus before this run's top-up)
+  readout-looking releases with a candidate trial: 1,068; without: 0; full text read 1,068, opening only 0
+
+==============================================================================
+RELEASES BY THE STRONGEST EVIDENCE FOR ANY CANDIDATE (with the placebo: another company's trials)
+==============================================================================
+  NCT number in the text                 releases    34 (one candidate at that level    28); placebo    0 of 1,068 (0.0%)
+  study code in the text                 releases    82 (one candidate at that level    64); placebo    0 of 1,068 (0.0%)
+  acronym in the headline                releases   109 (one candidate at that level   103); placebo    0 of 1,068 (0.0%)
+  drug and condition in the headline     releases   232 (one candidate at that level   181); placebo    0 of 1,068 (0.0%)
+  drug in the headline only              releases   115 (one candidate at that level    85); placebo    0 of 1,068 (0.0%)
+  drug only further down the text        releases   239 (one candidate at that level   116); placebo    9 of 1,068 (0.8%)
+  nothing                                releases   257 (one candidate at that level   134); placebo 1,059 of 1,068 (99.2%)
+
+==============================================================================
+THE EVENTS THIS EVIDENCE WOULD GIVE (each trial's earliest release where it is the only top candidate)
+==============================================================================
+  at 'NCT number in the text' or stronger: 19 trials (widened big phase 2 or later 9; widened small phase 1 or none 1; widened small phase 2 or later 9)
+  at 'study code in the text' or stronger: 47 trials (widened big phase 2 or later 16; widened small phase 1 or none 2; widened small phase 2 or later 29)
+  at 'acronym in the headline' or stronger: 108 trials (widened big phase 2 or later 45; widened small phase 1 or none 2; widened small phase 2 or later 61)
+  at 'drug and condition in the headline' or stronger: 219 trials (widened big phase 1 or none 2; widened big phase 2 or later 78; widened small phase 1 or none 3; widened small phase 2 or later 136)
+  at 'drug in the headline only' or stronger: 271 trials (widened big phase 1 or none 2; widened big phase 2 or later 94; widened small phase 1 or none 11; widened small phase 2 or later 164)
+  (an upper view: the scorer, its margin rule and the hand labels decide what counts; v19 matched 232 here)
+
+==============================================================================
+WHAT v19 MISSED: releases v19 used for no trial whose single top candidate is drug and condition or stronger
+==============================================================================
+  widened  v19 took an earlier release for this trial                 84
+  widened  no drug name in the headline                               78
+  widened  condition not in the headline                              33
+  widened  the trial has an acronym the opening does not name         25
+  widened  phase conflict                                              1
+
+  trials whose NCT number a readout-looking release cites anywhere in its text: 35 (v19 matched 16 of them)
+
+  training sheet: 140 releases (20 at most per evidence level), seed 20261221, written to link_sheet_training.csv
+  recall sheet: 50 trials, phase 2 or later (35 small, 15 big), seed 20261222, written to link_sheet_recall.csv
+  pairs written to link_pairs.csv (19,633; no labels)

@@ -1,0 +1,12 @@
+﻿
+==============================================================================
+BIOSPACE READOUT RELEASES (D-172: strict readout slugs, one sponsor named, inside its trials' windows)
+==============================================================================
+  sponsors 354; unique name words 479
+  sitemaps read 137; addresses 432,959; requests: cached 138
+  selected 1,537; left out: not a readout slug 416,668; outside 2008 to 2018 7,644; no single sponsor named 6,101; outside the sponsor's trial windows 1,009
+    08:23:03 pages 500 of 1,537; 2 min
+    08:24:48 pages 1,000 of 1,537; 3 min
+    08:27:19 pages 1,500 of 1,537; 6 min
+  written data\market\biospace_docs_history.csv: 1,537 releases (other release 1,510; results release 27); by year 2008: 15, 2009: 86, 2010: 143, 2011: 147, 2012: 114, 2013: 162, 2014: 185, 2015: 242, 2016: 226, 2017: 194, 2018: 23
+  requests: cached 1585; HTTP 200 90

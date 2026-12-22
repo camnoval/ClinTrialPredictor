@@ -57,12 +57,23 @@ class QueryRefused(Exception):
     """SEC's edge refused this query's text while a plain query for the same company passed."""
 
 
+class QueryFailed(QueryRefused):
+    """D-190: one query kept answering a server error (500 to 504) after every backoff while a plain query
+    for the same window passed: this query, not SEC. Its callers skip it as a refused query; nothing
+    is cached, so a rerun asks again."""
+
+    def __init__(self, q: str, status: int):
+        super().__init__(q)
+        self.status = status
+
+
 class Fetcher:
     def __init__(self, contact: str):
         import requests
         self.s = requests.Session()
         self.s.headers.update({"User-Agent": f"{USER_AGENT} {contact}", "Accept-Encoding": "gzip"})
         self.last, self.fetched, self.cached, self.blocked = 0.0, 0, 0, 0
+        self.failed = 0                                  # D-190: queries skipped after server errors
         self.started = time.monotonic()
         CACHE.mkdir(parents=True, exist_ok=True)
         print(f"  cache: {sum(1 for _ in CACHE.glob('*.json')):,} responses already held in "
@@ -143,6 +154,12 @@ class Fetcher:
             if r.status_code in (200, 429, 500, 502, 503, 504) and soft:
                 time.sleep(soft.pop(0))
                 continue
+            if r.status_code in (500, 502, 503, 504) and self.plain_passes(params):
+                # D-190 (run 20261221_1741_history_corpus stopped on one study code's HTTP 500): this query's text
+                self.failed += 1
+                print(f"    {time.strftime('%H:%M:%S')} {why} for {params['q'][:60]!r} after every wait, while a plain "
+                      "query passes: skipped as refused (not cached; a rerun asks again)", flush=True)
+                raise QueryFailed(params["q"], r.status_code)
             raise SystemExit(f"!! EDGAR full-text search: {why} for {params['q'][:60]!r}, after "
                              f"{len(BACKOFF)} waits. Stopped; the cache keeps what was fetched, so a "
                              "rerun resumes.")

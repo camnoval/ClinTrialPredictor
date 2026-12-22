@@ -207,6 +207,18 @@ def population_reason_history(row: Mapping, registered: Optional[date], has_feat
     return IN_POPULATION
 
 
+# D-188 (2026-12-21): in the history population a company gone since keeps no current ticker, yet its
+# releases are in SEC's archive. Such a trial (it passed every SEC stage and failed only the ticker) is
+# kept for the corpus with no ticker; its ticker is dated at pricing from the release's own text, the
+# filer's name on the filing date and the price source's record (D-187), or the event is not priced.
+NO_TICKER_BASIS = "no current ticker: dated at pricing (D-188)"
+
+
+def dated_at_pricing(r) -> bool:
+    """D-188: a trial that failed ONLY the current-ticker stage (a Reach with its CIK)."""
+    return r.stage == STAGE_TICKER and r.cik is not None
+
+
 def in_base_population(row: Mapping) -> bool:
     """True when a widened-population trial is also in D-154's base population (an ACTUAL start on
     or after the boundary): the run reports both, so the base figures stay comparable."""

@@ -1,0 +1,83 @@
+﻿
+==============================================================================
+THE ANY-FILER SEARCH (D-168: every filer's 8-Ks and 6-Ks; NCT number, study codes, drug codes)
+==============================================================================
+  trials 13,858 (groups: OTC ADR 2,751, big 9,706, small 1,401); queries planned 38,121 (NCT number 13,858, study code 17,319, drug code 6,944)
+  window: primary completion minus 120 days to plus 540; forms 8-K, 8-K/A, 6-K, 6-K/A (filtered locally on each hit); SEC's forms filter not used (D-159 RESULT 3, D-168 RESULT)
+  cache: 119,326 responses already held in data\market\efts; pace at most 3 requests a second
+
+==============================================================================
+POSITIVE CONTROLS FIRST (D-168 RESULT: the search starts only after it finds what is known to exist)
+==============================================================================
+    NCT01096784: found (1 8-K or 6-K hits)
+    NCT02189772: found (1 8-K or 6-K hits)
+    NCT01473524: found (1 8-K or 6-K hits)
+    NCT02175771: found (1 8-K or 6-K hits)
+    NCT00975286: found (2 8-K or 6-K hits)
+    NCT00480025: found (6 8-K or 6-K hits)
+    NCT01412177: found (1 8-K or 6-K hits)
+    NCT02330146: found (1 8-K or 6-K hits)
+    NCT02126995: found (1 8-K or 6-K hits)
+    NCT01313676: found (5 8-K or 6-K hits)
+    NCT02021773: found (2 8-K or 6-K hits)
+    NCT01264770: found (2 8-K or 6-K hits)
+    NCT02139644: found (1 8-K or 6-K hits)
+    NCT01777646: found (1 8-K or 6-K hits)
+    NCT01684761: found (1 8-K or 6-K hits)
+    NCT02447848: found (1 8-K or 6-K hits)
+    NCT01874353: found (1 8-K or 6-K hits)
+    NCT01577654: found (4 8-K or 6-K hits)
+    NCT01106040: found (14 8-K or 6-K hits)
+    NCT02281318: found (1 8-K or 6-K hits)
+  controls found 20 of 20 (needs 75%): PASSES
+    18:38:55 trials 250 of 13,858; hits 1,228; requests fetched 0, cached 646; 0 min
+    18:39:06 trials 500 of 13,858; hits 2,403; requests fetched 0, cached 1,291; 0 min
+    18:39:18 trials 750 of 13,858; hits 4,149; requests fetched 0, cached 1,942; 1 min
+    18:39:28 trials 1,000 of 13,858; hits 5,564; requests fetched 0, cached 2,594; 1 min
+    18:39:39 trials 1,250 of 13,858; hits 5,608; requests fetched 0, cached 3,241; 1 min
+    18:39:50 trials 1,500 of 13,858; hits 5,753; requests fetched 0, cached 3,883; 1 min
+    18:40:00 trials 1,750 of 13,858; hits 5,869; requests fetched 0, cached 4,526; 1 min
+    18:40:11 trials 2,000 of 13,858; hits 5,939; requests fetched 0, cached 5,189; 1 min
+    18:40:22 trials 2,250 of 13,858; hits 6,164; requests fetched 0, cached 5,847; 2 min
+    18:40:34 trials 2,500 of 13,858; hits 6,339; requests fetched 0, cached 6,540; 2 min
+    18:40:45 trials 2,750 of 13,858; hits 6,516; requests fetched 0, cached 7,227; 2 min
+    18:40:56 trials 3,000 of 13,858; hits 6,670; requests fetched 0, cached 7,898; 2 min
+    18:41:06 trials 3,250 of 13,858; hits 6,779; requests fetched 0, cached 8,541; 2 min
+    18:41:18 trials 3,500 of 13,858; hits 6,886; requests fetched 0, cached 9,207; 3 min
+    18:41:29 trials 3,750 of 13,858; hits 7,058; requests fetched 0, cached 9,861; 3 min
+    18:41:38 trials 4,000 of 13,858; hits 7,213; requests fetched 0, cached 10,521; 3 min
+    ... 200 fetched, 10,790 from the cache, 7 min
+    ... 400 fetched, 10,792 from the cache, 11 min
+    18:49:34 trials 4,250 of 13,858; hits 7,412; requests fetched 400, cached 10,792; 11 min
+    ... 600 fetched, 10,796 from the cache, 16 min
+    ... 800 fetched, 10,799 from the cache, 20 min
+    ... 1,000 fetched, 10,801 from the cache, 26 min
+    19:06:17 trials 4,500 of 13,858; hits 7,686; requests fetched 1,077, cached 10,802; 28 min
+    ... 1,200 fetched, 10,802 from the cache, 30 min
+    ... 1,400 fetched, 10,804 from the cache, 37 min
+    ... 1,600 fetched, 10,805 from the cache, 44 min
+    19:27:47 trials 4,750 of 13,858; hits 7,978; requests fetched 1,754, cached 10,806; 49 min
+    ... 1,800 fetched, 10,806 from the cache, 50 min
+    ... 2,000 fetched, 10,807 from the cache, 57 min
+    ... 2,200 fetched, 10,807 from the cache, 64 min
+    ... 2,400 fetched, 10,807 from the cache, 68 min
+    19:47:27 trials 5,000 of 13,858; hits 8,305; requests fetched 2,416, cached 10,807; 69 min
+Traceback (most recent call last):
+  File "C:\Users\camer\Documents\Coding\novartis\ClinTrialPredictor\audit\search_all_filers.py", line 217, in <module>
+    try:
+    
+  File "C:\Users\camer\Documents\Coding\novartis\ClinTrialPredictor\audit\search_all_filers.py", line 139, in main
+    hs, tr = query_hits(q.q, first, last)
+             ~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+  File "C:\Users\camer\Documents\Coding\novartis\ClinTrialPredictor\audit\search_all_filers.py", line 97, in query_hits
+    page, total, _bad, _path = f.page(AF.all_filer_params(q, first, last, offset))
+                               ~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\camer\Documents\Coding\novartis\ClinTrialPredictor\audit\find_announcements.py", line 135, in page
+    continue
+  File "C:\Users\camer\miniconda3\Lib\pathlib\_abc.py", line 641, in write_bytes
+    with self.open(mode='wb') as f:
+         ~~~~~~~~~^^^^^^^^^^^
+  File "C:\Users\camer\miniconda3\Lib\pathlib\_local.py", line 537, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+PermissionError: [Errno 13] Permission denied: 'C:\\Users\\camer\\Documents\\Coding\\novartis\\ClinTrialPredictor\\data\\market\\efts\\2bbb31a1f14d04688ddb1fa55df439bb90970eef736cd6bac3c7e99fbffca402.partial'

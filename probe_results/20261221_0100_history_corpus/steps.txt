@@ -1,0 +1,5 @@
+﻿run history_corpus started 2026-12-21T01:00:23
+python C:\Users\camer\Documents\Coding\novartis\ClinTrialPredictor\.venv\Scripts\python.exe
+01:00:28 exit 0  gate  C:\Users\camer\Documents\Coding\novartis\ClinTrialPredictor\.venv\Scripts\python.exe scripts\run_checks.py --skip-if-unchanged  -> probe_results\20261221_0100_history_corpus\run_checks_aact20261001.txt
+01:04:57 exit 0  step 1: the history funnel  C:\Users\camer\Documents\Coding\novartis\ClinTrialPredictor\.venv\Scripts\python.exe audit\probe_market_reaction.py --population history --out-dir probe_results\20261221_0100_history_corpus  -> probe_results\20261221_0100_history_corpus\probe_market_reaction_aact20261001.txt
+01:25:09 exit 1  step 2: the history corpus  C:\Users\camer\Documents\Coding\novartis\ClinTrialPredictor\.venv\Scripts\python.exe audit\build_readout_corpus.py --run-dir probe_results\20261221_0100_history_corpus --contact cameronnoval@gmail.com --corpus-out data\market\readout_corpus_history.csv  -> probe_results\20261221_0100_history_corpus\build_readout_corpus_aact20261001.txt

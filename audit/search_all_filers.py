@@ -153,7 +153,8 @@ def main() -> int:
             print(f"    {time.strftime('%H:%M:%S')} trials {i:,} of {len(plan):,}; hits {len(hits_out):,}; "
                   f"requests fetched {f.fetched:,}, cached {f.cached:,}; {(time.monotonic() - t0) / 60:.0f} min", flush=True)
     hits_fh.close()
-    print(f"  search done: hits {len(hits_out):,} on {len(per_trial):,} trials; queries refused by SEC {len(refused):,}; "
+    print(f"  search done: hits {len(hits_out):,} on {len(per_trial):,} trials; queries refused by SEC {len(refused):,} "
+          f"(of them after server errors, D-190: {f.failed:,}); "
           f"truncated at {ME.MAX_PAGES} pages {truncated:,}; requests fetched {f.fetched:,}, cached {f.cached:,}")
 
     rule("THE DOCUMENTS (SEC's archive; at most 25 per trial, other filers first)")
@@ -170,10 +171,10 @@ def main() -> int:
     rows, kinds_c = [], Counter()
     for j, (url, (filed, cik, trials)) in enumerate(sorted(want.items(), key=lambda kv: (kv[1][0], kv[0])), 1):
         fname = url.rsplit("/", 1)[-1]
-        raw = ar.get(url) if MC.is_text(fname) else b""
+        raw, failed = ar.get_or_skip(url) if MC.is_text(fname) else (b"", "")      # D-189
         text = MC.clean_text(raw) if raw else ""
         ld = MC.lead(text) if text else ""
-        kd = MC.kind(fname, ld) if raw or not MC.is_text(fname) else "not found (404)"
+        kd = failed or (MC.kind(fname, ld) if raw or not MC.is_text(fname) else "not found (404)")
         kinds_c[kd] += 1
         adsh = url.rsplit("/", 2)[-2]
         rows.append((cik, adsh, fname, filed.isoformat(), "", kd, len(raw), url, ld, " ".join(sorted(trials))))
