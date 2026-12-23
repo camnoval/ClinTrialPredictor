@@ -1,3 +1,0 @@
-﻿python 3.13.0 at C:\Users\camer\Documents\Coding\novartis\ClinTrialPredictor\.venv\Scripts\python.exe
-1586 passed at 2026-12-18T13:26:44; nothing has changed since
-GATE: GREEN (unchanged: skipped)

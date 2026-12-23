@@ -1,0 +1,60 @@
+﻿
+==============================================================================
+D-197, STEP 3(d) AND 3(e): DATED TICKERS, PRICES FROM 2008, SIZES (no return computed or written)
+==============================================================================
+  Tiingo: token given; back to back up to 48 in any hour, 950 a run
+  queued releases 1,177 (extension 329; history 848); companies 276
+  2017 to 2025 events of unknown size that D-184 verified: 139 (D-182 RESULT: 139)
+
+==============================================================================
+1. THE TICKER DATED TO THE READOUT (D-197: SEC's name on day 0; the price source's record agrees)
+==============================================================================
+  companies with dated SEC names 276 of 276
+    200 of 1,177 releases
+    ... 50 fetched, 65 from the cache
+    17:29:23 tiingo: this hour's 48 requests used; waiting 59 min
+    18:28:13 tiingo: this hour's 48 requests used; waiting 0 min
+    18:28:15 tiingo: this hour's 48 requests used; waiting 0 min
+    18:28:19 tiingo: this hour's 48 requests used; waiting 0 min
+    18:28:24 tiingo: this hour's 48 requests used; waiting 0 min
+    18:28:30 tiingo: this hour's 48 requests used; waiting 0 min
+    18:28:34 tiingo: this hour's 48 requests used; waiting 0 min
+    18:28:37 tiingo: this hour's 48 requests used; waiting 0 min
+    18:28:43 tiingo: this hour's 48 requests used; waiting 0 min
+    18:28:45 tiingo: this hour's 48 requests used; waiting 0 min
+    ... 100 fetched, 65 from the cache
+    400 of 1,177 releases
+    18:29:15 tiingo: this hour's 48 requests used; waiting 0 min
+    18:29:23 tiingo: this hour's 48 requests used; waiting 59 min
+    19:28:14 tiingo: this hour's 48 requests used; waiting 0 min
+    19:28:16 tiingo: this hour's 48 requests used; waiting 0 min
+    19:28:20 tiingo: this hour's 48 requests used; waiting 0 min
+    19:28:25 tiingo: this hour's 48 requests used; waiting 0 min
+    19:28:31 tiingo: this hour's 48 requests used; waiting 0 min
+    19:28:35 tiingo: this hour's 48 requests used; waiting 0 min
+    19:28:38 tiingo: this hour's 48 requests used; waiting 0 min
+    ... 150 fetched, 65 from the cache
+    600 of 1,177 releases
+    19:28:44 tiingo: this hour's 48 requests used; waiting 0 min
+    19:28:46 tiingo: this hour's 48 requests used; waiting 0 min
+    19:28:50 tiingo: this hour's 48 requests used; waiting 0 min
+    19:28:55 tiingo: this hour's 48 requests used; waiting 0 min
+    19:29:00 tiingo: this hour's 48 requests used; waiting 0 min
+    19:29:03 tiingo: this hour's 48 requests used; waiting 0 min
+    800 of 1,177 releases
+    19:29:26 tiingo: this hour's 48 requests used; waiting 59 min
+    ... 200 fetched, 65 from the cache
+    1,000 of 1,177 releases
+    ... 250 fetched, 65 from the cache
+  priced 922 of 1,177 (78.3%)
+  by basis: unpriced 255; current ticker 57; stated by the company nearby 291; stated in the release 574
+  by source: unpriced 255; tiingo 235; yahoo 687
+  unpriced, why: no agreeing price record 244; no symbol candidate 11
+  lean (history, each queue's first release): met priced 135 of 158, not met 45 of 54; gap +0.021 (within D-159's 0.10)
+  lean (extension, each queue's first release): met priced 41 of 48, not met 19 of 21; gap -0.051 (within D-159's 0.10)
+
+==============================================================================
+2. THE SIZE AT DAY -5 (D-180's share count times the actual close; 3(e)'s dollar volume where none)
+==============================================================================
+    ... 50 fetched, 75 from the cache
+    20:30:46 tiingo: this hour's 48 requests used; waiting 57 min

@@ -1,0 +1,18 @@
+{
+ "rows": 329,
+ "trials": 226,
+ "sheet_sha256": "00206290e313b31244a9bef43460c569948729c57291f5bf524cab71470aa4a4",
+ "decision": "D-192",
+ "written": "2026-12-22T10:12:45",
+ "threshold": 0.3,
+ "inputs": {
+  "probe_results\\20261218_1710_market_linking\\market_reaction_reachable_mapped.csv": "1b3330f0d2b9ced507425cccd69e744d174e601d9dc1e1c080ef300e97df0516",
+  "C:\\Users\\camer\\Documents\\Coding\\novartis\\ClinTrialPredictor\\data\\market\\readout_corpus.csv": "73549cb49f841bf99e81c06040447906ee557898d1b0d4c98ef4f26ef00cb40a",
+  "probe_results\\20261219_1638_overnight\\anyfiler_docs.csv": "552bdd420600b068e93423d145e8808bdb5253aed57f569fce5a958e76eeda07",
+  "C:\\Users\\camer\\Documents\\Coding\\novartis\\ClinTrialPredictor\\data\\market\\biospace_docs.csv": "727a22d376c68cfcda252f42146ab1b3360d86dd574c5ae75e9e26306813446a",
+  "C:\\Users\\camer\\Documents\\Coding\\novartis\\ClinTrialPredictor\\docs\\market_reaction\\verify_sheet_assistant_d184.csv": "7121435a02dd675bd1c80751ccef7eb9432fe717637600e98ad005acdfcd931f"
+ },
+ "rules": {
+  "extension": "no D-184 yes; 0.50 events off D-182's sheet stay out; D-184 rejections leave the queue"
+ }
+}

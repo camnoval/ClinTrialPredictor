@@ -1,0 +1,21 @@
+{
+ "rows": 848,
+ "trials": 501,
+ "sheet_sha256": "98b06d975d21d0db61cdc6c6776eeac37153ae34f5d8ecde438f6d9e9a1d6ace",
+ "decision": "D-192",
+ "written": "2026-12-22T10:11:16",
+ "threshold": 0.3,
+ "proposed_threshold": 0.3,
+ "inputs": {
+  "probe_results\\20261222_0804_history_corpus\\market_reaction_reachable_mapped.csv": "351af66f7239d60cec670e04540f07d47a907f55891cf444a6ba4693026d9c99",
+  "C:\\Users\\camer\\Documents\\Coding\\novartis\\ClinTrialPredictor\\data\\market\\readout_corpus_history.csv": "ee398256e4145c1294ff56840ae6f7dd8dcf25dc0086475dab36cfb7744b417f",
+  "probe_results\\20261222_0804_history_corpus\\anyfiler_docs.csv": "2f770054a4033b0d4dfa078378272da21c8c43413284702186a7771a48549ed5",
+  "C:\\Users\\camer\\Documents\\Coding\\novartis\\ClinTrialPredictor\\data\\market\\biospace_docs_history.csv": "0f936e4d7fe3482508ef801a651470c91690df907f733aea11cd5376aad039f0"
+ },
+ "rules": {
+  "queue": "answer in filing order up to the first yes; the event is the earliest yes",
+  "labels": "D-184's rules unchanged",
+  "spot_n": 50,
+  "spot_min_final": 45
+ }
+}

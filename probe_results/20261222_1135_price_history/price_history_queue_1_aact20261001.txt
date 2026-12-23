@@ -1,0 +1,14 @@
+﻿
+==============================================================================
+D-197, STEP 3(d) AND 3(e): DATED TICKERS, PRICES FROM 2008, SIZES (no return computed or written)
+==============================================================================
+  Tiingo: token given; back to back up to 48 in any hour, 950 a run
+  queued releases 1,177 (extension 329; history 848); companies 276
+  2017 to 2025 events of unknown size that D-184 verified: 139 (D-182 RESULT: 139)
+
+==============================================================================
+1. THE TICKER DATED TO THE READOUT (D-197: SEC's name on day 0; the price source's record agrees)
+==============================================================================
+  companies with dated SEC names 276 of 276
+    ... 50 fetched, 0 from the cache
+    11:43:04 tiingo: this hour's 48 requests used; waiting 59 min

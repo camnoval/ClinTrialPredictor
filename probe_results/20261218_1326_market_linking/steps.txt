@@ -1,4 +1,0 @@
-﻿run market_linking started 2026-12-18T13:26:44
-python C:\Users\camer\Documents\Coding\novartis\ClinTrialPredictor\.venv\Scripts\python.exe
-13:26:46 exit 0  gate  C:\Users\camer\Documents\Coding\novartis\ClinTrialPredictor\.venv\Scripts\python.exe scripts\run_checks.py --skip-if-unchanged  -> probe_results\20261218_1326_market_linking\run_checks_aact20261001.txt
-13:28:47 exit 0  step 1: widened population  C:\Users\camer\Documents\Coding\novartis\ClinTrialPredictor\.venv\Scripts\python.exe audit\probe_market_reaction.py --out-dir probe_results\20261218_1326_market_linking --population widened  -> probe_results\20261218_1326_market_linking\probe_market_reaction_aact20261001.txt

@@ -138,7 +138,8 @@ models for 2009 to 2016 separate nearly as well as the frozen one (worth 0.88 pe
 2009 to 2016 funnel reaches as many trials with no outcome bias (D-187 RESULT): in hand about 450 (350 plus about
 100 unknown-size), history projected to add about 165 to 220 at worth, so the best case is within reach and the
 realistic case needs a stronger model (the readout-time model). A pass would show an edge above zero; its size
-would be known only to within about 80% (D-186).
+would be known only to within about 80% (D-186). Step 3(b) is built (D-192): history at 0.30 with every assigned release queued, and a
+2017 to 2025 extension (trials without a D-184 yes) at full worth.
 
 **Against the market: what the 2026-12-20 conversation established (D-176 to D-181; archives 12, 13).**
 - **Proven:** the model predicts outcomes on trials it never saw (above); readouts move the stocks of
@@ -333,7 +334,7 @@ D-152: indicative, the edge holds on 154 new results; repeat monthly from mid-Ja
 the market reaction work from D-153 to D-180 is summarised in §2 ("Against the market") and §9,
 in full in archives 6 to 13.
 
-**NEXT CONVERSATION STARTS HERE (D-188; the plan of D-181, steps 1 and 2 done).** The goal: a fair backtest that can show an edge over the
+**NEXT CONVERSATION STARTS HERE (D-192; the plan of D-181, steps 1 and 2 done, 3(a) done, 3(b) built).** The goal: a fair backtest that can show an edge over the
 market if the model has one, then the forward test that confirms it. In order, each step with its
 rule fixed and its sizing worked out before it is built:
 1. **The jump on clean links:** met minus missed for companies under $10 billion on the scorer's
@@ -350,13 +351,13 @@ rule fixed and its sizing worked out before it is built:
    (a) the history corpus, DONE (D-188 RESULT; v23 to v25; runs `20261221_0100`, `_0959`, `_1741`, `_1946` and
    `20261222_0804_history_corpus`; its own files, never 2017 to 2025's): SEC's corpus 4,975 documents
    (`data\market\readout_corpus_history.csv`), the any-filer search's 6,918 (`anyfiler_docs.csv` in `_0804`),
-   BioSpace's 1,537 (`data\market\biospace_docs_history.csv`); (b) NEXT: the scorer and assignment on all three
-   (the corpus, `_0804`'s any-filer documents, BioSpace history), as D-173 did for 2017 to 2025; (c) the verification sheet, labelled by
-   the assistant under D-184's rules unchanged, the owner's blind 50 with final calls (45 of 50); (d) prices
+   BioSpace's 1,537 (`data\market\biospace_docs_history.csv`); (b) BUILT (D-192, v28): D-173's fit reproduced, then the
+   history scored at 0.30 by rule, the queues, and the 2017 to 2025 extension; RAN (D-192 RESULT); (c) the queue sheets (D-192 RESULT: 848 and
+   329 rows), labelled by the assistant under D-184's rules unchanged (each queue up to its first yes; audit D-196); (d) prices
    from 2008 (Yahoo, Tiingo; `market_prices.HISTORY_FROM` is 2015 today) with the ticker DATED to the readout:
    the release's own "(NASDAQ: XXXX)", the filer's name on the filing date (SEC's index line), and the price
-   source's record (name, first and last day) must agree, else unpriced; (e) a size rule for events without
-   SEC share counts (dollar volume), fixed before any price is read; it also sizes the 139 correct
+   source's record (name, first and last day) must agree, else unpriced (D-197 replaces it: SEC's dated name and the price record; BUILT, `run_price_history.ps1`); (e) a size rule for events without
+   SEC share counts (dollar volume), fixed before any price is read (D-193); it also sizes the 139 correct
    unknown-size events of 2017 to 2025, and the small companies' 2009 to mid-2011 events (XBRL begins then).
 4. **The sizing in events:** correct events in hand against the events S11 needs, best case and at
    half priced; then the backtest only if it can decide.
@@ -364,7 +365,7 @@ rule fixed and its sizing worked out before it is built:
 6. **In parallel, training side:** the readout-time model (information dated before the readout: the
    company's own pre-readout news, FDA designations, the strength of earlier results; §2's ceiling
    rises with the square of the model's separation), and the training-side importance report
-   (proposed 2026-12-14).
+   (BUILT, D-194: `run_importance.ps1`). The readout-time model is sized (D-195): separation about 35 to 37.5 points.
 7. **Real world, kept running:** the forward freeze's grading once the trade rule is fixed (drop the
    21,735 stale records first: an anticipated date already past, 16,449 of them status UNKNOWN), the
    stock mapping of the live frozen trials, and an expected-readout calendar from companies' guidance;
@@ -500,6 +501,14 @@ covariates of D-141, with their caveats.
 
 ## 8. Lessons (the newest; older ones in the archive: §8 and the per-revision lists)
 
+- A check whose positive control fails has tested nothing, whatever its other rows say: D-196's reader marked 1 of 5
+  planted wrong-trial rows; plant the controls, and read them first.
+- A source refusing a request is not an answer about the item: treat it as a stop, never as "missing" (D-197).
+- A stage that skips what another file holds must be checked against what the NEXT stage reads: the history any-filer
+  search skipped documents held in the 2017 to 2025 corpus, which the history assignment never reads (about 57 hit
+  documents on 103 trials; D-192 reads them).
+- A rule that keeps one candidate per trial (the earliest release) loses the trial when that one is wrong; verify the
+  queue in order instead (53 of 109 rejected events had an unlabelled alternative, D-192).
 - Compare like with like when counting events: D-181 set 310 needed in a CLEAN sample against 270
   correct ones inside a sample that also holds 146 wrong ones, which add scatter and no jump; in hand
   is about 176 clean-equivalent until the wrong ones are removed (D-182). Say which sample a count is.
@@ -921,68 +930,69 @@ Full entries of D-183 RESULT to D-185 and D-182 RESULT verbatim in `docs/Handoff
 
 Full entries of D-186 to D-187 RESULT verbatim in `docs/Handoff_archive_16.md`. Archive 16 SHA-256: 35366508f399e469f1fd7c01768425fede03d22a3b11c2e4d5a5ff4529c23f60
 
-**D-188 (2026-12-21, owner) Step 3(a), the history corpus, built here; the next conversation starts from its
-run.** The owner: "yes should we start a new conversation? if not, build it all out here". The assistant built
-part (a) here and advised a new conversation after its run: the rest of step 3 needs this run's output (hours
-of SEC and BioSpace), and this conversation is long.
-- **Built (v23):** the history funnel now keeps the trials that failed ONLY the current-ticker stage, with their
-  CIK, a blank ticker and the basis "no current ticker: dated at pricing (D-188)" (`market_reaction.
-  dated_at_pricing`); the corpus builder takes `--corpus-out` and REFUSES to write the 2017 to 2025 corpus from
-  trials completing before 2017; BioSpace takes `--out`, `--first-year` and `--last-year`, with the same refusal,
-  and names a company without a current ticker by every name SEC's CIK list holds for it (never by the basis
-  text); the linking diagnostic takes `--corpus`; `scripts\run_history_corpus.ps1` runs funnel, corpus,
-  diagnostic, any-filer search (retried; exit 2, its controls failed, ends that step only) and BioSpace 2008 to
-  2018, resumable with `-ResumeFrom latest -SkipGate`. 3 tests; both refusals smoke-tested (each stops before
-  any request or write). Gate 1662.
-- **Known risk:** the any-filer search's positive controls come from the history corpus's NCT pairs; releases
-  of 2009 to 2016 carry NCT numbers less often, so too few controls stop that step (exit 2), not the run.
-- **To close:** install v23, run the history corpus, then `scripts\make_snapshot.py` (it writes
-  `trial_pos_full_<date>.zip`) and open the next conversation with that snapshot and the run folder.
+- **D-188** Step 3(a), the history corpus: the funnel keeps trials with no current ticker (dated at pricing); the
+  corpus, the linking diagnostic, the any-filer search and BioSpace 2008 to 2018 write their own files (v23).
+- **D-189** One document's server error no longer stops an hours-long run (v24).
+- **D-190** One query's server error no longer stops the search (v25).
+- **D-191** A resume skips a finished search (v26; the owner: the runner replayed step 4).
+- **D-188** (RESULT) The history corpus complete: SEC 4,975 documents, the any-filer search 6,918 (controls 20 of
+  20), BioSpace 1,537; 802 trials kept with no current ticker. Next: step 3(b).
 
-**D-189 (2026-12-21, the assistant) One document's server error no longer stops an hours-long run.** The history
-corpus run (`20261221_0100_history_corpus`, v23, gate 1662 GREEN) passed step 1 (802 trials kept with no current
-ticker: small 539, big 263; met 98, not met 39) and swept SEC (354 companies, 1,592 queries, 4,975 documents),
-then stopped in the archive at about 1,000 documents: one exhibit answered HTTP 504 through every backoff
-(about two minutes). Rule now: a document that keeps answering 500, 502, 503 or 504 after every backoff is
-written as "not fetched (HTTP n)", left out of the cache (a rerun tries it again) and counted in the summary;
-5 such documents in a row stop the run (the archive is down, not one file); 403 and 429 still stop it (SEC is
-blocking). The same in the any-filer search. Step 2 is now retried by the runner as the search is (six attempts,
-15 minutes apart). Built (v24): `Archive.get_or_skip` in `audit/build_readout_corpus.py`; 2 tests (a stand-in
-session; every patched global put back); four planted breakages caught, restored in a `finally`. Gate 1664.
-The rerun resumes from the cache: `run_history_corpus.ps1 -ResumeFrom latest`.
+Full entries of D-188 to D-191 and D-188 RESULT verbatim in `docs/Handoff_archive_17.md`. Archive 17 SHA-256: 4dbc8ce6e966b96a18d654803620b329ea2944bc894c8caa9764b7eac43cdd73
 
-**D-190 (2026-12-21, the assistant) One query's server error no longer stops the search.** The resumed history corpus
-(`20261221_1741_history_corpus`, v24) replayed the cache to trial about 3,450 in four minutes, searched on at 13 to 26
-trials a minute (SEC slow that evening), and stopped at about trial 4,100: EDGAR's full-text search answered HTTP
-500 for one study code ('"H3E-CR-JMIL"') through every wait. Rule now, as the 403 rule already was (D-159): after
-every wait on 500 to 504 a plain query for the same window is tried; if it passes, the failing query is this
-query's text, so it is skipped as refused (`find_announcements.QueryFailed`, a `QueryRefused`; not cached, a rerun
-asks again; counted in the search's summary); if the plain query fails too, SEC is down and the run stops (a rerun
-resumes). Built (v25): 2 tests (a stand-in session; every patched global put back); three planted breakages
-caught, restored in a `finally`. Gate 1666.
+**The 2026-12-22 conversation** (D-192 on; base snapshot `trial_pos_full_20261222.zip`; gate 1667 GREEN at the start).
+- **D-192** Step 3(b) and 3(c): D-173's fit reproduced, then history scored at 0.30 (lean rule), every assigned release
+  queued in filing order (the event is the earliest yes), the hit documents held only in the 2017 to 2025 corpus read,
+  and a 2017 to 2025 extension (no D-184 yes); built v28.
+- **D-193** Rules for 3(d) (three-way ticker agreement; replaced by D-197), 3(e) (dollar volume, cut per era, 10% out of
+  fold) and step 4 (correct events against 591 and 936; the backtest built only if the best case is met).
+- **D-194** The training-side importance report (two looks, permutation by group and feature); built v28.
+- **D-195** PROPOSED: the readout-time model must lift separation from 30.4 to about 35 to 37.5 points.
 
-**D-191 (2026-12-22, owner: "its resuming from step 4 which doesnt make sense") A resume skips a finished search.** The
-run `20261221_1946_history_corpus` (v25) FINISHED the any-filer search: hits on 2,667 of 13,858 trials (small 606 of
-1,401, big 1,932 of 9,706, OTC ADR 129 of 2,751; 1,143 with a hit from a filer other than the sponsor); documents
-6,892 (fetched 4,799, cached 2,093). BioSpace began at 03:11; the laptop's lid closed at about 04:00 (sleep: the
-keep-awake setting stops idle sleep only), and BioSpace counts a failed request as no page without stopping, so
-that attempt was rerun. The owner was right: the runner replayed step 4 from its cache on every resume. Now a
-resume also takes a FINISHED search (its `anyfiler_docs.csv` and an output that reached "WHAT IT FOUND") from the
-newest `*_history_corpus` folder holding one, and the search loop runs only when none is there. Built (v26): 1
-test. Gate 1667. Known small risk: BioSpace's page cache is written in place (not via a temporary file), so a
-stop in the middle of a write could leave one truncated page; its `requests:` line counts errors.
+Full entries of D-192 to D-195 verbatim in `docs/Handoff_archive_18.md`. Archive 18 SHA-256: fd2b3232936b87927b021092c7ebe2571dc30a9612cabbbf5f91b60b032fa946
 
-**D-188 RESULT (2026-12-22, the history corpus complete; runs `20261221_0100` to `20261222_0804_history_corpus`, v23 to
-v25)** Step 1 kept 802 trials with no current ticker (small 539, big 263; met 98, not met 39). SEC's corpus: 354
-companies, 1,592 queries, 4,975 documents (results release 1,996; other release 2,961; pdf or image 17; one left
-unfetched after HTTP 504, D-189). The linking diagnostic (`20261221_0959`): at "drug and condition in the headline"
-or stronger 219 trials (small phase 2 or later 136); NCT-cited releases 35; pairs 19,633 (`link_pairs.csv`). The
-any-filer search (`20261222_0804`, the last of its attempts; every answer cached): 13,858 trials (small 1,401, big
-9,706, OTC ADR 2,751), 38,121 queries (NCT number 13,858, study code 17,319, drug code 6,944), controls 20 of 20,
-PASSES; hits 21,554 on 2,667 trials (small 606, big 1,932, OTC ADR 129), 1,143 with another filer's hit; queries
-refused 0 (the study code that answered HTTP 500 on 2026-12-21 answered on the rerun); 6,918 documents (results
-release 2,443; other 4,449; pdf or image 26), by filing year 2008 34 to 2016 1,236. BioSpace 2008 to 2018: 137
-sitemaps, 1,537 releases selected and written (by year 15 in 2008 to 242 in 2015; requests: no errors).
-- **Lessons:** the laptop's lid sleeps the computer whatever the runner asks (set "When plugged in: Do nothing"); the
-  `_0804` resume ran on v25 and so still replayed the cached search (about 15 minutes); v26 skips a finished one (D-191).
-- **Next (§6 step 3(b)):** the scorer and assignment over the three sources, as D-173 did for 2017 to 2025.
+**D-192 RESULT (2026-12-22, run `20261222_0930_history_assign`, v28, gate 1682 GREEN) D-173 reproduced exactly; history
+gives 501 phase 2 or later trials to verify.** History: 11,107 trials (big 9,706, small 1,401), 11,618 documents (corpus
+4,975, any filer 5,031, held only in the 2017 to 2025 corpus 75, BioSpace 1,537), 56,813 pairs. At 0.30 (lean +0.031):
+557 events (phase 2 or later 501: small 254, big 247; at 0.50, 409); evidence NCT 50, study code 86, acronym 101, drug
+and condition 224; coverage met 10.8% against not met 7.7%. Releases stating their own ticker 63.7% (BioSpace 79.5%,
+corpus 60.8%, any filer 43.9%; met 64.6%, not met 74.1%), under D-192's 70%: D-197 replaces the three-way rule.
+Sheets: history 848 rows (501 trials), extension 329 rows (226 trials: 68 after a D-184 rejection, 158 new).
+
+**D-194 RESULT (2026-12-22, run `20261222_1012_importance`, v28) The separation sits in the trial's design.** The frozen
+fit reproduced (Brier 0.2152, AUROC 0.700). Looks (scored, base AUROC, separation): validation 1,636, 0.675, +27.9;
+early 1,567, 0.703, +30.7. Separation lost when a group is scrambled: design +21.3 [+16.4, +26.6] and +27.2; disease
++4.9 and +6.5; eligibility text +0.7 and +0.4, drug history +1.2 and +1.7 (both intervals reach 0). Features: phase
++7.9 and +10.0 (partly the measure: scrambling phase also breaks the phase-rate comparison), then arms, allocation,
+lead agency class, masking, digestive and neoplasm disease flags; 20 and 27 of 86 lower nothing. The owner asked
+whether this retrained the frozen model: no; its looks are discarded refits of the frozen recipe (the report now says
+so). Read: the readout-time model's information must add beyond the trial's design.
+
+**D-196 (2026-12-22, owner) The trial-identity check, and the audit that stands.** Built at the owner's request: 25 rows
+(20 assistant yes, 5 rejected as another trial, seed from D-184's digest, calls digest `3e759a86...`). Returned: the
+control 1 of 5 (4 needed), so by its rule the check did not test identity; of the 20 yes, one marked no (SCORED, whose
+release reports SCORED's own primary result: kept). The owner: "our independent check from before counts as the audit.
+keep going with the rest": D-184/D-185's check (39 of 50 blind, 50 of 50 final) is the audit for every label under
+D-184's rules, history included; no further check; decided before any history price is read.
+
+**D-197 (2026-12-22, the assistant; fixed before any history price is read; built v29) Step 3(d) and 3(e).**
+- **Ticker (replaces D-193's three-way rule):** the CIK's SEC name on day 0 from the form indexes on disk; candidates
+  the release's own symbol, the same company's elsewhere within 365 days, the current ticker; used only when the price
+  source's record names the company and covers day 0 -100 to +5 (Yahoo from 2008, own cache; Tiingo where Yahoo
+  lacks or disagrees, 75 s apart). A source's refusal stops the run (never marks an event unpriced).
+- **Size:** D-180's share count times the actual close at day -5; else D-193's dollar-volume cut per era (the 2017 to
+  2025 cut from D-180's sized events). No return is computed. Only trials with a priced release under $10 billion or
+  of unknown size are labelled (any other cannot enter the backtest).
+- **Built:** `services/market_dated_ticker.py` (7 tests; 13 planted breakages caught after two tests were added),
+  `audit/price_history_queue.py`, `scripts/run_price_history.ps1`; `fetch_prices.py`'s clients take a cache folder,
+  start date and pace (defaults unchanged). Smoke on fabricated caches: priced and refused paths (a reused symbol, no
+  SEC name), the cut used and refused, seed-stable. Seven superseded run folders and zips (about 380 MB, all inside
+  `trial_pos_full_20261222.zip`) were listed for the owner as safe to remove.
+
+**D-198 (2026-12-22, owner: "look at tiingo's real limit for free plans thats too long") Tiingo's pacing.** Checked: the
+free plan allows 50 requests an hour, 1,000 a day and 500 unique symbols a month (secondary sources agree; Tiingo's
+pricing page did not load), and its documentation limits by hour, day and month, never by minute or second. So the
+75 s spacing matched the limit but wasted the hour: requests now go back to back, one a second, up to 48 in any
+rolling hour, then wait for the oldest to age out; at most 950 a run (`market_prices.RequestWindow`, 2 tests; five
+planted breakages caught; a stand-in session confirms). The runner takes `-TiingoToken` (set for its process only;
+steps.txt records whether one was given). Throughput stays 50 an hour; a run needing 50 or fewer finishes in minutes.

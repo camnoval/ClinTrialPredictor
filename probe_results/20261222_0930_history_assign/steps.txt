@@ -1,0 +1,5 @@
+﻿run history_assign started 2026-12-22T09:30:38
+python C:\Users\camer\Documents\Coding\novartis\ClinTrialPredictor\.venv\Scripts\python.exe
+fit from probe_results\20261218_1710_market_linking and probe_results\20261219_1638_overnight; history from probe_results\20261222_0804_history_corpus
+09:30:44 exit 0  gate  C:\Users\camer\Documents\Coding\novartis\ClinTrialPredictor\.venv\Scripts\python.exe scripts\run_checks.py --skip-if-unchanged  -> probe_results\20261222_0930_history_assign\run_checks_aact20261001.txt
+10:12:46 exit 0  history assignment and sheets  C:\Users\camer\Documents\Coding\novartis\ClinTrialPredictor\.venv\Scripts\python.exe audit\link_assign_history.py --fit-run-dir probe_results\20261218_1710_market_linking --fit-anyfiler-dir probe_results\20261219_1638_overnight --history-dir probe_results\20261222_0804_history_corpus --out-dir probe_results\20261222_0930_history_assign  -> probe_results\20261222_0930_history_assign\link_assign_history_aact20261001.txt

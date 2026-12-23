@@ -9,6 +9,10 @@ Writes, in --out-dir: market_reaction_matched.csv and a copy of the mapped trial
 3 and 4 read), link_assigned.csv (every assigned pair with its probability), link_test_precision.csv
 (60 assigned events) and link_test_recall.csv (50 trials), both drawn after the fit, from releases
 and trials no label has touched.
+
+D-192 (2026-12-22): the steps are functions (load_trials, load_documents, read_labels, build_pairs,
+fit_on_labels, readout_keys, assign_events) so the history assignment (audit/link_assign_history.py) runs
+D-173's fit on exactly this code path; main() prints and writes what it did before.
 """
 from __future__ import annotations
 
@@ -22,6 +26,7 @@ import sys
 from collections import Counter, defaultdict
 from datetime import date
 from pathlib import Path
+from typing import NamedTuple
 
 ROOT = Path(__file__).resolve().parent.parent
 for p in (ROOT / "src", ROOT / "scripts", ROOT / "audit"):
@@ -73,27 +78,15 @@ def full_text(url: str, lead: str) -> str:
     return lead
 
 
-def main() -> int:
-    sys.stdout.reconfigure(errors="backslashreplace")
-    ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    ap.add_argument("--run-dir", type=Path, required=True)
-    ap.add_argument("--anyfiler-dir", type=Path, required=True)
-    ap.add_argument("--out-dir", type=Path, required=True)
-    ap.add_argument("--threshold", type=float, default=None,
-                    help="D-173: the owner's threshold, in place of D-169's rule (logged as an override)")
-    ap.add_argument("--extra-docs", type=Path, nargs="*", default=[],
-                    help="D-172: more documents in the corpus's columns (data\\market\\biospace_docs.csv)")
-    args = ap.parse_args()
-    need = (args.run_dir / FA.MAPPED_FILE, CORPUS, args.anyfiler_dir / ANYFILER_DOCS, args.anyfiler_dir / ANYFILER_HITS,
-            LABELS_TRAINING, LABELS_SHEETS, FA.AACT_LABELS)
-    for p in need:
-        if not Path(p).exists():
-            raise I.MissingInput(f"{p} not found")
-    rule("ASSIGNING RELEASES TO TRIALS (D-169: the scorer fitted here, on hand labels only; no API)")
-    csv.field_size_limit(10 ** 8)
+class Trials(NamedTuple):
+    infos: dict                 # nct -> market_linking.TrialInfo
+    row_of: dict                # nct -> the mapped row with pc, phase, population, phase_group
+    by_cik: dict                # cik -> [nct, ...]
 
-    # ---- trials ----------------------------------------------------------------------------------
-    mapped = [r for r in csv.DictReader((args.run_dir / FA.MAPPED_FILE).open(encoding="utf-8")) if r["cik"] and r["primary_completion"]]
+
+def load_trials(mapped_path: Path) -> Trials:
+    """The mapped trials with a CIK and a primary completion, as the scorer sees them."""
+    mapped = [r for r in csv.DictReader(Path(mapped_path).open(encoding="utf-8")) if r["cik"] and r["primary_completion"]]
     ids = {r["nct_id"] for r in mapped}
     aact = {r[I.NCT]: r for r in I.read_rows(FA.AACT_LABELS, (I.NCT, "phase") + MR.POPULATION_COLUMNS) if r[I.NCT] in ids}
     A = FA.AACT
@@ -126,25 +119,43 @@ def main() -> int:
                          population=(MR.POPULATION_BASE if MR.in_base_population(aact.get(n, {})) else MR.POPULATION_WIDENED),
                          phase_group=("phase 1 or none" if t.phase in EARLY else "phase 2 or later"))
         by_cik[t.cik].append(n)
-    print(f"  trials {len(infos):,}")
+    return Trials(infos, row_of, by_cik)
 
-    # ---- documents -------------------------------------------------------------------------------
+
+def doc_row(r: dict, src: str):
+    """A documents-file row -> the scorer's document, or None (an amendment, or no filing date)."""
+    if "/A" in (r.get("forms") or "") or not r.get("filed"):
+        return None
+    return dict(url=r["url"], cik=int(r["cik"] or 0), filed=date.fromisoformat(r["filed"]), kind=r["kind"], lead=r["lead"],
+                source=src)
+
+
+def load_documents(sources, hits_path: Path, infos: dict, extra_rows=()) -> tuple:
+    """(docs, hit_trials): every document of the (source, path) files, the first file holding a url
+    winning; then `extra_rows` ((source, row) pairs in the same columns, D-192); and the trials each
+    any-filer hit names."""
     docs = {}
-    sources = [("corpus", CORPUS), ("any filer", args.anyfiler_dir / ANYFILER_DOCS)]
-    sources += [(Path(x).stem.replace("_docs", ""), Path(x)) for x in args.extra_docs if Path(x).exists()]
     for src, path in sources:
-        for r in csv.DictReader(path.open(encoding="utf-8")):
-            if r["url"] in docs or "/A" in (r.get("forms") or "") or not r.get("filed"):
+        for r in csv.DictReader(Path(path).open(encoding="utf-8")):
+            if r["url"] in docs:
                 continue
-            docs[r["url"]] = dict(url=r["url"], cik=int(r["cik"] or 0), filed=date.fromisoformat(r["filed"]),
-                                  kind=r["kind"], lead=r["lead"], source=src)
+            d = doc_row(r, src)
+            if d is not None:
+                docs[r["url"]] = d
+    for src, r in extra_rows:
+        if r["url"] not in docs:
+            d = doc_row(r, src)
+            if d is not None:
+                docs[r["url"]] = d
     hit_trials = defaultdict(set)
-    for h in csv.DictReader((args.anyfiler_dir / ANYFILER_HITS).open(encoding="utf-8")):
+    for h in csv.DictReader(Path(hits_path).open(encoding="utf-8")):
         if h["nct_id"] in infos:
             hit_trials[h["url"]].add(h["nct_id"])
-    print("  documents " + f"{len(docs):,} (" + "; ".join(f"{s} {k:,}" for s, k in
-                                              sorted(Counter(d["source"] for d in docs.values()).items())) + ")")
+    return docs, hit_trials
 
+
+def read_labels() -> tuple:
+    """(train_labels, sheet_labels): D-167's training releases and every hand-labelled pair, as D-172 read them."""
     train_labels = {}
     for r in csv.DictReader(LABELS_TRAINING.open(encoding="utf-8")):
         if r["kind"] == "unsure":
@@ -155,17 +166,33 @@ def main() -> int:
     if TEST_PRECISION_DONE.exists():           # D-172: D-169's test labels train the refit; fresh sheets test it
         sheet_labels += [(r["document_url"], r["nct_id"], int(r["answer"] == "yes"))
                          for r in csv.DictReader(TEST_PRECISION_DONE.open(encoding="utf-8")) if r["answer"] in ("yes", "no")]
-    labelled_urls = set(train_labels) | {u for u, _n, _y in sheet_labels}
-    labelled_trials = {n for _u, n, _y in sheet_labels} | {n for s in train_labels.values() for n in s}
+    return train_labels, sheet_labels
 
-    # ---- evidence for every pair worth scoring ----------------------------------------------------
-    pairs = {}                       # (url, nct) -> dict
-    heads = {}
-    n_read = Counter()
+
+class Pairs(NamedTuple):
+    keys: list                  # sorted (url, nct)
+    X: np.ndarray               # the scorer's inputs, one row per key
+    pairs: dict                 # (url, nct) -> dict(e=evidence, d=document, n=nct)
+    heads: dict                 # url -> (head text, readout-looking)
+    per_doc: dict               # url -> [nct, ...]
+    index: dict                 # (url, nct) -> row of X
+    n_read: Counter
+
+
+def build_pairs(docs: dict, hit_trials: dict, T: Trials, sheet_labels=(), labelled_urls=frozenset()) -> Pairs:
+    """Evidence and the scorer's inputs for every pair worth scoring (D-169): a readout-looking
+    release (or a labelled one) against each candidate trial (the company's trials in the wide
+    window, every trial whose search hit the document, every labelled trial of it)."""
+    infos, row_of, by_cik = T
+    labelled_of = defaultdict(set)
+    for u, n, _y in sheet_labels:
+        if n in infos:
+            labelled_of[u].add(n)
+    pairs, heads, n_read = {}, {}, Counter()
     for url, d in sorted(docs.items(), key=lambda kv: (kv[1]["filed"], kv[0])):
         cands = {n for n in by_cik.get(d["cik"], ()) if infos[n].trial.first <= d["filed"] <= infos[n].trial.last}
         cands |= hit_trials.get(url, set())
-        cands |= {n for u, n, _y in sheet_labels if u == url and n in infos}
+        cands |= labelled_of.get(url, set())
         if not cands:
             continue
         full = full_text(url, d["lead"])
@@ -176,7 +203,7 @@ def main() -> int:
         n_read["readout-looking" if ro else "labelled, not readout-looking"] += 1
         heads[url] = (head, ro)
         abbr_doc = L.defined_abbreviations(full)
-        for n in cands:
+        for n in sorted(cands):              # D-192: sorted, so the order never follows the hash seed
             inf = infos[n]
             ab = dict(L.defined_abbreviations(inf.title))
             ab.update(abbr_doc)
@@ -197,35 +224,96 @@ def main() -> int:
         earlier = any(x < d["filed"] for x in strong_dates.get(n, ()))
         X.append(SC.features(e, heads[url][1], d["kind"] == MC.KIND_EARNINGS, d["cik"] != infos[n].trial.cik,
                              len(per_doc[url]), same, earlier, (d["filed"] - row_of[n]["pc"]).days))
-    X = np.array(X, dtype=float)
-    index = {k: i for i, k in enumerate(keys)}
-    print(f"  releases scored {sum(n_read.values()):,} (" + "; ".join(f"{k} {v:,}" for k, v in n_read.items())
-          + f"); pairs {len(keys):,}")
+    X = np.array(X, dtype=float).reshape(len(keys), len(SC.FEATURES))
+    return Pairs(keys, X, pairs, heads, per_doc, {k: i for i, k in enumerate(keys)}, n_read)
 
-    # ---- labels -> fit --------------------------------------------------------------------------
+
+def fit_on_labels(P: Pairs, train_labels: dict, sheet_labels) -> tuple:
+    """(the fit, what was missing): D-169's scorer fitted on every label found among the pairs."""
     rows, y, groups = [], [], []
     missing = Counter()
     for url, answer in train_labels.items():
-        ns = per_doc.get(url)
+        ns = P.per_doc.get(url)
         if not ns:
             missing["training release not found"] += 1
             continue
         for n in ns:
-            rows.append(index[(url, n)])
+            rows.append(P.index[(url, n)])
             y.append(int(n in answer))
             groups.append(url)
     for url, n, lab in sheet_labels:
-        if (url, n) not in index:
+        if (url, n) not in P.index:
             missing["sheet pair not found"] += 1
             continue
         if url in train_labels:
             continue
-        rows.append(index[(url, n)])
+        rows.append(P.index[(url, n)])
         y.append(lab)
         groups.append(url)
     y = np.array(y)
-    strong_rows = [pairs[keys[i]]["e"].tier >= L.T_ACRONYM for i in rows]
-    f = SC.fit(X[rows], y, groups, strong_rows)
+    strong_rows = [P.pairs[P.keys[i]]["e"].tier >= L.T_ACRONYM for i in rows]
+    return SC.fit(P.X[rows], y, groups, strong_rows), missing
+
+
+def readout_keys(P: Pairs) -> list:
+    """The pairs the assignment may use: a readout-looking release with some evidence, always."""
+    return [k for k in P.keys if P.heads[k[0]][1] and P.pairs[k]["e"].tier > L.T_NONE]
+
+
+def assign_events(P: Pairs, ro_keys: list, prob, t: float) -> tuple:
+    """(assigned pairs, events) at threshold t: D-169's ASSIGN, then each trial's earliest release.
+    Assigned rows are (nct, filed, url, probability, evidence tier)."""
+    grp_ = [k[0] for k in ro_keys]
+    strong = [P.pairs[k]["e"].tier >= L.T_ACRONYM for k in ro_keys]
+    acc = SC.accepted(prob, grp_, strong, t)
+    assigned = [(k[1], P.pairs[k]["d"]["filed"], k[0], float(pr), P.pairs[k]["e"].tier)
+                for k, pr, a in zip(ro_keys, prob, acc) if a]
+    return assigned, SC.earliest_events(assigned)
+
+
+def main() -> int:
+    sys.stdout.reconfigure(errors="backslashreplace")
+    ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    ap.add_argument("--run-dir", type=Path, required=True)
+    ap.add_argument("--anyfiler-dir", type=Path, required=True)
+    ap.add_argument("--out-dir", type=Path, required=True)
+    ap.add_argument("--threshold", type=float, default=None,
+                    help="D-173: the owner's threshold, in place of D-169's rule (logged as an override)")
+    ap.add_argument("--extra-docs", type=Path, nargs="*", default=[],
+                    help="D-172: more documents in the corpus's columns (data\\market\\biospace_docs.csv)")
+    args = ap.parse_args()
+    need = (args.run_dir / FA.MAPPED_FILE, CORPUS, args.anyfiler_dir / ANYFILER_DOCS, args.anyfiler_dir / ANYFILER_HITS,
+            LABELS_TRAINING, LABELS_SHEETS, FA.AACT_LABELS)
+    for p in need:
+        if not Path(p).exists():
+            raise I.MissingInput(f"{p} not found")
+    rule("ASSIGNING RELEASES TO TRIALS (D-169: the scorer fitted here, on hand labels only; no API)")
+    csv.field_size_limit(10 ** 8)
+
+    # ---- trials ----------------------------------------------------------------------------------
+    T = load_trials(args.run_dir / FA.MAPPED_FILE)
+    infos, row_of = T.infos, T.row_of
+    print(f"  trials {len(infos):,}")
+
+    # ---- documents -------------------------------------------------------------------------------
+    sources = [("corpus", CORPUS), ("any filer", args.anyfiler_dir / ANYFILER_DOCS)]
+    sources += [(Path(x).stem.replace("_docs", ""), Path(x)) for x in args.extra_docs if Path(x).exists()]
+    docs, _hits = load_documents(sources, args.anyfiler_dir / ANYFILER_HITS, infos)
+    print("  documents " + f"{len(docs):,} (" + "; ".join(f"{s} {k:,}" for s, k in
+                                              sorted(Counter(d["source"] for d in docs.values()).items())) + ")")
+
+    train_labels, sheet_labels = read_labels()
+    labelled_urls = set(train_labels) | {u for u, _n, _y in sheet_labels}
+    labelled_trials = {n for _u, n, _y in sheet_labels} | {n for s in train_labels.values() for n in s}
+
+    # ---- evidence for every pair worth scoring ----------------------------------------------------
+    P = build_pairs(docs, _hits, T, sheet_labels, labelled_urls)
+    keys, pairs, heads, n_read = P.keys, P.pairs, P.heads, P.n_read
+    print(f"  releases scored {sum(n_read.values()):,} (" + "; ".join(f"{k} {v:,}" for k, v in n_read.items())
+          + f"); pairs {len(keys):,}")
+
+    # ---- labels -> fit --------------------------------------------------------------------------
+    f, missing = fit_on_labels(P, train_labels, sheet_labels)
     rule("THE FIT (out-of-fold, 5 folds grouped by release)")
     print(f"  labelled pairs {f.n_pairs} ({f.n_positive} right); " + "; ".join(f"{k} {v}" for k, v in missing.items()))
     for t, prec, rec, n in f.table:
@@ -239,13 +327,11 @@ def main() -> int:
         return 0
 
     # ---- assign ---------------------------------------------------------------------------------
-    ro_keys = [k for k in keys if heads[k[0]][1] and pairs[k]["e"].tier > L.T_NONE]   # some evidence, always
+    ro_keys = readout_keys(P)                                  # some evidence, always
     if not ro_keys:
         print("!! no readout-looking release to assign.")
         return 0
-    prob = f.model.predict_proba(X[[index[k] for k in ro_keys]])[:, 1]
-    grp_ = [k[0] for k in ro_keys]
-    strong = [pairs[k]["e"].tier >= L.T_ACRONYM for k in ro_keys]
+    prob = f.model.predict_proba(P.X[[P.index[k] for k in ro_keys]])[:, 1]
     # D-173: the trade, before any test sheet: events at every threshold, with the fit's out-of-fold
     # precision and the lean check (labels read only for coverage, as step 1)
     labels_dir, _, _ = I.target_dirs(TARGET_ENDPOINT_MET)
@@ -256,8 +342,7 @@ def main() -> int:
     oof = {round(tt, 2): (pr_, rc_) for tt, pr_, rc_, _n in f.table}
     rule("THE TRADE (D-173: events at each threshold; precision and recall out of fold on the labels)")
     for tt in SC.THRESHOLD_GRID:
-        a_ = SC.accepted(prob, grp_, strong, tt)
-        ev_ = SC.earliest_events([(k[1], pairs[k]["d"]["filed"], k[0], 0.0, 0) for k, x in zip(ro_keys, a_) if x])
+        _a, ev_ = assign_events(P, ro_keys, prob, tt)
         l2 = sum(1 for n in ev_ if row_of[n]["phase_group"] == "phase 2 or later")
         sh = {g: (sum(1 for n in pl if n in ev_) / len(pl) if pl else float("nan")) for g, pl in pools.items()}
         pr_, rc_ = oof.get(round(tt, 2), (float("nan"), float("nan")))
@@ -265,9 +350,7 @@ def main() -> int:
               f"lean gap {sh[MR.MET] - sh[MR.NOT_MET]:+.3f}")
     chosen = args.threshold if args.threshold is not None else f.threshold
     print(f"  threshold used: {chosen:.2f} ({'the owner' + chr(39) + 's override (D-173)' if args.threshold is not None else 'D-169' + chr(39) + 's rule'})")
-    acc = SC.accepted(prob, grp_, strong, chosen)
-    assigned = [(k[1], pairs[k]["d"]["filed"], k[0], float(pr), pairs[k]["e"].tier) for k, pr, a in zip(ro_keys, prob, acc) if a]
-    events = SC.earliest_events(assigned)
+    assigned, events = assign_events(P, ro_keys, prob, chosen)
     rule("THE EVENTS (each trial's earliest assigned release)")
     c = Counter((row_of[n]["population"], row_of[n]["group"], row_of[n]["phase_group"]) for n in events)
     print(f"  assigned pairs {len(assigned):,}; events {len(events):,}")

@@ -1,5 +1,0 @@
-﻿run history_corpus started 2026-12-21T19:46:38
-python C:\Users\camer\Documents\Coding\novartis\ClinTrialPredictor\.venv\Scripts\python.exe
-19:46:40 exit 0  gate  C:\Users\camer\Documents\Coding\novartis\ClinTrialPredictor\.venv\Scripts\python.exe scripts\run_checks.py --skip-if-unchanged  -> probe_results\20261221_1946_history_corpus\run_checks_aact20261001.txt
-steps 1 to 3 taken from C:\Users\camer\Documents\Coding\novartis\ClinTrialPredictor\probe_results\20261221_1741_history_corpus (resumed)
-03:11:48 exit 0  step 4: any-filer search, attempt 1 of 6  C:\Users\camer\Documents\Coding\novartis\ClinTrialPredictor\.venv\Scripts\python.exe audit\search_all_filers.py --run-dir probe_results\20261221_1946_history_corpus --out-dir probe_results\20261221_1946_history_corpus --contact cameronnoval@gmail.com  -> probe_results\20261221_1946_history_corpus\search_all_filers_1_aact20261001.txt

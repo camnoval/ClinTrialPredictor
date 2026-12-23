@@ -1,0 +1,12 @@
+{
+ "decision": "D-196",
+ "seed_text": "D-196 identity check|<D-184 answers digest in commit_d184.json>",
+ "rows": 25,
+ "drawn": "20 of the assistant's yes rows and 5 of its no rows whose note names another trial, excluding every key the owner has checked (commit_d184.json spot and excluded keys, verify_spotcheck_owner_2.csv)",
+ "calls_digest": "3e759a865ed2f61cd553eec1dba774c7c1281308ad0daf9bc3f487ce93ef28b7",
+ "rules": {
+  "control": "at least 4 of the 5 other-trial rows answered no, else the check did not test identity",
+  "pass_": "at most 1 of the 20 yes rows answered no after the deciding text is shown; the owner's final call stands",
+  "cant_tell": "not an error; 5 or more means the sheet shows too little text"
+ }
+}

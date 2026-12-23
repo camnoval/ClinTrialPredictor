@@ -382,3 +382,29 @@ def parse_tiingo_dollar_volume(body: bytes) -> dict:
         if c > 0 and v > 0:
             out[d] = c * v
     return out
+
+
+# ---- D-198 (2026-12-22): a rolling-hour request window (Tiingo limits per hour and per day, never per minute) -----
+class RequestWindow:
+    """At most `per_hour` requests in any rolling hour and `per_day` in a run. Tiingo's documentation: "We do not
+    rate limit to minute or second"; its free plan allows 50 requests an hour and 1,000 a day. Requests go out back
+    to back until the hour's allowance is used; then wait() says how long until the oldest one ages out."""
+
+    def __init__(self, per_hour: int, per_day: int, hour: float = 3600.0):
+        self.per_hour, self.per_day, self.hour = per_hour, per_day, hour
+        self.times: list = []
+        self.total = 0
+
+    def wait(self, now: float) -> float:
+        """Seconds to wait before the next request (0 when it may go now)."""
+        self.times = [t for t in self.times if now - t < self.hour]
+        if len(self.times) < self.per_hour:
+            return 0.0
+        return self.times[0] + self.hour - now + 1.0
+
+    def day_used(self) -> bool:
+        return self.total >= self.per_day
+
+    def record(self, now: float) -> None:
+        self.times.append(now)
+        self.total += 1

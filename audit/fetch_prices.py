@@ -80,23 +80,26 @@ def cache_path(symbol: str) -> Path:
 
 
 class Yahoo:
-    def __init__(self):
+    def __init__(self, cache_dir: Path = PRICES, start: date = MP.HISTORY_FROM):
+        """D-197: `cache_dir` and `start` let the history prices (from 2008) keep their own cache; the
+        defaults are D-165's, unchanged."""
         import requests
         self.s = requests.Session()
         self.s.headers.update({"User-Agent": USER_AGENT, "Accept": "application/json"})
         self.last, self.fetched, self.cached = 0.0, 0, 0
-        PRICES.mkdir(parents=True, exist_ok=True)
+        self.dir, self.start = Path(cache_dir), start
+        self.dir.mkdir(parents=True, exist_ok=True)
 
     def body(self, symbol: str) -> bytes:
         """The cached response, else one GET (a chart or Yahoo's no-data answer is cached; an
         error page never is)."""
         import requests
-        path = cache_path(symbol)
+        path = self.dir / cache_path(symbol).name
         if path.exists():
             self.cached += 1
             return path.read_bytes()
         url = MP.YAHOO_URL.format(symbol=quote(symbol, safe=""))
-        params = MP.chart_params(MP.HISTORY_FROM, HISTORY_TO)
+        params = MP.chart_params(self.start, HISTORY_TO)
         soft, net = list(BACKOFF), list(FA.NETWORK_WAITS)
         while True:
             gap = time.monotonic() - self.last
@@ -131,7 +134,7 @@ class Yahoo:
                     fh.write(json.dumps({"symbol": symbol, "file": path.name, "bytes": len(r.content),
                                          "sha256": hashlib.sha256(r.content).hexdigest(),
                                          "http": r.status_code, "fetched": datetime.now().isoformat(timespec="seconds"),
-                                         "range": [MP.HISTORY_FROM.isoformat(), HISTORY_TO.isoformat()]}) + "\n")
+                                         "range": [self.start.isoformat(), HISTORY_TO.isoformat()]}) + "\n")
                 self.fetched += 1
                 if self.fetched % 50 == 0:
                     print(f"    ... {self.fetched:,} fetched, {self.cached:,} from the cache", flush=True)
@@ -158,27 +161,44 @@ class Second:
     """A second price source for symbols Yahoo holds nothing for (D-166). Cached and pinned like
     Yahoo's; an answer that is neither data nor the source's own 'no data' is never cached."""
 
-    def __init__(self, source: str, token: str = ""):
+    def __init__(self, source: str, token: str = "", cache_dir: Path = None, start: date = None,
+                 min_interval: float = MIN_INTERVAL, window: "MP.RequestWindow" = None):
+        """D-197: `cache_dir`, `start` and `min_interval` (a slower pace for Tiingo's free tier) default to
+        D-166's behaviour, unchanged."""
         import requests
         self.source, self.token = source, token
+        self.dir = Path(cache_dir) if cache_dir is not None else SECOND[source]
+        self.start = start or MP.HISTORY_FROM
+        self.min_interval = min_interval
+        self.window = window                        # D-198: a rolling-hour allowance (Tiingo), else none
         self.s = requests.Session()
         self.s.headers.update({"User-Agent": USER_AGENT})
         if token:
             self.s.headers.update({"Authorization": f"Token {token}"})     # never printed, never stored
         self.last, self.fetched, self.cached = 0.0, 0, 0
-        SECOND[source].mkdir(parents=True, exist_ok=True)
+        self.dir.mkdir(parents=True, exist_ok=True)
 
     def _get(self, name: str, url: str, params: dict, check) -> bytes:
         import requests
-        path = SECOND[self.source] / name
+        path = self.dir / name
         if path.exists():
             self.cached += 1
             return path.read_bytes()
         soft, net = list(BACKOFF), list(FA.NETWORK_WAITS)
         while True:
             gap = time.monotonic() - self.last
-            if gap < MIN_INTERVAL:
-                time.sleep(MIN_INTERVAL - gap)
+            if gap < self.min_interval:
+                time.sleep(self.min_interval - gap)
+            if self.window is not None:
+                if self.window.day_used():
+                    raise SystemExit(f"!! {self.source}: {self.window.total} requests this run, the day's allowance; "
+                                     "stopped. A rerun tomorrow resumes from the cache.")
+                w = self.window.wait(time.monotonic())
+                if w > 0:
+                    print(f"    {time.strftime('%H:%M:%S')} {self.source}: this hour's {self.window.per_hour} requests used; "
+                          f"waiting {w / 60:.0f} min", flush=True)
+                    time.sleep(w)
+                self.window.record(time.monotonic())
             self.last = time.monotonic()
             try:
                 r = self.s.get(url, params=params, timeout=TIMEOUT)
@@ -221,9 +241,32 @@ class Second:
                              {}, MP.parse_tiingo_meta)
             name, _a, _b = MP.parse_tiingo_meta(meta)
             body = self._get(f"{symbol}.json", MP.TIINGO_PRICES_URL.format(symbol=quote(symbol.lower(), safe="")),
-                             {"startDate": MP.HISTORY_FROM.isoformat(), "endDate": HISTORY_TO.isoformat()},
+                             {"startDate": self.start.isoformat(), "endDate": HISTORY_TO.isoformat()},
                              MP.parse_tiingo_prices)
             return MP.Series(symbol, name, "EQUITY", "USD", MP.parse_tiingo_prices(body))
+        except MP.NoData as e:
+            return str(e)
+        except (MP.SourceRefused, ValueError) as e:
+            return f"refused: {e}"
+
+
+    def tiingo_record(self, symbol: str):
+        """D-197: Tiingo's own record of the symbol -> (name, first day, last day), or the reason there is none."""
+        try:
+            meta = self._get(f"{symbol}.meta.json", MP.TIINGO_META_URL.format(symbol=quote(symbol.lower(), safe="")),
+                             {}, MP.parse_tiingo_meta)
+            return MP.parse_tiingo_meta(meta)
+        except MP.NoData as e:
+            return str(e)
+        except (MP.SourceRefused, ValueError) as e:
+            return f"refused: {e}"
+
+    def tiingo_prices(self, symbol: str):
+        """D-197: the raw daily prices body (closes and volume), or the reason there is none."""
+        try:
+            return self._get(f"{symbol}.json", MP.TIINGO_PRICES_URL.format(symbol=quote(symbol.lower(), safe="")),
+                             {"startDate": self.start.isoformat(), "endDate": HISTORY_TO.isoformat()},
+                             MP.parse_tiingo_prices)
         except MP.NoData as e:
             return str(e)
         except (MP.SourceRefused, ValueError) as e:

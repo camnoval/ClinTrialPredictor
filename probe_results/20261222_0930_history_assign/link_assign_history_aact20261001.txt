@@ -1,0 +1,101 @@
+﻿
+==============================================================================
+D-192, STEP 3(b) AND 3(c): THE HISTORY ASSIGNMENT AND ITS VERIFICATION SHEETS (no price, no return)
+==============================================================================
+
+==============================================================================
+1. D-173'S FIT ON D-173'S CODE PATH AND LABELS (must reproduce D-173 RESULT)
+==============================================================================
+    trials                              10846 (logged 10846)
+    documents                           21898 (logged 21898)
+    pairs                               63329 (logged 63329)
+    labelled pairs                      2415 (logged 2415)
+    labelled right                      210 (logged 210)
+    accepted at 0.50                    210 (logged 210)
+    precision at 0.50                   0.82 (logged 0.82)
+    recall at 0.50                      0.82 (logged 0.82)
+    events at 0.50                      848 (logged 848)
+    phase 2 or later events at 0.50     761 (logged 761)
+  REPRODUCED: the fit and the 0.50 events are D-173's
+
+==============================================================================
+2. THE HISTORY PAIRS, SCORED BY THAT FIT (never refitted on history)
+==============================================================================
+  trials 11,107 (big 9,706; small 1,401); documents 11,618 (any filer 5,031; any filer (held in the 2017 to 2025 corpus) 75; biospace 1,537; corpus 4,975)
+  hit documents held only in the 2017 to 2025 corpus, added (D-192's repair): 75
+  releases scored 2,662; pairs 56,813
+
+==============================================================================
+3. THE TRADE ON HISTORY (precision is measured on the sheet, 3(c))
+==============================================================================
+    threshold 0.30: events   557 (phase 2 or later   501); queue rows   848; lean gap +0.031
+    threshold 0.35: events   537 (phase 2 or later   483); queue rows   791; lean gap +0.031
+    threshold 0.40: events   515 (phase 2 or later   462); queue rows   732; lean gap +0.036
+    threshold 0.45: events   490 (phase 2 or later   442); queue rows   693; lean gap +0.035
+    threshold 0.50: events   446 (phase 2 or later   409); queue rows   627; lean gap +0.030
+    threshold 0.55: events   397 (phase 2 or later   370); queue rows   547; lean gap +0.026
+    threshold 0.60: events   367 (phase 2 or later   342); queue rows   495; lean gap +0.022
+    threshold 0.65: events   334 (phase 2 or later   312); queue rows   444; lean gap +0.021
+    threshold 0.70: events   293 (phase 2 or later   272); queue rows   393; lean gap +0.010
+    threshold 0.75: events   262 (phase 2 or later   242); queue rows   350; lean gap +0.009
+    threshold 0.80: events   227 (phase 2 or later   212); queue rows   305; lean gap +0.006
+    threshold 0.85: events   127 (phase 2 or later   121); queue rows   145; lean gap +0.003
+    threshold 0.90: events    56 (phase 2 or later    56); queue rows    67; lean gap -0.004
+    threshold 0.95: events    19 (phase 2 or later    19); queue rows    21; lean gap -0.003
+  threshold used: 0.30 (D-192's rule from 0.30: the lean gap within 0.10)
+
+==============================================================================
+4. THE HISTORY EVENTS AT 0.30 (each trial's earliest assigned release)
+==============================================================================
+    big phase 1 or none                 14
+    big phase 2 or later                247
+    small phase 1 or none               42
+    small phase 2 or later              254
+  by source: any filer 84; any filer (another filer) 36; biospace 187; corpus 237; corpus (another filer) 13
+  by evidence: NCT number in the text 50; study code in the text 86; acronym in the headline 101; drug and condition in the headline 224; drug in the headline only 36; drug only further down the text 60
+  lean check (phase 2 or later), met: 158 of 1,468 (10.8%)
+  lean check (phase 2 or later), not met: 54 of 705 (7.7%)
+
+==============================================================================
+SIZING STEP 3(d): THE RELEASE'S OWN TICKER (first release of each queue; nothing priced)
+==============================================================================
+    all                                           states one   319 of   501 (63.7%)
+    current ticker                                states one   235 of   358 (65.6%)
+    label met                                     states one   102 of   158 (64.6%)
+    label no endpoint met label                   states one   177 of   289 (61.2%)
+    label not met                                 states one    40 of    54 (74.1%)
+    no current ticker (dated at pricing)          states one    84 of   143 (58.7%)
+    source any filer                              states one    43 of    98 (43.9%)
+    source biospace                               states one   132 of   166 (79.5%)
+    source corpus                                 states one   144 of   237 (60.8%)
+  of those with a current ticker that state one, the stated symbol IS the current one: 178 of 235 (the rest renamed or reused since: 3(d) must date them)
+
+==============================================================================
+5. THE HISTORY VERIFICATION SHEET (D-184's rules; answer each queue in order up to the first yes)
+==============================================================================
+  history sheet: verify_sheet_history.csv, 848 rows for 501 trials (queue lengths 1: 289; 2: 138; 3: 44; 4: 13; 5: 11; 6: 2; 7: 2; 9: 2)
+  earlier answers on the same pair: none 848
+
+==============================================================================
+6. THE 2017 TO 2025 EXTENSION: THE TRADE (fit and events as reproduced)
+==============================================================================
+    threshold 0.30: events 1,051 (phase 2 or later   919); queue rows 1,714; lean gap +0.073
+    threshold 0.35: events 1,015 (phase 2 or later   888); queue rows 1,629; lean gap +0.070
+    threshold 0.40: events   976 (phase 2 or later   855); queue rows 1,533; lean gap +0.072
+    threshold 0.45: events   932 (phase 2 or later   821); queue rows 1,456; lean gap +0.070
+    threshold 0.50: events   848 (phase 2 or later   761); queue rows 1,334; lean gap +0.070
+    threshold 0.55: events   768 (phase 2 or later   702); queue rows 1,196; lean gap +0.075
+    threshold 0.60: events   724 (phase 2 or later   664); queue rows 1,120; lean gap +0.064
+    threshold 0.65: events   663 (phase 2 or later   612); queue rows 1,007; lean gap +0.063
+    threshold 0.70: events   602 (phase 2 or later   557); queue rows   906; lean gap +0.052
+    threshold 0.75: events   547 (phase 2 or later   508); queue rows   807; lean gap +0.051
+    threshold 0.80: events   475 (phase 2 or later   443); queue rows   699; lean gap +0.043
+    threshold 0.85: events   307 (phase 2 or later   292); queue rows   440; lean gap +0.034
+    threshold 0.90: events   171 (phase 2 or later   160); queue rows   226; lean gap +0.020
+    threshold 0.95: events    77 (phase 2 or later    72); queue rows    98; lean gap +0.006
+  threshold used: 0.30; D-184 pairs known 598; trials left out (their 0.50 event was off D-182's sheet: over $10 billion or unpriced) 163
+  extension trials 226: after a D-184 rejection 68, new 158
+  extension sheet: verify_sheet_extension.csv, 329 rows for 226 trials (queue lengths 1: 158; 2: 47; 3: 12; 4: 6; 5: 2; 7: 1)
+  earlier answers on the same pair: no 4; none 319; yes 6
+
+  next (D-192): the assistant labels each queue in order up to the first yes, from the sheet's text only, commits the answers' SHA-256; the owner's blind 50 is drawn from it (D-184's rules; 45 of 50 final)
