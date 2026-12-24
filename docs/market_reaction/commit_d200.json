@@ -1,0 +1,22 @@
+{
+ "decision": "D-200",
+ "rules": "D-184's rules unchanged; sheet text only; each queue to its first yes",
+ "sheets": {
+  "history": {
+   "file": "verify_sheet_history_assistant.csv",
+   "source_sheet_sha256": "98b06d975d21d0db61cdc6c6776eeac37153ae34f5d8ecde438f6d9e9a1d6ace",
+   "rows": 848,
+   "answered_rows": 195,
+   "answers_digest": "afda40c1a6f0ccf37ba36b108c4b2c15614515c1daf3f501ba151d37a3dab170",
+   "file_sha256": "54e9d07b8196ca860bd271ddeeb16cdfa7199b126d357a97a7062d56a7f50574"
+  },
+  "extension": {
+   "file": "verify_sheet_extension_assistant.csv",
+   "source_sheet_sha256": "00206290e313b31244a9bef43460c569948729c57291f5bf524cab71470aa4a4",
+   "rows": 329,
+   "answered_rows": 214,
+   "answers_digest": "5006f4c5ce9cdc7dee7b0a49f5f35e14ab12920fa852a79f77512db9eb47a682",
+   "file_sha256": "702cfa7e4a984196bcad53dd0c6d8856faa1faf9e6035084259b526715a7d83f"
+  }
+ }
+}

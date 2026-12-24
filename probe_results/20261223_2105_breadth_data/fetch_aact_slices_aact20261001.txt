@@ -1,0 +1,12 @@
+﻿
+==============================================================================
+D-206, AACT ARCHIVES SLICED ONE QUARTER AT A TIME (studies and sponsors, the universe's trials only)
+==============================================================================
+  trials: 27,553 from 2 file(s)
+  /downloads: 404, 0 archive links
+  /downloads/snapshots: 404, 0 archive links
+  /downloads/flatfiles: 404, 0 archive links
+  /pipe_files: 404, 0 archive links
+  /archive/pipe_files: 404, 0 archive links
+  /snapshots: 200, 0 archive links
+!! no archive links found. Open https://aact.ctti-clinicaltrials.org/downloads in a browser, copy the monthly archive links of the flat files into a text file (one per line) and rerun with --urls that-file.

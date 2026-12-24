@@ -1,0 +1,32 @@
+{
+ "decision": "D-204",
+ "training_outcomes": 290,
+ "cv": {
+  "frozen recipe": [
+   0.2990977426631586,
+   0.6815229275194546
+  ],
+  "reweighted toward event-like trials": [
+   0.2302405450928449,
+   0.6516174673612452
+  ],
+  "release outcomes added": [
+   0.2973933803233205,
+   0.6828734966878899
+  ]
+ },
+ "winner": null,
+ "test": {
+  "n": 410,
+  "companies": 193,
+  "sep_a": 0.19351539659122996,
+  "sep_b": 0.19351539659122996,
+  "gain": 0.0,
+  "lower": 0.0,
+  "auc_a": 0.6155122080679405,
+  "auc_b": 0.6155122080679405,
+  "auc_gain": 0.0,
+  "auc_lower": 0.0
+ },
+ "verdict": "NOT SCORED (no candidate passed the training side)"
+}

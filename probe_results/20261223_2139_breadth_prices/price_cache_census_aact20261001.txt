@@ -1,0 +1,15 @@
+﻿
+==============================================================================
+D-206, THE PRICE CACHES AGAINST THE BREADTH UNIVERSE (dates of cached series only; nothing fetched)
+==============================================================================
+  symbols dated by earlier runs: 503 for 489 companies
+  series found in each cache: tiingo 2008- 199; tiingo 2015- 42; yahoo 2008- 520; yahoo 2015- 511
+  20261222_0804_history_corpus: partly covered 173; covered 94; no symbol known 81; not cached 6
+  20261222_0804_history_corpus, trials: partly covered 10,311; covered 407; no symbol known 361; not cached 28
+  20261222_0804_history_corpus, trials by group big: partly covered 8,419; no symbol known 40; covered 8; not cached 5
+  20261222_0804_history_corpus, trials by group small: partly covered 1,892; covered 399; no symbol known 321; not cached 23
+  20261223_2105_breadth_data: covered 402; no symbol known 145; partly covered 105; not cached 9
+  20261223_2105_breadth_data, trials: covered 10,164; partly covered 915; no symbol known 473; not cached 58
+  20261223_2105_breadth_data, trials by group big: covered 7,290; partly covered 28; no symbol known 16; not cached 16
+  20261223_2105_breadth_data, trials by group small: covered 2,874; partly covered 887; no symbol known 457; not cached 42
+  written price_cache_census.csv (1,015 companies) and to_fetch.csv (519)

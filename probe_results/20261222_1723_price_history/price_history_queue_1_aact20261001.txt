@@ -58,3 +58,32 @@ D-197, STEP 3(d) AND 3(e): DATED TICKERS, PRICES FROM 2008, SIZES (no return com
 ==============================================================================
     ... 50 fetched, 75 from the cache
     20:30:46 tiingo: this hour's 48 requests used; waiting 57 min
+    21:28:14 tiingo: this hour's 48 requests used; waiting 0 min
+    21:28:20 tiingo: this hour's 48 requests used; waiting 0 min
+    21:28:25 tiingo: this hour's 48 requests used; waiting 0 min
+    21:28:33 tiingo: this hour's 48 requests used; waiting 0 min
+    21:28:42 tiingo: this hour's 48 requests used; waiting 0 min
+    21:28:48 tiingo: this hour's 48 requests used; waiting 0 min
+    21:28:50 tiingo: this hour's 48 requests used; waiting 0 min
+    21:28:56 tiingo: this hour's 48 requests used; waiting 0 min
+    21:29:03 tiingo: this hour's 48 requests used; waiting 0 min
+    21:29:08 tiingo: this hour's 48 requests used; waiting 0 min
+    21:29:12 tiingo: this hour's 48 requests used; waiting 0 min
+    21:29:18 tiingo: this hour's 48 requests used; waiting 0 min
+    21:29:23 tiingo: this hour's 48 requests used; waiting 0 min
+    21:29:26 tiingo: this hour's 48 requests used; waiting 0 min
+    21:29:29 tiingo: this hour's 48 requests used; waiting 0 min
+    21:29:34 tiingo: this hour's 48 requests used; waiting 0 min
+    21:29:39 tiingo: this hour's 48 requests used; waiting 0 min
+    21:29:48 tiingo: this hour's 48 requests used; waiting 0 min
+    21:29:53 tiingo: this hour's 48 requests used; waiting 1 min
+    21:30:49 tiingo: this hour's 48 requests used; waiting 57 min
+    22:28:15 tiingo: this hour's 48 requests used; waiting 0 min
+  3(e) 2009 to 2016: 377 events with both (over $10 billion 110); cut $165.2 million a day; out of fold 46 wrong of 377 (12.2%): NOT USED (unknown-size events stay out)
+  3(e) 2017 to 2025: 787 events with both (over $10 billion 177); cut $84.0 million a day; out of fold 54 wrong of 787 (6.9%): USED
+  sizes of the priced releases: $2 billion to $10 billion 102; $300 million to $2 billion 178; over $10 billion 163; size unknown 206; under $10 billion 79; under $300 million 194
+  history: trials 501; to label 288 (509 queue rows); left out 213 (no priced release under $10 billion or of unknown size)
+  extension: trials 226; to label 166 (255 queue rows); left out 60 (no priced release under $10 billion or of unknown size)
+  the 139 unknown-size 2017 to 2025 events by 3(e): over $10 billion 59; under $10 billion 80
+
+  written: priced_queue.csv (1,177 rows) and sized_2017_unknowns.csv; Yahoo fetched 291 (cache 215); Tiingo fetched 242 (cache 48); company facts fetched 70

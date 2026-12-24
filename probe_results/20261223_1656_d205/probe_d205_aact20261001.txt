@@ -1,0 +1,35 @@
+﻿
+==============================================================================
+D-205: THE THREE LEVERS (rules fixed before; outcomes first, returns grouped by a prediction once, at the end)
+==============================================================================
+  labels: every digest matches its commitment
+  registration-only endpoint met model: family shallow_boosting, candidate without_bundle, 86 features, trained on 7,303 trials. Reproduction on its 3,950 test trials: Brier 0.2152 (logged 0.2152), AUROC 0.700 (logged 0.700): REPRODUCED
+
+==============================================================================
+PART A, OUTCOMES ONLY: THE MODEL A TRADER WOULD HAVE HAD, AND THE SMALL-SPONSOR RECIPE
+==============================================================================
+  small-sponsor slice: industry-led, phase 1/2 or later, prior registered trials at most 15 (the 90th percentile of the traded trials' sponsors)
+  origin 2017: trained on 7,252; slice 1,072
+  origin 2018: trained on 8,098; slice 1,239
+  origin 2019: trained on 8,919; slice 1,420
+  origin 2020: trained on 9,730; slice 1,605
+  origin 2021: trained on 10,431; slice 1,774
+  origin 2022: trained on 11,082; slice 1,926
+  origin 2023: trained on 11,764; slice 2,076
+  origin 2024: trained on 12,385; slice 2,210
+  origin 2025: trained on 12,936; slice 2,327
+  traded readouts decided: 410 (met 314); frozen model +19.4 / AUROC 0.616
+  yearly refits: traded +17.4 / 0.608; gain -2.0 (one-sided 97.5% lower -6.4), AUROC gain -0.007; INDEPENDENT posted outcomes 2018-25 (n 4,306): frozen +30.4 / 0.688, candidate +33.1 / 0.700  ->  NOT ADOPTED
+  small-sponsor recipe, yearly: traded +20.8 / 0.623; gain +1.4 (one-sided 97.5% lower -6.6), AUROC gain +0.007; INDEPENDENT posted outcomes 2018-25 (n 957): frozen +24.6 / 0.670, candidate +20.7 / 0.643  ->  NOT ADOPTED
+  ADOPTED for the trade look: none: the frozen model
+  beside, by release year (frozen / yearly refits, separation):
+    2017-2019: n 86: +10.7 / +11.7
+    2020-2022: n 142: +12.4 / +15.4
+    2023-2026: n 182: +22.5 / +19.0
+
+==============================================================================
+PART C, THE ASSUMPTIONS: RETURNS GROUPED BY OUTCOME OR BY NOTHING
+==============================================================================
+  the 621's announcement returns reproduced from the price caches: 621 (100%)
+  D-199's S11 on the 621: ours +1.4, its file's weights +1.4
+!! the books are not D-199's. Nothing concluded.

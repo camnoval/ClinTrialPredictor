@@ -70,6 +70,30 @@ def test_queue_event_is_the_earliest_yes_and_fails_closed():
                                        ("D", "d1"), ("E", "e1"), ("E", "e2")]
 
 
+def test_labelling_scope_is_a_priced_release_of_known_size_under_10_billion():
+    over, unk = "over $10 billion", "size unknown"
+    rows = [{"sheet": "history", "nct_id": "A", "symbol": "AAA", "size": "under $300 million"},
+            {"sheet": "history", "nct_id": "A", "symbol": "AAA", "size": over},           # another release of A
+            {"sheet": "history", "nct_id": "B", "symbol": "BBB", "size": over},
+            {"sheet": "history", "nct_id": "C", "symbol": "CCC", "size": unk},
+            {"sheet": "history", "nct_id": "D", "symbol": "", "size": "under $300 million"},  # unpriced
+            {"sheet": "extension", "nct_id": "A", "symbol": "AAA", "size": "under $10 billion"},
+            {"sheet": "extension", "nct_id": "E", "symbol": " ", "size": "under $10 billion"}]
+    assert H.labelling_scope(rows, (over, unk)) == {("history", "A"), ("extension", "A")}
+    assert H.labelling_scope([], (over, unk)) == set()
+
+
+def test_scope_queues_keep_the_scope_and_fail_closed_on_either_side():
+    q = {"A": ("a1", "a2"), "B": ("b1",), "C": ("c1", "c2")}
+    ans = {("A", "a1"): "no", ("A", "a2"): "yes", ("C", "c2"): " no "}
+    kept, problems = H.scope_queues(q, ans, {"A", "B"})
+    assert kept == {"A": ("a1", "a2"), "B": ("b1",)} and problems == [("C", "c2", "answered outside the labelling scope")]
+    kept, problems = H.scope_queues(q, {("A", "a2"): "yes"}, {"A", "Z"})
+    assert sorted(kept) == ["A"] and problems == [("Z", "", "in the labelling scope but has no queue")]
+    assert H.scope_queues(q, {}, set(q)) == (q, [])
+    assert H.queue_events(H.scope_queues(q, ans, {"A"})[0], ans).state == {"A": H.STATE_EVENT}   # out of scope never open
+
+
 def test_extension_keeps_d184_labels_and_drops_excluded_trials():
     I = lambda u: H.Item(date(2020, 1, 1), u, 0.5, 3)                    # noqa: E731
     q = {"Y": (I("y1"), I("y2")), "N": (I("n1"), I("n2")), "X": (I("x1"),), "P1": (I("p1"),), "Z": (I("z1"),),

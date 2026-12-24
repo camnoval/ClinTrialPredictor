@@ -1,0 +1,33 @@
+﻿
+==============================================================================
+D-207, THE BREADTH TRADE: THE PRIMARY AND EIGHT VARIATIONS (rules fixed before; no outcome label read)
+==============================================================================
+  registration-only endpoint met model: family shallow_boosting, candidate without_bundle, 86 features, trained on 7,303 trials. Reproduction on its 3,950 test trials: Brier 0.2152 (logged 0.2152), AUROC 0.700 (logged 0.700): REPRODUCED
+  universe: 11,610 mapped trials with an SEC company; phase 1/2 or later with features 7,272; companies 566
+  slices 35 (2017-01-05 to 2025-10-01); universe trials seen in a slice 7,272 of 7,272
+
+==============================================================================
+THE PANEL (coverage only: no return grouped by any signal)
+==============================================================================
+  trial-months: active and priced 118,491; sponsor then is not the mapped company 8,436; no price at entry 7,398
+  months 104; active trials per month median 1189, min 626, max 1251; companies per month median 209
+  company-months whose next month is missing (worst case applied): 43
+
+==============================================================================
+THE PRIMARY LOOK, one-sided 97.5%
+==============================================================================
+  primary: model, -3/+6 months, all    months 104: mean -0.65% a month; lower -1.66%; without the top 3 -0.59%; luck share 0.835  ->  NOT SHOWN
+
+==============================================================================
+THE EIGHT VARIATIONS, each one-sided 99.69% (Bonferroni)
+==============================================================================
+  V1 slippage alone                    months 104: mean -0.66% a month; lower -2.59%; without the top 3 -0.69%; luck share 0.849  ->  NOT SHOWN
+  V2 model + slippage                  months 104: mean -0.85% a month; lower -2.97%; without the top 3 -0.90%; luck share 0.921  ->  NOT SHOWN
+  V3 concentration-weighted            months 104: mean -0.47% a month; lower -2.25%; without the top 3 -0.11%; luck share 0.686  ->  NOT SHOWN
+  V4 window -1/+3                      months 104: mean -0.48% a month; lower -2.45%; without the top 3 -0.57%; luck share 0.727  ->  NOT SHOWN
+  V5 window -6/+12                     months 104: mean -0.28% a month; lower -1.27%; without the top 3 -0.22%; luck share 0.615  ->  NOT SHOWN
+  V6 under $2 billion                  months 104: mean -1.63% a month; lower -4.30%; without the top 3 -1.53%; luck share 0.971  ->  NOT SHOWN
+  V7 phase 1/2 and 2                   months 104: mean -0.91% a month; lower -2.49%; without the top 3 -1.01%; luck share 0.933  ->  NOT SHOWN
+  V8 long only                         months 104: mean -0.11% a month; lower -0.93%; without the top 3 -0.07%; luck share 0.798  ->  NOT SHOWN
+
+  written breadth_trade_months.csv and breadth_trade.json. Any EDGE goes to the forward test first.

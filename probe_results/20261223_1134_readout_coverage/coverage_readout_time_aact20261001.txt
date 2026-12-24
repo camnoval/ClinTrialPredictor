@@ -1,0 +1,25 @@
+﻿
+==============================================================================
+D-202, STAGE 1: WHAT EACH TRADED TRIAL'S COMPANY FILED BEFORE THE READOUT (coverage only)
+==============================================================================
+  events 621; companies in the corpora 561
+
+==============================================================================
+1. COVERAGE BY ERA (candidates: an upper bound)
+==============================================================================
+  2009 to 2016: events 125; CIK found 125; a filing a week or more before 111
+    states when results are due: 83  (days before day 0: quartiles 234, 560, 1011)
+    reports earlier data: 55
+    enrolment complete: 73
+  2017 to 2025: events 496; CIK found 496; a filing a week or more before 476
+    states when results are due: 397  (days before day 0: quartiles 399, 970, 1809)
+    reports earlier data: 330
+    enrolment complete: 342
+
+==============================================================================
+2. THE TIMING ENTRY'S RULE (fixed before the run, D-202)
+==============================================================================
+  events with a timing notice, at worth: 470.0 against 591 (D-199's best case at no added noise)
+  CLOSED: even at no added noise it cannot reach the best case; no price is read
+
+  written: coverage_by_event.csv (621), timing_candidates.csv (480)

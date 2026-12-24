@@ -1,0 +1,10 @@
+﻿
+==============================================================================
+D-206, AACT ARCHIVES SLICED ONE QUARTER AT A TIME (studies and sponsors, the universe's trials only)
+==============================================================================
+  trials: 27,553 from 2 file(s)
+  AACT sign-in: no sign-in form found (continuing without)
+  /snapshots: 200, 0 archive links
+!! no archive links found. Sign in at https://aact.ctti-clinicaltrials.org (a free account), open the snapshots page's
+   flat-file (pipe-delimited) monthly archives for each year 2017 to 2025, save each page (Ctrl+S, 'Webpage, HTML only')
+   into data\aact_pages, and rerun; or put the links in a text file and pass --urls.

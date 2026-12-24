@@ -1,0 +1,12 @@
+{
+ "decision": "D-204",
+ "rules": "D-184's rules unchanged; sheet text only; each queue to its first yes; the 333 history trials outside D-200's scope, in the sheet's trial order",
+ "source_sheet_sha256": "54e9d07b8196ca860bd271ddeeb16cdfa7199b126d357a97a7062d56a7f50574",
+ "rows": 543,
+ "answered_rows": 398,
+ "trials_labelled": 333,
+ "trials_in_scope": 333,
+ "labelled_in_order_through": 332,
+ "answers_digest": "8af74e4b1ada03bd6af6e6324a51d4b6dc308d6ef966d7e7c665b1cbbbc8d472",
+ "file_sha256": "c1c53dfb83cb7abc80f54fe852832a305f44415be48bdf74a11ea14008caf4ef"
+}

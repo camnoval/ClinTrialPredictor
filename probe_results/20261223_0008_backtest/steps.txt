@@ -1,0 +1,5 @@
+﻿run backtest started 2026-12-23T00:08:57
+python C:\Users\camer\Documents\Coding\novartis\ClinTrialPredictor\.venv\Scripts\python.exe
+prices from probe_results\20261222_1723_price_history; queues probe_results\20261222_0930_history_assign; sizes probe_results\20261220_1748_company_size; predictions probe_results\20261221_0000_rolling_origin
+00:09:03 exit 0  gate  C:\Users\camer\Documents\Coding\novartis\ClinTrialPredictor\.venv\Scripts\python.exe scripts\run_checks.py --skip-if-unchanged  -> probe_results\20261223_0008_backtest\run_checks_aact20261001.txt
+00:13:35 exit 0  the backtest  C:\Users\camer\Documents\Coding\novartis\ClinTrialPredictor\.venv\Scripts\python.exe audit\backtest_s11.py --assign-dir probe_results\20261222_0930_history_assign --price-dir probe_results\20261222_1723_price_history --size-dir probe_results\20261220_1748_company_size --rolling-dir probe_results\20261221_0000_rolling_origin --out-dir probe_results\20261223_0008_backtest  -> probe_results\20261223_0008_backtest\backtest_s11_aact20261001.txt

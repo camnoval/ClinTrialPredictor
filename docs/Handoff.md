@@ -138,8 +138,8 @@ models for 2009 to 2016 separate nearly as well as the frozen one (worth 0.88 pe
 2009 to 2016 funnel reaches as many trials with no outcome bias (D-187 RESULT): in hand about 450 (350 plus about
 100 unknown-size), history projected to add about 165 to 220 at worth, so the best case is within reach and the
 realistic case needs a stronger model (the readout-time model). A pass would show an edge above zero; its size
-would be known only to within about 80% (D-186). Step 3(b) is built (D-192): history at 0.30 with every assigned release queued, and a
-2017 to 2025 extension (trials without a D-184 yes) at full worth.
+would be known only to within about 80% (D-186). The backtest RAN (D-199 RESULT): S11 +1.4 points, one-sided lower bound -8.4,
+621 trades: NOT SHOWN; the best case's ceiling (+13.9) lies about two standard errors above the estimate (exploratory).
 
 **Against the market: what the 2026-12-20 conversation established (D-176 to D-181; archives 12, 13).**
 - **Proven:** the model predicts outcomes on trials it never saw (above); readouts move the stocks of
@@ -334,7 +334,8 @@ D-152: indicative, the edge holds on 154 new results; repeat monthly from mid-Ja
 the market reaction work from D-153 to D-180 is summarised in §2 ("Against the market") and §9,
 in full in archives 6 to 13.
 
-**NEXT CONVERSATION STARTS HERE (D-192; the plan of D-181, steps 1 and 2 done, 3(a) done, 3(b) built).** The goal: a fair backtest that can show an edge over the
+**NEXT CONVERSATION STARTS HERE: registry-change EVENTS (AACT update date = day 0; daily; pre-registered; Bonferroni with all looks).**
+**The plan of D-181 (steps 1 to 5 done; 5 NOT SHOWN).** The goal: a fair backtest that can show an edge over the
 market if the model has one, then the forward test that confirms it. In order, each step with its
 rule fixed and its sizing worked out before it is built:
 1. **The jump on clean links:** met minus missed for companies under $10 billion on the scorer's
@@ -346,22 +347,12 @@ rule fixed and its sizing worked out before it is built:
    year's trials scored by a model trained only on outcomes known before them (D-167's "thinking
    larger"); reproduce the frozen model exactly at the 2017 origin first, as D-121 did. DONE (D-186
    RESULT): pooled worth 0.88 per event, 2009 to 2016 (2008 not fitted).
-3. **The event pipeline for 2009 to 2016 (D-187 RESULT: reach passes the rule; best case needs about 160
-   correct events at worth 0.88; projected about 187 with current tickers, about 250 with dated ones):**
-   (a) the history corpus, DONE (D-188 RESULT; v23 to v25; runs `20261221_0100`, `_0959`, `_1741`, `_1946` and
-   `20261222_0804_history_corpus`; its own files, never 2017 to 2025's): SEC's corpus 4,975 documents
-   (`data\market\readout_corpus_history.csv`), the any-filer search's 6,918 (`anyfiler_docs.csv` in `_0804`),
-   BioSpace's 1,537 (`data\market\biospace_docs_history.csv`); (b) BUILT (D-192, v28): D-173's fit reproduced, then the
-   history scored at 0.30 by rule, the queues, and the 2017 to 2025 extension; RAN (D-192 RESULT); (c) the queue sheets (D-192 RESULT: 848 and
-   329 rows), labelled by the assistant under D-184's rules unchanged (each queue up to its first yes; audit D-196); (d) prices
-   from 2008 (Yahoo, Tiingo; `market_prices.HISTORY_FROM` is 2015 today) with the ticker DATED to the readout:
-   the release's own "(NASDAQ: XXXX)", the filer's name on the filing date (SEC's index line), and the price
-   source's record (name, first and last day) must agree, else unpriced (D-197 replaces it: SEC's dated name and the price record; BUILT, `run_price_history.ps1`); (e) a size rule for events without
-   SEC share counts (dollar volume), fixed before any price is read (D-193); it also sizes the 139 correct
-   unknown-size events of 2017 to 2025, and the small companies' 2009 to mid-2011 events (XBRL begins then).
+3. **The event pipeline for 2009 to 2016:** DONE. (a) the history corpus (D-188 RESULT); (b) the assignment at 0.30
+   with queues and the 2017 to 2025 extension (D-192 RESULT); (c) the queue sheets, labelled (D-200 RESULT); (d) dated
+   tickers and prices from 2008 (D-197 RESULT: 78.3% priced); (e) sizes (2017 to 2025's cut used, 2009 to 2016's not).
 4. **The sizing in events:** correct events in hand against the events S11 needs, best case and at
    half priced; then the backtest only if it can decide.
-5. **The backtest:** S11, one-sided 95%, the luck line, the hand-verified look beside.
+5. **The backtest:** S11, one-sided 95%, the luck line beside. RAN (D-199 RESULT, run `20261223_0008_backtest`): NOT SHOWN.
 6. **In parallel, training side:** the readout-time model (information dated before the readout: the
    company's own pre-readout news, FDA designations, the strength of earlier results; §2's ceiling
    rises with the square of the model's separation), and the training-side importance report
@@ -501,6 +492,10 @@ covariates of D-141, with their caveats.
 
 ## 8. Lessons (the newest; older ones in the archive: §8 and the per-revision lists)
 
+- A smoke must stub EVERY real input, not only the model: D-204's first smoke read the real rolling-origin predictions and printed
+  a real beside-row in the sandbox. And read a verdict to its end before labelling: the scan corrected six of 265 (D-204 RESULT).
+- Read a deliverable's consumer before producing it: D-200 scoped the labels after D-199 built the driver that reads them, and
+  the blank out-of-scope queues would have stopped the run unread (D-201, found before labelling).
 - A check whose positive control fails has tested nothing, whatever its other rows say: D-196's reader marked 1 of 5
   planted wrong-trial rows; plant the controls, and read them first.
 - A source refusing a request is not an answer about the item: treat it as a stop, never as "missing" (D-197).
@@ -951,48 +946,55 @@ Full entries of D-188 to D-191 and D-188 RESULT verbatim in `docs/Handoff_archiv
 
 Full entries of D-192 to D-195 verbatim in `docs/Handoff_archive_18.md`. Archive 18 SHA-256: fd2b3232936b87927b021092c7ebe2571dc30a9612cabbbf5f91b60b032fa946
 
-**D-192 RESULT (2026-12-22, run `20261222_0930_history_assign`, v28, gate 1682 GREEN) D-173 reproduced exactly; history
-gives 501 phase 2 or later trials to verify.** History: 11,107 trials (big 9,706, small 1,401), 11,618 documents (corpus
-4,975, any filer 5,031, held only in the 2017 to 2025 corpus 75, BioSpace 1,537), 56,813 pairs. At 0.30 (lean +0.031):
-557 events (phase 2 or later 501: small 254, big 247; at 0.50, 409); evidence NCT 50, study code 86, acronym 101, drug
-and condition 224; coverage met 10.8% against not met 7.7%. Releases stating their own ticker 63.7% (BioSpace 79.5%,
-corpus 60.8%, any filer 43.9%; met 64.6%, not met 74.1%), under D-192's 70%: D-197 replaces the three-way rule.
-Sheets: history 848 rows (501 trials), extension 329 rows (226 trials: 68 after a D-184 rejection, 158 new).
+- **D-192** (RESULT) D-173 reproduced exactly; history at 0.30: 557 events, 501 of phase 2 or later (small 254,
+  big 247), lean +0.031; sheets 848 rows (501 trials) and 329 (226 trials); 63.7% of releases state their ticker.
+- **D-194** (RESULT) The separation sits in design (+21 to +27 of 28 to 31 points), disease +5 to +6; eligibility
+  text and drug history about 0; the frozen model untouched (discarded refits of its recipe).
+- **D-196** The identity check's control failed (1 of 5); the owner: D-184/D-185's check is the audit for every
+  label under D-184's rules, history included; no further check.
+- **D-197** 3(d) and 3(e): SEC's dated name, symbol candidates, the price record must agree; sizes by share count,
+  else the dollar-volume cut per era; only trials with a priced release under $10 billion are labelled (v29).
+- **D-198** Tiingo: 50 an hour, 1,000 a day, 500 symbols a month; back to back up to 48 in any hour (v30).
 
-**D-194 RESULT (2026-12-22, run `20261222_1012_importance`, v28) The separation sits in the trial's design.** The frozen
-fit reproduced (Brier 0.2152, AUROC 0.700). Looks (scored, base AUROC, separation): validation 1,636, 0.675, +27.9;
-early 1,567, 0.703, +30.7. Separation lost when a group is scrambled: design +21.3 [+16.4, +26.6] and +27.2; disease
-+4.9 and +6.5; eligibility text +0.7 and +0.4, drug history +1.2 and +1.7 (both intervals reach 0). Features: phase
-+7.9 and +10.0 (partly the measure: scrambling phase also breaks the phase-rate comparison), then arms, allocation,
-lead agency class, masking, digestive and neoplasm disease flags; 20 and 27 of 86 lower nothing. The owner asked
-whether this retrained the frozen model: no; its looks are discarded refits of the frozen recipe (the report now says
-so). Read: the readout-time model's information must add beyond the trial's design.
+Full entries of D-192 RESULT to D-198 verbatim in `docs/Handoff_archive_19.md`. Archive 19 SHA-256: 0856e86bff8639e6d970784e0ad44da05ea5ce95e2db7ce8f58c1144f7a1b364
 
-**D-196 (2026-12-22, owner) The trial-identity check, and the audit that stands.** Built at the owner's request: 25 rows
-(20 assistant yes, 5 rejected as another trial, seed from D-184's digest, calls digest `3e759a86...`). Returned: the
-control 1 of 5 (4 needed), so by its rule the check did not test identity; of the 20 yes, one marked no (SCORED, whose
-release reports SCORED's own primary result: kept). The owner: "our independent check from before counts as the audit.
-keep going with the rest": D-184/D-185's check (39 of 50 blind, 50 of 50 final) is the audit for every label under
-D-184's rules, history included; no further check; decided before any history price is read.
+- **D-199** Step 5, the backtest: S11 on every verified, priced readout under $10 billion; the gate (2017 to 2025 plus 0.88 x
+  2009 to 2016 against 591) before any return; scores ranked within era; EDGE if the one-sided 95% lower bound is above 0.
+- **D-197** (RESULT) 922 of 1,177 releases priced (78.3%), no lean; 2017 to 2025's cut used (80 of 139 under), 2009 to 2016's not.
+- **D-200** The labelling scope (a release priced and sized under $10 billion: 168 history, 166 extension trials) and the lever
+  if the gate is short (cover-page share counts for the 121 history trials of unknown size).
 
-**D-197 (2026-12-22, the assistant; fixed before any history price is read; built v29) Step 3(d) and 3(e).**
-- **Ticker (replaces D-193's three-way rule):** the CIK's SEC name on day 0 from the form indexes on disk; candidates
-  the release's own symbol, the same company's elsewhere within 365 days, the current ticker; used only when the price
-  source's record names the company and covers day 0 -100 to +5 (Yahoo from 2008, own cache; Tiingo where Yahoo
-  lacks or disagrees, 75 s apart). A source's refusal stops the run (never marks an event unpriced).
-- **Size:** D-180's share count times the actual close at day -5; else D-193's dollar-volume cut per era (the 2017 to
-  2025 cut from D-180's sized events). No return is computed. Only trials with a priced release under $10 billion or
-  of unknown size are labelled (any other cannot enter the backtest).
-- **Built:** `services/market_dated_ticker.py` (7 tests; 13 planted breakages caught after two tests were added),
-  `audit/price_history_queue.py`, `scripts/run_price_history.ps1`; `fetch_prices.py`'s clients take a cache folder,
-  start date and pace (defaults unchanged). Smoke on fabricated caches: priced and refused paths (a reused symbol, no
-  SEC name), the cut used and refused, seed-stable. Seven superseded run folders and zips (about 380 MB, all inside
-  `trial_pos_full_20261222.zip`) were listed for the owner as safe to remove.
+Full entries of D-199, D-197 RESULT and D-200 verbatim in `docs/Handoff_archive_20.md`. Archive 20 SHA-256: 91477b0b9e0a3337f4405a85fa4c159cf5dcd273b9a8fa1636aa4458d17db21a
 
-**D-198 (2026-12-22, owner: "look at tiingo's real limit for free plans thats too long") Tiingo's pacing.** Checked: the
-free plan allows 50 requests an hour, 1,000 a day and 500 unique symbols a month (secondary sources agree; Tiingo's
-pricing page did not load), and its documentation limits by hour, day and month, never by minute or second. So the
-75 s spacing matched the limit but wasted the hour: requests now go back to back, one a second, up to 48 in any
-rolling hour, then wait for the oldest to age out; at most 950 a run (`market_prices.RequestWindow`, 2 tests; five
-planted breakages caught; a stand-in session confirms). The runner takes `-TiingoToken` (set for its process only;
-steps.txt records whether one was given). Throughput stays 50 an hour; a run needing 50 or fewer finishes in minutes.
+- **D-200** (RESULT) Step 3(c) labelled from the sheets' text: history 127 of 168 trials with a first main-result release,
+  extension 67 of 166; committed (`commit_d200.json`) before any price or return was read.
+- **D-201** The backtest reads only D-200's scope; it stops unless the scope file equals D-200's rule on `priced_queue.csv`.
+
+Full entries of D-200 RESULT and D-201 (with their session's header) verbatim in `docs/Handoff_archive_21.md`. Archive 21
+SHA-256: a3afdf9bde05ad351d227463942d50c6133dfe45ee6942303908bdd793e6b69d
+
+- **D-199** (RESULT) NOT SHOWN: S11 +1.4 points, one-sided lower bound -8.4, 621 trades; after costs -0.6 to -1.0; the best case's
+  ceiling (+13.9) about two standard errors above (exploratory). A nine-split screen after it: nothing survives a fair look.
+- **D-202** The readout-time route in stages (coverage; a model on outcomes; a market test at 97.5% only past separation 35).
+  RESULT: the timing entry CLOSED (470.0 at worth against 591, no price read); the corpus flags are drug-level, listed firms only.
+
+Full entries of D-199 RESULT, the quick screen, D-202 and D-202 RESULT verbatim in `docs/Handoff_archive_22.md`. Archive 22
+SHA-256: 4a20abea8656b9cd0ca178dc60eee4ec7bd68ecb2cf246a829a7bcb4e9658872
+
+- **D-203** The route reframed (the owner): (1) the population mismatch, (2) against the run-up, (3) segments, (4) the freeze.
+
+Full entry of D-203 verbatim in `docs/Handoff_archive_23.md`. Archive 23 SHA-256: 95df6cf3dba856cbc213ab68c23d8baa7e2a309c58559454b5ef9d89f4844b68
+
+- **D-204** Part (1)'s rules: forward only (learn before 2017, score the 410 decided 2017-25 trades once); two candidates chosen on
+  the training side; ADOPTED if the paired separation gain's one-sided 95% lower bound is above 0 and AUROC does not fall.
+- **D-204 RESULT** The 333 history trials labelled (265 yes: met 168, missed 48, unclear 49); 290 training-side outcomes. Built v36.
+
+Full entries of D-204, its labels and its build in `docs/Handoff_archive_24.md`. Archive 24 SHA-256: 55c7c4fd5d291a3282b409834aa478eca580ab532fdafbf8c112bc5f6bbb849c
+- **D-204 RESULT (the run)** NOT SCORED; traded outcomes +19.4 / 0.616, not 30.4 / 0.700. Archive 25 SHA-256: 74b598593239349136c2d0522f2b7d5e136d9c8a4ea3ca24c67449273b85f339
+- **D-205** Three levers in one probe (v37-v40; archive 26 SHA-256: d91d3d7bf14b6d0d...; full: d91d3d7bf14b6d0db14796555055b7ea48e0b08245cb84e39ab84da84450c2fb)
+- **D-205 RESULT** Part A NOT ADOPTED; jump +47.7, give-back -0.8 (part (2) CLOSED); NOT SHOWN (-1.6); S11 +0.3 vs ceiling +10.8.
+- **D-206 (v41-v51)** Breadth data: posted +25.3 / 0.686; AACT 35 slices via the API (2021 gaps carried); timing 74-79% within 6 months.
+- **D-207 (2026-12-24, the owner: 'add variations'; v52) Breadth trade rules, fixed before any return.** Monthly as-of slice, -3/+6
+  months, sponsor then = mapped, S11 x D-180 band jump/spread^2, worst case if vanished, 6-month blocks; PRIMARY 97.5%, V1-V8 99.69%:
+  slippage, model+slips, concentration, -1/+3, -6/+12, under $2B, phase 1/2-2, long only. RESULT: all NOT SHOWN (primary -0.65%/mo,
+  95% [-1.70, +0.51]); diagnosis: D1 +0.87 (panel sound), readout months -0.10%, other months -0.55% (drift), no size/momentum tilt.

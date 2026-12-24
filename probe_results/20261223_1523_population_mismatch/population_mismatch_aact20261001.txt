@@ -1,0 +1,60 @@
+﻿
+==============================================================================
+D-204, PART (1): THE POPULATION MISMATCH, ON OUTCOMES ONLY (rules fixed before; no price or return read)
+==============================================================================
+
+==============================================================================
+1. THE RELEASE LABELS (digests against their commitments)
+==============================================================================
+  d184       598 rows, answers digest e0693afd7d41aec6... matches
+  ext        329 rows, answers digest 5006f4c5ce9cdc7d... matches
+  hist       848 rows, answers digest afda40c1a6f0ccf3... matches
+  hist204    543 rows, answers digest 8af74e4b1ada03bd... matches
+  D-184     first yes on  489 trials: met 326, missed 90, unclear 73
+  extension first yes on   67 trials: met 38, missed 12, unclear 17
+  history   first yes on  392 trials: met 232, missed 75, unclear 85
+
+==============================================================================
+2. THE FROZEN FIT, REPRODUCED; THIS SCRIPT'S REFIT IDENTICAL
+==============================================================================
+  registration-only endpoint met model: family shallow_boosting, candidate without_bundle, 86 features, trained on 7,303 trials. Reproduction on its 3,950 test trials: Brier 0.2152 (logged 0.2152), AUROC 0.700 (logged 0.700): REPRODUCED
+  this script's unweighted refit on the 7,303 training trials: IDENTICAL
+
+==============================================================================
+3. THE TRAINING SIDE'S CHOICE (D-113): COMPANY-GROUPED FOLDS OVER THE PRE-2017 RELEASE OUTCOMES
+==============================================================================
+  release outcomes decided and released before 2017-01-01: 290 (met 219); with a posted label too 148, the two agreeing on 140
+  event-likeness: 501 history-sheet trials against the training side; weights median 0.37, 99th percentile 8.14, effective trials 2,226 of 7,303
+  fold 1: 58 held out, 22 companies
+  fold 2: 58 held out, 24 companies
+  fold 3: 58 held out, 24 companies
+  fold 4: 58 held out, 25 companies
+  fold 5: 58 held out, 25 companies
+  frozen recipe                          separation +29.9  AUROC 0.682
+  reweighted toward event-like trials    separation +23.0  AUROC 0.652
+  release outcomes added                 separation +29.7  AUROC 0.683
+  the choice: none (no candidate beats the frozen recipe on both)
+
+==============================================================================
+4. THE TEST SIDE, ONCE: THE 2017 TO 2025 TRADED EVENTS DECIDED MET OR MISSED
+==============================================================================
+  events 410 (met 314, missed 96), companies 193; unclear left out 86
+  THE FROZEN MODEL ON THE TRADED OUTCOMES: separation +19.4 points (30.4 on its posted test side), AUROC 0.616 (0.700 there)
+  VERDICT: NOT SCORED (no candidate passed the training side)
+
+==============================================================================
+5. BESIDE, NO VERDICT
+==============================================================================
+  (separation points / AUROC)
+  unclear read as missed                       n  496 met  314: frozen +12.5 / 0.582
+  decided, with a posted endpoint analysis     n  175 met  130: frozen +12.1 / 0.634
+  decided, without one                         n  235 met  184: frozen +24.3 / 0.593
+  decided, $2 billion to $10 billion           n   77 met   60: frozen +25.5 / 0.650
+  decided, $300 million to $2 billion          n  142 met  102: frozen +13.8 / 0.556
+  decided, size unknown, under $10 billion by the cut n   68 met   58: frozen +6.5 / 0.593
+  decided, under $10 billion                   n   12 met    9: frozen +57.4 / 0.667
+  decided, under $300 million                  n  111 met   85: frozen +27.4 / 0.664
+  2009 to 2016 traded, rolling-origin scores   n   89 met   62: frozen +28.0 / 0.658
+  2017 to 2025 labelled outside the trades     n   56 met   50: frozen +11.6 / 0.600
+
+  written population_mismatch_scores.csv (496 rows; outcomes and scores only) and population_mismatch.json

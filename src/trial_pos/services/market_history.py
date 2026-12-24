@@ -174,6 +174,27 @@ def labelled_rows(queues: Mapping, answers: Mapping) -> list:
     return out
 
 
+def labelling_scope(priced_rows: Iterable[Mapping], excluded_sizes: Iterable[str]) -> set:
+    """D-200 (built by D-201): the trials the sheets are labelled for, as (sheet, nct): a release priced (it has a
+    symbol) and of a known size under $10 billion, i.e. a size not in excluded_sizes (over $10 billion; unknown)."""
+    ex = set(excluded_sizes)
+    return {(r["sheet"], r["nct_id"]) for r in priced_rows
+            if (r.get("symbol") or "").strip() and (r.get("size") or "") not in ex}
+
+
+def scope_queues(queues: Mapping, answers: Mapping, scope: Iterable[str]) -> tuple:
+    """D-201: (the queues of the trials in D-200's scope, problems), fail closed: a trial in scope without a queue is
+    a problem, and so is any answer to a queue outside the scope (it was never to be labelled)."""
+    scope = set(scope)
+    problems = [(n, "", "in the labelling scope but has no queue") for n in sorted(scope - set(queues))]
+    for n in sorted(set(queues) - scope):
+        for i in queues[n]:
+            u = i.url if isinstance(i, Item) else i
+            if (answers.get((n, u)) or "").strip():
+                problems.append((n, u, "answered outside the labelling scope"))
+    return {n: q for n, q in queues.items() if n in scope}, problems
+
+
 def extension_queues(queues: Mapping, known: Mapping, excluded: Iterable[str], later: Iterable[str]) -> dict:
     """EXTENSION: queues of phase 2 or later trials not excluded and without a known yes; pairs already
     known no leave the queue; an emptied queue is dropped. known: {(nct, url): 'yes' or 'no'}."""

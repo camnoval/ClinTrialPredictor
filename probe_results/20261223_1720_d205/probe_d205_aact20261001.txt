@@ -1,0 +1,72 @@
+﻿
+==============================================================================
+D-205: THE THREE LEVERS (rules fixed before; outcomes first, returns grouped by a prediction once, at the end)
+==============================================================================
+  labels: every digest matches its commitment
+  registration-only endpoint met model: family shallow_boosting, candidate without_bundle, 86 features, trained on 7,303 trials. Reproduction on its 3,950 test trials: Brier 0.2152 (logged 0.2152), AUROC 0.700 (logged 0.700): REPRODUCED
+
+==============================================================================
+PART A, OUTCOMES ONLY: THE MODEL A TRADER WOULD HAVE HAD, AND THE SMALL-SPONSOR RECIPE
+==============================================================================
+  small-sponsor slice: industry-led, phase 1/2 or later, prior registered trials at most 15 (the 90th percentile of the traded trials' sponsors)
+  origin 2017: trained on 7,252; slice 1,072
+  origin 2018: trained on 8,098; slice 1,239
+  origin 2019: trained on 8,919; slice 1,420
+  origin 2020: trained on 9,730; slice 1,605
+  origin 2021: trained on 10,431; slice 1,774
+  origin 2022: trained on 11,082; slice 1,926
+  origin 2023: trained on 11,764; slice 2,076
+  origin 2024: trained on 12,385; slice 2,210
+  origin 2025: trained on 12,936; slice 2,327
+  traded readouts decided: 410 (met 314); frozen model +19.4 / AUROC 0.616
+  yearly refits: traded +17.4 / 0.608; gain -2.0 (one-sided 97.5% lower -6.4), AUROC gain -0.007; INDEPENDENT posted outcomes 2018-25 (n 4,306): frozen +30.4 / 0.688, candidate +33.1 / 0.700  ->  NOT ADOPTED
+  small-sponsor recipe, yearly: traded +20.8 / 0.623; gain +1.4 (one-sided 97.5% lower -6.6), AUROC gain +0.007; INDEPENDENT posted outcomes 2018-25 (n 957): frozen +24.6 / 0.670, candidate +20.7 / 0.643  ->  NOT ADOPTED
+  ADOPTED for the trade look: none: the frozen model
+  beside, by release year (frozen / yearly refits, separation):
+    2017-2019: n 86: +10.7 / +11.7
+    2020-2022: n 142: +12.4 / +15.4
+    2023-2026: n 182: +22.5 / +19.0
+
+==============================================================================
+PART C, THE ASSUMPTIONS: RETURNS GROUPED BY OUTCOME OR BY NOTHING
+==============================================================================
+  the 621's announcement returns reproduced from the price caches: 621 (100%)
+  D-199's S11 on the 621: ours +1.4, its file's weights +1.4
+  largest weight difference 4.8e-07 (the file rounds to 1e-6); spread difference 5.7e-08
+  extended events (2009-16, unknown size, under the history cut, now labelled): 79; left out: no announcement window 1; not priced or not of unknown size 170; over the history cut 17
+  (points; 95% intervals from companies resampled)
+  T1 the readout jump, met minus missed: +47.7 [+38.1, +60.4] (assumed +46.0, D-182); n met 427, missed 138
+  T2 pre-entry volatility known for 700 of 700; median +6.3 per window; log-SD 0.50; Spearman of |return| on volatility +0.338
+      the jump in each stock's own units (met minus missed of return / volatility): +6.61 volatility units
+  T3 the scatter: SD of the announcement return +64.0 (sized 59.2; D-199 67.3)
+  T4 the run-up's outcome content, met minus missed in days -60 to -2: +11.9 (read from D-170's benchmark: about +16, small companies +25)
+  T5 the give-back, announcement return per SD of run-up: 2009 to 2016 -0.4; 2017 to 2025 -0.9; pooled -0.8 [-4.8, +2.7] (part (2) needs about -6)
+  T6 the model against the run-up: Spearman +0.021 (D-170: -0.006)
+  T7 unclear readouts: mean return -4.2 (n 135); met +13.4, missed -34.3
+
+==============================================================================
+PART C, EACH DESIGN'S POWER IF THE MARKET IGNORED THE MODEL (outcomes by books; returns by outcome or by nothing)
+==============================================================================
+  S11 (D-199's design)                                 separation +22.7, jump +47.7: ceiling +10.8, SE +5.3; power at one-sided 97.5% with 700 events 54%; 80% needs about 1,297
+  S11 x inverse variance                               separation +18.6, jump +32.6: ceiling +6.1, SE +2.8; power at one-sided 97.5% with 700 events 57%; 80% needs about 1,195
+  S11 on give-back-removed returns                     separation +22.7, jump +47.9: ceiling +10.9, SE +5.3; power at one-sided 97.5% with 700 events 54%; 80% needs about 1,288
+  PRIMARY: S11 x inverse variance, give-back removed   separation +18.6, jump +32.7: ceiling +6.1, SE +2.8; power at one-sided 97.5% with 700 events 57%; 80% needs about 1,194
+
+==============================================================================
+PART B, THE ONE TRADE LOOK: PRIMARY, one-sided 97.5%, companies resampled within era, give-back refitted
+==============================================================================
+  spread -1.6 points; lower bound -7.6; without the 3 largest moves -1.4
+  VERDICT: NOT SHOWN
+
+==============================================================================
+BESIDE (no verdict)
+==============================================================================
+  luck line (1,000 within-era shuffles): 97.5th percentile +6.6; share at or above the actual 0.680
+  S11 (D-199's design)                                 all 700: +0.3; without the 3 largest +1.9
+  S11 x inverse variance                               all 700: -1.7; without the 3 largest -1.5
+  S11 on give-back-removed returns                     all 700: +0.4; without the 3 largest +2.0
+  PRIMARY: S11 x inverse variance, give-back removed   all 700: -1.6; without the 3 largest -1.4
+  PRIMARY on the 621 only: -1.5
+  PRIMARY on 2017 to 2025 alone (its scores carry no completion-date look-ahead): -1.3
+
+  written d205_events.csv (700 events) and d205.json

@@ -335,6 +335,8 @@ def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("--out-dir", type=Path, default=None,
                     help="the run folder: the reachable trials are written there (no labels)")
+    ap.add_argument("--keep-no-ticker", action="store_true",
+                    help="D-206: keep reporting companies with no current ticker (gone since), as D-188 does for history")
     ap.add_argument("--population", choices=MR.POPULATIONS, default=MR.POPULATION_BASE,
                     help="D-167: 'widened' adds trials started before the boundary that completed after it; "
                          "D-187: 'history' is the readouts of 2009 to 2016")
@@ -482,7 +484,7 @@ def main() -> int:
     who_leaves(pop, res, match, size, group_of, filings, aact, idx)
     frame = sponsor_frame(pop, res, match, aact, idx)
     mapped = mapped_funnel(pop, counted, res, match, aact, registered, filings, tickers, table,
-                           parent_cik, cik_of, group_of, keep_no_ticker=args.population == MR.POPULATION_HISTORY)
+                           parent_cik, cik_of, group_of, keep_no_ticker=args.population == MR.POPULATION_HISTORY or args.keep_no_ticker)
 
     if args.out_dir:
         args.out_dir.mkdir(parents=True, exist_ok=True)

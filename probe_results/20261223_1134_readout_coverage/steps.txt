@@ -1,0 +1,5 @@
+﻿run readout_coverage started 2026-12-23T11:34:08
+python C:\Users\camer\Documents\Coding\novartis\ClinTrialPredictor\.venv\Scripts\python.exe
+events from probe_results\20261223_0008_backtest; ciks from probe_results\20261222_1723_price_history and probe_results\20261220_1748_company_size
+11:34:14 exit 0  gate  C:\Users\camer\Documents\Coding\novartis\ClinTrialPredictor\.venv\Scripts\python.exe scripts\run_checks.py --skip-if-unchanged  -> probe_results\20261223_1134_readout_coverage\run_checks_aact20261001.txt
+11:40:32 exit 0  stage 1 coverage  C:\Users\camer\Documents\Coding\novartis\ClinTrialPredictor\.venv\Scripts\python.exe audit\coverage_readout_time.py --events-dir probe_results\20261223_0008_backtest --price-dir probe_results\20261222_1723_price_history --size-dir probe_results\20261220_1748_company_size --out-dir probe_results\20261223_1134_readout_coverage  -> probe_results\20261223_1134_readout_coverage\coverage_readout_time_aact20261001.txt

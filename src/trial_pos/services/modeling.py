@@ -195,9 +195,15 @@ DEFAULT_PARAMS = {FAMILY_LOGISTIC: {"C": LOGISTIC_C},
 
 
 def fit(family: str, specs: Sequence, rows: Sequence[dict], y: Sequence[int],
-        params: Optional[dict] = None) -> Fitted:
+        params: Optional[dict] = None, weights: Optional[Sequence[float]] = None) -> Fitted:
+    """D-204: `weights` (one per row, finite, > 0) reweights the fit; None is the unweighted fit, unchanged."""
     enc = Encoder(specs).fit(rows)
     y = np.asarray(y, int)
+    w = None
+    if weights is not None:
+        w = np.asarray(weights, dtype=float)
+        if w.shape != y.shape or not np.all(np.isfinite(w)) or not np.all(w > 0):
+            raise ValueError("weights must be one finite, positive value per row")
     if family not in DEFAULT_PARAMS:
         raise ValueError(f"family {family!r} not in {FAMILIES}")
     unknown = set(params or {}) - set(PARAM_KEYS[family])
@@ -206,7 +212,7 @@ def fit(family: str, specs: Sequence, rows: Sequence[dict], y: Sequence[int],
     p = {**DEFAULT_PARAMS[family], **(params or {})}
     if family == FAMILY_LOGISTIC:
         m = LogisticRegression(C=p["C"], max_iter=LOGISTIC_MAX_ITER)
-        m.fit(enc.linear(rows), y)
+        m.fit(enc.linear(rows), y, sample_weight=w)
     elif family == FAMILY_BOOSTING:
         X, mask = enc.tree(rows)
         m = HistGradientBoostingClassifier(
@@ -214,7 +220,7 @@ def fit(family: str, specs: Sequence, rows: Sequence[dict], y: Sequence[int],
             max_iter=p["max_iter"], min_samples_leaf=p["min_samples_leaf"],
             l2_regularization=p["l2_regularization"], categorical_features=mask,
             early_stopping=False, random_state=RANDOM_STATE)
-        m.fit(X, y)
+        m.fit(X, y, sample_weight=w)
     else:
         raise ValueError(f"family {family!r} not in {FAMILIES}")
     return Fitted(family, m, enc)

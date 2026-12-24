@@ -1,0 +1,80 @@
+﻿
+==============================================================================
+D-206, THE BREADTH DESIGN, STEP 1: OUTCOMES ONLY (no price or return read)
+==============================================================================
+  registration-only endpoint met model: family shallow_boosting, candidate without_bundle, 86 features, trained on 7,303 trials. Reproduction on its 3,950 test trials: Brier 0.2152 (logged 0.2152), AUROC 0.700 (logged 0.700): REPRODUCED
+  fields: 461,824 trials; completion date types ABSENT (every date taken as actual)
+
+==============================================================================
+1. THE UNIVERSE, 2017 to 2025
+==============================================================================
+  mapped 12,931; kept 7,974 readouts; left out: phase 1 or none 4,957
+  readouts by group: OTC ADR 1,220 (traded 0); big 5,229 (traded 125); small 1,525 (traded 371); all 7,974 against 496 traded: 16.1 times
+  companies 394; readouts per company: median 4, top 10 hold 54%; per company-year: median 2, share of readouts sharing their company-year 92%
+  size band of the company (from its sized events): no sized event 4,306; size unknown 2,289; $300 million to $2 billion 513; $2 billion to $10 billion 502; under $300 million 364
+
+==============================================================================
+2. THE MODEL'S SKILL ON POSTED OUTCOMES, 2017 to 2025
+==============================================================================
+  OTC ADR  posted 432 (met 246): separation +24.6, AUROC 0.691   [frozen model, out of sample]
+  big      posted 2,005 (met 1335): separation +25.5, AUROC 0.689   [frozen model, out of sample]
+  small    posted 376 (met 232): separation +18.7, AUROC 0.641   [frozen model, out of sample]
+  all      posted 2,813 (met 1813): separation +25.3, AUROC 0.686   [frozen model, out of sample]
+  phase 1/2 and 2      posted 912: separation +36.7, AUROC 0.685
+  phase 2/3 and later  posted 1,901: separation +19.2, AUROC 0.624
+
+==============================================================================
+3. THE SIZING, 2017 to 2025 (best case: the market ignores the model; one-sided 97.5%, 80% power)
+==============================================================================
+  all groups: 7,974 readouts in 1,339 company-years (overlapping positions: the honest count lies between), best-case ceiling 5.4 points per readout
+    window  3 months, month SD 15: position SD 67; needs 6,447; power with 7,974 88% (with 1,339: 25%); finds an edge if at least 90% of the best case is unpriced
+    window  3 months, month SD 25: position SD 73; needs 7,582; power with 7,974 82% (with 1,339: 22%); finds an edge if at least 98% of the best case is unpriced
+    window  6 months, month SD 15: position SD 72; needs 7,405; power with 7,974 83% (with 1,339: 22%); finds an edge if at least 96% of the best case is unpriced
+    window  6 months, month SD 25: position SD 85; needs 10,241; power with 7,974 70% (with 1,339: 17%); finds an edge if at least 113% of the best case is unpriced
+    window 12 months, month SD 15: position SD 81; needs 9,319; power with 7,974 74% (with 1,339: 18%); finds an edge if at least 108% of the best case is unpriced
+    window 12 months, month SD 25: position SD 105; needs 15,560; power with 7,974 52% (with 1,339: 13%); finds an edge if at least 140% of the best case is unpriced
+  small only: 1,525 readouts in 966 company-years (overlapping positions: the honest count lies between), best-case ceiling 8.9 points per readout
+    window  3 months, month SD 15: position SD 67; needs 2,376; power with 1,525 61% (with 966: 43%); finds an edge if at least 125% of the best case is unpriced
+    window  3 months, month SD 25: position SD 73; needs 2,794; power with 1,525 54% (with 966: 38%); finds an edge if at least 135% of the best case is unpriced
+    window  6 months, month SD 15: position SD 72; needs 2,729; power with 1,525 55% (with 966: 38%); finds an edge if at least 134% of the best case is unpriced
+    window  6 months, month SD 25: position SD 85; needs 3,774; power with 1,525 43% (with 966: 29%); finds an edge if at least 157% of the best case is unpriced
+    window 12 months, month SD 15: position SD 81; needs 3,434; power with 1,525 46% (with 966: 32%); finds an edge if at least 150% of the best case is unpriced
+    window 12 months, month SD 25: position SD 105; needs 5,734; power with 1,525 30% (with 966: 21%); finds an edge if at least 194% of the best case is unpriced
+
+==============================================================================
+1. THE UNIVERSE, 2009 to 2016
+==============================================================================
+  mapped 13,858; kept 9,107 readouts; left out: phase 1 or none 4,751
+  readouts by group: OTC ADR 1,854 (traded 0); big 6,317 (traded 30); small 936 (traded 95); all 9,107 against 125 traded: 72.9 times
+  companies 316; readouts per company: median 3, top 10 hold 70%; per company-year: median 2, share of readouts sharing their company-year 95%
+  size band of the company (from its sized events): no sized event 9,107
+
+==============================================================================
+2. THE MODEL'S SKILL ON POSTED OUTCOMES, 2009 to 2016
+==============================================================================
+  OTC ADR  posted 510 (met 318): separation +21.3, AUROC 0.675   [rolling-origin scores (completion-dated: slightly flattered, D-205)]
+  big      posted 2,007 (met 1356): separation +31.4, AUROC 0.723   [rolling-origin scores (completion-dated: slightly flattered, D-205)]
+  small    posted 166 (met 112): separation +12.7, AUROC 0.597   [rolling-origin scores (completion-dated: slightly flattered, D-205)]
+  all      posted 2,683 (met 1786): separation +28.8, AUROC 0.707   [rolling-origin scores (completion-dated: slightly flattered, D-205)]
+  phase 1/2 and 2      posted 802: separation +36.9, AUROC 0.684
+  phase 2/3 and later  posted 1,881: separation +24.8, AUROC 0.671
+
+==============================================================================
+3. THE SIZING, 2009 to 2016 (best case: the market ignores the model; one-sided 97.5%, 80% power)
+==============================================================================
+  all groups: 9,107 readouts in 920 company-years (overlapping positions: the honest count lies between), best-case ceiling 5.4 points per readout
+    window  3 months, month SD 15: position SD 67; needs 6,599; power with 9,107 91% (with 920: 18%); finds an edge if at least 85% of the best case is unpriced
+    window  3 months, month SD 25: position SD 73; needs 7,760; power with 9,107 86% (with 920: 16%); finds an edge if at least 92% of the best case is unpriced
+    window  6 months, month SD 15: position SD 72; needs 7,579; power with 9,107 87% (with 920: 16%); finds an edge if at least 91% of the best case is unpriced
+    window  6 months, month SD 25: position SD 85; needs 10,482; power with 9,107 74% (with 920: 13%); finds an edge if at least 107% of the best case is unpriced
+    window 12 months, month SD 15: position SD 81; needs 9,539; power with 9,107 78% (with 920: 14%); finds an edge if at least 102% of the best case is unpriced
+    window 12 months, month SD 25: position SD 105; needs 15,926; power with 9,107 56% (with 920: 10%); finds an edge if at least 132% of the best case is unpriced
+  small only: 936 readouts in 633 company-years (overlapping positions: the honest count lies between), best-case ceiling 6.1 points per readout
+    window  3 months, month SD 15: position SD 67; needs 5,113; power with 936 22% (with 633: 16%); finds an edge if at least 234% of the best case is unpriced
+    window  3 months, month SD 25: position SD 73; needs 6,013; power with 936 20% (with 633: 15%); finds an edge if at least 253% of the best case is unpriced
+    window  6 months, month SD 15: position SD 72; needs 5,873; power with 936 20% (with 633: 15%); finds an edge if at least 250% of the best case is unpriced
+    window  6 months, month SD 25: position SD 85; needs 8,122; power with 936 16% (with 633: 12%); finds an edge if at least 295% of the best case is unpriced
+    window 12 months, month SD 15: position SD 81; needs 7,391; power with 936 17% (with 633: 13%); finds an edge if at least 281% of the best case is unpriced
+    window 12 months, month SD 25: position SD 105; needs 12,340; power with 936 12% (with 633: 9%); finds an edge if at least 363% of the best case is unpriced
+
+  written breadth_universe.csv (17,081 readouts; scores, posted labels and dates only)

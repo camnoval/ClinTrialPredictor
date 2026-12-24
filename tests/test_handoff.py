@@ -24,6 +24,14 @@ ARCHIVE_15 = DOCS / "Handoff_archive_15.md"          # D-186: D-183 RESULT to D-
 ARCHIVE_16 = DOCS / "Handoff_archive_16.md"          # D-188: D-186 to D-187 RESULT
 ARCHIVE_17 = DOCS / "Handoff_archive_17.md"          # D-192: D-188 to D-191, D-188 RESULT
 ARCHIVE_18 = DOCS / "Handoff_archive_18.md"          # D-197: D-192 to D-195
+ARCHIVE_19 = DOCS / "Handoff_archive_19.md"          # D-199: D-192 RESULT to D-198
+ARCHIVE_20 = DOCS / "Handoff_archive_20.md"          # D-201: D-199, D-197 RESULT, D-200
+ARCHIVE_21 = DOCS / "Handoff_archive_21.md"          # D-202: D-200 RESULT, D-201
+ARCHIVE_22 = DOCS / "Handoff_archive_22.md"          # D-203: D-199 RESULT to D-202 RESULT
+ARCHIVE_23 = DOCS / "Handoff_archive_23.md"          # D-204: D-203
+ARCHIVE_24 = DOCS / "Handoff_archive_24.md"          # D-204 RESULT: D-204 in full
+ARCHIVE_25 = DOCS / "Handoff_archive_25.md"          # D-205: D-204 RESULT (the run)
+ARCHIVE_26 = DOCS / "Handoff_archive_26.md"          # D-205 RESULT: D-205
 _SHA_2 = re.compile(r"Archive 2 SHA-256: ([0-9a-f]{64})")
 _SHA_3 = re.compile(r"Archive 3 SHA-256: ([0-9a-f]{64})")
 _SHA_4 = re.compile(r"Archive 4 SHA-256: ([0-9a-f]{64})")
@@ -41,6 +49,14 @@ _SHA_15 = re.compile(r"Archive 15 SHA-256: ([0-9a-f]{64})")
 _SHA_16 = re.compile(r"Archive 16 SHA-256: ([0-9a-f]{64})")
 _SHA_17 = re.compile(r"Archive 17 SHA-256: ([0-9a-f]{64})")
 _SHA_18 = re.compile(r"Archive 18 SHA-256: ([0-9a-f]{64})")
+_SHA_19 = re.compile(r"Archive 19 SHA-256: ([0-9a-f]{64})")
+_SHA_20 = re.compile(r"Archive 20 SHA-256: ([0-9a-f]{64})")
+_SHA_21 = re.compile(r"Archive 21\s+SHA-256: ([0-9a-f]{64})")
+_SHA_22 = re.compile(r"Archive 22\s+SHA-256: ([0-9a-f]{64})")
+_SHA_23 = re.compile(r"Archive 23\s+SHA-256: ([0-9a-f]{64})")
+_SHA_24 = re.compile(r"Archive 24\s+SHA-256: ([0-9a-f]{64})")
+_SHA_25 = re.compile(r"Archive 25\s+SHA-256: ([0-9a-f]{64})")
+_SHA_26 = re.compile(r"archive 26 SHA-256: [0-9a-f]{16}\.\.\.; full: ([0-9a-f]{64})")
 _HEADING = re.compile(r"^\*\*(D-\d+) ", re.MULTILINE)
 _SUMMARY_ID = re.compile(r"^- \*\*(D-\d+)\*\*", re.MULTILINE)
 # The current file must stay readable whole by a new session; the old one reached 7,600 lines
@@ -92,6 +108,14 @@ def test_every_decision_the_summary_names_has_its_heading_in_an_archive():
     headed |= set(_HEADING.findall(ARCHIVE_16.read_text(encoding="utf-8")))
     headed |= set(_HEADING.findall(ARCHIVE_17.read_text(encoding="utf-8")))
     headed |= set(_HEADING.findall(ARCHIVE_18.read_text(encoding="utf-8")))
+    headed |= set(_HEADING.findall(ARCHIVE_19.read_text(encoding="utf-8")))
+    headed |= set(_HEADING.findall(ARCHIVE_20.read_text(encoding="utf-8")))
+    headed |= set(_HEADING.findall(ARCHIVE_21.read_text(encoding="utf-8")))
+    headed |= set(_HEADING.findall(ARCHIVE_22.read_text(encoding="utf-8")))
+    headed |= set(_HEADING.findall(ARCHIVE_23.read_text(encoding="utf-8")))
+    headed |= set(_HEADING.findall(ARCHIVE_24.read_text(encoding="utf-8")))
+    headed |= set(_HEADING.findall(ARCHIVE_25.read_text(encoding="utf-8")))
+    headed |= set(_HEADING.findall(ARCHIVE_26.read_text(encoding="utf-8")))
     headed |= set(_HEADING.findall(CURRENT.read_text(encoding="utf-8")))
     named = set(_SUMMARY_ID.findall(CURRENT.read_text(encoding="utf-8")))
     assert named, "the summary names no decision"
@@ -208,3 +232,59 @@ def test_archive_18_is_unchanged_since_it_was_made():
     assert m, "Handoff.md must record archive 18's SHA-256"
     assert hashlib.sha256(ARCHIVE_18.read_bytes()).hexdigest() == m.group(1), (
         "docs/Handoff_archive_18.md changed; it is frozen")
+
+
+def test_archive_19_is_unchanged_since_it_was_made():
+    m = _SHA_19.search(CURRENT.read_text(encoding="utf-8"))
+    assert m, "Handoff.md must record archive 19's SHA-256"
+    assert hashlib.sha256(ARCHIVE_19.read_bytes()).hexdigest() == m.group(1), (
+        "docs/Handoff_archive_19.md changed; it is frozen")
+
+
+def test_archive_20_is_unchanged_since_it_was_made():
+    m = _SHA_20.search(CURRENT.read_text(encoding="utf-8"))
+    assert m, "Handoff.md must record archive 20's SHA-256"
+    assert hashlib.sha256(ARCHIVE_20.read_bytes()).hexdigest() == m.group(1), (
+        "docs/Handoff_archive_20.md changed; it is frozen")
+
+
+def test_archive_21_is_unchanged_since_it_was_made():
+    m = _SHA_21.search(CURRENT.read_text(encoding="utf-8"))
+    assert m, "Handoff.md must record archive 21's SHA-256"
+    assert hashlib.sha256(ARCHIVE_21.read_bytes()).hexdigest() == m.group(1), (
+        "docs/Handoff_archive_21.md changed; it is frozen")
+
+
+def test_archive_22_is_unchanged_since_it_was_made():
+    m = _SHA_22.search(CURRENT.read_text(encoding="utf-8"))
+    assert m, "Handoff.md must record archive 22's SHA-256"
+    assert hashlib.sha256(ARCHIVE_22.read_bytes()).hexdigest() == m.group(1), (
+        "docs/Handoff_archive_22.md changed; it is frozen")
+
+
+def test_archive_23_is_unchanged_since_it_was_made():
+    m = _SHA_23.search(CURRENT.read_text(encoding="utf-8"))
+    assert m, "Handoff.md must record archive 23's SHA-256"
+    assert hashlib.sha256(ARCHIVE_23.read_bytes()).hexdigest() == m.group(1), (
+        "docs/Handoff_archive_23.md changed; it is frozen")
+
+
+def test_archive_24_is_unchanged_since_it_was_made():
+    m = _SHA_24.search(CURRENT.read_text(encoding="utf-8"))
+    assert m, "Handoff.md must record archive 24's SHA-256"
+    assert hashlib.sha256(ARCHIVE_24.read_bytes()).hexdigest() == m.group(1), (
+        "docs/Handoff_archive_24.md changed; it is frozen")
+
+
+def test_archive_25_is_unchanged_since_it_was_made():
+    m = _SHA_25.search(CURRENT.read_text(encoding="utf-8"))
+    assert m, "Handoff.md must record archive 25's SHA-256"
+    assert hashlib.sha256(ARCHIVE_25.read_bytes()).hexdigest() == m.group(1), (
+        "docs/Handoff_archive_25.md changed; it is frozen")
+
+
+def test_archive_26_is_unchanged_since_it_was_made():
+    m = _SHA_26.search(CURRENT.read_text(encoding="utf-8"))
+    assert m, "Handoff.md must record archive 26's SHA-266"
+    assert hashlib.sha256(ARCHIVE_26.read_bytes()).hexdigest() == m.group(1), (
+        "docs/Handoff_archive_26.md changed; it is frozen")

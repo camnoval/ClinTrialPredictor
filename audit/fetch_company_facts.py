@@ -108,18 +108,28 @@ class Facts:
 def main() -> int:
     sys.stdout.reconfigure(errors="backslashreplace")
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    ap.add_argument("--run-dir", type=Path, required=True)
+    ap.add_argument("--run-dir", type=Path, default=None)
+    ap.add_argument("--ciks-from", type=Path, nargs="*", default=None,
+                    help="D-206: CSV files with a cik column (the breadth universe); instead of --run-dir's priced events")
     ap.add_argument("--contact", default="")
     args = ap.parse_args()
     why = S.contact_problem(args.contact)
     if why:
         sys.exit(f"!! --contact: {why}. SEC asks for a contact email in the User-Agent.")
-    ret = args.run_dir / FP.RETURNS_FILE
-    if not ret.exists():
-        raise I.MissingInput(f"{ret} not found")
+    if args.ciks_from:
+        for fp_ in args.ciks_from:
+            if not fp_.exists():
+                raise I.MissingInput(f"{fp_} not found")
+    elif args.run_dir is None or not (args.run_dir / FP.RETURNS_FILE).exists():
+        raise I.MissingInput("--run-dir with market_reaction_returns.csv, or --ciks-from")
     rule("D-180, SEC COMPANY FACTS (shares outstanding and public float, for each company with a priced event)")
-    ciks = sorted({int(r["cik"]) for r in csv.DictReader(ret.open(encoding="utf-8")) if r["status"] == FP.OK
-                   and r["cik"].strip().isdigit()})
+    if args.ciks_from:
+        ciks = sorted({int(r["cik"]) for fp_ in args.ciks_from for r in csv.DictReader(fp_.open(encoding="utf-8-sig"))
+                       if (r.get("cik") or "").strip().isdigit()})
+    else:
+        ret = args.run_dir / FP.RETURNS_FILE
+        ciks = sorted({int(r["cik"]) for r in csv.DictReader(ret.open(encoding="utf-8")) if r["status"] == FP.OK
+                       and r["cik"].strip().isdigit()})
     f = Facts(args.contact.strip())
     try:
         ctl = MS.shares(f.body(CONTROL_CIK))

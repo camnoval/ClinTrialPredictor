@@ -1,0 +1,5 @@
+﻿run breadth_trade started 2026-12-24T13:59:42
+python C:\Users\camer\Documents\Coding\novartis\ClinTrialPredictor\.venv\Scripts\python.exe
+inputs: probe_results\20261223_2105_breadth_data; prices C:\Users\camer\Documents\Coding\novartis\ClinTrialPredictor\probe_results\20261223_2139_breadth_prices
+14:04:12 exit 0  gate  C:\Users\camer\Documents\Coding\novartis\ClinTrialPredictor\.venv\Scripts\python.exe scripts\run_checks.py --skip-if-unchanged  -> probe_results\20261224_1359_breadth_trade\run_checks_aact20261001.txt
+14:12:58 exit 0  the breadth trade  C:\Users\camer\Documents\Coding\novartis\ClinTrialPredictor\.venv\Scripts\python.exe audit\breadth_trade.py --mapped probe_results\20261223_2105_breadth_data\market_reaction_reachable_mapped.csv --census C:\Users\camer\Documents\Coding\novartis\ClinTrialPredictor\probe_results\20261223_2139_breadth_prices\price_cache_census.csv --out-dir probe_results\20261224_1359_breadth_trade --tickers C:\Users\camer\Documents\Coding\novartis\ClinTrialPredictor\probe_results\20261223_2139_breadth_prices\universe_tickers.csv  -> probe_results\20261224_1359_breadth_trade\breadth_trade_aact20261001.txt

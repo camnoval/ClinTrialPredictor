@@ -1,0 +1,22 @@
+﻿
+==============================================================================
+D-205: THE THREE LEVERS (rules fixed before; outcomes first, returns grouped by a prediction once, at the end)
+==============================================================================
+  labels: every digest matches its commitment
+  registration-only endpoint met model: family shallow_boosting, candidate without_bundle, 86 features, trained on 7,303 trials. Reproduction on its 3,950 test trials: Brier 0.2152 (logged 0.2152), AUROC 0.700 (logged 0.700): REPRODUCED
+
+==============================================================================
+PART A, OUTCOMES ONLY: THE MODEL A TRADER WOULD HAVE HAD, AND THE SMALL-SPONSOR RECIPE
+==============================================================================
+  small-sponsor slice: industry-led, phase 1/2 or later, prior registered trials at most 15 (the 90th percentile of the traded trials' sponsors)
+  origin 2017: trained on 7,303; slice 1,118 (not fitted)
+  origin 2018: trained on 8,162; slice 1,296 (not fitted)
+  origin 2019: trained on 9,002; slice 1,493 (not fitted)
+  origin 2020: trained on 9,842; slice 1,703
+  origin 2021: trained on 10,580; slice 1,903
+  origin 2022: trained on 11,250; slice 2,072
+  origin 2023: trained on 11,962; slice 2,245
+  origin 2024: trained on 12,612; slice 2,403
+  origin 2025: trained on 13,184; slice 2,540
+  origin 2026: trained on 13,480; slice 2,598
+!! 31 traded readouts sit on their own origin's training side (['NCT01997333', 'NCT02148705', 'NCT02914561', 'NCT02990338', 'NCT03054350']). Nothing concluded.

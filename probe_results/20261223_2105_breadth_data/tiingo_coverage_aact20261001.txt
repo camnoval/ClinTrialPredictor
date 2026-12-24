@@ -1,0 +1,10 @@
+﻿
+==============================================================================
+D-206, TIINGO'S FREE COVERAGE OF THE BREADTH UNIVERSE (the ticker list only; no price request)
+==============================================================================
+  Tiingo stock tickers: 48,175 (49,611 listings)
+  20261222_0804_history_corpus: no ticker (gone since): its ticker at the time comes from its releases 153; covers the readout years 128; covers part of them 55; listed outside the readout years 12; several listings (possible reuse: not trusted) 6; not listed by Tiingo 1
+  20261222_0804_history_corpus (trials): covers the readout years 12,520; no ticker (gone since): its ticker at the time comes from its releases 802; covers part of them 325; several listings (possible reuse: not trusted) 134; listed outside the readout years 72; not listed by Tiingo 5
+  20261223_2105_breadth_data: covers the readout years 322; no ticker (gone since): its ticker at the time comes from its releases 207; covers part of them 99; several listings (possible reuse: not trusted) 22; listed outside the readout years 10; not listed by Tiingo 2
+  20261223_2105_breadth_data (trials): covers the readout years 9,505; covers part of them 3,087; no ticker (gone since): its ticker at the time comes from its releases 763; several listings (possible reuse: not trusted) 275; listed outside the readout years 40; not listed by Tiingo 25
+  written tiingo_coverage.csv (1,017 companies)

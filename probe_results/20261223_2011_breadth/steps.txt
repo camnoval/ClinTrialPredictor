@@ -1,0 +1,5 @@
+﻿run breadth started 2026-12-23T20:11:24
+python C:\Users\camer\Documents\Coding\novartis\ClinTrialPredictor\.venv\Scripts\python.exe
+inputs: probe_results\20261220_1435_market_assign; probe_results\20261222_0804_history_corpus; probe_results\20261223_0008_backtest; probe_results\20261220_2322_clean_jump; probe_results\20261221_0000_rolling_origin
+20:16:46 exit 0  gate  C:\Users\camer\Documents\Coding\novartis\ClinTrialPredictor\.venv\Scripts\python.exe scripts\run_checks.py --skip-if-unchanged  -> probe_results\20261223_2011_breadth\run_checks_aact20261001.txt
+20:20:03 exit 0  breadth step 1  C:\Users\camer\Documents\Coding\novartis\ClinTrialPredictor\.venv\Scripts\python.exe audit\probe_breadth.py --recent-dir probe_results\20261220_1435_market_assign --history-dir probe_results\20261222_0804_history_corpus --backtest-dir probe_results\20261223_0008_backtest --clean-dir probe_results\20261220_2322_clean_jump --rolling-dir probe_results\20261221_0000_rolling_origin --out-dir probe_results\20261223_2011_breadth  -> probe_results\20261223_2011_breadth\probe_breadth_aact20261001.txt

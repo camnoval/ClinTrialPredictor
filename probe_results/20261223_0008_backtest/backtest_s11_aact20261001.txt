@@ -1,0 +1,43 @@
+﻿
+==============================================================================
+D-199, STEP 5: THE BACKTEST, S11 ON EVERY VERIFIED, PRICED READOUT UNDER $10 BILLION (rules fixed before)
+==============================================================================
+
+==============================================================================
+1. THE EVENTS
+==============================================================================
+  history: 168 queues in D-200's scope (of 501); event 127; no event 41; priced and under $10 billion 125
+  extension: 166 queues in D-200's scope (of 226); event 67; no event 99; priced and under $10 billion 66
+  2017 to 2025: D-184's 350, unknown size sized under $10 billion 80, extension 66: 496; 2009 to 2016: 125
+
+==============================================================================
+2. THE GATE (before any return is read)
+==============================================================================
+  worth 496 + 0.88 x 125 = 606.0 against 591 (D-182 RESULT's best case)
+  decidable: the backtest runs
+
+==============================================================================
+3. PREDICTIONS (the frozen model; the rolling-origin models) AND RETURNS (days -2 to +1 against XBI)
+==============================================================================
+    registration-only endpoint met model: family shallow_boosting, candidate without_bundle, 86 features, trained on 7,303 trials. Reproduction on its 3,950 test trials: Brier 0.2152 (logged 0.2152), AUROC 0.700 (logged 0.700): REPRODUCED
+  trades 621 (2017 to 2025 496; 2009 to 2016 125)
+
+==============================================================================
+4. THE VERDICT (S11, one-sided 95%, resampled within era)
+==============================================================================
+  S11, long minus short, days -2 to +1 against XBI: +1.4 points; one-sided 95% lower bound -8.4
+  VERDICT: NOT SHOWN  (not shown at this size: this does not separate 'the market already knows' from bad luck)
+
+==============================================================================
+BESIDE (none changes the verdict)
+==============================================================================
+  the luck line (1,000 within-era shuffles): 95th percentile +10.0; share at or above the actual 0.394
+  2017 to 2025 alone: 496 trades, +2.9 points, lower bound -9.0
+  2009 to 2016 alone: 125 trades, -4.5 points, lower bound -17.8
+  after a 1% round trip a leg and a 0% borrow: -0.6 points a $1 book pair
+  after a 1% round trip a leg and a 10% borrow: -0.8 points a $1 book pair
+  after a 1% round trip a leg and a 30% borrow: -1.0 points a $1 book pair
+  label mix, 2017 to 2025: met 141; no endpoint met label 288; not met 67
+  label mix, 2009 to 2016: met 36; no endpoint met label 74; not met 15
+
+  written: backtest_events.csv (621 trades)

@@ -1,0 +1,28 @@
+﻿
+==============================================================================
+D-205: THE THREE LEVERS (rules fixed before; outcomes first, returns grouped by a prediction once, at the end)
+==============================================================================
+  labels: every digest matches its commitment
+  registration-only endpoint met model: family shallow_boosting, candidate without_bundle, 86 features, trained on 7,303 trials. Reproduction on its 3,950 test trials: Brier 0.2152 (logged 0.2152), AUROC 0.700 (logged 0.700): REPRODUCED
+
+==============================================================================
+PART A, OUTCOMES ONLY: THE MODEL A TRADER WOULD HAVE HAD, AND THE SMALL-SPONSOR RECIPE
+==============================================================================
+  small-sponsor slice: industry-led, phase 1/2 or later, prior registered trials at most 382 (the 90th percentile of the history-sheet trials' sponsors)
+  origin 2017: trained on 7,303; slice 3,852
+  origin 2018: trained on 8,162; slice 4,344
+  origin 2019: trained on 9,002; slice 4,867
+  origin 2020: trained on 9,842; slice 5,394
+  origin 2021: trained on 10,580; slice 5,871
+  origin 2022: trained on 11,250; slice 6,311
+  origin 2023: trained on 11,962; slice 6,759
+  origin 2024: trained on 12,612; slice 7,163
+  origin 2025: trained on 13,184; slice 7,549
+Traceback (most recent call last):
+  File "C:\Users\camer\Documents\Coding\novartis\ClinTrialPredictor\audit\probe_d205.py", line 464, in <module>
+    sys.exit(main())
+             ~~~~^^
+  File "C:\Users\camer\Documents\Coding\novartis\ClinTrialPredictor\audit\probe_d205.py", line 201, in main
+    on_train = [n for n in recent if n in trains[D.origin_of(day0[n])]]
+                                          ~~~~~~^^^^^^^^^^^^^^^^^^^^^^
+KeyError: 2026
