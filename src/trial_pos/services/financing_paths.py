@@ -202,13 +202,16 @@ class Book(NamedTuple):
     mean_open: float
     invested: float
     ruined: bool = False          # equity reached 0: the book stopped there (shorts can lose more than they hold)
+    curve: tuple = ()             # D-214: equity at each day's close (equity0 = 1), for correlations and mixes
 
 
 def book(trades: Sequence[dict], calendar: Sequence[date], slots: int = SLOTS, borrow: float = BORROW_MAIN,
          round_trip: float = ROUND_TRIP, equity0: float = 1.0, min_position: float = 0.0) -> Book:
     """A daily book. trades: dicts with 'start' (entry index into calendar), 'stock' and 'bench' (price arrays from the entry
     day through the exit day), 'sign' (-1 short, +1 long), 'vanished' (bool), and optionally 'cap' (the most a position may
-    hold, in dollars: D-210's share of daily volume). Equity starts at equity0 dollars; a position is equity / slots, cut to
+    hold, in dollars: D-210's share of daily volume) and 'fees' with 'gaps' (D-214: the borrow fee in % a year in force on
+    each of those days and the calendar days since the one before; the day's borrow is then fee / 100 x gap / 360,
+    IBKR's convention, instead of the flat `borrow` / 252). Equity starts at equity0 dollars; a position is equity / slots, cut to
     its cap, and skipped when under min_position dollars. Fixed shares from entry; one slot each."""
     n = len(calendar)
     eq = np.ones(n + 1)
@@ -238,7 +241,8 @@ def book(trades: Sequence[dict], calendar: Sequence[date], slots: int = SLOTS, b
                 ds, db = t["stock"][j] - t["stock"][j - 1], t["bench"][j] - t["bench"][j - 1]
                 x = t["sign"] * o["q"] * ds - t["sign"] * o["h"] * db
                 if t["sign"] < 0:
-                    x -= borrow / 252 * o["q"] * t["stock"][j]
+                    rate = t["fees"][j] / 100 * t["gaps"][j] / 360 if "fees" in t else borrow / 252
+                    x -= rate * o["q"] * t["stock"][j]
                 o["pnl"] += x
                 pnl += x
                 o["pos"] = j
@@ -272,7 +276,7 @@ def book(trades: Sequence[dict], calendar: Sequence[date], slots: int = SLOTS, b
         ix = [i for i, c in enumerate(calendar) if c.year == y]
         years[y] = float(eq[ix[-1] + 1] / eq[ix[0]] - 1) if eq[ix[0]] > 0 else -1.0
     return Book(ann, vol, float(np.mean(r) / np.std(r) * math.sqrt(252)) if np.std(r) > 0 else float("nan"), dd, w20, years,
-                taken, skipped, float(np.mean(open_count)), float(np.mean(open_count > 0)), ruined)
+                taken, skipped, float(np.mean(open_count)), float(np.mean(open_count > 0)), ruined, tuple(float(v) for v in eq[1:]))
 
 
 def deployed(trades: Sequence[dict], calendar: Sequence[date], slots: int, equity0: float) -> float:

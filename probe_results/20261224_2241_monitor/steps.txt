@@ -1,0 +1,5 @@
+﻿run monitor started 2026-12-24T22:41:23
+python C:\Users\camer\Documents\Coding\novartis\ClinTrialPredictor\.venv\Scripts\python.exe
+22:41:35 exit 0  the live monitor (R5)  C:\Users\camer\Documents\Coding\novartis\ClinTrialPredictor\.venv\Scripts\python.exe audit\edgar_monitor.py --contact cameronnoval@gmail.com --backfill-days 10 --equity 100000  -> probe_results\20261224_2241_monitor\edgar_monitor_aact20261001.txt
+22:41:53 exit 0  the frozen forecasts reading out soon  C:\Users\camer\Documents\Coding\novartis\ClinTrialPredictor\.venv\Scripts\python.exe audit\upcoming_predictions.py --forward C:\Users\camer\Documents\Coding\novartis\ClinTrialPredictor\probe_results\20261220_1714_forward --tickers C:\Users\camer\Documents\Coding\novartis\ClinTrialPredictor\probe_results\20261223_2139_breadth_prices\universe_tickers.csv  -> probe_results\20261224_2241_monitor\upcoming_predictions_aact20261001.txt
+22:41:55 exit 0  the signals page  C:\Users\camer\Documents\Coding\novartis\ClinTrialPredictor\.venv\Scripts\python.exe audit\publish_signals.py  -> probe_results\20261224_2241_monitor\publish_signals_aact20261001.txt

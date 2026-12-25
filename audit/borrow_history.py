@@ -43,6 +43,10 @@ from trial_pos.services import financing_rules as FR  # noqa: E402
 from trial_pos.services.report_format import rule as banner  # noqa: E402
 
 MIN_TRADES = 30
+# D-213 RESULT: IB's historical FEE_RATE is a FRACTION (0.301 = 30.1% a year), while the public short-stock file is in
+# percent; the owner's comparison of 63 symbols on 2026-12-24 put the two about 100 apart. The first run read fractions as
+# percent and understated every fee 100 times; fees are now converted on every read (the cache keeps IB's raw values).
+IB_SCALE = 100.0
 CACHE = ROOT / "data" / "live" / "borrow_hist"
 PACE = 11.0                      # IB: at most 60 historical requests in 10 minutes
 
@@ -51,6 +55,13 @@ class IBFees:
     """IB's daily FEE_RATE history for a symbol, with IB's company name; cached a symbol a file."""
 
     def __init__(self, host: str, port: int, client_id: int):
+        self.where, self.ib, self.last = (host, port, client_id), None, 0.0
+
+    def _connect(self):
+        """Only when a fee is not cached: a rerun on the cache needs neither TWS nor ib_async."""
+        if self.ib is not None:
+            return
+        host, port, client_id = self.where
         try:
             from ib_async import IB
         except ImportError:
@@ -62,15 +73,15 @@ class IBFees:
         except Exception as e:  # noqa: BLE001
             raise SystemExit(f"!! could not reach TWS / IB Gateway at {host}:{port} ({type(e).__name__}): start it, log in, enable "
                              "the API (Configure > API > Settings: Enable ActiveX and Socket Clients), and check the port")
-        self.last = 0.0
 
     def get(self, symbol: str) -> tuple:
-        """({date: fee % a year}, IB's long name) or ({}, why)."""
+        """({date: fee in % a year}, IB's long name) or ({}, why). IB's raw fractions are kept in the cache, converted here."""
         CACHE.mkdir(parents=True, exist_ok=True)
         path = CACHE / f"{''.join(c if c.isalnum() else '_' for c in symbol)}.json"
         if path.exists():
             d = json.loads(path.read_text(encoding="utf-8"))
-            return {date.fromisoformat(k): v for k, v in d["fees"].items()}, d["name"]
+            return {date.fromisoformat(k): v * IB_SCALE for k, v in d["fees"].items()}, d.get("name") or d.get("why", "")
+        self._connect()
         from ib_async import Stock
         c = Stock(symbol, "SMART", "USD")
         det = self.ib.reqContractDetails(c)
@@ -90,7 +101,7 @@ class IBFees:
             if b.close is not None and b.close == b.close:
                 fees[d] = float(b.close)
         path.write_text(json.dumps(dict(fees={k.isoformat(): v for k, v in fees.items()}, name=name)), encoding="utf-8")
-        return fees, name
+        return {k: v * IB_SCALE for k, v in fees.items()}, name
 
 
 def symbols(tickers, census) -> tuple:

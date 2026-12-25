@@ -1,0 +1,5 @@
+﻿monitor 2026-12-25T03:41:25+00:00 (New York 2026-12-24): universe 513 companies; ledger 2 rows
+new rows: SHORT 0; MISSED 0; DUPLICATE 0; SHELF_SEEN 10
+  OPEN BDRX: borrow fee today 1060%: a fee spike (over 200%) eats the edge; the rule holds to 2027-01-14, the cost is yours to weigh
+  OPEN BDRX: borrow fee today 1060%: a fee spike (over 200%) eats the edge; the rule holds to 2027-01-14, the cost is yours to weigh
+today (2026-12-24): R5 signals entering 0, exiting 0 (sizes in sizing_log.csv)

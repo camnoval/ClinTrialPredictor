@@ -31,8 +31,41 @@ search it by decision number (`D-55`) or section (`§4`).
   for that test, and design advice is unaffected by it. Later, a public website that tracks the
   frozen predictions, the running success rate and the strategy's gain against XBI (D-179, PARKED
   until the trading question is answered). Free sources only; false positives are worse than misses.
+- **The trading answer (2026-12-24, D-199 to D-214):** the model forecasts trial outcomes well but its score is no trade; the edge
+  found is R5, a financing-mechanics short (section 2); the website is built from append-only logs (D-209 to D-213).
 
 ## 2. Where things stand (figures from runs on the owner's machine; archive §4)
+
+### The market edge, settled (D-199 to D-214, 2026-12-23 and 2026-12-24; full entries in archives 25 to 34)
+- **What failed** (the numbers in section 3 and the archives): the frozen model's score as a trade, four designs (D-199 +1.4
+  points a readout, inside luck; D-205 -1.6; D-207 nine monthly looks, all negative): the market prices what is public at
+  registration. Registry changes (D-208: 13 kinds, none beyond the headline luck line; the registry FOLLOWS the topline by a
+  median 11 days). Filing events but one: offerings move overnight (a day late +0.2%), shelves, priced deals, pre-readout
+  offerings, specialist stakes, late filings, and all of them combined (D-209: -1.7% a trade after costs). Lockups, repeat
+  issuers (D-210 RESULT). Beta-scaled and micro-cap hedges (D-212 RESULT: R5's betas are below 1; its risk is single-stock).
+- **What works: R5** (D-210): SHORT an original S-1 or F-1 filed by a company in the universe as it stood that day (a mapped
+  phase 2+ trial completed between 2017 and the filing), at the close of the first trading day after the EDGAR filing date,
+  only if its prior 20-day return less XBI is above -12.68%; hedge long XBI of equal value; cover after 60 trading days.
+  Discovery 2017-21: +14.8% a trade (72). CONFIRMED once on 2022-25: 98 trades, +16.3% after 1% and 50% borrow [+6.8%,
+  +25.0%], family p 0.012; and in 2026: 17 trades, +24.2%, p 0.012. 2009-16: not judgeable within the universe (18 trades;
+  at most 41 possible, D-211 and D-212 RESULT). The mechanism: price pressure while a small company markets a dilutive
+  offering. Information edges failed; a mechanics edge survived.
+- **On real fees** (D-213 RESULT; IBKR's history is a FRACTION, x 100): median entry fee 26% a year, 30% of signals over 100%.
+  With the 100% cap: +15.9% a trade (59; [+4.1%, +26.5%]), about the same each year; without it +8.6% [-1.3%, +17.5%]. The
+  cap is part of trading R5. Shares to lend have no history: the live archive tests availability.
+- **Risk and size:** single-stock squeezes (3 of 98 trades lost over 100%); size is the lever: equity / 10 a position, at
+  most 10% of the 20-day median dollar volume, none under $2,000. A book near $100,000 made about +17% a year in 2022-25 at
+  50% borrow (Sharpe 0.69, worst drawdown -29%); at $1,000,000 the caps bind (about +1%). Short-sale gains are generally
+  taxed as short-term. D-214 sets the 2024-26 book on real fees beside the S&P 500 and XBI.
+- **Live** (`scripts\run_monitor.ps1 -Contact <email>`, each trading day): EDGAR's feed and daily indexes into
+  `data\live\signals_log.csv` (append-only, first-seen times; the backtest's 7-day rule over shelf filings; MISSED when seen
+  late); R5's checks and size (`sizing_log.csv`); IBKR's public short-stock file kept daily (`data\live\borrow`,
+  `borrow_log.csv`; executable: the shares there and a fee of at most 100%); the frozen trial forecasts reading out within
+  six months (`predictions_upcoming.csv`); the page `site\index.html` (every signal as first seen, results from closes, the
+  forecasts with the freeze's SHA-256, labelled outcome forecasts, not trading signals). Selling access: ask a securities lawyer.
+- **Traps met** (section 8): placebo days inherit an endogenous event's run-up; a filing date's close can precede the move; a
+  universe chosen by a later outcome empties its own future; an unadjusted split moves both price series; the live rule must
+  repeat the backtest's dedupe; a test is sized before it runs; a new source's units are checked against a known reference.
 
 Skill is the test-side Brier skill score against the TRAINING-side phase rate (D-55's
 reference and bar), with a paired-bootstrap 95% interval; the score against the test-side
@@ -179,6 +212,11 @@ would be known only to within about 80% (D-186). The backtest RAN (D-199 RESULT)
   hold swamps any edge (six months 30 to 237 years; posting entry hundreds).
 - Companies over $10 billion as trades (D-180 RESULT): a readout does not move them.
 - The binary 0.5 call as a split (D-178 RESULT): the worst of the twelve; it discards the model's confidence.
+- The frozen model's registration-time score as a market trade (D-199, D-205, D-207: NOT SHOWN four ways).
+- Registry-change events as trades (D-208 RESULT): none beyond the luck line; the registry lags the topline.
+- Offerings entered after their filing day, shelves, priced deals, pre-readout offerings, specialist stakes, late-filing
+  notices, and their combinations (D-208 RESULT, D-209); lockup expiries and repeat issuers (D-210 RESULT).
+- Beta-scaled and micro-cap hedges for R5 (D-212 RESULT); a 2009-16 test of R5 within its universe (unpowerable, D-212 RESULT).
 - Code for all of these is in `archive/retired/` (README there) or marked research-only.
 
 ## 4. Decisions that bind (one line each; full text in the archive's §2)
@@ -335,88 +373,16 @@ D-152: indicative, the edge holds on 154 new results; repeat monthly from mid-Ja
 the market reaction work from D-153 to D-180 is summarised in §2 ("Against the market") and §9,
 in full in archives 6 to 13.
 
-**NEXT CONVERSATION STARTS HERE: read D-213's borrow test (archive 32); keep the monitor and page running.**
-R5 is confirmed on 2022-25 and 2026 (D-210 RESULT), its hedge stays XBI 1:1 and 2009-16 cannot be powered (D-212 RESULT).
-`scripts\run_borrow_history.ps1` (TWS running, ib_async installed and locked) tests R5 on the fees IBKR charged.
-`scripts\run_monitor.ps1 -Contact <email>` daily: signals, real borrow, the forecasts, the page. Open: the S-1/A variant has
-no logged rules; the live universe is the 2026 mapping; data\live and data\sec\reg_heads are not in data_sources.json.
-**The plan of D-181 (steps 1 to 5 done; 5 NOT SHOWN).** The goal: a fair backtest that can show an edge over the
-market if the model has one, then the forward test that confirms it. In order, each step with its
-rule fixed and its sizing worked out before it is built:
-1. **The jump on clean links:** met minus missed for companies under $10 billion on the scorer's
-   pairs at 0.80 or more (81% right) and the 102 hand-checked pairs; it firms up the dilution
-   correction (the needed events fall with the square of the jump). D-182 (v18): every link verified
-   instead (598 events; the assistant labels, the owner spot-checks 50); the sheet is built and labelled;
-   relabelled under D-184 and accepted on the fresh 50 (D-185); DONE: D-182 RESULT, +46.0 (lower +36.5).
-2. **Rolling-origin predictions for 2008 to 2016:** the frozen model's features and family, each
-   year's trials scored by a model trained only on outcomes known before them (D-167's "thinking
-   larger"); reproduce the frozen model exactly at the 2017 origin first, as D-121 did. DONE (D-186
-   RESULT): pooled worth 0.88 per event, 2009 to 2016 (2008 not fitted).
-3. **The event pipeline for 2009 to 2016:** DONE. (a) the history corpus (D-188 RESULT); (b) the assignment at 0.30
-   with queues and the 2017 to 2025 extension (D-192 RESULT); (c) the queue sheets, labelled (D-200 RESULT); (d) dated
-   tickers and prices from 2008 (D-197 RESULT: 78.3% priced); (e) sizes (2017 to 2025's cut used, 2009 to 2016's not).
-4. **The sizing in events:** correct events in hand against the events S11 needs, best case and at
-   half priced; then the backtest only if it can decide.
-5. **The backtest:** S11, one-sided 95%, the luck line beside. RAN (D-199 RESULT, run `20261223_0008_backtest`): NOT SHOWN.
-6. **In parallel, training side:** the readout-time model (information dated before the readout: the
-   company's own pre-readout news, FDA designations, the strength of earlier results; §2's ceiling
-   rises with the square of the model's separation), and the training-side importance report
-   (BUILT, D-194: `run_importance.ps1`). The readout-time model is sized (D-195): separation about 35 to 37.5 points.
-7. **Real world, kept running:** the forward freeze's grading once the trade rule is fixed (drop the
-   21,735 stale records first: an anticipated date already past, 16,449 of them status UNKNOWN), the
-   stock mapping of the live frozen trials, and an expected-readout calendar from companies' guidance;
-   the December check monthly from mid-January (`run_december_check.ps1`). Market stays held.
-
-**At every data refresh (STANDING, D-145):** a new AACT snapshot, a new Open Targets release
-pinned, or relabelled targets triggers `scripts\run_genetic_retest.ps1`, logged here each time.
-Genetic support is a newer signal (the owner, D-145): as newer trials read out and join the
-training side it may earn its weight, and this run decides by rules fixed before any result.
-Beside it, D-82's re-screen of D-81's candidates at each refresh (planned, not built).
-
-**Genetic support: REOPENED (D-143; it was closed by D-141).** Step 2 passed every rule
-(D-140 RESULT); step 3, the direct with/without test D-141 skipped, is built: V0 the served
-features, V1 plus the feature, VC plus a candidate-only control (the same missingness, no
-genetic information), both looks, both families; ADOPTED only if V1 beats V0 and VC on both
-looks in both families and moves the mean prediction by at most 0.01. 2d (GWAS by distance) is
-revived inside D-144. The rules step 2 ran under (`scripts\run_genetic_support.ps1`): a trial
-is SUPPORTED when a tested drug's MANUAL mechanism target has evidence from a HEADLINE source
-(the eight germline sources, seven after 2a dropped ClinVar; GWAS credible sets a diagnostic
-only, D-140) for a disease in its set (D-134's MONDO match, then
-Open Targets' ids and their descendants; therapeutic areas and anything above them count only
-for evidence on themselves), dated strictly before `study_first_submitted_date`. Rules fixed
-before the run: 2a, a submission-dated source is DROPPED if its earliest `evidenceDate` is
-before it existed (ClinVar 2012, ClinGen 2013, GWAS 2005) or if over 1% of its rows with both
-dates have the evidence date first; paper-dated sources have no floor. 2b, the bridge must
-carry 90% of 1b's training candidates to an Open Targets disease, or 2c waits. 2c, (b) at
-least 100 supported training trials, (c) a swing under 0.30 across readout eras. Then step 3
-(D-125/D-127's pattern), not good if: (d) the gain comes with a shift in mean predictions; a
-candidate-only flag gains as much (coverage, not genetics); the variants with and without
-ClinVar disagree in direction. Left open: a disease-level genetic flag for market (Mendelian,
-from the dated curated sources), its own plan if ever.
-
-**Sponsor resources (D-120 item 6): step 0 RAN (D-142 RESULT: undated name matching fails as
-a meaning, not only as a number); REOPENED inside D-144 with a DATED public-company flag and
-financials.** Step 0 as built
-(`scripts\run_sponsor_coverage.ps1`). It pins SEC's cumulative CIK list (about 13 MB, data\sec\)
-and matches each labelled trial's INDUSTRY lead sponsor by name (tier A: legal forms dropped;
-tier B, a diagnostic: trailing industry words too; a name naming two CIKs refused). Rules fixed
-before the run, per target: matched under a third of the training side; a label gap over 10
-points; an era swing of 0.30 or more, or highest era over twice the lowest (eras of 50+
-trials); over 5% wrong matches in the hand-checked sample (25 largest sponsors plus 75 drawn,
-trial-weighted; scored with `--score-review`). Printed beside them: the marginal gain of
-"matched" within industry-led training trials, with its interval. Later steps, each planned
-after the one before: dating by the filing indexes (1994Q3 on); XBRL financials (mid-2011 on
-for small sponsors); the current ticker map for trading.
-
-**Part 3 (D-120): framings and information, training side first; each states beforehand what
-would make it not good; each new source pinned (version, hash), dated as of registration,
-and entered in the leakage registry.** Proposed order: the survival framing for market and
-advancement first (no new download; keeps the 2019-21 readouts as censored), with the drug's
-own earlier results in parallel (on disk: `results_first_submitted_date`; check D-69's
-bundle first); genetic support next (Open Targets, GWAS publication dates, MeSH to
-EFO/MONDO; its downloads can start during Part 2); sponsor resources third (EDGAR, the
-CIK/ticker map the trading use needs anyway); TabPFN and the hierarchical model once the new
-features exist.
+**NEXT CONVERSATION STARTS HERE: R5 is the strategy (section 2); keep the live record; read D-214 (archive 34).**
+1. Read D-214's run (`scripts\run_r5_vs_index.ps1`, no IB needed): R5's 2024-26 book on real fees beside SPY and XBI, their
+   correlation and the mixes; log D-214 RESULT.
+2. `scripts\run_monitor.ps1 -Contact <email>` each trading day (or a scheduled task at 6:30 pm New York): the live record of
+   signals, fees and shares to lend is the forward test, and the page.
+3. After about a year of live signals: R5's live results on the fees and availability actually seen (point
+   `audit\borrow_history.py` at the daily archive: not built).
+4. Open: the S-1/A timing variant (a candidate, no logged rules); refresh the live universe from a new AACT snapshot (the
+   mapping is 2026's); declare `data\live` and `data\sec\reg_heads` in data_sources.json; the predictor's December check
+   repeats monthly (D-151).
 
 **Part 4 (D-118 A):** the live mode (registration-only endpoint met and advancement, checked
 against the served models) and the forward-test freeze (trials with a primary completion
@@ -542,6 +508,8 @@ covariates of D-141, with their caveats.
 - A live rule must repeat the backtest's event rule exactly, its dedupe included (D-208 kept one shelf-kind filing in 7 days)
   (D-211). A backfilled signal is a missed trade, never a late one (D-211).
 - Size a test from its counts BEFORE it runs, and gate it in the code: D-211's history test ran on 18 trades (D-212).
+- Check a new source's UNITS against a known reference before any verdict rests on it: IB's fee history is a fraction, its
+  public file a percent, and the first borrow verdict read one as the other (D-213 RESULT).
 - Older lessons (from "A strong predictor of outcomes is a weak trade" on): archive 27, verbatim.
 - Older and still binding: pytest collects every `test*` callable, imported ones included;
   Excel rewrites ISO dates and reviewers can edit any cell, so scorers read only the answer
@@ -974,3 +942,11 @@ Full entries of D-204, its labels and its build in `docs/Handoff_archive_24.md`.
 - **D-213 (2026-12-24, v61)** R5 on IBKR's historical borrow fees, pre-registered (30 executable trades, mean and interval
   above 0); the page gains the frozen trial forecasts of listed companies reading out within six months, fingerprinted.
   Full entries of D-212 RESULT and D-213 in `docs/Handoff_archive_32.md`. Archive 32 SHA-256: 5a98196c45d3c3acdba740091410826a5738be09deba7000519fbfc13f1314a2
+- **D-213 RESULT (2026-12-24, run `20261224_2219_borrow_history`; corrected, v62)** On IBKR's real fees R5 HOLDS: +15.9%
+  [+4.1%, +26.5%] on the 59 trades with an entry fee of 100% or less (median fee 26%; 30% of trades over 100%). The run's own
+  +29.6% read IB's fractions as percent (fees 100 times too small); the owner's cross-check caught it. Without the fee cap
+  R5 nets only +8.6% [-1.3%, +17.5%]: the cap is part of the rule in practice. Full entry in `docs/Handoff_archive_33.md`.
+  Archive 33 SHA-256: 4d8558ddb1ad993f7824518e3ed3a1f9dbba58c38678a50d8f219a45d6694640
+- **D-214 (2026-12-24, v63)** R5's 2024-26 book on IBKR's real fees beside the S&P 500 and XBI (a description); the handoff
+  consolidated: section 2 "The market edge, settled", section 3's failures, section 6's plan; the finished D-181 plan moved
+  verbatim. Full entry in `docs/Handoff_archive_34.md`. Archive 34 SHA-256: 514bd92ae099b937e44b9648209a51c11c6ec5835388f894b26e0253da5c1ca4

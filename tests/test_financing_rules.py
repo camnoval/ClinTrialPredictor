@@ -144,3 +144,12 @@ def test_history_prices_take_the_cached_copy_that_covers_the_filing_and_offline_
     assert src == "cache yahoo 2008-" and min(bars) < date(2011, 1, 1) and name == "Acme Bio Inc"      # not the 2015 copy
     assert v.get("ACME", date(2016, 6, 1))[2] == "cache yahoo 2015-"                                  # the 2010 copy ended in 2012
     assert v.get("NONE", date(2012, 6, 1)) == ({}, "", "not in the caches (offline)") and v.q is None   # nobody asked
+
+
+def test_the_book_charges_each_days_own_fee_and_keeps_its_curve():
+    cal = [date(2025, 1, 6) + timedelta(days=i) for i in range(10)]
+    t = dict(start=0, stock=np.array([10.0, 10.0, 10.0]), bench=np.array([100.0] * 3), sign=-1, vanished=False)
+    flat = F.book([dict(t)], cal, slots=1, borrow=0.0, round_trip=0.0)
+    priced = F.book([dict(t, fees=[0.0, 360.0, 720.0], gaps=[0, 1, 1])], cal, slots=1, borrow=0.0, round_trip=0.0)
+    assert flat.curve[-1] == 1.0 and len(priced.curve) == len(cal)
+    assert abs(priced.curve[-1] - (1 - 0.01 - 0.02)) < 1e-12               # 360% for one day = 1%, 720% = 2% (over 360)

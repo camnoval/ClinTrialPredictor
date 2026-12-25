@@ -318,3 +318,20 @@ def test_upcoming_forecasts_are_selected_matched_and_fingerprinted_on_the_page()
     assert [(r["nct_id"], r["ticker"]) for r in up] == [("NCT1", "ACME")]
     html_ = P.predictions_section(up, {"as_of": "2026-10-01", "sha256": "ab" + "0" * 62})
     assert "71%" in html_ and "NOT trading signals" in html_ and "ab" + "0" * 62 in html_ and "NCT1" in html_
+
+
+def test_ib_fee_history_is_a_fraction_and_a_cached_rerun_needs_no_connection():
+    root = Path(__file__).resolve().parent.parent
+    if str(root / "audit") not in sys.path:
+        sys.path.insert(0, str(root / "audit"))
+    import borrow_history as BH
+    d = Path(tempfile.mkdtemp())
+    keep = BH.CACHE
+    try:
+        BH.CACHE = d
+        (d / "ACXP.json").write_text('{"fees": {"2026-12-24": 0.301}, "name": "Acurx Pharmaceuticals"}', encoding="utf-8")
+        src = BH.IBFees("127.0.0.1", 1, 1)                                  # nothing listens on port 1
+        fees, name = src.get("ACXP")
+        assert abs(fees[date(2026, 12, 24)] - 30.1) < 1e-9 and name == "Acurx Pharmaceuticals" and src.ib is None
+    finally:
+        BH.CACHE = keep
