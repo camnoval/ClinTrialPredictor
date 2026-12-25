@@ -1,0 +1,299 @@
+﻿
+==============================================================================
+D-208: REGISTRY AND FILING EVENTS (rules fixed before; discovery returns only, to 2021-12-31; no outcome label)
+==============================================================================
+  manifest: 116 archives, 2017-01-05 to 2026-12-01; reused from the quarterly slices (not downloaded) 30
+    last_update_posted_date: 103 archives (2018-02-01 to 2026-12-01)
+    last_changed_date: 16 archives (2017-01-05 to 2018-05-01)
+    enrollment: 86 archives (2017-01-05 to 2026-12-01)
+    primary_completion_date_type: 116 archives (2017-01-05 to 2026-12-01)
+    results_first_posted_date: 73 archives (2018-02-01 to 2026-12-01)
+    first_received_results_date: 16 archives (2017-01-05 to 2018-05-01)
+    why_stopped: 86 archives (2017-01-05 to 2026-12-01)
+  slices read: 116 (2017-01-05 to 2026-12-01)
+  update column by slice: changed 13; posted 103; slices without the D-208 columns (reused; those fields compared against the last slice holding them) 30
+  the old column on the same update as the new (n 3,126): equals the posted date  +0.00%, within 3 days +68.04%, equals the submitted date +97.57%  ->  old-layout dates NOT used for returns (counted only)
+
+==============================================================================
+1. THE UNIVERSE
+==============================================================================
+  mapped trials with an SEC company 11,610; seen in a slice 11,610; phase 1/2 or later 7,272; companies 566
+
+==============================================================================
+2. REGISTRY EVENTS, EVERY PERIOD (counts only)
+==============================================================================
+  changes between records: no material change 72,494; dated 42,438; results only 3,603; changed without a newer update date 2,429
+  events left out: dated by the old column (not used) 6,717; sponsor then is not the mapped company 2,957; sponsor change not an arrival at the mapped company 91
+  dating: the change's two records in consecutive slices 36,187; across a gap 490 (a gap: the trial missing from slices in between, so day 0 may be later than the change)
+  trial-level events         discovery 2017-21  confirmation 2022-25          forward 2026
+  SLIP                                   5,018                 2,738                     0
+  LATE_SLIP                              2,683                 1,782                     0
+  SLIP_6M                                2,191                 1,219                     0
+  PULLED_EARLIER                         1,284                   947                     1
+  STOPPED                                  587                   880                    67
+  ANR                                    2,540                 2,177                     6
+  COMPLETION_ACTUAL                      2,666                 2,744                    48
+  ENROLL_CUT                               313                   202                     0
+  ENROLL_RAISE                             761                   342                     0
+  RESULTS_POSTED                         2,343                 3,095                   603
+  SPONSOR_CHANGE                           236                   341                    12
+  BIG_EDIT                               2,530                 2,285                    77
+  STALE                                    548                   331                     0
+
+==============================================================================
+3. TIMING: COMPLETION MARKED ACTUAL AGAINST D-199'S VERIFIED TOPLINE DATES (dates only)
+==============================================================================
+  readouts 621; with a dated 'completion actual' update 448
+  topline minus the update, days: p10 -218, p25 -72, median -11, p75 27, p90 74
+  the update 5 or more days BEFORE the topline: 37%; 30 or more: 24%; on or after it: 61%
+
+==============================================================================
+4. FILING EVENTS FROM THE SEC FORM INDEXES
+==============================================================================
+  index lines 11,071,300; kept 1,673,713; malformed 0
+  13D/13G accessions 84,587; naming two parties 99%
+  specialist stakes by fund (the list's positive control): ARMISTICE CAPITAL 180, RA CAPITAL 111, BIOTECHNOLOGY VALUE FUND 97, PERCEPTIVE ADVISORS 78, DEEP TRACK 72, ECOR1 64, ORBIMED 60, RTW INVESTMENTS 60, TANG CAPITAL 58, CORMORANT 48, BAKER BROS 46, STONEPINE 39
+
+  company-level events       discovery 2017-21  confirmation 2022-25          forward 2026
+  SLIP                                   2,731                 1,729                     0
+  LATE_SLIP                              1,909                 1,352                     0
+  SLIP_6M                                1,551                   936                     0
+  PULLED_EARLIER                           850                   670                     1
+  STOPPED                                  464                   722                    57
+  ANR                                    1,733                 1,511                     6
+  COMPLETION_ACTUAL                      1,784                 1,918                    41
+  ENROLL_CUT                               285                   185                     0
+  ENROLL_RAISE                             677                   312                     0
+  RESULTS_POSTED                         1,558                 2,116                   436
+  SPONSOR_CHANGE                           162                   187                    10
+  BIG_EDIT                               1,712                 1,686                    67
+  STALE                                    484                   306                     0
+  LATE_FILING                              123                   207                    23
+  SHELF                                  1,535                 1,170                   189
+  FINANCING_PRE                            602                   299                     0
+  FINANCING_OTHER                        1,263                   890                   158
+  SPECIALIST_STAKE                         541                   525                   102
+
+==============================================================================
+5. PRICES (discovery only, nothing after 2021-12-31), SIZES AND THE POSITIVE CONTROL
+==============================================================================
+  POSITIVE CONTROL: D-199 readouts to 2021 priced 208; mean |abnormal return| days -2 to +1 +29.85% against  +5.99% on placebo days: ratio 4.98 (needs 1.5)
+  discovery company events 19,964; studied 11,547; left out: over $10 billion 5,984; no price at day 0 2,315; too few placebo days 118
+  by size band: size unknown 4,851; under $300 million 2,672; $300 million to $2 billion 2,512; $2 billion to $10 billion 1,512
+
+==============================================================================
+6. THE NOISE, MEASURED (placebo days, every studied event's stock; long side)
+==============================================================================
+  +1..+5   SD +12.47%; $2 billion to $10 billion  +9.74%; $300 million to $2 billion +13.50%; size unknown  +8.72%; under $300 million +17.54%
+  +1..+20  SD +25.25%; $2 billion to $10 billion +21.48%; $300 million to $2 billion +29.75%; size unknown +13.78%; under $300 million +36.13%
+  +1..+60  SD +47.12%; $2 billion to $10 billion +46.12%; $300 million to $2 billion +51.91%; size unknown +25.22%; under $300 million +67.95%
+  +1..+120 SD +80.75%; $2 billion to $10 billion +54.63%; $300 million to $2 billion +79.71%; size unknown +35.70%; under $300 million +132.46%
+
+==============================================================================
+7. DISCOVERY CELLS: NET OF OWN-STOCK PLACEBOS, IN THE TRADE'S DIRECTION (exploration, no verdict)
+==============================================================================
+  cells 639 (kinds x subsets x windows, at least 10 events); family luck line: the largest |t| under placebo swaps reaches 4.12 at its 95th percentile; over the headline cells alone (every kind and window, subset 'all'; fixed before the run) 3.43
+  net: against own-stock placebos; no top3: the 3 largest companies out; after cost: the raw hedged trade less a round trip (and borrow on shorts); late in: entering a day later; isolated: no other event within 4 weeks; pre: days -20..0 (a registry that LAGS the news shows here); fam p: against every cell's luck line; head p (the headline rows): against the headline cells' line
+  kind              subset            win     n  cos      net        95% interval  no top3 after cost  late in isolated      pre      t  fam p  flag
+  SLIP              all                 5  1522  257   +0.27%  [ -0.27%,  +0.85%]   +0.32%     -1.33%   +0.28%   -3.06%   -1.08%   1.05  1.000  
+                                        head p 1.000
+  SLIP              all                20  1502  255   +0.63%  [ -0.32%,  +1.74%]   +0.82%     -2.35%   +0.57%   -0.58%   -0.99%   1.31  1.000  
+                                        head p 1.000
+  SLIP              all                60  1443  253   +0.83%  [ -0.47%,  +2.30%]   +1.13%     -5.61%   +0.49%   -1.34%   -1.11%   1.37  1.000  
+                                        head p 1.000
+  SLIP              all               120  1331  242   +0.08%  [ -1.70%,  +1.79%]   +0.33%    -12.10%   +0.03%   -4.37%   -1.17%   0.10  1.000  
+                                        head p 1.000
+  LATE_SLIP         all                 5  1115  235   +0.08%  [ -0.51%,  +0.77%]   +0.33%     -1.34%   +0.05%      n/a   -0.94%   0.25  1.000  
+                                        head p 1.000
+  LATE_SLIP         all                20  1098  231   +0.67%  [ -0.42%,  +2.08%]   +0.92%     -2.33%   +0.61%      n/a   -0.81%   1.16  1.000  
+                                        head p 1.000
+  LATE_SLIP         all                60  1059  227   +0.78%  [ -0.81%,  +2.72%]   +1.44%     -5.71%   +0.84%      n/a   -0.98%   1.05  1.000  
+                                        head p 1.000
+  LATE_SLIP         all               120   975  213   -0.74%  [ -3.04%,  +1.31%]   +0.18%    -13.10%   -0.73%      n/a   -1.09%  -0.68  1.000  
+                                        head p 1.000
+  SLIP_6M           all                 5   844  209   +0.10%  [ -0.60%,  +0.86%]   +0.32%     -1.16%   +0.09%      n/a   -0.69%   0.29  1.000  
+                                        head p 1.000
+  SLIP_6M           all                20   836  209   +0.71%  [ -0.24%,  +1.83%]   +0.91%     -1.68%   +0.41%      n/a   -0.69%   1.16  1.000  
+                                        head p 1.000
+  SLIP_6M           all                60   804  204   +1.27%  [ -0.20%,  +3.28%]   +1.33%     -3.69%   +0.94%      n/a   -0.83%   1.82  1.000  
+                                        head p 0.996
+  SLIP_6M           all               120   743  194   -0.53%  [ -2.28%,  +1.11%]   -0.47%    -10.30%   -0.19%      n/a   -0.75%  -0.63  1.000  
+                                        head p 1.000
+  PULLED_EARLIER    all                 5   396   70   +0.48%  [ -0.02%,  +1.27%]   +0.94%     -0.48%   +0.30%   +2.61%   -1.16%   1.63  1.000  
+                                        head p 1.000
+  PULLED_EARLIER    all                20   392   69   +1.77%  [ +0.19%,  +4.32%]   +3.01%     +0.51%   +1.66%   +4.73%   -1.17%   2.08  1.000  CANDIDATE
+                                        head p 0.942
+  PULLED_EARLIER    all                60   373   67   +2.82%  [ +0.63%,  +8.14%]   +5.72%     +2.74%   +2.11%   -1.81%   -1.02%   2.18  1.000  
+                                        head p 0.894
+  PULLED_EARLIER    all               120   354   62   +1.44%  [ -0.55%,  +4.68%]   +2.54%     +1.48%   +0.63%      n/a   -0.82%   1.45  1.000  
+                                        head p 1.000
+  STOPPED           all                 5   234  104   +1.57%  [ +0.26%,  +2.96%]   +1.67%     +0.21%   +1.21%   -1.31%   +1.46%   2.64  0.986  
+                                        head p 0.480
+  STOPPED           all                20   228  102   -1.14%  [ -5.79%,  +1.77%]   -0.76%     -3.29%   -1.21%  -16.17%   +1.44%  -0.67  1.000  
+                                        head p 1.000
+  STOPPED           all                60   214   95   -1.17%  [ -6.14%,  +2.43%]   -0.56%     -6.51%   -1.21%      n/a   +1.79%  -0.56  1.000  
+                                        head p 1.000
+  STOPPED           all               120   200   89   -2.60%  [ -7.13%,  +0.96%]   -1.52%    -11.25%   -2.43%      n/a   +1.54%  -1.32  1.000  
+                                        head p 1.000
+  ANR               all                 5   942  234   -0.19%  [ -0.91%,  +0.52%]   +0.01%     -1.12%   -0.23%   +0.56%   -0.96%  -0.60  1.000  
+                                        head p 1.000
+  ANR               all                20   923  232   +0.33%  [ -0.69%,  +1.30%]   +0.42%     -0.50%   +0.59%   -0.58%   -1.07%   0.64  1.000  
+                                        head p 1.000
+  ANR               all                60   879  227   +1.62%  [ -0.10%,  +3.45%]   +2.05%     +1.47%   +1.43%   +0.71%   -1.09%   1.88  1.000  
+                                        head p 0.990
+  ANR               all               120   819  214   +1.14%  [ -0.36%,  +2.93%]   +1.53%     +1.99%   +0.84%   -3.01%   -1.02%   1.48  1.000  
+                                        head p 1.000
+  COMPLETION_ACTUAL all                 5   985  237   +0.13%  [ -0.60%,  +0.80%]   +0.15%     -0.93%   +0.04%   +1.65%   -0.79%   0.39  1.000  
+                                        head p 1.000
+  COMPLETION_ACTUAL all                20   968  237   +1.14%  [ -0.13%,  +2.43%]   +1.08%     -0.16%   +0.64%   +2.83%   -0.81%   1.70  1.000  
+                                        head p 0.998
+  COMPLETION_ACTUAL all                60   925  229   +0.59%  [ -1.17%,  +2.41%]   -0.43%     -0.30%   +0.19%   +5.17%   -1.00%   0.71  1.000  
+                                        head p 1.000
+  COMPLETION_ACTUAL all               120   860  221   +0.60%  [ -1.16%,  +2.39%]   +0.37%     -0.58%   +0.57%   -1.33%   -1.11%   0.70  1.000  
+                                        head p 1.000
+  ENROLL_CUT        all                 5   154   56   -0.44%  [ -1.82%,  +0.71%]   -0.44%     -1.68%   -0.05%   +2.15%   +0.34%  -0.81  1.000  
+                                        head p 1.000
+  ENROLL_CUT        all                20   152   56   -0.93%  [ -5.10%,  +2.26%]   +0.92%     -3.54%   -0.17%   +7.74%   +0.34%  -0.55  1.000  
+                                        head p 1.000
+  ENROLL_CUT        all                60   137   52   -1.23%  [ -8.91%,  +3.65%]   +0.33%     -8.08%   +0.34%   +8.67%   +0.40%  -0.41  1.000  
+                                        head p 1.000
+  ENROLL_CUT        all               120   131   51   +4.79%  [ +0.95%, +10.88%]   +3.91%    -10.55%   +4.77%  +14.17%   +0.33%   2.11  1.000  
+                                        head p 0.934
+  ENROLL_RAISE      all                 5   392  131   -0.44%  [ -1.23%,  +0.37%]   -0.37%     -1.34%   -0.49%   +0.90%   +0.12%  -1.07  1.000  
+                                        head p 1.000
+  ENROLL_RAISE      all                20   389  130   -1.14%  [ -2.79%,  +0.45%]   -1.34%     -2.32%   -1.14%   +5.28%   -0.02%  -1.40  1.000  
+                                        head p 1.000
+  ENROLL_RAISE      all                60   371  127   -0.86%  [ -2.93%,  +1.37%]   +0.03%     -2.40%   -0.92%   +1.76%   +0.13%  -0.80  1.000  
+                                        head p 1.000
+  ENROLL_RAISE      all               120   348  120   -1.19%  [ -3.09%,  +0.64%]   -1.29%     -3.14%   -1.25%   +5.29%   +0.33%  -1.13  1.000  
+                                        head p 1.000
+  RESULTS_POSTED    all                 5   732  138   -0.21%  [ -0.71%,  +0.30%]   -0.08%     -1.12%   -0.16%   +0.15%   -0.86%  -0.87  1.000  
+                                        head p 1.000
+  RESULTS_POSTED    all                20   711  137   -0.53%  [ -1.95%,  +0.66%]   -0.81%     -1.34%   -0.43%   -1.12%   -0.88%  -1.10  1.000  
+                                        head p 1.000
+  RESULTS_POSTED    all                60   664  130   +1.59%  [ -0.04%,  +3.62%]   +1.09%     +2.11%   +1.34%   -2.07%   -0.95%   1.73  1.000  
+                                        head p 0.998
+  RESULTS_POSTED    all               120   615  124   +0.21%  [ -1.55%,  +2.27%]   -0.36%     +3.21%   +0.14%   -5.40%   -1.21%   0.21  1.000  
+                                        head p 1.000
+  SPONSOR_CHANGE    all                 5    85   40   -1.28%  [ -3.33%,  +0.34%]   -0.88%     -2.27%   -0.62%   -6.84%   -0.68%  -1.48  1.000  
+                                        head p 1.000
+  SPONSOR_CHANGE    all                20    85   40   -0.80%  [ -4.44%,  +2.61%]   -1.01%     -2.06%   -0.49%   -7.04%   -0.68%  -0.46  1.000  
+                                        head p 1.000
+  SPONSOR_CHANGE    all                60    81   39   -1.47%  [ -5.17%,  +1.54%]   -2.16%     -1.31%   +0.46%  -14.74%   -0.01%  -0.92  1.000  
+                                        head p 1.000
+  SPONSOR_CHANGE    all               120    77   38   -0.43%  [ -5.21%,  +5.03%]   -1.13%     +9.81%   +2.53%  -21.56%   -0.03%  -0.16  1.000  
+                                        head p 1.000
+  BIG_EDIT          all                 5   969  238   +0.68%  [ -0.00%,  +1.40%]   +0.64%     -0.85%   +0.41%      n/a   +0.76%   2.12  1.000  
+                                        head p 0.924
+  BIG_EDIT          all                20   955  238   -0.95%  [ -2.55%,  +0.58%]   -0.87%     -3.42%   -0.70%      n/a   +0.79%  -1.26  1.000  
+                                        head p 1.000
+  BIG_EDIT          all                60   900  226   -1.13%  [ -3.30%,  +1.10%]   -0.33%     -7.42%   -0.88%      n/a   +1.11%  -1.16  1.000  
+                                        head p 1.000
+  BIG_EDIT          all               120   828  215   -2.11%  [ -4.45%,  +0.08%]   -1.51%    -12.86%   -2.10%      n/a   +1.17%  -2.14  1.000  
+                                        head p 0.912
+  STALE             all                 5   313  143   +0.39%  [ -0.47%,  +1.32%]   +0.67%     -1.00%   +0.06%   +0.47%   +0.81%   0.90  1.000  
+                                        head p 1.000
+  STALE             all                20   308  141   +1.06%  [ -1.08%,  +3.58%]   +0.65%     -1.95%   -0.16%   +1.89%   +0.54%   0.90  1.000  
+                                        head p 1.000
+  STALE             all                60   296  140   -1.65%  [ -4.25%,  +0.67%]   -0.40%     -7.99%   -1.81%   -2.35%   +0.42%  -1.20  1.000  
+                                        head p 1.000
+  STALE             all               120   286  139   -0.46%  [ -3.29%,  +2.66%]   +1.20%    -10.97%   -0.62%   -0.43%   +0.43%  -0.31  1.000  
+                                        head p 1.000
+  LATE_FILING       all                 5    95   45   -0.76%  [ -2.94%,  +1.44%]   -0.77%     -2.58%   +0.61%   -0.65%   +1.05%  -0.55  1.000  
+                                        head p 1.000
+  LATE_FILING       all                20    95   45   -1.42%  [ -5.20%,  +2.65%]   +1.21%     -3.69%   +1.12%   -1.32%   +1.05%  -0.53  1.000  
+                                        head p 1.000
+  LATE_FILING       all                60    93   45   +0.42%  [ -8.66%,  +8.67%]   +2.39%     -4.45%   -2.35%   +0.45%   +0.90%   0.10  1.000  
+                                        head p 1.000
+  LATE_FILING       all               120    88   42   +1.74%  [ -3.18%,  +7.99%]   +4.30%     -8.45%   +4.85%   +0.58%   +1.32%   0.53  1.000  
+                                        head p 1.000
+  SHELF             all                 5   985  319   +2.06%  [ +1.13%,  +2.99%]   +2.01%     +0.44%   +0.69%   +0.98%   -5.53%   4.31  0.018  CANDIDATE
+                                        head p 0.002
+  SHELF             all                20   972  316   +4.29%  [ +2.38%,  +6.16%]   +3.81%     +1.22%   +2.96%   +1.04%   -5.25%   4.58  0.010  CANDIDATE
+                                        head p 0.002
+  SHELF             all                60   946  309   +5.77%  [ +3.77%,  +7.77%]   +6.16%     +1.45%   +5.02%   +2.77%   -5.24%   5.45  0.000  CANDIDATE
+                                        head p 0.000
+  SHELF             all               120   894  301   +5.82%  [ +2.84%,  +8.74%]   +5.91%     -5.21%   +5.06%   +2.04%   -5.35%   3.91  0.092  
+                                        head p 0.012
+  FINANCING_PRE     all                 5   458  175   +1.96%  [ +0.37%,  +3.53%]   +2.30%     -0.19%   -0.47%   +2.06%   -7.48%   2.35  1.000  
+                                        head p 0.790
+  FINANCING_PRE     all                20   454  174   +3.74%  [ +0.84%,  +6.40%]   +5.36%     -1.99%   +1.50%   +5.57%   -7.39%   2.85  0.920  
+                                        head p 0.288
+  FINANCING_PRE     all                60   443  171   +3.56%  [ -0.29%,  +7.08%]   +5.00%    -10.30%   +1.61%   +6.43%   -7.54%   1.64  1.000  
+                                        head p 1.000
+  FINANCING_PRE     all               120   430  167   +0.34%  [ -6.80%,  +6.37%]   +4.07%    -34.04%   -1.75%   +5.56%   -7.79%   0.10  1.000  
+                                        head p 1.000
+  FINANCING_OTHER   all                 5   890  302   +3.34%  [ +2.00%,  +4.77%]   +3.51%     +0.99%   +0.78%   +5.04%   -8.20%   5.35  0.000  CANDIDATE
+                                        head p 0.000
+  FINANCING_OTHER   all                20   880  301   +6.43%  [ +4.18%,  +8.78%]   +6.16%     +1.32%   +3.60%  +10.52%   -8.19%   6.26  0.000  CANDIDATE
+                                        head p 0.000
+  FINANCING_OTHER   all                60   857  294   +7.06%  [ +3.35%, +10.97%]   +7.16%     -4.27%   +4.26%  +11.32%   -8.18%   4.03  0.064  
+                                        head p 0.008
+  FINANCING_OTHER   all               120   826  284   +7.82%  [ +2.99%, +12.66%]   +7.13%    -11.78%   +4.09%   +9.30%   -8.43%   2.74  0.960  
+                                        head p 0.364
+  SPECIALIST_STAKE  all                 5   381  186   +1.91%  [ +0.48%,  +3.45%]   +1.26%     +0.92%   +1.02%   +2.24%   +4.06%   2.82  0.936  CANDIDATE
+                                        head p 0.300
+  SPECIALIST_STAKE  all                20   375  186   +2.00%  [ -0.84%,  +5.01%]   +1.27%     +1.79%   +1.13%   +1.29%   +4.04%   1.49  1.000  
+                                        head p 1.000
+  SPECIALIST_STAKE  all                60   368  185   -2.25%  [ -6.28%,  +1.57%]   -0.09%     +0.75%   -2.94%   -0.79%   +4.05%  -1.25  1.000  
+                                        head p 1.000
+  SPECIALIST_STAKE  all               120   350  181   +0.12%  [ -3.80%,  +4.22%]   +1.06%     +1.12%   -2.00%   -2.19%   +3.02%   0.06  1.000  
+                                        head p 1.000
+
+  the 25 cells of largest |t| (any subset):
+  FINANCING_OTHER   isolated           20   448  212  +10.52%  [ +7.76%, +13.50%]   +9.46%     +4.49%   +6.75%  +10.52%  -10.15%   7.62  0.000  CANDIDATE
+  FINANCING_OTHER   announced          20   696  251   +8.06%  [ +5.50%, +10.72%]   +7.92%     +2.13%   +4.69%  +10.52%  -10.14%   6.74  0.000  CANDIDATE
+  FINANCING_OTHER   isolated            5   452  214   +5.04%  [ +3.58%,  +6.63%]   +5.25%     +2.63%   +1.72%   +5.04%  -10.05%   6.58  0.000  CANDIDATE
+  FINANCING_OTHER   all                20   880  301   +6.43%  [ +4.18%,  +8.78%]   +6.16%     +1.32%   +3.60%  +10.52%   -8.19%   6.26  0.000  CANDIDATE
+  SPONSOR_CHANGE    isolated           60    10   10  -14.74%  [-18.91%,  -9.89%]  -11.49%    -16.15%  -11.96%  -14.74%  +14.02%  -6.26  0.000  REVERSED
+  FINANCING_OTHER   announced           5   705  252   +4.24%  [ +2.66%,  +5.76%]   +4.18%     +1.69%   +1.24%   +5.04%  -10.15%   6.24  0.000  CANDIDATE
+  SHELF             announced          60   459  250   +8.76%  [ +5.81%, +12.01%]   +8.47%     +3.61%   +7.88%   +2.77%   -9.80%   5.66  0.000  CANDIDATE
+  SHELF             all                60   946  309   +5.77%  [ +3.77%,  +7.77%]   +6.16%     +1.45%   +5.02%   +2.77%   -5.24%   5.45  0.000  CANDIDATE
+  FINANCING_OTHER   under $2 billion   20   614  200   +6.72%  [ +3.86%,  +9.71%]   +7.48%     +1.97%   +3.63%  +10.52%   -5.96%   5.43  0.000  CANDIDATE
+  FINANCING_OTHER   all                 5   890  302   +3.34%  [ +2.00%,  +4.77%]   +3.51%     +0.99%   +0.78%   +5.04%   -8.20%   5.35  0.000  CANDIDATE
+  SHELF             announced         120   432  239  +10.05%  [ +6.39%, +14.18%]   +8.77%     -1.94%   +9.07%   +2.04%  -10.19%   5.27  0.000  
+  SHELF             under $2 billion   60   736  241   +5.99%  [ +3.69%,  +8.46%]   +5.99%     +0.99%   +4.97%   +2.77%   -5.00%   4.84  0.002  CANDIDATE
+  FINANCING_OTHER   announced          60   675  243   +9.83%  [ +5.59%, +14.36%]  +10.00%     -3.45%   +6.32%  +11.32%  -10.15%   4.79  0.004  
+  FINANCING_OTHER   under $2 billion    5   623  202   +3.56%  [ +1.91%,  +5.15%]   +3.83%     +1.21%   +0.79%   +5.04%   -6.00%   4.61  0.010  CANDIDATE
+  SHELF             all                20   972  316   +4.29%  [ +2.38%,  +6.16%]   +3.81%     +1.22%   +2.96%   +1.04%   -5.25%   4.58  0.010  CANDIDATE
+  FINANCING_OTHER   isolated           60   434  209  +11.32%  [ +6.21%, +16.67%]  +10.09%     -0.68%   +8.03%  +11.32%  -10.14%   4.51  0.014  
+  SHELF             all                 5   985  319   +2.06%  [ +1.13%,  +2.99%]   +2.01%     +0.44%   +0.69%   +0.98%   -5.53%   4.31  0.018  CANDIDATE
+  FINANCING_OTHER   all                60   857  294   +7.06%  [ +3.35%, +10.97%]   +7.16%     -4.27%   +4.26%  +11.32%   -8.18%   4.03  0.064  
+  SHELF             all               120   894  301   +5.82%  [ +2.84%,  +8.74%]   +5.91%     -5.21%   +5.06%   +2.04%   -5.35%   3.91  0.092  
+  SHELF             under $2 billion   20   750  243   +4.32%  [ +2.07%,  +6.60%]   +3.79%     +1.01%   +2.89%   +1.04%   -4.94%   3.86  0.100  CANDIDATE
+  SHELF             announced          20   475  258   +5.15%  [ +2.34%,  +8.00%]   +4.23%     +1.48%   +3.79%   +1.04%   -9.46%   3.75  0.154  CANDIDATE
+  FINANCING_OTHER   single asset        5   273  144   +3.68%  [ +1.33%,  +6.12%]   +3.24%     +1.37%   +0.45%   +5.04%   -9.87%   3.71  0.178  CANDIDATE
+  SHELF             single asset       60   266  137   +7.32%  [ +3.57%, +11.42%]   +5.57%     +3.32%   +6.57%   +2.77%   -8.94%   3.65  0.196  CANDIDATE
+  SHELF             quiet               5   505  235   +2.15%  [ +0.95%,  +3.37%]   +2.06%     +0.48%   +0.62%   +0.98%   -1.82%   3.55  0.250  CANDIDATE
+  ENROLL_CUT        busy day          120    36   25   +8.02%  [ +3.63%, +12.64%]   +5.84%     +2.07%   +8.30%  +14.17%   -1.67%   3.36  0.400  CANDIDATE
+
+  CANDIDATE cells (interval above 0, holds without the top 3, after costs, entering a day late and on isolated events): 45; of them beyond the family luck line (family p < 0.05): 13
+  NEGATIVE CONTROL: in 1 of 20 placebo-as-event draws some cell beats the family luck line (5%; about 5% expected)
+    beside: in one draw 50 of 639 cells' own 95% intervals exclude 0 (cells overlap heavily, so this share swings far from 5% by chance; the luck line is the guard)
+  PLANTED EDGE: SLIP +20 days recentred to +1.44% (3 standard errors): interval lower  +0.49%  ->  FOUND
+
+==============================================================================
+8. SIZING: CONFIRMATION (2022-25, Holm over 5 rules) AND THE FORWARD LOOK (2026), +20 days; counts only
+==============================================================================
+  kind                disc n   net SD  conf n conf finds  2026 n 2026 finds
+  SLIP                  1502  +18.64%    1651     +1.57%       0        n/a
+  LATE_SLIP             1098  +19.03%    1295     +1.81%       0        n/a
+  SLIP_6M                836  +17.68%     894     +2.02%       0        n/a
+  PULLED_EARLIER         392  +16.87%     658     +2.25%       1    +41.94%
+  STOPPED                228  +25.88%     654     +3.46%      54     +8.76%
+  ANR                    923  +15.69%    1433     +1.42%       6    +15.93%
+  COMPLETION_ACTUAL      968  +20.90%    1835     +1.67%      40     +8.22%
+  ENROLL_CUT             152  +21.00%     181     +5.33%       0        n/a
+  ENROLL_RAISE           389  +16.03%     293     +3.20%       0        n/a
+  RESULTS_POSTED         711  +12.97%    1950     +1.00%     408     +1.60%
+  SPONSOR_CHANGE          85  +16.00%     174     +4.15%       9    +13.26%
+  BIG_EDIT               955  +23.44%    1580     +2.02%      64     +7.29%
+  STALE                  308  +20.64%     288     +4.16%       0        n/a
+  LATE_FILING             95  +25.95%     137     +7.58%      21    +14.08%
+  SHELF                  972  +29.19%     988     +3.17%     186     +5.32%
+  FINANCING_PRE          454  +27.97%     267     +5.85%       0        n/a
+  FINANCING_OTHER        880  +30.49%     756     +3.79%     155     +6.09%
+  SPECIALIST_STAKE       375  +26.04%     429     +4.30%      99     +6.51%
+  ('finds': the smallest net return per event the test detects with 80% power; event counts are company-level, priced by the census's series dates, sizes from each company's last discovery-period size)
+
+  written registry_events.csv (returns for discovery rows only), discovery_cells.csv, registry_events.json

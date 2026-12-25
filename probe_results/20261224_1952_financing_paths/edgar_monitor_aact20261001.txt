@@ -1,0 +1,2 @@
+﻿monitor 2026-12-25T00:58:22+00:00: universe 513 companies; ledger 0 rows; open shorts 0
+!! https://www.sec.gov/Archives/edgar/daily-index/2026/QTR4/form.20261224.idx: HTTP 403 after every wait. Signals found so far are written; rerun to continue.

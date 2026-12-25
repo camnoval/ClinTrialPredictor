@@ -284,7 +284,8 @@ hypothesis testing only; trading use needs its author's licence.
 come from `services/repo_files.py`, the readers from `services/run_inputs.py`; the imports
 move when each script is next touched); the drug dictionary is built in three pipeline steps
 and copied by an audit (not merged: D-123); `README.md`'s "Run it" and "Data"
-sections and `config.yaml` describe the parked publishing setup and Gen-1, and are stale.
+sections and `config.yaml` describe the parked publishing setup and Gen-1, and are stale. The AACT slice folders (`data\aact_slices`,
+`data\aact_slices_monthly`) are not yet declared in `data_sources.json` (D-206, D-208).
 
 ## 6. Next steps, in order (D-119, D-120)
 
@@ -334,7 +335,11 @@ D-152: indicative, the edge holds on 154 new results; repeat monthly from mid-Ja
 the market reaction work from D-153 to D-180 is summarised in §2 ("Against the market") and §9,
 in full in archives 6 to 13.
 
-**NEXT CONVERSATION STARTS HERE: registry-change EVENTS (AACT update date = day 0; daily; pre-registered; Bonferroni with all looks).**
+**NEXT CONVERSATION STARTS HERE: read D-213's borrow test (archive 32); keep the monitor and page running.**
+R5 is confirmed on 2022-25 and 2026 (D-210 RESULT), its hedge stays XBI 1:1 and 2009-16 cannot be powered (D-212 RESULT).
+`scripts\run_borrow_history.ps1` (TWS running, ib_async installed and locked) tests R5 on the fees IBKR charged.
+`scripts\run_monitor.ps1 -Contact <email>` daily: signals, real borrow, the forecasts, the page. Open: the S-1/A variant has
+no logged rules; the live universe is the 2026 mapping; data\live and data\sec\reg_heads are not in data_sources.json.
 **The plan of D-181 (steps 1 to 5 done; 5 NOT SHOWN).** The goal: a fair backtest that can show an edge over the
 market if the model has one, then the forward test that confirms it. In order, each step with its
 rule fixed and its sizing worked out before it is built:
@@ -517,105 +522,27 @@ covariates of D-141, with their caveats.
   from the phase, which any market prices (D-178 RESULT); measure against the phase rate.
 - A freeze's eligibility must refuse stale records: half the "still to come" carried an anticipated
   date already past, most of them status UNKNOWN (D-178 RESULT).
-- A strong predictor of outcomes is a weak trade unless its separation is large against the stock's
-  noise; separate the proven pieces (accuracy, the readout jump) from the unproven one (what the
-  market already knows) and test only the last (D-181).
-- A planted-breakage run must restore the file in a `finally`: one piped to `head` died on the closed
-  pipe and left a breakage in the module; the gate caught it (1 failed), not the assistant (D-177).
-- A statistic must read zero under the null it is meant to reject: the Spearman of an announcement
-  return on the model's odds is positive even when the market prices those odds exactly (a high-odds
-  trial rises more often, by less), so D-170's "direction positive" was no evidence (D-176). And a
-  test every feasible outcome of which leaves the plan unchanged should not be built.
-- A probe's match must be as strict as the use it measures: D-171's readout words counted quarterly
-  results and conference notices, so "11 of 13 found" was 2 of 13. Check a sample of hits by eye
-  before reading a probe's totals.
-- A long run starts with positive controls that can stop it: v5's search ran six hours with a
-  query the log had already shown broken (D-159 RESULT 3), because nothing in its first minutes
-  checked that it finds what is known to exist. Reread the RESULT of any constant being reused.
-- Size the sample a test needs before building it, not only its likely verdict: the market test
-  was built, matched, priced and read before anyone computed that 336 events could not separate
-  "priced" from "ignored" (D-166 RESULT). Every figure for that sum was printed by D-161.
-- A loss that is balanced by label can still be selective: D-165 RESULT priced 83.5% of met and
-  86.4% of not-met events, yet the missing stocks are the acquired ones, bought on later news. Name
-  what a loss follows, not only whether it follows the label; and check a company's status on the
-  web when it may have changed past the knowledge cutoff (TBPH was delisted in September 2026).
-- A rehearsal on the development sample is not a test: D-163's rehearsal kept 30 of 32 right rows
-  and dropped 13 of 18 wrong ones, and the fresh sheet came in at 72%, below the cycle before (78%).
-  Once the errors need information the rules are not given (sibling registrations with the same
-  text, a topline outside the corpus), another cycle fits the development rows, not the population.
-- Check every reasonable base before saying a verdict does not depend on one: the assistant
-  checked the population and the matched stage, wrote "does not rest on the base", and the
-  industry stage between them passes (D-154 RESULT, corrected the same day).
-- A control check needs both halves: a positive control (what must be found is found) and a
-  negative control (what must not match does not). D-159 RESULT 3: recall alone passed a query
-  that did not require the drug at all.
-- Test a query against the live service before a bulk run: D-159 RESULT 2's drug search used AND
-  and brackets, which SEC's search does not recognise, and ~7,900 queries found nothing; a
-  positive control (a filing known to exist) now decides the form first.
-- Send a zip only when it carries a run that adds information; a log-only change waits for the
-  next delivery with a run (D-158: v8 cost the owner an install for nothing).
-- A summary line must not rest on an arbitrary order: step 1's "first listed ticker" was the
-  alphabetically first, so GSK's and Novo Nordisk's OTC lines stood in for their NYSE listings
-  (D-154 RESULT). Pick the representative by a stated rule, or print all of them.
-
-- A step can only measure what its inputs hold: D-146's 2a was to give "coverage of each
-  feature" before 2b pinned the data three of them need (the owner reordered, D-147). Check a
-  plan's order against what each step reads.
-
-- A feature rare on the training side gets almost no weight however much it matters later:
-  closing it on training-side arithmetic alone was not a fair test (the owner, D-143). Test a
-  feature where it is common, and say which era a closing figure speaks for.
-- Decide what a match MEANS before designing its review: "is this the right company?" passes
-  Organon & Co. by name, yet its CIK belongs to the 2021 spin-off and 99 of the trials it
-  matched read out before 2017 (D-142 RESULT).
-- Before building a comparison, work out the gain it could show from figures already printed,
-  with its interval, and call it marginal, not a bound: endpoint met's genetic support passed
-  every rule and its gain beyond candidacy was 0.0002 [0.00002, 0.0006] (D-140 RESULT).
-- Recheck a claim against the decision itself before repeating it: the assistant wrote that
-  D-134 ruled candidacy out for endpoint met; D-134 passed it there (D-141).
-- A forum post about how a field is made is a hypothesis: ClinVar's "first submission, never
-  early" date reached back to 1915 in the data. Read the method paper (for Open Targets'
-  dates, Falaguera et al. 2026), then check it in the data.
-- Read a source's release notes for HOW it builds a field, not only which fields it has:
-  26.12's GWAS evidence looked dated and germline, and its gene assignment had been retrained
-  on approved drug targets (found in the release post, not the schema). Likewise a probe
-  that prints years from one date column says nothing about the sources dated by another
-  (1b printed `publicationDate` years; ClinVar and ClinGen date only by `evidenceDate`).
-- A check of "is this named in code" must not read the code that LISTS every file: the
-  data probe's first run found every exclusion rule "named", by the registry's own list
-  (and the Gen-1 inventory's). Test a signal on a case where the answer is known to be no.
-- Before sending a run that needs an outside program, find where the repo used it last:
-  `restore_aact_snapshot.py`'s usage line named the `pgtools` folder, and two of the owner's
-  runs went to finding it.
-- Smoke-run a new reader on real-shaped files, not only synthetic ones: the repo's copy of
-  `mondo_xref.csv` starts with a byte-order mark, which the fail-closed header check caught
-  in the sandbox; the owner's run would otherwise have stopped there. "Appended" means
-  after the last entry: D-134 was first inserted ahead of D-133 (moved before delivery).
-- A checker is tested on fixtures of both kinds: the first 3.12-syntax scan would have
-  flagged valid 3.11 code and missed a real case.
-- `Path.read_text` translates CRLF to LF; a CRLF pattern never matches and `write_text` then
-  saves LF.
-- `Expand-Archive -Force` cannot delete; removals must be declared and checked.
-- A repo-wide check must define the repo explicitly: the sandbox holds only repo files, the
-  owner's checkout does not. A failing test must say what failed.
-- Never rely on the shell's `python`: one run used conda base, not the `.venv`.
-- A delivery is not finished until the zip is attached to the reply.
-- A check meant to prove the code must not depend on the environment (a float comparison
-  across a numpy upgrade could only fail).
-- Check the log's state before acting on an opener's premise (Zenodo was parked; nothing
-  was ever uploaded).
-- Test the CALLER on real-shaped inputs, not only the function it calls: the rule was
-  tested, its loop over every agent was not, and the first test of the fix did not even
-  reproduce the crash (its agent had no dated approvals). A fix's test must fail without it.
-- Compare a run with the run right before it: the assistant first read 1,800 more
-  unresolved agents as D-124's doing, against a figure from a run three changes earlier.
-- A model's mean prediction is not a label rate. The assistant called the early era "about
-  63%" from a model's mean, built fix 1 on it, and the probe found 50.5%. Read the rate.
-- Check which features are SERVED before calling a feature a risk: the worst late-schema
-  fields were already out of the served set (D-60).
-- An anchor-based edit that replaces its anchor must put it back. Inserting D-125 ahead of
-  D-124 ate D-124's heading for four deliveries; a test now checks every summarised
-  decision has its heading in an archive.
+- Placebos that avoid EVERY event of a company are cleaner than random days, so any event near another looks like an edge:
+  D-208's smoke flagged an unplanted kind at t 3.7 beside a planted one. Block only the same kind; test overlap with an
+  isolated subset (D-208).
+- Among some 170 overlapping cells a |t| of 3.7 is luck about 8% of the time, and pure noise raised 1 to 5 per-cell flags a run:
+  choose rules on the family luck line, never on a cell's own interval (D-208).
+- A column missing from early slices may exist under an older name: read the archive's header before calling the data absent
+  (`last_changed_date`, D-208). And check an opener's "never tested" against the ledger: D-207's V1 had traded slips over the
+  whole confirmation period.
+- Placebo days near an endogenous event inherit its cause: financings follow run-ups, so placebos within weeks sit in the run-up.
+  Judge the hedged trade, not the placebo-relative figure (D-208 RESULT).
+- A filing date's close can come before the news's move (offerings priced overnight): enter the day after (D-208 RESULT).
+- A universe chosen by a later outcome (completion by 2025, known in 2026) empties its own future and keeps only what resolved:
+  define membership as of each day (D-208 RESULT).
+- Planted-breakage runs must not write bytecode: a same-size edit restored in the same second ran stale (D-209).
+- A liquidity FILTER can remove the effect it is meant to make tradable; size positions by volume instead (D-209, D-210).
+- An unadjusted reverse split moves the adjusted and actual closes together, so a ratio check cannot see it: check one-day
+  jumps and a second vendor (D-211).
+- A live rule must repeat the backtest's event rule exactly, its dedupe included (D-208 kept one shelf-kind filing in 7 days)
+  (D-211). A backfilled signal is a missed trade, never a late one (D-211).
+- Size a test from its counts BEFORE it runs, and gate it in the code: D-211's history test ran on 18 trades (D-212).
+- Older lessons (from "A strong predictor of outcomes is a weak trade" on): archive 27, verbatim.
 - Older and still binding: pytest collects every `test*` callable, imported ones included;
   Excel rewrites ISO dates and reviewers can edit any cell, so scorers read only the answer
   columns and the row order; pandas reads "NA" as missing, so the pipeline reads CSVs with
@@ -998,3 +925,52 @@ Full entries of D-204, its labels and its build in `docs/Handoff_archive_24.md`.
   months, sponsor then = mapped, S11 x D-180 band jump/spread^2, worst case if vanished, 6-month blocks; PRIMARY 97.5%, V1-V8 99.69%:
   slippage, model+slips, concentration, -1/+3, -6/+12, under $2B, phase 1/2-2, long only. RESULT: all NOT SHOWN (primary -0.65%/mo,
   95% [-1.70, +0.51]); diagnosis: D1 +0.87 (panel sound), readout months -0.10%, other months -0.55% (drift), no size/momentum tilt.
+- **D-208 (2026-12-24, v55)** Registry-change and filing events: 13 registry kinds from monthly slices 2017-26 and 5 filing kinds
+  from the SEC indexes, several borrowed from other markets (lazy prices, earnings-date delays, late filings, specialist stakes,
+  inattention); discovery to 2021 only, own-stock placebos, a family luck line, positive, negative and planted controls; at most 5
+  rules to 2022-25 (Holm), then 2026. Built; sandbox smoke only. Full entries of D-205 RESULT to D-207, D-208, the look ledger and
+  the older lessons in `docs/Handoff_archive_27.md`. Archive 27 SHA-256: 72aea2d94ef80fafd2c791572c0647f37569dab583eb367db6d95da609e2f491
+- **D-208, amended (2026-12-24, the owner: "make the monthly readdout omit the quarterly readings we already have to minimize any
+  time read outs. maximize the infrmation we already have")** The monthly fetch COPIES the 31 quarterly slices that date their
+  updates (2018-04 on; `--reuse data\aact_slices`) instead of downloading them: about 89 archives fetched, not about 120. The 5
+  before 2018-04 date nothing and are fetched. In the 31 months the D-208 columns are carried forward, marked not observed:
+  status, completion and sponsor compare record to record; enrolment, results and titles against the last slice that observed
+  them, dated by the later update (never early); an edit's size only between two observed slices. Smoke (stand-ins, no figure):
+  the same 96 enrolment cuts with and without the reuse; a planted -8% back at +5.8% against +5.9%. Added: a HEADLINE family
+  fixed before the run (every kind and window, subset all): its luck line is lower (3.27 against 4.09 in the smoke), the plant
+  on 91 events passed it (p 0.012), five null seeds did not (smallest 0.66). Rules for 2022-25 come from the headline family;
+  subsets stay exploratory under the full one.
+- **D-208 RESULT (2026-12-24, run `20261224_1603_registry_events`)** Registry: nothing in discovery (no headline cell beyond
+  3.43; the registry follows the topline by a median 11 days); its universe selects on completions known in 2026 (look-ahead).
+  Filings: the strong cells are the placebo artefact and the day after; the S-1/F-1 short survives a day-late entry (+11.5% at
+  20 days [+7.6%, +15.6%], 243 events, every year positive; post hoc).
+- **D-209 (2026-12-24, v56)** The financing paths as trades under leak rules (day-0 universe, day-after entry, day-0 filters);
+  46 variants, a luck line, daily books, a recommendation under criteria fixed in the code; a live EDGAR monitor with an
+  append-only ledger. Built; sandbox smoke only. Full entries of D-208 RESULT and D-209 in `docs/Handoff_archive_28.md`.
+  Archive 28 SHA-256: 4b2c0546b7cec710a1487825c4ecf944f1449fe10157f660d2b0f3d3ffea0028
+- **D-210 (2026-12-24, v57)** The six S-1/F-1 rules logged before 2022-25 (the owner: "yes do them all as long as its
+  realistic to use"): holds 20 and 60, cover at pricing, a prior-return floor, an open entry; a book capped at 10% of daily
+  dollar volume. One confirmation (Holm over six, the family test beside), then 2026 for what passes. D-210 rules SHA-256:
+  a0bcc0619e68d083a37efff99e2c0a8aa36e39c7cb59a1ff8432ae5dc45d953a. Full entry in `docs/Handoff_archive_29.md`. Archive 29 SHA-256: b548fd6a1a9672122cb7d72549be4fd7b750db3f1202b03ba82bdba11edabd57
+- **D-210 RESULT (2026-12-24, run `20261224_2025_confirm_financing`)** R5 CONFIRMED on 2022-25 (98 trades, +16.3% after 1% and
+  50% borrow [+6.8%, +25.0%], family p 0.012) and in 2026 (17 trades, +24.2%, p 0.012); R1, R2, R6 positive but short of
+  Holm; R3 hit by a probable unadjusted split; R4 nothing. Book at $100,000: +17.3% a year at 50% borrow, +1.8% at 100%.
+- **D-211 (2026-12-24, v58)** Bugs fixed (unadjusted splits, ruin, the live dedupe equal to the backtest's, missed signals);
+  R5 made usable (live sizing, a name check, a sizing log); a page from the logs; the frozen rules pre-registered for 2009-16.
+  Full entries of D-210 RESULT and D-211 in `docs/Handoff_archive_30.md`. Archive 30 SHA-256: bdf80245221fb0b8893db1c173b0c602400b0d2d1f9366cec8d44bbf0c1cbffd
+- **D-211 RESULT (2026-12-24, run `20261224_2051_history_audit`)** 2009-16: R5 DOES NOT HOLD on 18 trades (-5.7% after costs,
+  p 0.038; a test too small to judge, not sized first). The artefact audit leaves R5 standing (+27.4% gross without suspects).
+- **D-212 (2026-12-24, v59)** Real borrow fees from IBKR's daily file and an execution guard; three hedges (XBI, beta-scaled,
+  XBI plus micro caps) chosen on 2017-21 by a fixed rule, live only if they cut risk on 2022-26; a powered 2009-16 test, gated
+  at 50 R5 trades before any return. Full entries of D-211 RESULT and D-212 in `docs/Handoff_archive_31.md`.
+  Archive 31 SHA-256: 0a56e2b96f45fc60283276ab9768593d0fbc8ab899679a71aa4a073ce7ed38bd
+- **D-212, amended (2026-12-24, v60; the owner: "havent we already acquired everything from tiingo that we would need from
+  prior runs")** Largely yes: D-197's and D-206's runs cached series from 2008 (Yahoo and Tiingo, delisted names included),
+  and the history test reads them first. Fixed: it took the first cached copy found, so a 2015-on copy could refuse a
+  2012 filing; now the copy that covers the filing date wins. Added `-Offline`: prices from the caches only (SEC is still
+  read for the prospectus symbols); the run tallies each price's source and says what is missing.
+- **D-212 RESULT (2026-12-24, run `20261224_2131_d212`)** H0 (XBI 1:1) stays: no hedge lowered the spread; R5's betas are
+  below 1 and its risk is single-stock (size positions). 2009-16 cannot be powered: 20 R5 trades (41 at most), gate held.
+- **D-213 (2026-12-24, v61)** R5 on IBKR's historical borrow fees, pre-registered (30 executable trades, mean and interval
+  above 0); the page gains the frozen trial forecasts of listed companies reading out within six months, fingerprinted.
+  Full entries of D-212 RESULT and D-213 in `docs/Handoff_archive_32.md`. Archive 32 SHA-256: 5a98196c45d3c3acdba740091410826a5738be09deba7000519fbfc13f1314a2

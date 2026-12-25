@@ -1,0 +1,114 @@
+﻿
+==============================================================================
+D-209: THE FINANCING PATHS AS TRADES (discovery only, to 2021-12-31; known-on-the-day rules; nothing confirms)
+==============================================================================
+  events read 37,775; S-1/F-1 events 831 (confirmation 2022-25 287, discovery 2017-21 512, forward 2026 32)
+  leak rules: day 0 = the EDGAR filing date (public by 10 pm that day); entry the day AFTER; universe membership decided by day 0 (a mapped trial completed 2017..day 0); day-0 filters read prices up to day 0 only
+
+==============================================================================
+2. PRICES: opens, closes, volume; split artefacts; Yahoo against Tiingo
+==============================================================================
+  discovery filing events 4,064; with prices 2,931; left out: no price series 965; no close the day after 168
+  S-1/F-1 with prices: 247; window holds a split-artefact day: 0; membership decided by day 0: 106; with an open the day after: 247
+  Yahoo against Tiingo on the 20-day trade: 11 events in both; differ by over 15%: 0; median gap 0.00 points
+  liquidity on day 0: median dollar volume (20 days) $0.24 million; under $250k: 119 of 237; price under $1: 7 of 247
+
+==============================================================================
+3. EVERY FILING PATH, EXACTLY: entering at the close the day after the filing date, hedged with XBI, before costs
+==============================================================================
+  A short after an S-1/F-1             n  247 | +5:   +1.9% [  -0.6%,  +3.9%] med   +3.3% | +20:  +11.7% [  +7.7%, +15.7%] med  +11.9% | +60:  +18.8% [ +11.5%, +26.1%] med  +25.3% | +120:  +17.2% [  +4.4%, +28.9%] med  +35.5%
+  B short after an S-3/F-3 shelf       n  782 | +5:   -0.0% [  -0.8%,  +0.8%] med   +0.7% | +20:   -0.5% [  -2.4%,  +1.4%] med   +2.3% | +60:   +2.3% [  -1.2%,  +5.7%] med   +8.1% | +120:   +0.2% [  -9.8%,  +7.9%] med  +15.8%
+  C long after a priced deal (424B4)   n  233 | +5:   +1.0% [  -1.1%,  +3.4%] med   -0.5% | +20:   +0.1% [  -2.8%,  +3.3%] med   -1.7% | +60:   +4.6% [  -3.3%, +13.5%] med   -4.9% | +120:   +0.7% [  -7.1%,  +9.5%] med  -14.6%
+  D long after a 424B5, readout due    n  458 | +5:   +1.1% [  -0.1%,  +2.4%] med   -0.7% | +20:   +1.1% [  -1.3%,  +3.7%] med   -3.0% | +60:   +6.6% [  -0.7%, +15.1%] med   -5.5% | +120:  +25.5% [  +5.2%, +50.3%] med   -8.6%
+  E short after a 424B5, none due      n  724 | +5:   +0.3% [  -0.7%,  +1.3%] med   +1.5% | +20:   +1.6% [  -0.5%,  +3.7%] med   +4.2% | +60:   +0.8% [  -3.6%,  +5.0%] med   +9.3% | +120:   -4.2% [ -15.5%,  +5.0%] med  +14.4%
+  F long after a specialist stake      n  386 | +5:   +1.0% [  -0.5%,  +2.4%] med   -0.2% | +20:   +2.0% [  -0.2%,  +4.6%] med   -0.7% | +60:   +1.8% [  -2.6%,  +6.2%] med   -5.1% | +120:   +0.8% [  -6.3%,  +8.1%] med  -11.7%
+  G short after a late-filing notice   n   95 | +5:   -0.1% [  -3.2%,  +2.7%] med   +0.3% | +20:   +1.2% [  -3.0%,  +6.4%] med   +4.9% | +60:   -1.6% [ -11.7%,  +8.7%] med   +5.8% | +120:   +4.8% [  -8.7%, +16.9%] med  +12.2%
+  (a short's figure is the short's return; a long's the long's; no cost; vanished names count 0 for a short, -100% for a long is not applied here: these are descriptions, section 4 trades)
+
+==============================================================================
+4. THE S-1/F-1 SHORT, EVERY VARIANT (rules fixed in this file before the run)
+==============================================================================
+  the prior-20-day thirds (stock less XBI, prices to day 0), fixed here for any later rule: -12.7% and +7.2%
+  variants 46; the luck line (same stocks, random days 20+ trading days from any financing): largest t over every variant reaches 2.71 at its 95th percentile
+  variant                                         n  cos   gross  placebo  net@50%        95% interval  no top3 net@100%  median   >0  worst5%     t  fam p
+  hold 5, close+1                               106   52   +0.1%    -0.8%    -1.9%  [  -6.2%,  +1.8%]    -0.8%    -2.9%   +1.4%  54%   -42.4%  0.04  0.855
+  hold 5, open+1                                106   52   +2.0%    -0.8%    +0.0%  [  -4.2%,  +4.1%]    +2.4%    -1.0%   +3.4%  61%   -41.7%  1.00  0.530
+  hold 5, close+2                               106   52   -0.2%    -0.8%    -2.2%  [  -7.6%,  +2.5%]    +0.1%    -3.1%   +2.0%  61%   -37.8% -0.07  0.880
+  hold 10, close+1                              106   52   +6.2%    -2.1%    +3.2%  [  -1.5%,  +8.1%]    +2.2%    +1.3%   +4.7%  58%   -34.8%  2.67  0.060
+  hold 10, open+1                               106   52   +7.9%    -2.1%    +4.9%  [  -0.3%, +10.3%]    +3.8%    +2.9%   +6.1%  62%   -37.6%  3.28  0.020
+  hold 10, close+2                              105   51   +7.4%    -2.1%    +4.4%  [  -0.1%,  +9.1%]    +2.7%    +2.4%   +4.8%  65%   -36.8%  3.21  0.020
+  hold 20, close+1                              104   50  +13.7%    -4.8%    +8.8%  [  +0.5%, +16.0%]    +8.3%    +4.8%   +9.9%  63%   -45.8%  4.27  0.000
+  hold 20, open+1                               104   50  +15.1%    -4.8%   +10.1%  [  +1.7%, +17.6%]    +9.6%    +6.1%   +8.8%  62%   -46.7%  4.69  0.000
+  hold 20, close+2                              104   50  +13.3%    -4.8%    +8.4%  [  -0.6%, +16.4%]    +8.0%    +4.4%   +9.9%  65%   -41.3%  3.88  0.005
+  hold 40, close+1                              104   50  +17.5%    -7.9%    +8.6%  [  -4.3%, +18.6%]    +9.5%    +0.7%  +11.3%  65%   -38.0%  3.65  0.015
+  hold 40, open+1                               104   50  +18.8%    -7.9%    +9.8%  [  -3.0%, +20.1%]   +10.6%    +1.9%  +13.9%  62%   -40.5%  3.95  0.005
+  hold 40, close+2                              104   50  +15.6%    -7.9%    +6.6%  [  -6.7%, +17.3%]    +7.5%    -1.3%  +12.1%  62%   -39.0%  3.09  0.025
+  hold 60, close+1                              104   50  +20.5%    -4.5%    +7.6%  [  -6.1%, +19.8%]    +7.2%    -4.3%  +15.4%  62%   -73.0%  4.20  0.005
+  hold 60, open+1                               104   50  +21.4%    -4.5%    +8.5%  [  -5.3%, +21.1%]    +7.9%    -3.4%  +16.5%  62%   -76.6%  4.39  0.000
+  hold 60, close+2                              104   50  +20.1%    -4.5%    +7.1%  [  -6.7%, +19.8%]    +6.5%    -4.8%  +13.5%  60%   -63.7%  4.08  0.005
+  hold 120, close+1                             102   50  +20.8%    +3.5%    -4.0%  [ -22.2%, +12.5%]    -2.3%   -27.8%  +13.3%  63%  -174.2%  2.72  0.050
+  hold 120, open+1                              102   50  +22.6%    +3.5%    -2.2%  [ -20.2%, +14.1%]    -0.2%   -26.0%  +13.7%  62%  -166.8%  3.07  0.025
+  hold 120, close+2                             102   50  +20.9%    +3.5%    -3.9%  [ -22.2%, +12.9%]    +0.7%   -27.7%  +12.9%  61%  -167.4%  2.69  0.060
+  hold 20, stop 25%                             104   50  +10.1%    -4.6%    +5.6%  [  -1.1%, +11.9%]    +3.6%    +2.2%   +6.6%  59%   -44.4%  3.16  0.025
+  hold 20, stop 40%                             104   50  +11.5%    -4.8%    +6.8%  [  -1.2%, +14.2%]    +3.9%    +3.2%   +8.6%  62%   -49.7%  3.41  0.020
+  hold 20, cover at pricing                     104   50  +13.2%    -4.5%    +8.7%  [  +0.8%, +15.6%]    +8.4%    +5.2%  +10.8%  64%   -44.1%  4.22  0.005
+  hold 20, membership decided any time (diagnostic)  243  113  +11.7%    -3.5%    +6.7%  [  +2.7%, +10.7%]    +6.7%    +2.8%   +6.9%  60%   -44.7%  6.20  0.000
+  hold 20, under $300 million                    68   34  +12.7%    -2.6%    +7.8%  [  -3.1%, +17.1%]    +6.8%    +3.8%  +11.0%  68%   -54.9%  2.92  0.030
+  hold 20, under $2 billion                      75   39  +12.0%    -2.1%    +7.1%  [  -3.4%, +15.9%]    +6.2%    +3.1%   +9.0%  65%   -50.5%  3.00  0.030
+  hold 20, price $1 or more                      99   47  +13.3%    -4.7%    +8.4%  [  +0.0%, +16.1%]    +7.8%    +4.4%   +9.0%  62%   -46.0%  3.96  0.005
+  hold 20, dollar volume $250k or more           50   32   +9.5%    -7.2%    +4.6%  [  -7.2%, +16.4%]    +4.5%    +0.6%   +6.3%  58%   -53.7%  1.85  0.240
+  hold 20, tradable (price $1+, volume $250k+)   50   32   +9.5%    -7.2%    +4.6%  [  -7.2%, +16.4%]    +4.5%    +0.6%   +6.3%  58%   -53.7%  1.85  0.240
+  hold 20, rose before (top third)               33   27  +13.4%    -5.8%    +8.4%  [  -3.2%, +20.6%]   +14.4%    +4.4%  +11.8%  64%   -40.5%  2.41  0.100
+  hold 20, not fallen before (top two thirds)    72   40  +16.4%    -3.3%   +11.4%  [  +2.9%, +20.0%]    +9.4%    +7.5%  +11.5%  64%   -26.8%  4.61  0.000
+  hold 20, S-1 only                              77   41  +12.7%    -2.7%    +7.7%  [  -2.9%, +17.3%]    +7.1%    +3.7%  +10.8%  66%   -49.3%  3.20  0.025
+  hold 20, no split artefact (diagnostic)       104   50  +13.7%    -4.8%    +8.8%  [  +0.5%, +16.0%]    +8.3%    +4.8%   +9.9%  63%   -45.8%  4.27  0.000
+  hold 20, tradable, stop 40%, cover at pricing   50   32   +6.4%    -6.1%    +2.6%  [  -9.1%, +14.4%]    +0.8%    -0.3%   +8.9%  58%   -59.5%  1.24  0.435
+  hold 60, stop 25%                             104   50   +8.4%    -7.4%    -1.6%  [ -14.4%, +10.2%]    -0.2%   -10.5%   -1.2%  49%   -66.5%  1.65  0.280
+  hold 60, stop 40%                             104   50  +10.3%    -7.2%    -0.5%  [ -14.1%, +12.0%]    +0.4%   -10.3%   +5.5%  55%   -68.8%  1.96  0.215
+  hold 60, cover at pricing                     104   50  +19.8%    -3.2%   +11.0%  [  -3.1%, +22.8%]   +11.0%    +3.2%  +16.5%  64%   -59.9%  4.16  0.005
+  hold 60, membership decided any time (diagnostic)  238  109  +18.8%    -1.9%    +5.9%  [  -1.4%, +13.2%]    +8.2%    -6.0%  +12.4%  63%   -84.2%  6.04  0.000
+  hold 60, under $300 million                    68   34  +17.2%    -1.8%    +4.3%  [ -15.9%, +21.5%]    +3.9%    -7.6%  +19.1%  63%  -108.2%  2.44  0.095
+  hold 60, under $2 billion                      75   39  +16.8%    -1.5%    +3.9%  [ -13.8%, +20.0%]    +3.4%    -8.0%  +16.1%  61%  -101.4%  2.63  0.065
+  hold 60, price $1 or more                      99   47  +20.7%    -2.6%    +7.8%  [  -7.2%, +20.5%]    +7.4%    -4.1%  +16.1%  63%   -77.0%  4.09  0.005
+  hold 60, dollar volume $250k or more           50   32   +9.1%    -7.6%    -3.8%  [ -24.3%, +14.9%]    +4.7%   -15.7%   +6.1%  56%  -120.2%  1.12  0.485
+  hold 60, tradable (price $1+, volume $250k+)   50   32   +9.1%    -7.6%    -3.8%  [ -24.3%, +14.9%]    +4.7%   -15.7%   +6.1%  56%  -120.2%  1.12  0.485
+  hold 60, rose before (top third)               33   27  +27.7%   -18.2%   +14.8%  [  +1.4%, +28.5%]   +14.9%    +2.9%  +16.4%  70%   -40.3%  4.69  0.000
+  hold 60, not fallen before (top two thirds)    72   40  +27.7%    -7.9%   +14.8%  [  +5.2%, +24.2%]   +10.3%    +2.9%  +15.5%  65%   -34.9%  6.92  0.000
+  hold 60, S-1 only                              77   41  +16.7%    -3.1%    +3.8%  [ -13.7%, +19.6%]    +3.3%    -8.1%  +16.1%  61%   -99.5%  2.67  0.060
+  hold 60, no split artefact (diagnostic)       104   50  +20.5%    -4.5%    +7.6%  [  -6.1%, +19.8%]    +7.2%    -4.3%  +15.4%  62%   -73.0%  4.20  0.005
+  hold 60, tradable, stop 40%, cover at pricing   50   32   +2.9%    -7.5%    -3.7%  [ -23.4%, +14.6%]    +1.2%    -9.4%  +10.0%  54%   -70.9%  0.36  0.770
+
+==============================================================================
+6. DAILY BOOKS: at most 10 positions, equity / 10 each, fixed shares, XBI hedge, 1% round trip
+==============================================================================
+  hold 20, close+1                   borrow 50%: a year  +18.1%, volatility  +17.3%, Sharpe  1.05, max drawdown  -18.5%, worst 20 days  -15.7%; trades 104 (skipped, book full: 0); positions open 1.6 on average, some open 65% of days
+  hold 20, close+1                   borrow 100%: a year   +9.3%, volatility  +17.4%, Sharpe  0.60, max drawdown  -21.3%, worst 20 days  -17.0%; trades 104 (skipped, book full: 0); positions open 1.6 on average, some open 65% of days
+    each year: 2017   +3.3%; 2018   +9.5%; 2019  +41.5%; 2020  +55.7%; 2021   -7.8%
+  hold 60, close+1                   borrow 50%: a year  +12.4%, volatility  +36.6%, Sharpe  0.50, max drawdown  -49.6%, worst 20 days  -39.6%; trades 94 (skipped, book full: 10); positions open 4.4 on average, some open 89% of days
+  hold 60, close+1                   borrow 100%: a year   -9.1%, volatility  +38.4%, Sharpe -0.05, max drawdown  -56.9%, worst 20 days  -43.4%; trades 94 (skipped, book full: 10); positions open 4.4 on average, some open 89% of days
+    each year: 2017   -6.9%; 2018   -3.4%; 2019  +68.4%; 2020  +35.8%; 2021  -12.8%
+  hold 20, stop 40%                  borrow 50%: a year  +13.9%, volatility  +14.8%, Sharpe  0.95, max drawdown  -19.3%, worst 20 days  -15.8%; trades 104 (skipped, book full: 0); positions open 1.4 on average, some open 63% of days
+  hold 20, stop 40%                  borrow 100%: a year   +6.3%, volatility  +14.9%, Sharpe  0.49, max drawdown  -20.7%, worst 20 days  -16.9%; trades 104 (skipped, book full: 0); positions open 1.4 on average, some open 63% of days
+    each year: 2017   +3.4%; 2018  +10.0%; 2019  +39.2%; 2020  +22.7%; 2021   -1.5%
+  hold 20, cover at pricing          borrow 50%: a year  +17.8%, volatility  +16.9%, Sharpe  1.06, max drawdown  -17.3%, worst 20 days  -16.2%; trades 104 (skipped, book full: 0); positions open 1.4 on average, some open 62% of days
+  hold 20, cover at pricing          borrow 100%: a year   +9.9%, volatility  +17.0%, Sharpe  0.64, max drawdown  -19.9%, worst 20 days  -17.4%; trades 104 (skipped, book full: 0); positions open 1.4 on average, some open 62% of days
+    each year: 2017   +4.5%; 2018  +12.6%; 2019  +40.5%; 2020  +48.8%; 2021   -7.8%
+  hold 20, membership decided any time (diagnostic) borrow 50%: a year  +35.1%, volatility  +24.3%, Sharpe  1.36, max drawdown  -20.5%, worst 20 days  -15.1%; trades 237 (skipped, book full: 6); positions open 3.6 on average, some open 95% of days
+  hold 20, membership decided any time (diagnostic) borrow 100%: a year  +13.4%, volatility  +24.5%, Sharpe  0.64, max drawdown  -29.5%, worst 20 days  -16.8%; trades 237 (skipped, book full: 6); positions open 3.6 on average, some open 95% of days
+    each year: 2017  +28.3%; 2018  +41.1%; 2019  +93.3%; 2020  +31.6%; 2021   -2.5%
+  hold 20, tradable (price $1+, volume $250k+) borrow 50%: a year   +3.8%, volatility  +13.1%, Sharpe  0.35, max drawdown  -17.0%, worst 20 days  -14.4%; trades 50 (skipped, book full: 0); positions open 0.8 on average, some open 44% of days
+  hold 20, tradable (price $1+, volume $250k+) borrow 100%: a year   -0.1%, volatility  +13.2%, Sharpe  0.06, max drawdown  -20.6%, worst 20 days  -14.6%; trades 50 (skipped, book full: 0); positions open 0.8 on average, some open 44% of days
+    each year: 2017   -2.8%; 2018   -9.4%; 2019  +23.5%; 2020  +24.0%; 2021  -10.5%
+  placebo trades (the same stocks on random days, 20-day short, net at 50% borrow): mean   -8.5%, 95th percentile across 200 draws   -4.6%; the rule's   +8.8%
+
+==============================================================================
+7. RECOMMENDATION (criteria fixed in this file before the run; the owner logs the chosen rules as D-209 before 2022-25)
+==============================================================================
+  criteria: min_events 60, lower_main_above 0.0, family_p_below 0.05, top3_above 0.0, stress_above 0.0, years_positive 4, artefact_free_above 0.0, min_adv 250000.0, min_price 1.0, tradable_share 0.75, max_recommend 3
+  variants passing every criterion: 0 of 46
+  hold 20, close+1: fails on too many untradable names
+  hold 60, close+1: fails on interval reaches 0 at 50% borrow; loses at 100% borrow; too many untradable names
+  NOTHING is recommended: no variant passes every criterion. The failures of the two baselines are above.
+
+  live universe written: 513 companies with a mapped trial completed since 2017 and a symbol (C:\Users\camer\Documents\Coding\novartis\ClinTrialPredictor\data\live\live_universe.csv); the monitor reads it
+  written recommended_rules.json, financing_variants.csv

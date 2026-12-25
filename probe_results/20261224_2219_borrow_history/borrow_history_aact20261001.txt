@@ -1,0 +1,12 @@
+﻿Error 200, reqId 65: No security definition has been found for the request, contract: Stock(symbol='KVUE', exchange='SMART', currency='USD')
+
+==============================================================================
+D-213: R5 ON THE BORROW FEES IBKR CHARGED (historical FEE_RATE; pre-registered)
+==============================================================================
+  R5 trades 115: IB's company is another (refused) 3; covered 84; no IB fee history (IB knows no such stock (delisted?)) 1; no fee on the entry day (before IB's history) 27
+  entry-day fees (covered 84): median 0.3%, 75th 1.2%, 90th 2.9%; over 50%: 0%; over 100%: 0%
+  gross before costs: executable  +30.9% (84); not executable    n/a (0); uncovered  +29.0% (31: delisted or before IB's history, the survivorship side)
+  executable trades, net of 1% and the fees charged:  +29.6% [ +20.5%,  +37.5%], median  +34.6%; at the assumed 50%:  +17.8%; mean fee paid over the hold   +0.2%
+    each year: 2024  +21.3% (34); 2025  +35.0% (33); 2026  +35.9% (17)
+
+  PRE-REGISTERED: R5 HOLDS ON REAL FEES

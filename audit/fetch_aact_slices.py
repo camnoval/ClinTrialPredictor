@@ -14,6 +14,12 @@ in a browser, copy the monthly archive links (or one, to show the pattern) into 
 
   .venv\\Scripts\\python.exe audit\\fetch_aact_slices.py --ids <csv files with nct_id> [--first 2016 --last 2025]
       [--urls links.txt] [--discover-only] [--allow-full]
+
+D-208 (2026-12-24): --monthly takes one archive a month instead of a quarter (registry changes dated to the
+update that made them, not the quarter's last); write those to their own folder (--out data\\aact_slices_monthly).
+Each archive's studies header goes into manifest.jsonl, so the columns of the older layouts can be checked.
+--reuse DIR (with --monthly; the owner, 2026-12-24): a month whose chosen archive is already sliced in DIR (the quarterly
+slices) is copied from there, not downloaded, when that slice dates updates (aact_slices.reusable); its manifest line says so.
 """
 from __future__ import annotations
 
@@ -25,6 +31,7 @@ import hashlib
 import io
 import json
 import os
+import shutil
 import sys
 import tempfile
 import time
@@ -156,6 +163,27 @@ def slice_zip(z: zipfile.ZipFile, ids: set) -> tuple:
     return A.join(studies, sponsors), {"studies": si, "sponsors": pi}
 
 
+def slice_header(path: Path) -> list:
+    with gzip.open(path, "rt", encoding="utf-8", newline="") as h:
+        return next(csv.reader(h), [])
+
+
+def reuse_slices(chosen: dict, out: Path, folder: Path) -> list:
+    """D-208: copy each chosen archive already sliced in `folder` (and reusable) into `out`; -> the months copied."""
+    done = []
+    out.mkdir(parents=True, exist_ok=True)
+    for k, (d, _u) in sorted(chosen.items()):
+        src, dst = folder / f"{d:%Y%m%d}.csv.gz", out / f"{d:%Y%m%d}.csv.gz"
+        if dst.exists() or not src.exists() or not A.reusable(slice_header(src)):
+            continue
+        shutil.copyfile(src, dst)
+        with (out / "manifest.jsonl").open("a", encoding="utf-8") as h:
+            h.write(json.dumps(dict(quarter=str(k), archive=d.isoformat(), reused_from=str(src), header=slice_header(dst),
+                                    sha256=hashlib.sha256(dst.read_bytes()).hexdigest())) + "\n")
+        done.append(str(k))
+    return done
+
+
 def main(make_session=session) -> int:
     sys.stdout.reconfigure(errors="backslashreplace")
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
@@ -166,6 +194,8 @@ def main(make_session=session) -> int:
     ap.add_argument("--out", type=Path, default=OUT)
     ap.add_argument("--discover-only", action="store_true")
     ap.add_argument("--allow-full", action="store_true")
+    ap.add_argument("--monthly", action="store_true", help="D-208: one archive a month (default: one a quarter)")
+    ap.add_argument("--reuse", type=Path, default=None, help="D-208: copy months already sliced in this folder instead of downloading")
     ap.add_argument("--pages-dir", type=Path, default=None, help="D-206: archive pages saved from a signed-in browser (*.htm, *.html)")
     ap.add_argument("--cookie-file", type=Path, default=None, help="D-206: the browser's Cookie header for AACT, one line (never printed)")
     args = ap.parse_args()
@@ -233,16 +263,21 @@ def main(make_session=session) -> int:
     args.out.mkdir(parents=True, exist_ok=True)
     with (args.out / "archive_links.csv").open("w", newline="", encoding="utf-8") as h:
         csv.writer(h).writerows([("date", "url")] + [(d.isoformat(), u) for d, u in links])
-    q = A.quarterly(links, args.first, args.last)
-    missing = [f"{y}-{m:02d}" for y in range(args.first, args.last + 1) for m in A.QUARTER_MONTHS
+    months = range(1, 13) if args.monthly else A.QUARTER_MONTHS
+    lag = A.MAX_LAG_DAYS_MONTHLY if args.monthly else A.MAX_LAG_DAYS
+    q = A.monthly(links, args.first, args.last) if args.monthly else A.quarterly(links, args.first, args.last)
+    missing = [f"{y}-{m:02d}" for y in range(args.first, args.last + 1) for m in months
                if (y, m) not in {(k.year, k.month) for k in q}]
-    print(f"  quarters {len(q)} of {4 * (args.last - args.first + 1)}" + (f"; without an archive within {A.MAX_LAG_DAYS} days: "
-          + ", ".join(missing) if missing else ""))
+    print(f"  {'months' if args.monthly else 'quarters'} {len(q)} of {len(months) * (args.last - args.first + 1)}"
+          + (f"; without an archive within {lag} days: " + ", ".join(missing) if missing else ""))
     if args.discover_only:
         for k, (d, u) in sorted(q.items()):
             print(f"    {k}: {d} {u}")
         return 0
     skipped, done = [], 0
+    reused = reuse_slices(q, args.out, args.reuse) if args.monthly and args.reuse else []
+    if args.reuse:
+        print(f"  reused from {args.reuse}: {len(reused)} month(s), not downloaded" + (f" ({reused[0]} to {reused[-1]})" if reused else ""))
     for k, (d, u) in sorted(q.items()):
         out = args.out / f"{d:%Y%m%d}.csv.gz"
         if out.exists():

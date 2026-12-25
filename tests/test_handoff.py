@@ -32,6 +32,12 @@ ARCHIVE_23 = DOCS / "Handoff_archive_23.md"          # D-204: D-203
 ARCHIVE_24 = DOCS / "Handoff_archive_24.md"          # D-204 RESULT: D-204 in full
 ARCHIVE_25 = DOCS / "Handoff_archive_25.md"          # D-205: D-204 RESULT (the run)
 ARCHIVE_26 = DOCS / "Handoff_archive_26.md"          # D-205 RESULT: D-205
+ARCHIVE_27 = DOCS / "Handoff_archive_27.md"          # D-208: D-205 RESULT to D-207 in full, D-208, the look ledger, lessons
+ARCHIVE_28 = DOCS / "Handoff_archive_28.md"          # D-208 RESULT and D-209
+ARCHIVE_29 = DOCS / "Handoff_archive_29.md"          # D-210
+ARCHIVE_30 = DOCS / "Handoff_archive_30.md"          # D-210 RESULT and D-211
+ARCHIVE_31 = DOCS / "Handoff_archive_31.md"          # D-211 RESULT and D-212
+ARCHIVE_32 = DOCS / "Handoff_archive_32.md"          # D-212 RESULT and D-213
 _SHA_2 = re.compile(r"Archive 2 SHA-256: ([0-9a-f]{64})")
 _SHA_3 = re.compile(r"Archive 3 SHA-256: ([0-9a-f]{64})")
 _SHA_4 = re.compile(r"Archive 4 SHA-256: ([0-9a-f]{64})")
@@ -57,6 +63,12 @@ _SHA_23 = re.compile(r"Archive 23\s+SHA-256: ([0-9a-f]{64})")
 _SHA_24 = re.compile(r"Archive 24\s+SHA-256: ([0-9a-f]{64})")
 _SHA_25 = re.compile(r"Archive 25\s+SHA-256: ([0-9a-f]{64})")
 _SHA_26 = re.compile(r"archive 26 SHA-256: [0-9a-f]{16}\.\.\.; full: ([0-9a-f]{64})")
+_SHA_27 = re.compile(r"Archive 27 SHA-256:\s+([0-9a-f]{64})")
+_SHA_28 = re.compile(r"Archive 28 SHA-256:\s+([0-9a-f]{64})")
+_SHA_29 = re.compile(r"Archive 29 SHA-256:\s+([0-9a-f]{64})")
+_SHA_30 = re.compile(r"Archive 30 SHA-256:\s+([0-9a-f]{64})")
+_SHA_31 = re.compile(r"Archive 31 SHA-256:\s+([0-9a-f]{64})")
+_SHA_32 = re.compile(r"Archive 32 SHA-256:\s+([0-9a-f]{64})")
 _HEADING = re.compile(r"^\*\*(D-\d+) ", re.MULTILINE)
 _SUMMARY_ID = re.compile(r"^- \*\*(D-\d+)\*\*", re.MULTILINE)
 # The current file must stay readable whole by a new session; the old one reached 7,600 lines
@@ -116,6 +128,12 @@ def test_every_decision_the_summary_names_has_its_heading_in_an_archive():
     headed |= set(_HEADING.findall(ARCHIVE_24.read_text(encoding="utf-8")))
     headed |= set(_HEADING.findall(ARCHIVE_25.read_text(encoding="utf-8")))
     headed |= set(_HEADING.findall(ARCHIVE_26.read_text(encoding="utf-8")))
+    headed |= set(_HEADING.findall(ARCHIVE_27.read_text(encoding="utf-8")))
+    headed |= set(_HEADING.findall(ARCHIVE_28.read_text(encoding="utf-8")))
+    headed |= set(_HEADING.findall(ARCHIVE_29.read_text(encoding="utf-8")))
+    headed |= set(_HEADING.findall(ARCHIVE_30.read_text(encoding="utf-8")))
+    headed |= set(_HEADING.findall(ARCHIVE_31.read_text(encoding="utf-8")))
+    headed |= set(_HEADING.findall(ARCHIVE_32.read_text(encoding="utf-8")))
     headed |= set(_HEADING.findall(CURRENT.read_text(encoding="utf-8")))
     named = set(_SUMMARY_ID.findall(CURRENT.read_text(encoding="utf-8")))
     assert named, "the summary names no decision"
@@ -288,3 +306,50 @@ def test_archive_26_is_unchanged_since_it_was_made():
     assert m, "Handoff.md must record archive 26's SHA-266"
     assert hashlib.sha256(ARCHIVE_26.read_bytes()).hexdigest() == m.group(1), (
         "docs/Handoff_archive_26.md changed; it is frozen")
+
+
+def test_archive_27_is_unchanged_since_it_was_made():
+    m = _SHA_27.search(CURRENT.read_text(encoding="utf-8"))
+    assert m, "Handoff.md must record archive 27's SHA-256"
+    assert hashlib.sha256(ARCHIVE_27.read_bytes()).hexdigest() == m.group(1), (
+        "docs/Handoff_archive_27.md changed; it is frozen")
+
+
+def test_archive_27_holds_the_decisions_it_names():
+    headed = set(_HEADING.findall(ARCHIVE_27.read_text(encoding="utf-8")))
+    assert {"D-205", "D-206", "D-207", "D-208"} <= headed, sorted(headed)
+
+
+def test_archive_28_is_unchanged_since_it_was_made():
+    m = _SHA_28.search(CURRENT.read_text(encoding="utf-8"))
+    assert m, "Handoff.md must record archive 28's SHA-256"
+    assert hashlib.sha256(ARCHIVE_28.read_bytes()).hexdigest() == m.group(1), "docs/Handoff_archive_28.md changed; it is frozen"
+    assert {"D-208", "D-209"} <= set(_HEADING.findall(ARCHIVE_28.read_text(encoding="utf-8")))
+
+
+def test_archive_29_is_unchanged_since_it_was_made():
+    m = _SHA_29.search(CURRENT.read_text(encoding="utf-8"))
+    assert m, "Handoff.md must record archive 29's SHA-256"
+    assert hashlib.sha256(ARCHIVE_29.read_bytes()).hexdigest() == m.group(1), "docs/Handoff_archive_29.md changed; it is frozen"
+    assert "D-210" in set(_HEADING.findall(ARCHIVE_29.read_text(encoding="utf-8")))
+
+
+def test_archive_30_is_unchanged_since_it_was_made():
+    m = _SHA_30.search(CURRENT.read_text(encoding="utf-8"))
+    assert m, "Handoff.md must record archive 30's SHA-256"
+    assert hashlib.sha256(ARCHIVE_30.read_bytes()).hexdigest() == m.group(1), "docs/Handoff_archive_30.md changed; it is frozen"
+    assert {"D-210", "D-211"} <= set(_HEADING.findall(ARCHIVE_30.read_text(encoding="utf-8")))
+
+
+def test_archive_31_is_unchanged_since_it_was_made():
+    m = _SHA_31.search(CURRENT.read_text(encoding="utf-8"))
+    assert m, "Handoff.md must record archive 31's SHA-256"
+    assert hashlib.sha256(ARCHIVE_31.read_bytes()).hexdigest() == m.group(1), "docs/Handoff_archive_31.md changed; it is frozen"
+    assert {"D-211", "D-212"} <= set(_HEADING.findall(ARCHIVE_31.read_text(encoding="utf-8")))
+
+
+def test_archive_32_is_unchanged_since_it_was_made():
+    m = _SHA_32.search(CURRENT.read_text(encoding="utf-8"))
+    assert m, "Handoff.md must record archive 32's SHA-256"
+    assert hashlib.sha256(ARCHIVE_32.read_bytes()).hexdigest() == m.group(1), "docs/Handoff_archive_32.md changed; it is frozen"
+    assert {"D-212", "D-213"} <= set(_HEADING.findall(ARCHIVE_32.read_text(encoding="utf-8")))

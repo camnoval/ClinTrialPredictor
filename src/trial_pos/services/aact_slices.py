@@ -17,7 +17,12 @@ from typing import Iterable, Mapping, Optional, Sequence
 STUDY_COLUMNS = ("nct_id", "overall_status", "study_first_submitted_date", "start_date", "start_date_type",
                  "primary_completion_date", "primary_completion_date_type", "primary_completion_month_year",
                  "completion_date", "completion_date_type", "last_update_posted_date", "last_update_submitted_date",
-                 "phase")
+                 "phase",
+                 # D-208 (2026-12-24): the registry-change events. The enrolment target, why a trial stopped, the results
+                 # posting, the title (an edit's size), and the names the archives used before ClinicalTrials.gov's 2017
+                 # renaming (first_received_date, last_changed_date): the first slices lacked every update date.
+                 "enrollment", "enrollment_type", "why_stopped", "results_first_posted_date", "results_first_submitted_date",
+                 "first_received_results_date", "brief_title", "first_received_date", "last_changed_date")
 SPONSOR_COLUMNS = ("nct_id", "agency_class", "lead_or_collaborator", "name")
 TABLES = ("studies.txt", "sponsors.txt")
 CHUNK = 8 * 1024 * 1024
@@ -25,6 +30,7 @@ HREF = re.compile(r"""href=["']([^"']+?\.zip)["']""", re.I)
 STAMP = re.compile(r"(20\d{2})(\d{2})(\d{2})")
 QUARTER_MONTHS = (1, 4, 7, 10)
 MAX_LAG_DAYS = 45
+MAX_LAG_DAYS_MONTHLY = 20           # D-208: a monthly archive is made in the month's first days
 
 
 def archive_links(html: str, base: str = "") -> list:
@@ -56,6 +62,28 @@ def quarterly(links: Sequence, first: int, last: int, max_lag: int = MAX_LAG_DAY
             if cand:
                 out[q] = min(cand)
     return out
+
+
+def monthly(links: Sequence, first: int, last: int, max_lag: int = MAX_LAG_DAYS_MONTHLY) -> dict:
+    """D-208: {month start: (date, url)}: for each month the first archive on or after its first day, within max_lag."""
+    out = {}
+    for y in range(first, last + 1):
+        for m in range(1, 13):
+            q = date(y, m, 1)
+            cand = [(d, u) for d, u in links if d >= q and (d - q).days <= max_lag]
+            if cand:
+                out[q] = min(cand)
+    return out
+
+
+REUSE_NEEDS = ("last_update_posted_date", "primary_completion_date_type", "overall_status")
+
+
+def reusable(header: Sequence[str]) -> bool:
+    """D-208 (the owner: "omit the quarterly readings we already have"): a slice already on disk stands in for the same
+    archive's monthly slice when it dates updates and marks completion types; it lacks the D-208 columns, which the
+    probe then compares against the last slice that has them."""
+    return all(c in header for c in REUSE_NEEDS)
 
 
 class RangeFile(io.RawIOBase):
@@ -156,7 +184,7 @@ def slice_table(lines: Iterable[str], ids: set, keep: Sequence[str], lead_only: 
         if lead_only and "lead_or_collaborator" in pos and f[pos["lead_or_collaborator"]].lower() != "lead":
             continue
         rows.append({c: f[i] for c, i in pos.items()})
-    return rows, {"found": sorted(pos), "skipped": skipped}
+    return rows, {"found": sorted(pos), "skipped": skipped, "header": header}
 
 
 def join(studies: Sequence[Mapping], sponsors: Sequence[Mapping]) -> list:

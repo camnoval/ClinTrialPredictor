@@ -1,0 +1,10 @@
+﻿
+==============================================================================
+D-212: THE POWERED 2009-16 TEST OF THE FROZEN D-210 RULES (sized first; prices to 2017-04-30)
+==============================================================================
+  rules digest a0bcc0619e68d083a37efff99e2c0a8aa36e39c7cb59a1ff8432ae5dc45d953a; the gate: 50 R5 trades
+  2009-16 S-1/F-1 events of companies in the universe on the day: 117
+  prices: the caches ONLY (offline): no Yahoo or Tiingo request
+  symbols and prices: no prices: not in the caches (offline) 21; no symbol (dated or stated) 73; priced (dated symbol; cache tiingo 2008-) 8; priced (dated symbol; cache yahoo 2008-) 12; priced (stated symbol; cache yahoo 2008-) 3
+  THE GATE: R5 trades possible 20 (dates and prices up to day 0 only); needs 50
+  NOT POWERED: 20 R5 trades. No return was read; D-211's result stands alone. 21 filings lack cached prices: run without --offline to ask Yahoo, then Tiingo, for them.

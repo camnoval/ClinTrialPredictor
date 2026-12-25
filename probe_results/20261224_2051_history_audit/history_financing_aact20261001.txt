@@ -1,0 +1,50 @@
+﻿
+==============================================================================
+D-211: THE FROZEN D-210 RULES ON 2009-16 (out of sample; pre-registered; prices to 2017-04-30)
+==============================================================================
+  rules digest a0bcc0619e68d083a37efff99e2c0a8aa36e39c7cb59a1ff8432ae5dc45d953a
+  companies 759; S-1/F-1 events 2009-16 516; of those with a dated symbol that year 44
+  in the universe on the day and priced: 20
+
+==============================================================================
+HISTORY 2009-16: the six frozen rules (Holm over six at 2.5% beside the pre-registered R5 test)
+==============================================================================
+  rule     n  cos   gross  net@50%        95% interval  no top3 net@100%  median      t      p family p  verdict
+  R1      20   17   +4.1%    -0.9%  [ -13.0%, +12.5%]    +3.4%    -4.9%   +5.9%   0.70  0.140    0.242  not confirmed
+       each year at 50% borrow: 2009  -26.2%; 2010   +2.1%; 2011  +11.8%; 2012   +8.3%; 2013  +20.7%; 2014  -11.7%; 2015  +13.8%; 2016  -13.3%
+  R2      20   17   +4.1%    +0.1%  [ -12.5%, +12.7%]    +4.8%    -2.9%   +6.1%   0.72  0.150    0.240  not confirmed
+       each year at 50% borrow: 2009  -26.2%; 2010   +2.1%; 2011  +11.8%; 2012   +8.2%; 2013  +20.7%; 2014   -2.9%; 2015   +8.9%; 2016  -10.8%
+  R3      20   17   +1.5%    -6.2%  [ -30.3%, +14.5%]    +6.6%   -13.0%   +9.6%   0.14  0.124    0.376  not confirmed
+       each year at 50% borrow: 2009  -35.1%; 2010  -12.2%; 2011  +27.5%; 2012  +27.1%; 2013  +19.2%; 2014   -2.9%; 2015   +8.9%; 2016  -50.8%
+  R4      18   15   +3.8%    -1.2%  [ -15.0%, +14.0%]    +3.7%    -5.2%   +6.1%   0.59  0.138    0.262  not confirmed
+       each year at 50% borrow: 2009  -26.2%; 2010   +6.8%; 2011  +11.8%; 2012   +8.3%; 2013  +20.7%; 2014  -20.7%; 2015  +13.8%; 2016  -13.3%
+  R5      18   15   +7.2%    -5.7%  [ -33.1%, +17.7%]    +9.6%   -17.6%   +1.4%   0.61  0.038    0.260  not confirmed
+       each year at 50% borrow: 2009  -35.1%; 2010   +8.2%; 2011  +27.5%; 2012  +25.7%; 2013  +23.3%; 2014   -0.1%; 2015   +2.9%; 2016  -54.0%
+  R6      20   17   +6.3%    +1.3%  [ -10.5%, +13.9%]    +6.2%    -2.7%   +6.8%   1.17  0.076    0.146  not confirmed
+       each year at 50% borrow: 2009  -27.0%; 2010   +5.7%; 2011  +10.6%; 2012   +9.9%; 2013  +20.4%; 2014   -5.6%; 2015  +13.8%; 2016   -6.9%
+  R1 book $100,000, borrow 50%: a year   -0.6%, Sharpe -0.20, max drawdown  -10.2%, worst 20 days   -6.3%; trades 18, skipped 2; dollars at work $1,667 on average (2% of equity)
+  R1 book $100,000, borrow 100%: a year   -1.4%, Sharpe -0.49, max drawdown  -14.3%, worst 20 days   -6.7%; trades 18, skipped 2; dollars at work $1,667 on average (2% of equity)
+  R1 book $1,000,000, borrow 50%: a year   -0.6%, Sharpe -0.23, max drawdown  -10.4%, worst 20 days   -6.3%; trades 18, skipped 2; dollars at work $13,159 on average (1% of equity)
+  R1 book $1,000,000, borrow 100%: a year   -1.2%, Sharpe -0.49, max drawdown  -13.7%, worst 20 days   -6.7%; trades 18, skipped 2; dollars at work $13,159 on average (1% of equity)
+  R2 book $100,000, borrow 50%: a year   -0.4%, Sharpe -0.14, max drawdown  -10.2%, worst 20 days   -6.3%; trades 18, skipped 2; dollars at work $1,204 on average (1% of equity)
+  R2 book $100,000, borrow 100%: a year   -1.0%, Sharpe -0.37, max drawdown  -13.4%, worst 20 days   -6.7%; trades 18, skipped 2; dollars at work $1,204 on average (1% of equity)
+  R2 book $1,000,000, borrow 50%: a year   -0.6%, Sharpe -0.27, max drawdown  -10.7%, worst 20 days   -6.3%; trades 18, skipped 2; dollars at work $9,611 on average (1% of equity)
+  R2 book $1,000,000, borrow 100%: a year   -1.1%, Sharpe -0.46, max drawdown  -13.4%, worst 20 days   -6.7%; trades 18, skipped 2; dollars at work $9,611 on average (1% of equity)
+  R3 book $100,000, borrow 50%: a year   -1.2%, Sharpe -0.29, max drawdown  -14.9%, worst 20 days   -6.7%; trades 18, skipped 2; dollars at work $2,421 on average (2% of equity)
+  R3 book $100,000, borrow 100%: a year   -2.5%, Sharpe -0.63, max drawdown  -20.6%, worst 20 days   -7.5%; trades 18, skipped 2; dollars at work $2,421 on average (2% of equity)
+  R3 book $1,000,000, borrow 50%: a year   -1.0%, Sharpe -0.28, max drawdown  -13.3%, worst 20 days   -6.7%; trades 18, skipped 2; dollars at work $20,016 on average (2% of equity)
+  R3 book $1,000,000, borrow 100%: a year   -2.1%, Sharpe -0.58, max drawdown  -20.2%, worst 20 days   -7.5%; trades 18, skipped 2; dollars at work $20,016 on average (2% of equity)
+  R4 book $100,000, borrow 50%: a year   -0.7%, Sharpe -0.23, max drawdown  -10.6%, worst 20 days   -6.3%; trades 16, skipped 2; dollars at work $1,467 on average (1% of equity)
+  R4 book $100,000, borrow 100%: a year   -1.3%, Sharpe -0.49, max drawdown  -14.0%, worst 20 days   -6.7%; trades 16, skipped 2; dollars at work $1,467 on average (1% of equity)
+  R4 book $1,000,000, borrow 50%: a year   -0.7%, Sharpe -0.27, max drawdown  -11.0%, worst 20 days   -6.3%; trades 16, skipped 2; dollars at work $11,744 on average (1% of equity)
+  R4 book $1,000,000, borrow 100%: a year   -1.2%, Sharpe -0.51, max drawdown  -13.7%, worst 20 days   -6.7%; trades 16, skipped 2; dollars at work $11,744 on average (1% of equity)
+  R5 book $100,000, borrow 50%: a year   -0.8%, Sharpe -0.16, max drawdown  -12.1%, worst 20 days   -6.7%; trades 16, skipped 2; dollars at work $4,261 on average (4% of equity)
+  R5 book $100,000, borrow 100%: a year   -3.0%, Sharpe -0.64, max drawdown  -23.2%, worst 20 days   -7.5%; trades 16, skipped 2; dollars at work $4,261 on average (4% of equity)
+  R5 book $1,000,000, borrow 50%: a year   -0.6%, Sharpe -0.13, max drawdown  -12.1%, worst 20 days   -6.7%; trades 16, skipped 2; dollars at work $34,112 on average (3% of equity)
+  R5 book $1,000,000, borrow 100%: a year   -2.3%, Sharpe -0.54, max drawdown  -19.3%, worst 20 days   -7.5%; trades 16, skipped 2; dollars at work $34,112 on average (3% of equity)
+  R6 book $100,000, borrow 50%: a year   -0.1%, Sharpe -0.03, max drawdown   -9.8%, worst 20 days   -6.0%; trades 18, skipped 2; dollars at work $1,667 on average (2% of equity)
+  R6 book $100,000, borrow 100%: a year   -0.9%, Sharpe -0.30, max drawdown  -12.1%, worst 20 days   -6.4%; trades 18, skipped 2; dollars at work $1,667 on average (2% of equity)
+  R6 book $1,000,000, borrow 50%: a year   -0.2%, Sharpe -0.06, max drawdown   -9.8%, worst 20 days   -6.0%; trades 18, skipped 2; dollars at work $13,159 on average (1% of equity)
+  R6 book $1,000,000, borrow 100%: a year   -0.8%, Sharpe -0.30, max drawdown  -11.8%, worst 20 days   -6.4%; trades 18, skipped 2; dollars at work $13,159 on average (1% of equity)
+
+  PRE-REGISTERED: R5 DOES NOT HOLD in 2009-16 (p 0.038, net -5.7% on 18 trades)

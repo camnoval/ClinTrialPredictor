@@ -1,0 +1,12 @@
+{
+ "gate": 20,
+ "min_trades": 50,
+ "powered": false,
+ "symbols": {
+  "no symbol (dated or stated)": 73,
+  "priced (dated symbol; cache yahoo 2008-)": 12,
+  "no prices: not in the caches (offline)": 21,
+  "priced (dated symbol; cache tiingo 2008-)": 8,
+  "priced (stated symbol; cache yahoo 2008-)": 3
+ }
+}

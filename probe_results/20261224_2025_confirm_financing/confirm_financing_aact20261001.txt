@@ -1,0 +1,70 @@
+﻿C:\Users\camer\Documents\Coding\novartis\ClinTrialPredictor\src\trial_pos\services\financing_paths.py:256: RuntimeWarning: invalid value encountered in scalar power
+  ann = float(eq[-1] ** (252 / max(n, 1)) - 1)
+
+==============================================================================
+D-210: THE ONE CONFIRMATION OF THE S-1/F-1 RULES, 2022-25 (then 2026 for any that pass)
+==============================================================================
+  rules digest a0bcc0619e68d083a37efff99e2c0a8aa36e39c7cb59a1ff8432ae5dc45d953a (docs/Handoff.md records it; the gate checks it)
+    R1: hold 20, entry close+1, cover at pricing False, prior floor None
+    R2: hold 20, entry close+1, cover at pricing True, prior floor None
+    R3: hold 60, entry close+1, cover at pricing True, prior floor None
+    R4: hold 20, entry close+1, cover at pricing False, prior floor -0.1268271248731193
+    R5: hold 60, entry close+1, cover at pricing False, prior floor -0.1268271248731193
+    R6: hold 20, entry open+1, cover at pricing False, prior floor None
+  2022-25 S-1/F-1 events of companies in the universe on the day, priced: 188
+
+==============================================================================
+CONFIRMATION 2022-25 (Holm over the six at one-sided 2.5%; placebo nulls from the same stocks)
+==============================================================================
+  rule     n  cos   gross  net@50%        95% interval  no top3 net@100%  median      t      p family p  verdict
+  R1     188   73  +11.5%    +6.5%  [  +0.7%, +12.0%]    +8.9%    +2.5%   +9.2%   4.01  0.020    0.228  not confirmed
+       each year at 50% borrow: 2022  -31.7%; 2023  +14.5%; 2024   +7.3%; 2025   +9.3%
+  R2     188   73  +11.2%    +6.7%  [  +1.3%, +11.9%]    +9.0%    +3.1%   +8.3%   4.15  0.010    0.210  not confirmed
+       each year at 50% borrow: 2022  -18.8%; 2023  +13.8%; 2024   +6.2%; 2025   +8.3%
+  R3     188   73  +11.8%    +2.0%  [ -28.2%, +19.0%]   +15.5%    -6.8%  +18.6%   0.87  0.646    0.834  not confirmed
+       each year at 50% borrow: 2022   -2.0%; 2023  +22.2%; 2024   +6.3%; 2025  -16.9%
+  R4      98   58   +6.4%    +1.4%  [  -7.2%,  +9.9%]    +6.3%    -2.6%   +6.9%   1.39  0.376    0.754  not confirmed
+       each year at 50% borrow: 2022  -68.8%; 2023  +12.7%; 2024   +3.6%; 2025   +4.2%
+  R5      98   58  +29.2%   +16.3%  [  +6.8%, +25.0%]   +19.6%    +4.4%  +18.4%   6.63  0.000    0.012  CONFIRMED
+       each year at 50% borrow: 2022   -5.6%; 2023  +25.8%; 2024   +8.2%; 2025  +22.5%
+  R6     188   73  +12.9%    +7.9%  [  +2.0%, +13.6%]   +10.3%    +4.0%  +10.5%   4.40  0.010    0.166  not confirmed
+       each year at 50% borrow: 2022  -31.9%; 2023  +15.6%; 2024   +9.4%; 2025  +10.5%
+  R1 book $100,000, borrow 50%: a year  +22.9%, Sharpe  0.90, max drawdown  -39.3%, worst 20 days  -28.0%; trades 176, skipped 12; dollars at work $28,273 on average (28% of equity)
+  R1 book $100,000, borrow 100%: a year   +9.5%, Sharpe  0.46, max drawdown  -43.1%, worst 20 days  -32.6%; trades 176, skipped 12; dollars at work $28,273 on average (28% of equity)
+  R1 book $1,000,000, borrow 50%: a year   +5.0%, Sharpe  0.38, max drawdown  -27.5%, worst 20 days  -20.1%; trades 176, skipped 12; dollars at work $108,088 on average (11% of equity)
+  R1 book $1,000,000, borrow 100%: a year   +0.7%, Sharpe  0.13, max drawdown  -30.3%, worst 20 days  -20.4%; trades 176, skipped 12; dollars at work $108,088 on average (11% of equity)
+  R2 book $100,000, borrow 50%: a year  +23.1%, Sharpe  0.96, max drawdown  -28.7%, worst 20 days  -26.9%; trades 176, skipped 12; dollars at work $25,191 on average (25% of equity)
+  R2 book $100,000, borrow 100%: a year  +11.5%, Sharpe  0.55, max drawdown  -31.4%, worst 20 days  -30.5%; trades 176, skipped 12; dollars at work $25,191 on average (25% of equity)
+  R2 book $1,000,000, borrow 50%: a year   +4.0%, Sharpe  0.33, max drawdown  -22.3%, worst 20 days  -20.2%; trades 176, skipped 12; dollars at work $92,709 on average (9% of equity)
+  R2 book $1,000,000, borrow 100%: a year   +0.3%, Sharpe  0.10, max drawdown  -25.3%, worst 20 days  -20.4%; trades 176, skipped 12; dollars at work $92,709 on average (9% of equity)
+  R3 book $100,000, borrow 50%: a year    n/a, Sharpe -0.19, max drawdown -242.5%, worst 20 days -245.9%; trades 142, skipped 46; dollars at work $46,096 on average (46% of equity)
+  R3 book $100,000, borrow 100%: a year    n/a, Sharpe -0.28, max drawdown -243.3%, worst 20 days -254.8%; trades 142, skipped 46; dollars at work $46,096 on average (46% of equity)
+  R3 book $1,000,000, borrow 50%: a year    n/a, Sharpe -0.32, max drawdown -159.2%, worst 20 days -159.2%; trades 142, skipped 46; dollars at work $183,910 on average (18% of equity)
+  R3 book $1,000,000, borrow 100%: a year    n/a, Sharpe -0.45, max drawdown -189.7%, worst 20 days -224.2%; trades 142, skipped 46; dollars at work $183,910 on average (18% of equity)
+  R4 book $100,000, borrow 50%: a year   +3.4%, Sharpe  0.26, max drawdown  -31.6%, worst 20 days  -25.4%; trades 91, skipped 7; dollars at work $15,005 on average (15% of equity)
+  R4 book $100,000, borrow 100%: a year   -3.4%, Sharpe -0.03, max drawdown  -36.1%, worst 20 days  -27.2%; trades 91, skipped 7; dollars at work $15,005 on average (15% of equity)
+  R4 book $1,000,000, borrow 50%: a year   +0.6%, Sharpe  0.12, max drawdown  -27.1%, worst 20 days  -19.6%; trades 91, skipped 7; dollars at work $65,510 on average (7% of equity)
+  R4 book $1,000,000, borrow 100%: a year   -2.4%, Sharpe -0.09, max drawdown  -28.9%, worst 20 days  -19.8%; trades 91, skipped 7; dollars at work $65,510 on average (7% of equity)
+  R5 book $100,000, borrow 50%: a year  +17.3%, Sharpe  0.69, max drawdown  -29.2%, worst 20 days  -26.9%; trades 82, skipped 16; dollars at work $38,300 on average (38% of equity)
+  R5 book $100,000, borrow 100%: a year   +1.8%, Sharpe  0.22, max drawdown  -41.2%, worst 20 days  -29.2%; trades 82, skipped 16; dollars at work $38,300 on average (38% of equity)
+  R5 book $1,000,000, borrow 50%: a year   +0.7%, Sharpe  0.14, max drawdown  -31.1%, worst 20 days  -21.4%; trades 82, skipped 16; dollars at work $176,714 on average (18% of equity)
+  R5 book $1,000,000, borrow 100%: a year   -7.1%, Sharpe -0.25, max drawdown  -37.8%, worst 20 days  -22.7%; trades 82, skipped 16; dollars at work $176,714 on average (18% of equity)
+  R6 book $100,000, borrow 50%: a year  +29.3%, Sharpe  1.09, max drawdown  -37.8%, worst 20 days  -26.1%; trades 176, skipped 12; dollars at work $28,273 on average (28% of equity)
+  R6 book $100,000, borrow 100%: a year  +15.7%, Sharpe  0.65, max drawdown  -41.6%, worst 20 days  -30.1%; trades 176, skipped 12; dollars at work $28,273 on average (28% of equity)
+  R6 book $1,000,000, borrow 50%: a year   +5.5%, Sharpe  0.39, max drawdown  -33.8%, worst 20 days  -26.1%; trades 176, skipped 12; dollars at work $108,088 on average (11% of equity)
+  R6 book $1,000,000, borrow 100%: a year   +1.4%, Sharpe  0.17, max drawdown  -36.4%, worst 20 days  -26.4%; trades 176, skipped 12; dollars at work $108,088 on average (11% of equity)
+
+  CONFIRMED: R5
+  2026 events (to 2026-09-30), priced: 31
+
+==============================================================================
+THE 2026 LOOK, the confirmed rules only (one-sided 5% each)
+==============================================================================
+  rule     n  cos   gross  net@50%        95% interval  no top3 net@100%  median      t      p family p  verdict
+  R5      17   15  +37.1%   +24.2%  [  +7.0%, +39.4%]   +22.0%   +12.3%  +37.5%   4.19  0.012    0.012  CONFIRMED
+       each year at 50% borrow: 2026  +24.2%
+  R5 book $100,000, borrow 50%: a year  +57.8%, Sharpe  1.75, max drawdown  -20.9%, worst 20 days  -14.9%; trades 15, skipped 2; dollars at work $33,599 on average (34% of equity)
+  R5 book $100,000, borrow 100%: a year  +39.6%, Sharpe  1.29, max drawdown  -22.5%, worst 20 days  -17.1%; trades 15, skipped 2; dollars at work $33,599 on average (34% of equity)
+  R5 book $1,000,000, borrow 50%: a year  +29.1%, Sharpe  2.61, max drawdown   -3.9%, worst 20 days   -3.2%; trades 15, skipped 2; dollars at work $133,883 on average (13% of equity)
+  R5 book $1,000,000, borrow 100%: a year  +22.5%, Sharpe  2.07, max drawdown   -4.3%, worst 20 days   -4.0%; trades 15, skipped 2; dollars at work $133,883 on average (13% of equity)
+  written confirmation_D-210.json (the record), confirmation.json, confirmation_trades.csv

@@ -1,0 +1,7 @@
+﻿monitor 2026-12-25T01:29:53+00:00: universe 513 companies; ledger 0 rows; open shorts 0
+new signals 2 (ledger C:\Users\camer\Documents\Coding\novartis\ClinTrialPredictor\data\live\signals_log.csv)
+  SHORT BDRX (CIK 1643918, Biodexa Pharmaceuticals Plc; symbol last seen census: check it): F-1 filed 2026-12-14; enter at the close on 2026-12-15, hedge long XBI of equal value; cover at the close on 2027-01-14 or the day after a pricing
+      D-210: R1/R4/R6 hold 20 trading days (R6 enters at the open); R3/R5 hold 60 (to 2027-03-15); R2/R3 cover the day after the next pricing; R4/R5 only if the prior 20-day return less XBI is above -12.7%; size: at most equity / 10 and 10% of the 20-day median dollar volume; check the borrow is available
+  SHORT BDRX (CIK 1643918, Biodexa Pharmaceuticals Plc; symbol last seen census: check it): F-1 filed 2026-12-14; enter at the close on 2026-12-15, hedge long XBI of equal value; cover at the close on 2027-01-14 or the day after a pricing
+      D-210: R1/R4/R6 hold 20 trading days (R6 enters at the open); R3/R5 hold 60 (to 2027-03-15); R2/R3 cover the day after the next pricing; R4/R5 only if the prior 20-day return less XBI is above -12.7%; size: at most equity / 10 and 10% of the 20-day median dollar volume; check the borrow is available
+today (2026-12-24): enter 0, exit 0; open after today: 1

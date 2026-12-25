@@ -1,0 +1,16 @@
+{
+ "trades": 115,
+ "covered": 84,
+ "executable": 84,
+ "why": {
+  "no fee on the entry day (before IB's history)": 27,
+  "IB's company is another (refused)": 3,
+  "covered": 84,
+  "no IB fee history (IB knows no such stock (delisted?))": 1
+ },
+ "net": 0.296492119510582,
+ "lo": 0.20497783700509256,
+ "hi": 0.3746569886287958,
+ "assumed": 0.17752329497354497,
+ "verdict": "HOLDS ON REAL FEES"
+}

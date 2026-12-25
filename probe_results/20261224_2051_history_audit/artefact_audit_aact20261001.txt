@@ -1,0 +1,24 @@
+﻿
+==============================================================================
+D-211: PRICE ARTEFACTS IN D-210'S CONFIRMATION TRADES (a diagnostic; no verdict changes)
+==============================================================================
+  look     rule   trades suspect  mean gross  without suspects
+  2022-25  R1        188       4      +11.5%            +11.0%
+  2022-25  R2        188       4      +11.2%            +10.7%
+  2022-25  R3        188       8      +11.8%            +24.9%
+  2022-25  R4         98       2       +6.4%             +5.1%
+  2022-25  R5         98       3      +29.2%            +27.4%
+  2022-25  R6        188       4      +12.9%            +12.4%
+  2026     R5         17       1      +37.1%            +42.1%
+
+  suspect trades:
+    CIK 1829635 filed 2023-08-29 (R1 +55%): one-day move of 3x or more on 2023-09-25 (3.8x), 2023-09-26 (0.3x)
+    CIK 1498382 filed 2023-10-04 (R1 +83%): one-day move of 3x or more on 2023-10-31 (0.2x)
+    CIK 1478069 filed 2023-10-24 (R1 +91%): one-day move of 3x or more on 2023-11-09 (0.3x)
+    CIK 1075880 filed 2024-06-25 (R1 -90%): one-day move of 3x or more on 2024-07-10 (3.5x)
+    CIK 1075880 filed 2024-05-29 (R3 -30%): one-day move of 3x or more on 2024-07-10 (3.5x)
+    CIK 1659617 filed 2024-12-13 (R3 +34%): one-day move of 3x or more on 2025-02-13 (3.0x)
+    CIK 1130166 filed 2025-04-25 (R3 +56%): one-day move of 3x or more on 2025-07-15 (3.7x)
+    CIK 109657 filed 2025-10-24 (R3 -2450%): one-day move of 3x or more on 2026-01-02 (26.0x)
+    CIK 1541157 filed 2026-05-08 (R5 -42%): one-day move of 3x or more on 2026-05-22 (3.6x)
+  written artefact_audit.csv

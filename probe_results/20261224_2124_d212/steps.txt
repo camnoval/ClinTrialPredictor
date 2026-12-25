@@ -1,0 +1,3 @@
+﻿run d212 started 2026-12-24T21:24:15
+python C:\Users\camer\Documents\Coding\novartis\ClinTrialPredictor\.venv\Scripts\python.exe
+inputs: events C:\Users\camer\Documents\Coding\novartis\ClinTrialPredictor\probe_results\20261224_1603_registry_events\registry_events.csv; probe_results\20261223_2105_breadth_data; probe_results\20261222_0804_history_corpus; prices C:\Users\camer\Documents\Coding\novartis\ClinTrialPredictor\probe_results\20261223_2139_breadth_prices; TIINGO_TOKEN set: True

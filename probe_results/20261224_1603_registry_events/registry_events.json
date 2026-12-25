@@ -1,0 +1,18 @@
+{
+ "slices": 116,
+ "bridge": {
+  "n": 3126,
+  "posted_exact": 0.0,
+  "posted_within3": 0.6804222648752399,
+  "submitted_exact": 0.9756877799104287
+ },
+ "old_dates_used": false,
+ "control_ratio": 4.981841878922759,
+ "controls": 208,
+ "studied": 11547,
+ "cells": 639,
+ "luck95": 4.124162607597624,
+ "luck95_headline": 3.4263021594700898,
+ "candidates": 45,
+ "null_share": 0.05
+}

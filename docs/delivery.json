@@ -1,7 +1,7 @@
 {
-  "delivery": "session_20261224_v54.zip",
-  "base_snapshot": "trial_pos_full_20261222.zip",
+  "delivery": "session_20261224_v61.zip",
+  "base_snapshot": "trial_pos_full_20261224.zip",
   "date": "2026-12-24",
-  "expected_gate": 1753,
+  "expected_gate": 1806,
   "removed": []
 }
