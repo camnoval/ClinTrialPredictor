@@ -32,7 +32,9 @@ search it by decision number (`D-55`) or section (`§4`).
   frozen predictions, the running success rate and the strategy's gain against XBI (D-179, PARKED
   until the trading question is answered). Free sources only; false positives are worse than misses.
 - **The trading answer (2026-12-24, D-199 to D-214):** the model forecasts trial outcomes well but its score is no trade; the edge
-  found is R5, a financing-mechanics short (section 2); the website is built from append-only logs (D-209 to D-213).
+  found is R5, a financing-mechanics short (section 2), kept running but not the owner's chosen edge (D-216).
+- **Next (D-216):** Goal A, signals that things are going awry (8-K items, going-concern language, insider sales, short volume),
+  as trades and as forecast updates; Goal B, the website updated daily with each listed trial's chance of success (archive 38).
 
 ## 2. Where things stand (figures from runs on the owner's machine; archive §4)
 
@@ -56,7 +58,14 @@ search it by decision number (`D-55`) or section (`§4`).
 - **Risk and size:** single-stock squeezes (3 of 98 trades lost over 100%); size is the lever: equity / 10 a position, at
   most 10% of the 20-day median dollar volume, none under $2,000. A book near $100,000 made about +17% a year in 2022-25 at
   50% borrow (Sharpe 0.69, worst drawdown -29%); at $1,000,000 the caps bind (about +1%). Short-sale gains are generally
-  taxed as short-term. D-214 sets the 2024-26 book on real fees beside the S&P 500 and XBI.
+  taxed as short-term. **Beside the index** (D-214 RESULT, 2024-26 on real fees): R5 at $100,000 +24.7% a year (Sharpe 1.03,
+  worst drawdown -23%) against SPY +14.8% (0.94, -19%); daily correlation -0.04; 80% SPY + 20% R5 +17.6% (1.26, -14%). A
+  complement to an index fund, not a replacement; a description over years that overlap the confirmation, not a new test.
+- **Ruin** (D-215): the XBI hedge covers the sector, not a single stock's squeeze. Stressed with squeezes worse than any seen,
+  a tenth a position risks ruin (12% of paths with one 10x squeeze in 100 trades); a twentieth to a thirtieth makes it
+  remote. Size a twentieth to a thirtieth of the R5 money a position, R5 a slice of the whole. The squeeze filter (skip a
+  readout likely in the hold) was NOT ADOPTED (D-215 RESULT): its 2017-21 pattern reversed on 2022-26, where the skipped
+  trades were R5's best; readout timing does not predict R5's squeezes, so sizing is the defence.
 - **Live** (`scripts\run_monitor.ps1 -Contact <email>`, each trading day): EDGAR's feed and daily indexes into
   `data\live\signals_log.csv` (append-only, first-seen times; the backtest's 7-day rule over shelf filings; MISSED when seen
   late); R5's checks and size (`sizing_log.csv`); IBKR's public short-stock file kept daily (`data\live\borrow`,
@@ -373,16 +382,16 @@ D-152: indicative, the edge holds on 154 new results; repeat monthly from mid-Ja
 the market reaction work from D-153 to D-180 is summarised in §2 ("Against the market") and §9,
 in full in archives 6 to 13.
 
-**NEXT CONVERSATION STARTS HERE: R5 is the strategy (section 2); keep the live record; read D-214 (archive 34).**
-1. Read D-214's run (`scripts\run_r5_vs_index.ps1`, no IB needed): R5's 2024-26 book on real fees beside SPY and XBI, their
-   correlation and the mixes; log D-214 RESULT.
-2. `scripts\run_monitor.ps1 -Contact <email>` each trading day (or a scheduled task at 6:30 pm New York): the live record of
-   signals, fees and shares to lend is the forward test, and the page.
-3. After about a year of live signals: R5's live results on the fees and availability actually seen (point
-   `audit\borrow_history.py` at the daily archive: not built).
-4. Open: the S-1/A timing variant (a candidate, no logged rules); refresh the live universe from a new AACT snapshot (the
-   mapping is 2026's); declare `data\live` and `data\sec\reg_heads` in data_sources.json; the predictor's December check
-   repeats monthly (D-151).
+**NEXT CONVERSATION STARTS HERE: two goals (D-216, archive 38). R5 keeps running; it is not the edge the owner wants.**
+1. GOAL B, the daily website: score trials registered or changed after the 2026-10-01 freeze with the same frozen model (digest
+   checked), append each forecast once with its first-seen time, grade outcomes as they arrive (D-151's machinery), a scorecard
+   and calibration chart, R5 as a separate section; a scheduled task runs monitor, scorer and page, then publishes (GitHub Pages
+   or Netlify: ask). Build first: it uses what exists (the freeze, `audit\upcoming_predictions.py`, `audit\publish_signals.py`).
+2. GOAL A, "things going awry": 8-K items 5.02 (officer departures, CMO/CSO), 3.01, 4.01, 2.05, 2.06; going-concern language;
+   Form 4 insider sales before readouts; FINRA short volume. Size first; explore 2017-21; rules logged; confirm once on 2022-25;
+   as trades (hedged, day after public, real fees) and as forecast updates (beyond the frozen score, on outcome labels).
+3. Keep `scripts\run_monitor.ps1` running each trading day (R5's live record: fees, shares to lend). Open: the live universe is
+   the 2026 mapping (Goal A needs an as-of universe); `data\live`, `data\sec\reg_heads` are not in data_sources.json.
 
 **Part 4 (D-118 A):** the live mode (registration-only endpoint met and advancement, checked
 against the served models) and the forward-test freeze (trials with a primary completion
@@ -510,6 +519,8 @@ covariates of D-141, with their caveats.
 - Size a test from its counts BEFORE it runs, and gate it in the code: D-211's history test ran on 18 trades (D-212).
 - Check a new source's UNITS against a known reference before any verdict rests on it: IB's fee history is a fraction, its
   public file a percent, and the first borrow verdict read one as the other (D-213 RESULT).
+- A pattern clear in discovery can reverse on new data: the squeeze filter's skipped trades went from R5's weakest (2017-21)
+  to its best (2022-25). Decide once, on data the rule never saw (D-215 RESULT).
 - Older lessons (from "A strong predictor of outcomes is a weak trade" on): archive 27, verbatim.
 - Older and still binding: pytest collects every `test*` callable, imported ones included;
   Excel rewrites ISO dates and reviewers can edit any cell, so scorers read only the answer
@@ -950,3 +961,17 @@ Full entries of D-204, its labels and its build in `docs/Handoff_archive_24.md`.
 - **D-214 (2026-12-24, v63)** R5's 2024-26 book on IBKR's real fees beside the S&P 500 and XBI (a description); the handoff
   consolidated: section 2 "The market edge, settled", section 3's failures, section 6's plan; the finished D-181 plan moved
   verbatim. Full entry in `docs/Handoff_archive_34.md`. Archive 34 SHA-256: 514bd92ae099b937e44b9648209a51c11c6ec5835388f894b26e0253da5c1ca4
+- **D-214 RESULT (2026-12-24, run `20261224_2304_r5_vs_index`)** 2024-26 on IBKR's fees: R5 at $100,000 +24.7% a year
+  (Sharpe 1.03) against SPY +14.8% (0.94) and XBI +20.4% (0.80); correlation with SPY -0.04; 80/20 SPY/R5 +17.6% (1.26,
+  worst drawdown -14% against SPY's -19%). A description, not a test. Full entry in `docs/Handoff_archive_35.md`.
+  Archive 35 SHA-256: 0ebc3c71fe8d96bdd554dcc6ee2e28e0b8de824fb7c69e6fd5ad4414cdd50256
+- **D-215 (2026-12-24, v65)** R5's risk: the hedge covers the sector, not a squeeze. Stress test on the real-fee trades: at a
+  tenth a position one 10x squeeze in 100 trades ruins 12% of five-year paths, at a twentieth 0.2%, at a thirtieth none: size a
+  twentieth to a thirtieth. A squeeze-risk filter (skip a readout likely in the hold) pre-registered, decided once on 2022-26.
+  Full entry in `docs/Handoff_archive_36.md`. Archive 36 SHA-256: f1f3216418b7a3b12e494bc06d4b966951695c79fd8e6188fc9fc368c4a104b1
+- **D-215 RESULT (2026-12-24, run `20261224_2328_d215`)** Stress test as in the sandbox: size a twentieth to a thirtieth. The
+  squeeze filter NOT ADOPTED: in 2017-21 the skipped trades were weaker (+8.4% against +20.3%), in 2022-25 the best (+32.0%
+  against +14.1%); the worst trade (-142%) was kept. Full entry in `docs/Handoff_archive_37.md`. Archive 37 SHA-256: 157f82e85b2b258ee5314c634d16533063275084c26d1499beb262e979a59297
+- **D-216 (2026-12-24, v67)** R5 kept running, not the owner's chosen edge. Next: Goal A (things going awry: 8-K items, going
+  concern, insider sales, short volume) and Goal B (the website, updated daily, each listed trial's chance of success). Full
+  entry in `docs/Handoff_archive_38.md`. Archive 38 SHA-256: a5533aff4bdb9a8515389ff49ea56bfd7f57a62386b63d35c55c0f8c45f97f29

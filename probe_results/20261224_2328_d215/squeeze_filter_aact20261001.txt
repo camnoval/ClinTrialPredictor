@@ -1,0 +1,29 @@
+﻿
+==============================================================================
+D-215: R5'S SQUEEZE-RISK FILTER (a phase 2+ completion 90 days before to 60 after the filing); decided on 2022-26
+==============================================================================
+
+  discovery 2017-21:
+    all R5     n  72, mean  +14.8%, median  +15.5%, losing over 50%  2.8%, worst 5%  -34.9%, worst   -75%
+    kept       n  39, mean  +20.3%, median  +25.2%, losing over 50%  0.0%, worst 5%  -34.4%, worst   -49%
+    skipped    n  33, mean   +8.4%, median   +2.9%, losing over 50%  6.1%, worst 5%  -39.6%, worst   -75%  (a readout likely in the hold)
+
+  test 2022-25:
+    all R5     n  98, mean  +16.3%, median  +18.4%, losing over 50%  4.1%, worst 5%  -40.7%, worst  -142%
+    kept       n  86, mean  +14.1%, median  +15.0%, losing over 50%  4.7%, worst 5%  -43.5%, worst  -142%
+    skipped    n  12, mean  +32.0%, median  +27.7%, losing over 50%  0.0%, worst 5%  -10.1%, worst   -11%  (a readout likely in the hold)
+
+  test 2026:
+    all R5     n  17, mean  +24.2%, median  +37.5%, losing over 50% 11.8%, worst 5%  -56.7%, worst   -63%
+    kept       n  17, mean  +24.2%, median  +37.5%, losing over 50% 11.8%, worst 5%  -56.7%, worst   -63%
+    skipped    none  (a readout likely in the hold)
+
+  PRE-REGISTERED on 2022-26: the filter is NOT ADOPTED: kept mean +15.8% against +17.4%; losing over 50% 5.8% against 5.2%; worst 5% -54.0% against -47.8%
+
+  stress test (2022-26 trades, 5 years, 3,000 paths; a tenth, a twentieth, a thirtieth a position): ruin / drawdown over 50%
+    history only            all R5  1/10: 0.0% / 0.2%   1/20: 0.0% / 0.0%   1/30: 0.0% / 0.0%
+    history only            kept    1/10: 0.0% / 0.3%   1/20: 0.0% / 0.0%   1/30: 0.0% / 0.0%
+    1 in 100 a 5x squeeze   all R5  1/10: 0.1% / 21.2%   1/20: 0.0% / 1.0%   1/30: 0.0% / 0.0%
+    1 in 100 a 5x squeeze   kept    1/10: 0.2% / 24.4%   1/20: 0.0% / 0.9%   1/30: 0.0% / 0.0%
+    1 in 100 a 10x squeeze  all R5  1/10: 12.4% / 69.8%   1/20: 0.3% / 30.3%   1/30: 0.0% / 12.2%
+    1 in 100 a 10x squeeze  kept    1/10: 13.6% / 65.3%   1/20: 0.3% / 31.3%   1/30: 0.0% / 12.9%

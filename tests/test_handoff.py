@@ -40,6 +40,10 @@ ARCHIVE_31 = DOCS / "Handoff_archive_31.md"          # D-211 RESULT and D-212
 ARCHIVE_32 = DOCS / "Handoff_archive_32.md"          # D-212 RESULT and D-213
 ARCHIVE_33 = DOCS / "Handoff_archive_33.md"          # D-213 RESULT
 ARCHIVE_34 = DOCS / "Handoff_archive_34.md"          # the D-181 plan and D-214
+ARCHIVE_35 = DOCS / "Handoff_archive_35.md"          # D-214 RESULT
+ARCHIVE_36 = DOCS / "Handoff_archive_36.md"          # D-215
+ARCHIVE_37 = DOCS / "Handoff_archive_37.md"          # D-215 RESULT
+ARCHIVE_38 = DOCS / "Handoff_archive_38.md"          # D-216
 _SHA_2 = re.compile(r"Archive 2 SHA-256: ([0-9a-f]{64})")
 _SHA_3 = re.compile(r"Archive 3 SHA-256: ([0-9a-f]{64})")
 _SHA_4 = re.compile(r"Archive 4 SHA-256: ([0-9a-f]{64})")
@@ -73,6 +77,10 @@ _SHA_31 = re.compile(r"Archive 31 SHA-256:\s+([0-9a-f]{64})")
 _SHA_32 = re.compile(r"Archive 32 SHA-256:\s+([0-9a-f]{64})")
 _SHA_33 = re.compile(r"Archive 33 SHA-256:\s+([0-9a-f]{64})")
 _SHA_34 = re.compile(r"Archive 34 SHA-256:\s+([0-9a-f]{64})")
+_SHA_35 = re.compile(r"Archive 35 SHA-256:\s+([0-9a-f]{64})")
+_SHA_36 = re.compile(r"Archive 36 SHA-256:\s+([0-9a-f]{64})")
+_SHA_37 = re.compile(r"Archive 37 SHA-256:\s+([0-9a-f]{64})")
+_SHA_38 = re.compile(r"Archive 38 SHA-256:\s+([0-9a-f]{64})")
 _HEADING = re.compile(r"^\*\*(D-\d+) ", re.MULTILINE)
 _SUMMARY_ID = re.compile(r"^- \*\*(D-\d+)\*\*", re.MULTILINE)
 # The current file must stay readable whole by a new session; the old one reached 7,600 lines
@@ -140,6 +148,10 @@ def test_every_decision_the_summary_names_has_its_heading_in_an_archive():
     headed |= set(_HEADING.findall(ARCHIVE_32.read_text(encoding="utf-8")))
     headed |= set(_HEADING.findall(ARCHIVE_33.read_text(encoding="utf-8")))
     headed |= set(_HEADING.findall(ARCHIVE_34.read_text(encoding="utf-8")))
+    headed |= set(_HEADING.findall(ARCHIVE_35.read_text(encoding="utf-8")))
+    headed |= set(_HEADING.findall(ARCHIVE_36.read_text(encoding="utf-8")))
+    headed |= set(_HEADING.findall(ARCHIVE_37.read_text(encoding="utf-8")))
+    headed |= set(_HEADING.findall(ARCHIVE_38.read_text(encoding="utf-8")))
     headed |= set(_HEADING.findall(CURRENT.read_text(encoding="utf-8")))
     named = set(_SUMMARY_ID.findall(CURRENT.read_text(encoding="utf-8")))
     assert named, "the summary names no decision"
@@ -378,3 +390,31 @@ def test_archive_34_is_unchanged_since_it_was_made():
 def test_the_handoff_opens_its_state_with_the_market_answer():
     text = CURRENT.read_text(encoding="utf-8")
     assert "### The market edge, settled" in text and "**What works: R5**" in text and "**On real fees**" in text
+
+
+def test_archive_35_is_unchanged_since_it_was_made():
+    m = _SHA_35.search(CURRENT.read_text(encoding="utf-8"))
+    assert m, "Handoff.md must record archive 35's SHA-256"
+    assert hashlib.sha256(ARCHIVE_35.read_bytes()).hexdigest() == m.group(1), "docs/Handoff_archive_35.md changed; it is frozen"
+    assert "D-214" in set(_HEADING.findall(ARCHIVE_35.read_text(encoding="utf-8")))
+
+
+def test_archive_36_is_unchanged_since_it_was_made():
+    m = _SHA_36.search(CURRENT.read_text(encoding="utf-8"))
+    assert m, "Handoff.md must record archive 36's SHA-256"
+    assert hashlib.sha256(ARCHIVE_36.read_bytes()).hexdigest() == m.group(1), "docs/Handoff_archive_36.md changed; it is frozen"
+    assert "D-215" in set(_HEADING.findall(ARCHIVE_36.read_text(encoding="utf-8")))
+
+
+def test_archive_37_is_unchanged_since_it_was_made():
+    m = _SHA_37.search(CURRENT.read_text(encoding="utf-8"))
+    assert m, "Handoff.md must record archive 37's SHA-256"
+    assert hashlib.sha256(ARCHIVE_37.read_bytes()).hexdigest() == m.group(1), "docs/Handoff_archive_37.md changed; it is frozen"
+    assert "D-215" in set(_HEADING.findall(ARCHIVE_37.read_text(encoding="utf-8")))
+
+
+def test_archive_38_is_unchanged_since_it_was_made():
+    m = _SHA_38.search(CURRENT.read_text(encoding="utf-8"))
+    assert m, "Handoff.md must record archive 38's SHA-256"
+    assert hashlib.sha256(ARCHIVE_38.read_bytes()).hexdigest() == m.group(1), "docs/Handoff_archive_38.md changed; it is frozen"
+    assert "D-216" in set(_HEADING.findall(ARCHIVE_38.read_text(encoding="utf-8")))

@@ -1,0 +1,19 @@
+﻿
+==============================================================================
+D-215: R5 UNDER SQUEEZES WORSE THAN ANY SEEN (real fees; 5 years; 3,000 paths)
+==============================================================================
+  trades 90: mean +15.8%, median +23.6%, worst -133%, losing over 50%: 6; 18.9 a year
+  scenario                          size    ruin  dd>50%  dd>30%  median a year  worst 5% a year  median worst dd
+  history only                      1/10    0.0%    0.1%    9.7%          30.6%            12.9%           -18.8%
+  history only                      1/20    0.0%    0.0%    0.1%          15.2%             6.8%            -9.8%
+  history only                      1/30    0.0%    0.0%    0.0%          10.1%             4.6%            -6.6%
+  1 in 100 trades a 5x squeeze      1/10    0.2%   21.7%   63.6%          21.0%            -5.6%           -37.7%
+  1 in 100 trades a 5x squeeze      1/20    0.0%    1.1%   14.7%          11.0%            -0.8%           -19.7%
+  1 in 100 trades a 5x squeeze      1/30    0.0%    0.1%    3.3%           7.4%            -0.2%           -13.3%
+  1 in 100 trades a 10x squeeze     1/10   11.4%   60.2%   63.9%           2.5%          -100.0%           -81.9%
+  1 in 100 trades a 10x squeeze     1/20    0.4%   27.9%   60.2%           5.6%           -21.8%           -43.3%
+  1 in 100 trades a 10x squeeze     1/30    0.0%   11.0%   45.2%           4.3%           -11.1%           -29.4%
+  1 in 50 trades a 10x squeeze      1/10   25.9%   84.8%   85.9%         -29.1%          -100.0%           -95.2%
+  1 in 50 trades a 10x squeeze      1/20    1.7%   56.6%   84.8%          -5.7%           -41.3%           -54.6%
+  1 in 50 trades a 10x squeeze      1/30    0.2%   32.9%   71.6%          -2.6%           -22.3%           -37.1%
+  (ruin: the R5 money reaches 0; the simulation ignores the volume caps, so returns run high: the risk columns are the point)

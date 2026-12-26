@@ -335,3 +335,14 @@ def test_ib_fee_history_is_a_fraction_and_a_cached_rerun_needs_no_connection():
         assert abs(fees[date(2026, 12, 24)] - 30.1) < 1e-9 and name == "Acurx Pharmaceuticals" and src.ib is None
     finally:
         BH.CACHE = keep
+
+
+def test_the_monitor_flags_a_readout_inside_the_hold():
+    root = Path(__file__).resolve().parent.parent
+    if str(root / "audit") not in sys.path:
+        sys.path.insert(0, str(root / "audit"))
+    import edgar_monitor as M
+    up = [dict(ticker="ACME", nct_id="NCT9", primary_completion_date="2027-01-15", overall_status="RECRUITING"),
+          dict(ticker="OTHR", nct_id="NCT8", primary_completion_date="2027-01-15", overall_status="RECRUITING")]
+    assert M.squeeze_risk("ACME", date(2026, 12, 23), up)[0] == "NCT9"
+    assert M.squeeze_risk("ACME", date(2026, 6, 1), up) is None

@@ -153,3 +153,18 @@ def test_the_book_charges_each_days_own_fee_and_keeps_its_curve():
     priced = F.book([dict(t, fees=[0.0, 360.0, 720.0], gaps=[0, 1, 1])], cal, slots=1, borrow=0.0, round_trip=0.0)
     assert flat.curve[-1] == 1.0 and len(priced.curve) == len(cal)
     assert abs(priced.curve[-1] - (1 - 0.01 - 0.02)) < 1e-12               # 360% for one day = 1%, 720% = 2% (over 360)
+
+
+def test_the_stress_test_and_the_squeeze_rule():
+    from trial_pos.services import squeeze as SQ
+    from trial_pos.services import stress as ST
+    calm = ST.simulate([0.1, 0.2, -0.1], 20, 5, 1 / 20, 0.0, 0.0, 300)
+    harsh = ST.simulate([0.1, 0.2, -0.3], 20, 5, 1 / 5, 0.05, -9.0, 300)
+    assert calm["ruin"] == 0.0 and calm["median_cagr"] > 0 and harsh["ruin"] > 0.5
+    assert ST.simulate([0.1], 20, 5, 1 / 20, 0.0, 0.0, 50) == ST.simulate([0.1], 20, 5, 1 / 20, 0.0, 0.0, 50)   # the same seed
+    d0 = date(2026, 3, 2)
+    trials = [("N1", date(2026, 7, 1), "RECRUITING"), ("N2", date(2026, 4, 15), "ACTIVE_NOT_RECRUITING"), ("N3", date(2026, 1, 1), "Terminated")]
+    assert SQ.near_readout(trials, d0) == ("N2", date(2026, 4, 15), "ACTIVE_NOT_RECRUITING")         # inside 90 back, 60 ahead
+    assert SQ.near_readout(trials[:1], d0) is None and SQ.near_readout(trials[2:], d0) is None        # too far; stopped
+    assert SQ.decide([0.2, 0.1, -0.8, 0.3] * 5, [0.2, 0.1, 0.3] * 5)[0] is True
+    assert SQ.decide([0.2, 0.1, -0.8, 0.3] * 5, [0.0, -0.1, -0.7] * 5)[0] is False                    # the mean falls

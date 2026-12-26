@@ -37,6 +37,7 @@ from trial_pos.services import hedges as HG  # noqa: E402
 from trial_pos.services import financing_paths as FPS  # noqa: E402
 from trial_pos.services import financing_rules as FR  # noqa: E402
 from trial_pos.services import sec_events as SE  # noqa: E402
+from trial_pos.services import squeeze as SQ  # noqa: E402
 
 LIVE = ROOT / "data" / "live"
 USER_AGENT = "trial_pos market-reaction research"
@@ -145,6 +146,15 @@ def append_rows(path: Path, fields, rows) -> None:
             w.writerow({k: r.get(k, "") for k in fields})
 
 
+def squeeze_risk(ticker: str, filing: date, upcoming: list):
+    """D-215: a trial of the company (data\\live\\predictions_upcoming.csv) completing in the squeeze window, or None."""
+    trials = []
+    for u in upcoming:
+        if u.get("ticker") == ticker and u.get("primary_completion_date"):
+            trials.append((u["nct_id"], date.fromisoformat(u["primary_completion_date"][:10]), u.get("overall_status", "")))
+    return SQ.near_readout(trials, filing)
+
+
 def check(row: dict, prices, today: date, equity: float) -> dict:
     """R5's day-0 checks for one SHORT or MISSED row (prices to the filing date only)."""
     from trial_pos.services import market_prices as MP
@@ -183,6 +193,8 @@ def main(http_factory=Http, prices_factory=LivePrices, clock=None, borrow_lines=
     ap.add_argument("--backfill-days", type=int, default=0)
     ap.add_argument("--borrow-log", type=Path, default=LIVE / "borrow_log.csv")
     ap.add_argument("--hedge", type=Path, default=LIVE / "hedge_D-212.json")
+    ap.add_argument("--upcoming", type=Path, default=LIVE / "predictions_upcoming.csv")
+    ap.add_argument("--squeeze", type=Path, default=LIVE / "squeeze_D-215.json")
     args = ap.parse_args()
     if "@" not in args.contact:
         sys.exit("!! --contact: SEC asks for a contact email in the User-Agent.")
@@ -238,11 +250,20 @@ def main(http_factory=Http, prices_factory=LivePrices, clock=None, borrow_lines=
     hedge = "H0"
     if args.hedge.exists():
         hedge = json.loads(args.hedge.read_text(encoding="utf-8")).get("hedge", "H0")
+    upcoming = EL.read_ledger(args.upcoming)
+    squeeze_on = args.squeeze.exists() and json.loads(args.squeeze.read_text(encoding="utf-8")).get("adopted", False)
     checks, borrows = [], []
     for r in new:
         if r["signal"] not in ("SHORT", "MISSED"):
             continue
         c = check(r, prices, today, args.equity)
+        hit = squeeze_risk(r["ticker"], date.fromisoformat(r["filing_date"]), upcoming)
+        if hit:
+            note = f"squeeze risk: {hit[0]} completes {hit[1]} (a topline likely inside the hold)"
+            if squeeze_on and c.get("qualifies"):
+                c.update(qualifies=False, position=0.0, shares=0, why=note + "; the D-215 filter skips it")
+            else:
+                c["why"] = (c.get("why") + "; " if c.get("why") else "") + note + (" (the D-215 filter is not adopted: yours to weigh)" if not squeeze_on else "")
         checks.append(c)
         head = f"{r['ticker'] or '?'} (CIK {r['cik']}, {r['company']}), {r['form']} filed {r['filing_date']}"
         if r["signal"] == "MISSED":
@@ -267,7 +288,8 @@ def main(http_factory=Http, prices_factory=LivePrices, clock=None, borrow_lines=
             fee = f"borrow {b.fee:.1f}% a year, {b.available:,} shares to lend" if b and b.fee is not None and b.available is not None else "borrow unknown"
             print(f"  R5 {'ENTER' if ok else 'SIGNAL, NOT EXECUTABLE'} {head}: short {c['shares']:,} shares (about ${c['position']:,.0f}) at the "
                   f"close on {r['entry_date']}, {legs} ({hedge}); cover both at the close on {r['exit_date']}. Prior 20 days less XBI "
-                  f"{c['prior20'] * 100:+.1f}%; median dollar volume ${c['adv20']:,.0f}; {fee}" + (f". NOT EXECUTABLE: {why}" if not ok else ""))
+                  f"{c['prior20'] * 100:+.1f}%; median dollar volume ${c['adv20']:,.0f}; {fee}" + (f". NOT EXECUTABLE: {why}" if not ok else "")
+                  + (f". NOTE: {c['why']}" if c.get("why") else ""))
         else:
             print(f"  R5 SKIP {head}: {c.get('why')}")
     append_rows(args.sizing, SIZING_FIELDS, checks)
